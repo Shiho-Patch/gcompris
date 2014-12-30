@@ -118,6 +118,17 @@ ActivityBase {
             }
         }
 
+        DropShadow {
+            anchors.fill: questionItem
+            cached: true
+            horizontalOffset: 1
+            verticalOffset: 1
+            radius: 8.0
+            samples: 16
+            color: "#80000000"
+            source: questionItem
+        }
+
         /* The clock */
         Image {
             id: clock
