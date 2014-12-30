@@ -34,7 +34,7 @@ Image {
     
     Text {
         id: heading
-        text: qsTr("Braille : Unlocking the Code")
+        text: qsTr("Braille: unlocking the code")
         font.pointSize: 24
         horizontalAlignment: Text.AlignHCenter
         font.weight: Font.DemiBold
