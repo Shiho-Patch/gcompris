@@ -148,15 +148,9 @@ ActivityBase {
                 text = Activity.getCurrentTextQuestion()
                 if(Activity.getCurrentAudioQuestion()) {
                     if(items.firstQuestion)
-<<<<<<< HEAD
                         items.audioOk = activity.audioVoices.append(Activity.getCurrentAudioQuestion())
                     else
                         items.audioOk = activity.audioVoices.play(Activity.getCurrentAudioQuestion())
-=======
-                        activity.audioVoices.append(Activity.getCurrentAudioQuestion())
-                    else
-                        activity.audioVoices.play(Activity.getCurrentAudioQuestion())
->>>>>>> ee96ea6df9c81bd0534262f1a41a54137586ef4c
                     items.firstQuestion = false
                 }
                 opacity = 1.0
@@ -195,17 +189,11 @@ ActivityBase {
         }
 
         BarButton {
-<<<<<<< HEAD
             id: repeatItem
             source: "qrc:/gcompris/src/core/resource/bar_repeat.svgz";
             sourceSize.width: 80 * ApplicationInfo.ratio
             z: bar.z + 1
             visible: items.audioOk
-=======
-            source: "qrc:/gcompris/src/core/resource/bar_repeat.svgz";
-            sourceSize.width: 80 * ApplicationInfo.ratio
-            z: bar.z + 1
->>>>>>> ee96ea6df9c81bd0534262f1a41a54137586ef4c
             anchors {
                 bottom: parent.bottom
                 right: parent.right
