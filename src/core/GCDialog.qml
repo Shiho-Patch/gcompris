@@ -73,20 +73,12 @@ Item {
         }
         width: parent.width * 0.8
 
-        GCText {
-            id: instructionTxt
-            fontSize: mediumSize
-            color: "black"
-            horizontalAlignment: Text.AlignHCenter
-            width: parent.width
-            wrapMode: TextEdit.WordWrap
-            z: 2
-            onLinkActivated: Qt.openUrlExternally(link)
-        }
-
         Rectangle {
-            anchors.fill: instructionTxt
+            id: instructionTxtBg
+            anchors.top: instruction.top
             z: 1
+            width: parent.width
+            height: gcdialog.height - button1.height * 4
             opacity: 0.9
             radius: 10
             border.width: 2
@@ -96,6 +88,28 @@ Item {
                 GradientStop { position: 0.9; color: "#fff" }
                 GradientStop { position: 1.0; color: "#ddd" }
             }
+
+            Flickable {
+                id: flick
+                anchors.margins: 8
+                anchors.fill: parent
+                contentWidth: instructionTxt.contentWidth
+                contentHeight: instructionTxt.contentHeight
+                flickableDirection: Flickable.VerticalFlick
+                clip: true
+
+                GCText {
+                    id: instructionTxt
+                    fontSize: regularSize
+                    color: "black"
+                    // @FIXME This property breaks the wrapping
+//                    horizontalAlignment: Text.AlignHCenter
+                    width: instruction.width
+                    wrapMode: TextEdit.WordWrap
+                    z: 2
+                    onLinkActivated: Qt.openUrlExternally(link)
+                }
+            }
         }
 
         Button {
@@ -104,7 +118,7 @@ Item {
             height: 60 * ApplicationInfo.ratio
             anchors {
                 horizontalCenter: parent.horizontalCenter
-                top: instructionTxt.bottom
+                top: instructionTxtBg.bottom
                 topMargin: 10
             }
             style: GCButtonStyle {
