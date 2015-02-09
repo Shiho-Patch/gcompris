@@ -193,44 +193,44 @@ Item {
                 maximumValue: 100
                 value: 0
             }
+        }
 
-            Button {
-                id: backgroundButton
-                width: parent.width
-                height: 60 * ApplicationInfo.ratio
-                anchors {
-                    horizontalCenter: parent.horizontalCenter
-                    top: downloadDialogProgress.bottom
-                    topMargin: 10
-                }
-                //: Run this task in background
-                text: qsTr("Background")
-                style: GCButtonStyle {
-                    fixedFontSize: downloadDialog.fixedFontSize
-                }
-                visible: true
-                onClicked: downloadDialog.shutdown();
+        Button {
+            id: backgroundButton
+            width: parent.width
+            height: 60 * ApplicationInfo.ratio
+            anchors {
+                horizontalCenter: parent.horizontalCenter
+                top: downloadColumn.bottom
+                topMargin: 10
             }
-            Button {
-                id: abortButton
-                width: parent.width
-                height: 60 * ApplicationInfo.ratio
-                anchors {
-                    horizontalCenter: parent.horizontalCenter
-                    top: backgroundButton.bottom
-                    topMargin: 10
-                }
-                text: qsTr("Abort")
-                style: GCButtonStyle {
-                    fixedFontSize: downloadDialog.fixedFontSize
-                }
-                visible: true
-                onClicked: {
-                    if (DownloadManager.downloadIsRunning())
-                        DownloadManager.abortDownloads();
-                    downloadDialog.finished();
-                    downloadDialog.shutdown();
-                }
+            //: Run this task in background
+            text: qsTr("Background")
+            style: GCButtonStyle {
+                fixedFontSize: downloadDialog.fixedFontSize
+            }
+            visible: true
+            onClicked: downloadDialog.shutdown();
+        }
+        Button {
+            id: abortButton
+            width: parent.width
+            height: 60 * ApplicationInfo.ratio
+            anchors {
+                horizontalCenter: parent.horizontalCenter
+                top: backgroundButton.bottom
+                topMargin: 10
+            }
+            text: qsTr("Abort")
+            style: GCButtonStyle {
+                fixedFontSize: downloadDialog.fixedFontSize
+            }
+            visible: true
+            onClicked: {
+                if (DownloadManager.downloadIsRunning())
+                    DownloadManager.abortDownloads();
+                downloadDialog.finished();
+                downloadDialog.shutdown();
             }
         }
     }
