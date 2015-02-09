@@ -70,8 +70,9 @@ Item {
         anchors.fill: parent
         opacity: 0.8
         color: "grey"
-        
+
         MouseArea {
+            // Empty mouseArea to prevent clicking "behind" the Dialog
             anchors.fill: parent
             enabled: downloadDialog.opacity != 0
         }
@@ -169,6 +170,7 @@ Item {
         ColumnLayout {
             id: downloadColumn
             width: parent.width
+            z: 3
             GCText {
                 id: downloadDialogText
                 width: parent.width
