@@ -42,7 +42,7 @@ Item {
     signal displayDialog(Item dialog)
 
     onHome: menu ? menu.home() : ""
-    onDisplayDialog: menu ? menu.displayDialog(dialog, pageComponent) : ""
+    onDisplayDialog: menu ? menu.displayDialog(dialog) : ""
 
     Keys.forwardTo: activity.children
     Keys.onEscapePressed: home()

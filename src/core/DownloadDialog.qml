@@ -115,16 +115,13 @@ Item {
                 if (downloadDialog.reportError
                         && code != 5) {  // no error: OperationCanceledError
                     // show error message
-                    downloadDialog.close();
-                    var buttonHandler = new Array();
-                    buttonHandler[StandardButton.Ignore] = function() {
-                        downloadDialog.shutdown();
-                    };
                     var messageDialog = Core.showMessageDialog(main,
                                                                qsTr("Download error") + code + ": " + msg,
                                                                "", null,
                                                                "", null,
-                                                               null
+                                                               function() {
+                                                                   downloadDialog.shutdown();
+                                                               }
                                                                );
                 } else
                     downloadDialog.shutdown();
@@ -177,6 +174,7 @@ Item {
                 fixFontSize: true
                 fontSize: fixedFontSize
                 wrapMode: Text.WordWrap
+                color: "black"
             }
             ProgressBar {
                 id: downloadDialogProgress
@@ -188,36 +186,43 @@ Item {
                 maximumValue: 100
                 value: 0
             }
-            RowLayout {
-                id: buttonRow
-                Layout.alignment: Qt.AlignHCenter
-                Layout.rowSpan: 1
-                Layout.fillWidth: true
 
-                Button {
-                    id: backgroundButton
-                    //: Run this task in background
-                    text: qsTr("Background")
-                    style: GCButtonStyle {
-                        fixedFontSize: downloadDialog.fixedFontSize
-                    }
-                    visible: true
-                    onClicked: downloadDialog.shutdown();
+            Button {
+                id: backgroundButton
+                width: parent.width
+                height: 60 * ApplicationInfo.ratio
+                anchors {
+                    horizontalCenter: parent.horizontalCenter
+                    top: downloadDialogProgress.bottom
+                    topMargin: 10
                 }
-                Button {
-                    id: abortButton
-                    width: downloadColumn.width/2
-                    text: qsTr("Abort")
-                    style: GCButtonStyle {
-                        fixedFontSize: downloadDialog.fixedFontSize
-                    }
-                    visible: true
-                    onClicked: {
-                        if (DownloadManager.downloadIsRunning())
-                            DownloadManager.abortDownloads();
-                        downloadDialog.finished();
-                        downloadDialog.shutdown();
-                    }
+                //: Run this task in background
+                text: qsTr("Background")
+                style: GCButtonStyle {
+                    fixedFontSize: downloadDialog.fixedFontSize
+                }
+                visible: true
+                onClicked: downloadDialog.shutdown();
+            }
+            Button {
+                id: abortButton
+                width: parent.width
+                height: 60 * ApplicationInfo.ratio
+                anchors {
+                    horizontalCenter: parent.horizontalCenter
+                    top: backgroundButton.bottom
+                    topMargin: 10
+                }
+                text: qsTr("Abort")
+                style: GCButtonStyle {
+                    fixedFontSize: downloadDialog.fixedFontSize
+                }
+                visible: true
+                onClicked: {
+                    if (DownloadManager.downloadIsRunning())
+                        DownloadManager.abortDownloads();
+                    downloadDialog.finished();
+                    downloadDialog.shutdown();
                 }
             }
         }

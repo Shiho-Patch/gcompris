@@ -412,7 +412,7 @@ ActivityBase {
 
     DialogConfig {
         id: dialogConfig
-        main: main
+        main: menuActivity.main
         onClose: {
             ActivityInfoTree.filterByTag(menuActivity.currentTag)
             ActivityInfoTree.filterLockedActivities()

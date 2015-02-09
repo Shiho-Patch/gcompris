@@ -31,7 +31,7 @@ Rectangle {
     border.color: "black"
     border.width: 1
     z: 1000
-    property Item main
+    property QtObject main
     property bool isDialog: true
     property string title
     property string content
@@ -581,6 +581,7 @@ Rectangle {
                     DownloadManager.getVoicesResourceForLocale(ApplicationSettings.locale)))
             {
                 // ask for downloading new voices
+                console.log("main", main)
                 Core.showMessageDialog(main,
                         qsTr("You selected a new locale") + '\n'
                         + qsTr("Do you want to download the corresponding sound files now?"),
@@ -588,7 +589,7 @@ Rectangle {
                             // yes -> start download
                             if (DownloadManager.downloadResource(
                                         DownloadManager.getVoicesResourceForLocale(ApplicationSettings.locale)))
-                                var downloadDialog = Core.showDownloadDialog(dialogConfig.parent, {});
+                                var downloadDialog = Core.showDownloadDialog(main, {});
                         },
                         "NO", null,
                         null
