@@ -308,7 +308,7 @@ Item {
                 anchors.fill: parent
                 hoverEnabled: true
                 onClicked: {
-                    var downloadDialog = Core.showDownloadDialog(bar, {});
+                    var downloadDialog = Core.showDownloadDialog(bar.parent, {});
                 }
             }
         }
