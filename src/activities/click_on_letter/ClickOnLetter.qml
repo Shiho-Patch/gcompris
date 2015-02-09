@@ -56,6 +56,7 @@ ActivityBase {
         
         QtObject {
             id: items
+            property alias background: background
             property alias bar: bar
             property alias trainModel: trainModel
             property GCAudio audioVoices: activity.audioVoices

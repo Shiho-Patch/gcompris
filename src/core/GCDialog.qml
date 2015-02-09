@@ -32,7 +32,8 @@ Item {
     }
 
     property alias message: instructionTxt.text
-    property alias buttonText: button.text
+    property alias button1Text: button1.text
+    property alias button2Text: button2.text
 
     // start and stop trigs the animation
     signal start
@@ -41,17 +42,19 @@ Item {
     // emitted at stop animation end
     signal close
     // emitted when the optional button is hit
-    signal buttonHit
+    signal button1Hit
+    signal button2Hit
 
     onStart: opacity = 1
     onStop: opacity = 0
+    onClose: destroy()
 
     Behavior on opacity { NumberAnimation { duration: 200 } }
     onOpacityChanged: opacity === 0 ? close() : null
 
     Rectangle {
         anchors.fill: parent
-        opacity: 0.6
+        opacity: 0.8
         color: "grey"
     }
 
@@ -96,7 +99,7 @@ Item {
         }
 
         Button {
-            id: button
+            id: button1
             width: parent.width
             height: 60 * ApplicationInfo.ratio
             anchors {
@@ -108,7 +111,25 @@ Item {
             }
             visible: text != ""
             onClicked: {
-                gcdialog.buttonHit()
+                gcdialog.button1Hit()
+                gcdialog.stop()
+            }
+        }
+
+        Button {
+            id: button2
+            width: parent.width
+            height: 60 * ApplicationInfo.ratio
+            anchors {
+                horizontalCenter: parent.horizontalCenter
+                top: button1.bottom
+                topMargin: 10
+            }
+            style: GCButtonStyle {
+            }
+            visible: text != ""
+            onClicked: {
+                gcdialog.button2Hit()
                 gcdialog.stop()
             }
         }

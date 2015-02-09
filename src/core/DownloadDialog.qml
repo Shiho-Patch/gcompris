@@ -22,16 +22,17 @@ import QtQuick 2.2
 import GCompris 1.0
 import QtQuick.Layouts 1.1
 import QtQuick.Controls 1.2
-import QtQuick.Dialogs 1.2
 import "qrc:/gcompris/src/core/core.js" as Core
 
-Dialog {
+Item {
     id: downloadDialog
+    opacity: 0
 
-    title: qsTr("Download in progress")
-    modality: Qt.ApplicationModal
-    standardButtons: StandardButton.NoButton
+    anchors {
+        fill: parent
+    }
 
+    property Item main
     property alias text: downloadDialogText.text
     property bool autohide: false;      ///< whether to close the dialog automatically when download has finished
     property bool reportSuccess: true;  ///< whether to report successful
@@ -41,8 +42,22 @@ Dialog {
     property alias abortButtonVisible: abortButton.visible
     property int fixedFontSize: 14      ///< fixed font-size used in this dialog
 
+    // start and stop trigs the animation
+    signal start
+    signal stop
+
+    // emitted at stop animation end
+    signal close
+
     signal finished
-    
+
+    onStart: opacity = 1
+    onStop: opacity = 0
+    onClose: destroy()
+
+    Behavior on opacity { NumberAnimation { duration: 200 } }
+    onOpacityChanged: opacity === 0 ? close() : null
+
     function shutdown()
     {
         if (downloadDialog.dynamic)
@@ -51,123 +66,158 @@ Dialog {
             downloadDialog.close();
     }
 
-    Connections {
-        target: DownloadManager
-        
-        onError: {
-            //console.warn("DownloadDialog: DM reports error: " + code + ": " + msg);
-            downloadDialog.finished();
-            if (downloadDialog.reportError
-                && code != 5) {  // no error: OperationCanceledError
-                // show error message
-                downloadDialog.close();
-                var buttonHandler = new Array();
-                buttonHandler[StandardButton.Ignore] = function() {
-                    downloadDialog.shutdown();
-                };
-                var messageDialog = Core.showMessageDialog(downloadDialog,
-                    qsTr("Download error"),
-                    code + ": " + msg,
-                    "",
-                    StandardIcon.Warning,
-                    buttonHandler
-                );
-            } else 
-                downloadDialog.shutdown();
-        }
-        
-        onDownloadProgress: downloadDialogProgress.value = 100 * bytesReceived / bytesTotal;
-        
-        onDownloadStarted: {
-            //console.log("dialog: DM reports started: " + resource);
-            downloadDialogProgress.value = 0;
-        }
-
-        onDownloadFinished: {
-            //console.log("dialog: DM reports finished: " + code);
-            downloadDialog.finished();
-            if (downloadDialog.reportSuccess
-                && code != 1) // note: errors will be reported by the onError handler
-            {
-                // report success
-                downloadDialog.close();
-                var text;
-                var infText = "";
-                if (code == 0) {  // Success
-                    text = qsTr("Your download finished successfully. The sound files are now available.");
-                    infText = qsTr("Restart any currently active activity.");
-                } else if (code == 2)  // NoChange
-                    text = qsTr("Your local sound files are up-to-date.")
-
-                var buttonHandler = new Array();
-                buttonHandler[StandardButton.Ok] = function() {
-                    downloadDialog.shutdown();
-                };
-                var messageDialog = Core.showMessageDialog(downloadDialog,
-                    qsTr("Download finished"),
-                    text,
-                    infText,
-                    StandardIcon.Information,
-                    buttonHandler
-                );
-            } else if (downloadDialog.autohide)
-                downloadDialog.shutdown();
-        }
+    Rectangle {
+        anchors.fill: parent
+        opacity: 0.8
+        color: "grey"
     }
 
-    ColumnLayout {
-        id: downloadColumn
-        width: parent.width
+    Item {
+        id: instruction
+        anchors {
+            horizontalCenter: parent.horizontalCenter
+            top: parent.top
+            topMargin: parent.height * 0.1
+        }
+        width: parent.width * 0.8
+
         GCText {
-            id: downloadDialogText
+            id: instructionTxt
+            fontSize: mediumSize
+            color: "black"
+            horizontalAlignment: Text.AlignHCenter
             width: parent.width
-            text: qsTr("Downloading ...")
-            textFormat: Text.StyledText
-            Layout.rowSpan: 1
-            Layout.fillWidth: true
-            fixFontSize: true
-            fontSize: fixedFontSize
-            wrapMode: Text.WordWrap
+            wrapMode: TextEdit.WordWrap
+            z: 2
+            onLinkActivated: Qt.openUrlExternally(link)
         }
-        ProgressBar {
-            id: downloadDialogProgress
-            visible: true
-            Layout.alignment: Qt.AlignHCenter
-            Layout.rowSpan: 1
-            Layout.fillWidth: true
-            minimumValue: 0
-            maximumValue: 100
-            value: 0
-        }
-        RowLayout {
-            id: buttonRow
-            Layout.alignment: Qt.AlignHCenter
-            Layout.rowSpan: 1
-            Layout.fillWidth: true
-            
-            Button {
-                id: backgroundButton
-                //: Run this task in background
-                text: qsTr("Background")
-                style: GCButtonStyle {
-                    fixedFontSize: downloadDialog.fixedFontSize
-                }
-                visible: true
-                onClicked: downloadDialog.shutdown();
+
+        Rectangle {
+            anchors.fill: instructionTxt
+            z: 1
+            opacity: 0.9
+            radius: 10
+            border.width: 2
+            border.color: "white"
+            gradient: Gradient {
+                GradientStop { position: 0.0; color: "#fff" }
+                GradientStop { position: 0.9; color: "#fff" }
+                GradientStop { position: 1.0; color: "#ddd" }
             }
-            Button {
-                id: abortButton
-                width: downloadColumn.width/2
-                text: qsTr("Abort")
-                style: GCButtonStyle {
-                    fixedFontSize: downloadDialog.fixedFontSize
-                }
-                visible: true
-                onClicked: {
-                    if (DownloadManager.downloadIsRunning())
-                        DownloadManager.abortDownloads();
-                    downloadDialog.finished();
+        }
+
+        Connections {
+            target: DownloadManager
+
+            onError: {
+                //console.warn("DownloadDialog: DM reports error: " + code + ": " + msg);
+                downloadDialog.finished();
+                if (downloadDialog.reportError
+                        && code != 5) {  // no error: OperationCanceledError
+                    // show error message
+                    downloadDialog.close();
+                    var buttonHandler = new Array();
+                    buttonHandler[StandardButton.Ignore] = function() {
+                        downloadDialog.shutdown();
+                    };
+                    var messageDialog = Core.showMessageDialog(main,
+                                                               qsTr("Download error") + code + ": " + msg,
+                                                               "", null,
+                                                               "", null,
+                                                               null
+                                                               );
+                } else
                     downloadDialog.shutdown();
+            }
+
+            onDownloadProgress: downloadDialogProgress.value = 100 * bytesReceived / bytesTotal;
+
+            onDownloadStarted: {
+                //console.log("dialog: DM reports started: " + resource);
+                downloadDialogProgress.value = 0;
+            }
+
+            onDownloadFinished: {
+                //console.log("dialog: DM reports finished: " + code);
+                downloadDialog.finished();
+                if (downloadDialog.reportSuccess
+                        && code != 1) // note: errors will be reported by the onError handler
+                {
+                    // report success
+                    downloadDialog.stop();
+                    var infText = "";
+                    if (code == 0) {  // Success
+                        infText = qsTr("Your download finished successfully. The sound files are now available.")
+                                + '\n'
+                                + qsTr("Restart any currently active activity.");
+                    } else if (code == 2)  // NoChange
+                        infText = qsTr("Your local sound files are up-to-date.")
+
+                    var messageDialog = Core.showMessageDialog(main,
+                                                               infText,
+                                                               "", null,
+                                                               "", null,
+                                                               null
+                                                               );
+                } else if (downloadDialog.autohide)
+                    downloadDialog.shutdown();
+            }
+        }
+
+        ColumnLayout {
+            id: downloadColumn
+            width: parent.width
+            GCText {
+                id: downloadDialogText
+                width: parent.width
+                text: qsTr("Downloading ...")
+                textFormat: Text.StyledText
+                Layout.rowSpan: 1
+                Layout.fillWidth: true
+                fixFontSize: true
+                fontSize: fixedFontSize
+                wrapMode: Text.WordWrap
+            }
+            ProgressBar {
+                id: downloadDialogProgress
+                visible: true
+                Layout.alignment: Qt.AlignHCenter
+                Layout.rowSpan: 1
+                Layout.fillWidth: true
+                minimumValue: 0
+                maximumValue: 100
+                value: 0
+            }
+            RowLayout {
+                id: buttonRow
+                Layout.alignment: Qt.AlignHCenter
+                Layout.rowSpan: 1
+                Layout.fillWidth: true
+
+                Button {
+                    id: backgroundButton
+                    //: Run this task in background
+                    text: qsTr("Background")
+                    style: GCButtonStyle {
+                        fixedFontSize: downloadDialog.fixedFontSize
+                    }
+                    visible: true
+                    onClicked: downloadDialog.shutdown();
+                }
+                Button {
+                    id: abortButton
+                    width: downloadColumn.width/2
+                    text: qsTr("Abort")
+                    style: GCButtonStyle {
+                        fixedFontSize: downloadDialog.fixedFontSize
+                    }
+                    visible: true
+                    onClicked: {
+                        if (DownloadManager.downloadIsRunning())
+                            DownloadManager.abortDownloads();
+                        downloadDialog.finished();
+                        downloadDialog.shutdown();
+                    }
                 }
             }
         }
