@@ -70,6 +70,11 @@ Item {
         anchors.fill: parent
         opacity: 0.8
         color: "grey"
+        
+        MouseArea {
+            anchors.fill: parent
+            enabled: downloadDialog.opacity != 0
+        }
     }
 
     Item {
