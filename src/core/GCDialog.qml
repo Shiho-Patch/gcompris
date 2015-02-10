@@ -78,7 +78,7 @@ Item {
             anchors.top: instruction.top
             z: 1
             width: parent.width
-            height: gcdialog.height - button1.height * 4
+            height: gcdialog.height - button1.height * 5
             opacity: 0.9
             radius: 10
             border.width: 2
