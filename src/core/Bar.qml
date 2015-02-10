@@ -219,7 +219,7 @@ Item {
         BarButton {
             source: "qrc:/gcompris/src/core/resource/bar_exit.svgz";
             sourceSize.width: 66 * barZoom
-            onClicked: Core.quit(bar.parent);
+            onClicked: Core.quit(bar.parent.parent);
         }
     }
     Component {
