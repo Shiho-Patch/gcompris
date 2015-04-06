@@ -377,6 +377,6 @@ function nextSubLevel() {
 }
 
 function playLetter(letter) {
-    items.audioVoices.append(GCompris.ApplicationInfo.getAudioFilePath("voices-ogg/"+items.locale+"/alphabet/"
+    items.audioVoices.append(GCompris.ApplicationInfo.getAudioFilePath("$CA/"+items.locale+"/alphabet/"
                                                                        + Core.getSoundFilenamForChar(letter)))
 }
