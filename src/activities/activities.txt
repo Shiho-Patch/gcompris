@@ -45,11 +45,11 @@ guessnumber
 hanoi
 hanoi_real
 hexagon
-simplepaint
 imageid
 imagename
 instruments
 intro_gravity
+lang
 leftright
 lightsoff
 louis-braille
@@ -94,6 +94,7 @@ reversecount
 scalesboard
 scalesboard_weight
 scalesboard_weight_avoirdupois
+simplepaint
 smallnumbers
 smallnumbers2
 sudoku
