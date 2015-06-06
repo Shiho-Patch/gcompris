@@ -418,5 +418,7 @@ ActivityBase {
             width: parent.width
             height: parent.height - bar.height
         }
+
     }
+
 }
