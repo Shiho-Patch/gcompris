@@ -1,6 +1,6 @@
 /* GCompris - watercycle.qml
  *
- * Copyright (C) 2015 YOUR NAME <xx@yy.org>
+ * Copyright (C) 2015 Sagar Chand Agarwal <atomsagar@gmail.com>
  *
  * Authors:
  *   Bruno Coudoin <bruno.coudoin@gcompris.net>(GTK+ version)
@@ -23,6 +23,7 @@ import QtQuick 2.1
 import GCompris 1.0
 
 import "../../core"
+import "."
 
 ActivityBase {
     id: activity
@@ -30,13 +31,15 @@ ActivityBase {
     onStart: focus = true
     onStop: {}
 
-    pageComponent: Item {
+    pageComponent: Image {
         id: background
+        source: "resource/background.svg"
+        width: parent.width
+        height: parent.height
         anchors.fill: parent
 
         signal start
         signal stop
-        signal clicked
 
         Component.onCompleted: {
             activity.start.connect(start)
@@ -50,12 +53,10 @@ ActivityBase {
             property alias background: background
             property alias bar: bar
         }
-        Image {
-            id: scenery
-            source: "resource/background.svg"
-            width: parent.width
-            height: parent.height
-        }
+
+
+
+
 
         Image {
             id:tuxboat
@@ -67,12 +68,6 @@ ActivityBase {
                 left:parent.left
                 leftMargin:parent.width*0.10
                 bottomMargin:15
-            }
-            MouseArea{
-                anchors.fill:tuxboat
-                onClicked: {
-                    tuxparked.visible= false
-                }
             }
         }
 
@@ -88,14 +83,14 @@ ActivityBase {
                 rightMargin:parent.width*0.01
                 bottomMargin:15
             }
-            visible: true
+            visible: false
         }
 
 
         Image {
             id: sun
             source: "resource/sun.svg"
-            width: background.width*0.1
+            width: background.width*0.05
             height: sun.width
             anchors {
                 left: parent.left
@@ -104,14 +99,21 @@ ActivityBase {
                 topMargin: parent.height*0.25
 
             }
-            MouseArea{
-                anchors.fill:sun
-                onClicked:
-                    sun.anchors.left=undefined,
-                    sun.anchors.top=undefined,
-                    background.state="rise"
-            }
 
+            MouseArea{
+                id:statechange
+                anchors.fill:sun
+                onClicked:{
+                    background.state="rise"
+                    sun.anchors.top=undefined
+                    sun.anchors.left=undefined
+                    vapor.anchors.top= undefined
+                    vapor.anchors.left= undefined
+                    cloud.anchors.top= undefined
+                    cloud.anchors.left= undefined
+
+                }
+            }
         }
 
 
@@ -119,12 +121,12 @@ ActivityBase {
             id: mask
             source: "resource/mask.svg"
             width: sun.width
-            height: sun.height*0.75
+            height: sun.height/2
             anchors{
                 left: parent.left
-                top: parent.top
+                top: cloud.bottom
                 leftMargin: parent.width*0.05
-                topMargin: parent.height*0.32
+                topMargin: parent.height*0.25
             }
         }
 
@@ -139,32 +141,19 @@ ActivityBase {
                 leftMargin: parent.width*0.05
             }
             visible: true
-            MouseArea{
-                anchors.fill:vapor
-                onClicked: {
-                    vapor.anchors.left=undefined,
-                            vapor.anchors.top=undefined,
-                            vapor.state="vapor"
-                }
-            }
         }
 
         Image {
             id: cloud
             source: "resource/cloud.svg"
-            height: sun.height
-            width: sun.width*1.5
+            height: sun.height*0.75
+            width: sun.width*2
             anchors {
                 left:parent.left
                 top:parent.top
+                leftMargin: 0.05*parent.width
             }
-            MouseArea {
-                onClicked:cloud.anchors.left= undefined,
-                          cloud.anchors.top= undefined,
-                          rain.visible= true,
-                          river.visible= true
 
-            }
             visible:true
         }
 
@@ -389,7 +378,8 @@ ActivityBase {
                 }
             },
             State{
-                name:"vapor"
+                name:"rise"
+
                 AnchorChanges{
                     target:vapor
                     anchors{
@@ -404,22 +394,48 @@ ActivityBase {
                         topMargin: parent.width*0.10
                     }
                 }
+
+            },
+            State {
+                name:"rise"
+                AnchorChanges{
+                    target:cloud
+                    anchors{
+                        top:parent.top
+                        left:parent.left
+                    }
+                }
+                PropertyChanges {
+                    target:cloud
+                    anchors{
+
+                        leftMargin: parent.width*0.2
+                    }
+                }
             }
         ]
+
         transitions:[
             Transition {
-                AnchorAnimation{
-                    targets: sun
-                    duration:1000
-                }
-            },
-            Transition {
-                AnchorAnimation{
-                    targets: vapor
-                    loops: Animation.Infinite
-                    duration: 1000
+                to:"rise"
+                SequentialAnimation{
+                    AnchorAnimation{
+                        targets: sun
+                        duration:2000
+                    }
+
+                    AnchorAnimation {
+                        targets: vapor
+                        duration:2000
+                    }
+                    AnchorAnimation{
+                        targets: cloud
+                        duration:2000
+                    }
+
                 }
             }
+
         ]
 
         DialogHelp {
