@@ -76,8 +76,9 @@ function initLevel() {
 
     var currentLesson = lessons[currentLevel]
     wordList = Lang.getLessonWords(dataset, currentLesson);
-    //    Core.shuffle(wordList);
-    //    stopped shuffling for testing purposes.
+
+//    Core.shuffle(wordList);
+//    stopped shuffling for testing purposes.
 
     maxSubLevel = wordList.length;
     items.score.numberOfSubLevels = maxSubLevel;

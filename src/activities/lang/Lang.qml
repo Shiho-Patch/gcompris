@@ -417,7 +417,6 @@ ActivityBase {
             displayed: false
             width: parent.width
             height: parent.height - bar.height
-//            wordImageQuiz: visible
         }
 
     }
