@@ -55,14 +55,11 @@ ActivityBase {
         }
 
 
-
-
-
         Image {
             id:tuxboat
             source:"resource/boat.svg"
-            sourceSize.width:Math.min(120 * ApplicationInfo.ratio , parent.width*0.15)
-            sourceSize.height:Math.min(120 * ApplicationInfo.ratio , parent.height*0.15)
+            sourceSize.width: parent.width*0.15
+            sourceSize.height: parent.height*0.15
             anchors{
                 bottom:parent.bottom
                 left:parent.left
@@ -105,6 +102,7 @@ ActivityBase {
                 anchors.fill:sun
                 onClicked:{
                     background.state="rise"
+
                     sun.anchors.top=undefined
                     sun.anchors.left=undefined
                     vapor.anchors.top= undefined
@@ -132,6 +130,7 @@ ActivityBase {
 
         Image {
             id:vapor
+            state: "vapor"
             source: "resource/vapor.svg"
             height: sun.height
             width: sun.width
@@ -360,83 +359,73 @@ ActivityBase {
         }
 
         states: [ State{
-                name:"rise"
-                AnchorChanges{
-                    target: sun
-                    anchors{
-                        left: parent.left
-                        top: parent.top
+                    name:"rise"
+                    AnchorChanges{
+                        target: sun
+                        anchors{
+                            left: parent.left
+                            top: parent.top
+                        }
                     }
-                }
-                PropertyChanges {
-                    target: sun
-                    anchors
-                    {
-                        leftMargin: parent.width*0.05
-                        topMargin: parent.height*0.05
+                    PropertyChanges {
+                        target: sun
+                        anchors
+                        {
+                            leftMargin: parent.width*0.05
+                            topMargin: parent.height*0.05
+                        }
                     }
-                }
-            },
-            State{
-                name:"rise"
+                    AnchorChanges{
+                        target:vapor
+                        anchors{
+                            left:parent.left
+                            top:parent.top
+                        }
+                    }
+                    PropertyChanges {
+                        target: vapor
+                        anchors {
+                            leftMargin: parent.width*0.05
+                            topMargin: parent.width*0.10
+                        }
+                    }
 
-                AnchorChanges{
-                    target:vapor
-                    anchors{
-                        left:parent.left
-                        top:parent.top
+                },
+                State {
+                    name:"rainform"
+                    AnchorChanges{
+                        target:cloud
+                        anchors{
+                            top:parent.top
+                            left:parent.left
+                        }
+                    }
+                    PropertyChanges {
+                        target:cloud
+                        anchors{
+                            leftMargin: parent.width*0.2
+                        }
                     }
                 }
-                PropertyChanges {
-                    target: vapor
-                    anchors {
-                        leftMargin: parent.width*0.05
-                        topMargin: parent.width*0.10
-                    }
-                }
+                ]
+                transitions:[
+                Transition {
+                    to:"rise"
+                    SequentialAnimation{
 
-            },
-            State {
-                name:"rise"
-                AnchorChanges{
-                    target:cloud
-                    anchors{
-                        top:parent.top
-                        left:parent.left
-                    }
-                }
-                PropertyChanges {
-                    target:cloud
-                    anchors{
-
-                        leftMargin: parent.width*0.2
-                    }
-                }
-            }
-        ]
-
-        transitions:[
-            Transition {
-                to:"rise"
-                SequentialAnimation{
                     AnchorAnimation{
                         targets: sun
                         duration:2000
                     }
 
-                    AnchorAnimation {
-                        targets: vapor
-                        duration:2000
-                    }
                     AnchorAnimation{
-                        targets: cloud
+                        targets: vapor
                         duration:2000
                     }
 
                 }
-            }
+            }]
 
-        ]
 
         DialogHelp {
             id: dialogHelp
