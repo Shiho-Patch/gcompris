@@ -176,7 +176,7 @@ function initQuiz(){
 function initSubLevelQuiz(){
 
     if(quizItems.score.currentSubLevel < quizItems.score.numberOfSubLevels)
-        quizItems.score.currentSubLevel = currentSubLevel + 1;
+        quizItems.score.currentSubLevel = quizItems.score.currentSubLevel + 1;
     else
         quizItems.score.visible = false
 
