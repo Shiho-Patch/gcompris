@@ -203,8 +203,31 @@ if (targetY < 0) {
             z: 8
 
             anchors.horizontalCenter: parent.horizontalCenter
-            anchors.bottom: ApplicationSettings.isBarHidden ? parent.bottom : bar.top
             anchors.bottomMargin: 20 * ApplicationInfo.ratio
+
+            state: ApplicationSettings.isBarHidden ? "hidden" : "shown"
+            states: [
+                State {
+                    name: "hidden"
+                    when: ApplicationSettings.isBarHidden
+                    AnchorChanges {
+                        target: currentWrapper;
+                        anchors.bottom: parent.bottom
+                    }
+                },
+                State {
+                    name: "shown"
+                    when: !ApplicationSettings.isBarHidden
+                    AnchorChanges {
+                        target: currentWrapper;
+                        anchors.bottom: bar.top
+                    }
+                }
+            ]
+
+            transitions: Transition {
+                AnchorAnimation { duration: 800; easing.type: Easing.OutBounce }
+            }
 
             Rectangle {
                 id: chooser
@@ -406,6 +429,10 @@ if (targetY < 0) {
             width: guessColWidth + 10 + (2 * horizSpacing) + resultColWidth
             height: count * (guessSize + vertSpacing)
 
+            displaced: Transition {
+                NumberAnimation { easing.type: Easing.OutCubic; properties: "y"; duration: 300 }
+            }
+
             model: guessModel
 
             delegate: Row {
@@ -469,7 +496,10 @@ if (targetY < 0) {
                                     showTooltip(false)
                                 }
 
-                                onClicked: showTooltip(true, status, mouseAreaRect)  // for mobile
+                                onPressAndHold: showTooltip(true, status, mouseAreaRect);
+
+                                onDoubleClicked: Activity.ackColor(index, colIndex);
+
                             }
                         }
 
@@ -489,6 +519,30 @@ if (targetY < 0) {
                             color: Activity.colors[colIndex]
                             opacity: 1.0
                             z: 2
+
+                            Image {
+                                id: okImage
+                                visible: isAcked
+
+                                width: parent.width / 2
+                                height: parent.height / 2
+
+                                anchors.centerIn: parent
+
+                                source: Activity.baseUrl + "apply.svg"
+                            }
+
+                            MouseArea {
+                                id: ackMouseArea
+                                anchors.fill: parent
+                                acceptedButtons: Qt.LeftButton
+                                enabled: status == Activity.STATUS_UNKNOWN
+                                visible: status == Activity.STATUS_UNKNOWN
+                                z: 3
+                                hoverEnabled: ApplicationInfo.isMobile ? false : true
+
+                                onDoubleClicked: Activity.ackColor(index, colIndex);
+                            }
                         }
                     }
                 }
