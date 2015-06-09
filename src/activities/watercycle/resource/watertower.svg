@@ -24,20 +24,20 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="0.35"
-     inkscape:cx="23.151402"
-     inkscape:cy="35.233696"
+     inkscape:zoom="1.979899"
+     inkscape:cx="18.31887"
+     inkscape:cy="6.2284964"
      inkscape:document-units="px"
-     inkscape:current-layer="layer1"
+     inkscape:current-layer="WATER_TOWER"
      showgrid="false"
      fit-margin-top="0"
      fit-margin-left="0"
      fit-margin-right="0"
      fit-margin-bottom="0"
-     inkscape:window-width="1307"
-     inkscape:window-height="744"
-     inkscape:window-x="59"
-     inkscape:window-y="24"
+     inkscape:window-width="1366"
+     inkscape:window-height="695"
+     inkscape:window-x="-2"
+     inkscape:window-y="-3"
      inkscape:window-maximized="1" />
   <metadata
      id="metadata5518">
@@ -125,7 +125,7 @@
          sodipodi:cy="757"
          sodipodi:cx="402"
          id="path16361"
-         style="fill:#333333;fill-opacity:1;stroke:#000000;stroke-width:10.56998444;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0;display:inline;enable-background:new"
+         style="fill:#0000ff;fill-opacity:1;stroke:#000000;stroke-width:10.56998444000000070;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0;display:inline;enable-background:new"
          sodipodi:type="arc" />
       <g
          transform="matrix(-0.5568014,0,0,0.3891692,1289.381,434.27781)"

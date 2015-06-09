@@ -24,6 +24,7 @@ import GCompris 1.0
 
 import "../../core"
 import "."
+import "watercycle.js" as Activity
 
 ActivityBase {
     id: activity
@@ -34,8 +35,8 @@ ActivityBase {
     pageComponent: Image {
         id: background
         source: "resource/background.svg"
-        width: parent.width
-        height: parent.height
+        sourceSize.width: parent.width
+        sourceSize.height: parent.height
         anchors.fill: parent
 
         signal start
@@ -51,20 +52,57 @@ ActivityBase {
             id: items
             property Item main: activity.main
             property alias background: background
+            property alias tux: tux
             property alias bar: bar
         }
 
+        onStart: Activity.start(items,message)
+        onStop: Activity.stop()
+
+        Message {
+            id: message
+            z: 20
+            anchors {
+                top: parent.top
+                topMargin: 10
+                right: parent.right
+                rightMargin: 5
+                left: parent.left
+                leftMargin: 5
+            }
+        }
+
+        Timer{
+            id:tux
+            onTriggered: anim.running=true
+        }
 
         Image {
-            id:tuxboat
+            id: tuxboat
             source:"resource/boat.svg"
-            sourceSize.width: parent.width*0.15
-            sourceSize.height: parent.height*0.15
+            sourceSize.width: root.width*0.15
+            sourceSize.height: root.height*0.15
             anchors{
-                bottom:parent.bottom
-                left:parent.left
-                leftMargin:parent.width*0.10
-                bottomMargin:15
+                bottom: parent.bottom
+                bottomMargin: 15
+            }
+            x:20
+
+            NumberAnimation on x{
+                id: anim
+                running: false
+                to: root.width
+                duration: 10000
+                onRunningChanged: {
+                    if(!anim.running)
+                    {
+                        tuxparked.opacity=1
+                        tuxbath.visible= false
+                        shower.visible=true
+                        tuxoff.visible=true
+                        check()
+                    }
+                }
             }
         }
 
@@ -74,15 +112,13 @@ ActivityBase {
             source:"resource/boat_parked.svg"
             sourceSize.width:Math.min(120 * ApplicationInfo.ratio , parent.width*0.15)
             sourceSize.height:Math.min(120 * ApplicationInfo.ratio , parent.height*0.15)
+            opacity: 0
             anchors{
-                bottom:parent.bottom
-                right:parent.right
-                rightMargin:parent.width*0.01
-                bottomMargin:15
+                right: parent.right
+                bottom: parent.bottom
+                bottomMargin: 20
             }
-            visible: false
         }
-
 
         Image {
             id: sun
@@ -94,22 +130,25 @@ ActivityBase {
                 top: parent.top
                 leftMargin: parent.width*0.05
                 topMargin: parent.height*0.25
-
             }
 
             MouseArea{
-                id:statechange
                 anchors.fill:sun
                 onClicked:{
-                    background.state="rise"
-
+                    background.state="up"
                     sun.anchors.top=undefined
                     sun.anchors.left=undefined
                     vapor.anchors.top= undefined
                     vapor.anchors.left= undefined
                     cloud.anchors.top= undefined
                     cloud.anchors.left= undefined
-
+                }
+            }
+            ToolTipArea{
+                tip {
+                    text: "Sun heats up water"
+                    x: sun.width + 10
+                    y: sun.height/2 - tip.height/2
                 }
             }
         }
@@ -124,12 +163,13 @@ ActivityBase {
                 left: parent.left
                 top: cloud.bottom
                 leftMargin: parent.width*0.05
-                topMargin: parent.height*0.25
+                topMargin: parent.height*0.20
             }
         }
 
         Image {
             id:vapor
+            opacity: 0
             state: "vapor"
             source: "resource/vapor.svg"
             height: sun.height
@@ -139,33 +179,52 @@ ActivityBase {
                 left: parent.left
                 leftMargin: parent.width*0.05
             }
-            visible: true
+
+            ToolTipArea{
+                tip {
+                    text: "Water vapors forms "
+                    x: vapor.width + 10
+                    y: vapor.height/2 - tip.height/2
+                }
+            }
         }
 
         Image {
             id: cloud
+            opacity: 0
             source: "resource/cloud.svg"
-            height: sun.height*0.75
-            width: sun.width*2
+            height: sun.height
+            width: sun.width*3
             anchors {
                 left:parent.left
                 top:parent.top
                 leftMargin: 0.05*parent.width
             }
-
-            visible:true
-        }
-
-        Image {
-            id: rain
-            source: "resource/rain.svg"
-            height:cloud.height*2
-            width: cloud.width
-            anchors {
-                top:cloud.bottom
-                left:parent.left
+            MouseArea{
+                anchors.fill: cloud
+                onClicked:{
+                    rain.visible= true
+                    river.visible= true
+                }
+                ToolTipArea{
+                    tip {
+                        text: "Water vapor condense to form cloud"
+                        x: cloud.width
+                        y: cloud.height/2 - tip.height/2
+                    }
+                }
             }
-            visible:false
+
+            Image {
+                id: rain
+                source: "resource/rain.svg"
+                height:cloud.height*2
+                width: cloud.width
+                anchors{
+                    top: cloud.bottom
+                }
+                visible:false
+            }
         }
 
         Image {
@@ -189,41 +248,67 @@ ActivityBase {
             width: parent.width*0.05
             anchors {
                 top:parent.top
-                right:river.right
-                rightMargin: parent.width*0.24
-                topMargin: parent.height*0.34
+                left: parent.left
+                leftMargin: parent.width*0.41
+                topMargin: parent.height*0.35
             }
             MouseArea{
                 anchors.fill:motor
                 onClicked: {
-                    fillwater.opacity= 1
+                    check();
+
                 }
+            }
+            ToolTipArea{
+                tip {
+                    text: "Power Station Motor"
+                    x: motor.width + 10
+                    y: motor.height/2 - tip.height/2
+                }
+            }
+        }
+
+        function check(){
+            if(river.visible==true)
+            {
+                fillwater.opacity=true
+            }
+            if(fillwater.opacity==1 && tuxparked.opacity==1)
+            {
+                knob.visible=true
             }
         }
 
         Image{
             id: tower
             source: "resource/watertower.svg"
-            height:parent.width*0.1
-            width:parent.width*0.05
+            height: parent.height*0.08
+            width: motor.height
             anchors {
                 top: parent.top
-                right:parent.right
-                topMargin: parent.height*0.20
-                rightMargin:parent.width*0.18
+                right: parent.right
+                topMargin: parent.height*0.27
+                rightMargin: parent.width*0.18
+            }
+            ToolTipArea{
+                tip {
+                    text: "Water Supply Tower"
+                    x: tower.width + 10
+                    y: tower.height/2 - tip.height/2
+                }
             }
         }
 
         Image {
             id: resident
             source:"resource/resident.svg"
-            height:parent.height*0.3
-            width: parent.width*0.4
+            height:parent.height*0.25
+            width: parent.width*0.40
             anchors {
                 bottom:parent.bottom
                 right:parent.right
-                rightMargin: parent.width*0.13
-                bottomMargin: parent.height*0.295
+                rightMargin: parent.width*0.16
+                bottomMargin: parent.height*0.33
             }
         }
 
@@ -236,7 +321,7 @@ ActivityBase {
                 bottom: parent.bottom
                 right: parent.right
                 bottomMargin: parent.height* 0.32
-                rightMargin: parent.width*0.01
+                rightMargin: parent.width*0.012
 
             }
             Image {
@@ -265,7 +350,7 @@ ActivityBase {
                 }
                 visible:false
             }
-            visible:true
+            visible:false
         }
 
         Rectangle {
@@ -313,7 +398,7 @@ ActivityBase {
                 }
                 visible:false
             }
-            visible: true
+            visible: false
 
         }
 
@@ -323,10 +408,18 @@ ActivityBase {
             height:motor.height*2
             width: motor.width*2
             anchors{
-                top:resident.bottom
-                right:resident.right
-                rightMargin: parent.width*0.1
-                topMargin: parent.height*0.05
+                bottom: parent.bottom
+                right: parent.right
+                rightMargin: parent.width*0.23
+                bottomMargin: parent.height*0.10
+            }
+
+            ToolTipArea{
+                tip {
+                    text: "Waste Water Plant"
+                    x: waste.width + 10
+                    y: waste.height/2 - tip.height/2
+                }
             }
         }
 
@@ -337,94 +430,122 @@ ActivityBase {
             width :parent.width*0.4
             anchors{
                 right: parent.right
-                top: parent.top
-                topMargin: parent.height*0.35
+                top: tower.bottom
                 rightMargin: parent.width*0.15
             }
             opacity:0.1
+            ToolTipArea{
+                tip {
+                    text: "Drinking Water"
+                    x: fillwater.width + 10
+                    y: fillwater.height/2 - tip.height/2
+                }
+            }
         }
 
         Image {
             id:wastewater
             source: "resource/waste.svg"
-            height: parent.height*0.13
+            height: parent.height*0.1
             width: parent.width*0.35
             anchors {
-                bottom:parent.bottom
+                bottom:waste.top
                 right:parent.right
-                bottomMargin: parent.height*0.24
-                rightMargin: parent.width*0.1
+                rightMargin: parent.width*0.12
             }
             opacity: 0.1
+            ToolTipArea{
+                tip {
+                    text: "Waste Water"
+                    x: wastewater.width + 10
+                    y: wastewater.height/2 - tip.height/2
+                }
+            }
         }
 
         states: [ State{
-                    name:"rise"
-                    AnchorChanges{
-                        target: sun
-                        anchors{
-                            left: parent.left
-                            top: parent.top
-                        }
-                    }
-                    PropertyChanges {
-                        target: sun
-                        anchors
-                        {
-                            leftMargin: parent.width*0.05
-                            topMargin: parent.height*0.05
-                        }
-                    }
-                    AnchorChanges{
-                        target:vapor
-                        anchors{
-                            left:parent.left
-                            top:parent.top
-                        }
-                    }
-                    PropertyChanges {
-                        target: vapor
-                        anchors {
-                            leftMargin: parent.width*0.05
-                            topMargin: parent.width*0.10
-                        }
-                    }
-
-                },
-                State {
-                    name:"rainform"
-                    AnchorChanges{
-                        target:cloud
-                        anchors{
-                            top:parent.top
-                            left:parent.left
-                        }
-                    }
-                    PropertyChanges {
-                        target:cloud
-                        anchors{
-                            leftMargin: parent.width*0.2
-                        }
+                name:"up"
+                AnchorChanges{
+                    target: sun
+                    anchors{
+                        left: parent.left
+                        top: parent.top
                     }
                 }
-                ]
-                transitions:[
-                Transition {
-                    to:"rise"
-                    SequentialAnimation{
+                PropertyChanges {
+                    target: sun
+                    anchors
+                    {
+                        leftMargin: parent.width*0.05
+                        topMargin: parent.height*0.05
+                    }
+                }
 
-                    AnchorAnimation{
+                AnchorChanges{
+                    target:vapor
+                    anchors{
+                        left:parent.left
+                        top:parent.top
+                    }
+                }
+                PropertyChanges {
+                    target: vapor
+                    opacity:1
+                    anchors {
+                        leftMargin: parent.width*0.05
+                        topMargin: parent.width*0.10
+                    }
+                }
+                AnchorChanges{
+                    target:cloud
+                    anchors{
+                        top:parent.top
+                        left:parent.left
+                    }
+                }
+                PropertyChanges {
+                    target:cloud
+                    opacity: 1
+                    anchors{
+                        leftMargin: parent.width*0.35
+                    }
+                }
+            }
+        ]
+
+        transitions:[
+            Transition {
+                to:"up"
+                SequentialAnimation {
+
+                    AnchorAnimation {
                         targets: sun
-                        duration:2000
+                        duration:3000
+                    }
+                    NumberAnimation{
+                        target: vapor
+                        property:"opacity"
+                        duration:100
                     }
 
-                    AnchorAnimation{
+                    AnchorAnimation {
                         targets: vapor
-                        duration:2000
+                        loops: 5
+                        duration:1000
+                    }
+                    NumberAnimation {
+                        target:cloud
+                        property: "opacity"
+                        duration:100
+                    }
+                    AnchorAnimation {
+                        targets:cloud
+                        duration:3000
                     }
 
                 }
-            }]
+            }
+        ]
 
 
         DialogHelp {

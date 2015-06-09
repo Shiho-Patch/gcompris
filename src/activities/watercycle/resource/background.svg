@@ -197,11 +197,11 @@
      inkscape:cx="289.21584"
      inkscape:cy="296.74062"
      inkscape:document-units="px"
-     inkscape:current-layer="FOREGROUND"
+     inkscape:current-layer="BACKGROUND"
      showgrid="false"
      inkscape:window-width="1366"
-     inkscape:window-height="748"
-     inkscape:window-x="1364"
+     inkscape:window-height="695"
+     inkscape:window-x="-2"
      inkscape:window-y="-3"
      showguides="true"
      inkscape:guide-bbox="true"
@@ -216,7 +216,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
         <dc:date>28/10/2008</dc:date>
         <dc:creator>
           <cc:Agent>
@@ -2054,7 +2054,7 @@
     <g
        style="display:inline;enable-background:new"
        id="g6189"
-       transform="matrix(-0.2529693,0,0,0.2529693,184.08041,52.89506)">
+       transform="matrix(-0.33165675,0,0,0.36005639,228.95545,58.833203)">
       <g
          transform="matrix(0.8087719,0,0,0.8087719,140.28257,-47.68165)"
          id="g6191">
