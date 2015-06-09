@@ -24,17 +24,17 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="0.35"
-     inkscape:cx="178.53147"
-     inkscape:cy="63.325032"
+     inkscape:zoom="2.8"
+     inkscape:cx="295.8951"
+     inkscape:cy="7.7064196"
      inkscape:document-units="px"
-     inkscape:current-layer="layer1"
+     inkscape:current-layer="g15148"
      showgrid="false"
-     inkscape:window-width="470"
-     inkscape:window-height="411"
-     inkscape:window-x="446"
-     inkscape:window-y="111"
-     inkscape:window-maximized="0"
+     inkscape:window-width="1366"
+     inkscape:window-height="695"
+     inkscape:window-x="-2"
+     inkscape:window-y="-3"
+     inkscape:window-maximized="1"
      fit-margin-top="0"
      fit-margin-left="0"
      fit-margin-right="0"
@@ -62,7 +62,7 @@
        transform="matrix(0.8122208,0,0,0.5707664,-125.08434,725.7851)">
       <path
          style="opacity:0.15;fill:#000000;fill-rule:evenodd;stroke:none;display:inline;enable-background:new"
-         d="m 734.20003,300.83004 15.82811,14.38743 12.72928,-3.16998 0.63646,-13.13281 -13.28226,-13.48172 -15.91159,15.39708 z"
+         d="m 733.32061,281.43256 15.82811,14.38743 12.72928,-3.16998 0.63646,-13.13281 -13.28226,-13.48172 -15.91159,15.39708 z"
          id="path8243"
          sodipodi:nodetypes="cccccc"
          inkscape:connector-curvature="0" />
@@ -3243,7 +3243,7 @@
         </g>
       </g>
       <g
-         transform="matrix(0.7267426,0,0,0.7267426,451.92132,190.78949)"
+         transform="matrix(0.7267426,0,0,0.7267426,462.91411,170.14057)"
          id="g17424"
          style="fill:#d38d5f;fill-opacity:1;display:inline;enable-background:new">
         <g

@@ -32,9 +32,6 @@ function start(items_, message_) {
     message = message_;
 }
 
-function stop(){
-}
-function tux(){
-
-}
+function stop(){}
+function tux(){}
 

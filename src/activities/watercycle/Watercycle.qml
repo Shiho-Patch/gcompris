@@ -79,6 +79,7 @@ ActivityBase {
 
         Image {
             id: tuxboat
+            opacity: 1
             source:"resource/boat.svg"
             sourceSize.width: root.width*0.15
             sourceSize.height: root.height*0.15
@@ -96,8 +97,8 @@ ActivityBase {
                 onRunningChanged: {
                     if(!anim.running)
                     {
+                        tuxbath.opacity= 0
                         tuxparked.opacity=1
-                        tuxbath.visible= false
                         shower.visible=true
                         tuxoff.visible=true
                         check()
@@ -182,7 +183,7 @@ ActivityBase {
 
             ToolTipArea{
                 tip {
-                    text: "Water vapors forms "
+                    text:qsTr( "Water vapors forms ")
                     x: vapor.width + 10
                     y: vapor.height/2 - tip.height/2
                 }
@@ -208,7 +209,7 @@ ActivityBase {
                 }
                 ToolTipArea{
                     tip {
-                        text: "Water vapor condense to form cloud"
+                        text:qsTr("Water vapor condense to form cloud")
                         x: cloud.width
                         y: cloud.height/2 - tip.height/2
                     }
@@ -261,7 +262,7 @@ ActivityBase {
             }
             ToolTipArea{
                 tip {
-                    text: "Power Station Motor"
+                    text: qsTr("Power Station Motor")
                     x: motor.width + 10
                     y: motor.height/2 - tip.height/2
                 }
@@ -292,7 +293,7 @@ ActivityBase {
             }
             ToolTipArea{
                 tip {
-                    text: "Water Supply Tower"
+                    text: qsTr("Water Supply Tower")
                     x: tower.width + 10
                     y: tower.height/2 - tip.height/2
                 }
@@ -307,7 +308,7 @@ ActivityBase {
             anchors {
                 bottom:parent.bottom
                 right:parent.right
-                rightMargin: parent.width*0.16
+                rightMargin: parent.width*0.18
                 bottomMargin: parent.height*0.33
             }
         }
@@ -366,12 +367,12 @@ ActivityBase {
             }
 
             Image {
-                id:showeroff
+                id: showeroff
                 source: "resource/showeroff.svg"
                 anchors.horizontalCenter: knob.horizontalCenter
                 anchors.verticalCenter: knob.verticalCenter
-                MouseArea{
-                    anchors.fill:showeroff
+                MouseArea {
+                    anchors.fill: showeroff
                     onClicked: {
                         tuxbath.visible=true
                         tuxoff.visible= false
@@ -382,13 +383,13 @@ ActivityBase {
                 }
                 visible: true
             }
-            Image{
+            Image {
                 id:showeron
                 source: "resource/showeron.svg"
                 anchors.horizontalCenter: knob.horizontalCenter
                 anchors.verticalCenter: knob.verticalCenter
-                MouseArea{
-                    anchors.fill:showeron
+                MouseArea {
+                    anchors.fill: showeron
                     onClicked: {
                         tuxoff.visible= true
                         tuxbath.visible= false
@@ -399,7 +400,6 @@ ActivityBase {
                 visible:false
             }
             visible: false
-
         }
 
         Image {
@@ -416,7 +416,7 @@ ActivityBase {
 
             ToolTipArea{
                 tip {
-                    text: "Waste Water Plant"
+                    text: qsTr("Waste Water Plant")
                     x: waste.width + 10
                     y: waste.height/2 - tip.height/2
                 }
@@ -436,7 +436,7 @@ ActivityBase {
             opacity:0.1
             ToolTipArea{
                 tip {
-                    text: "Drinking Water"
+                    text:qsTr( "Drinking Water")
                     x: fillwater.width + 10
                     y: fillwater.height/2 - tip.height/2
                 }
@@ -456,7 +456,7 @@ ActivityBase {
             opacity: 0.1
             ToolTipArea{
                 tip {
-                    text: "Waste Water"
+                    text: qsTr("Waste Water")
                     x: wastewater.width + 10
                     y: wastewater.height/2 - tip.height/2
                 }
