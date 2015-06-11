@@ -19,12 +19,13 @@
  *   You should have received a copy of the GNU General Public License
  *   along with this program; if not, see <http://www.gnu.org/licenses/>.
  */
+
 import QtQuick 2.1
 import GCompris 1.0
 
 import "../../core"
 import "."
-import "watercycle.js" as Activity
+import "watercycle_text.js" as Dataset
 
 ActivityBase {
     id: activity
@@ -42,22 +43,18 @@ ActivityBase {
         signal start
         signal stop
 
-        Component.onCompleted: {
-            activity.start.connect(start)
-            activity.stop.connect(stop)
-        }
 
-        // Add here the QML items you need to access in javascript
         QtObject {
             id: items
             property Item main: activity.main
             property alias background: background
-            property alias tux: tux
             property alias bar: bar
+            property int count: 0
+            property alias bonus: bonus
+            property var dataset: Dataset.dataset
+            property GCAudio audioEffects: activity.audioEffects
         }
 
-        onStart: Activity.start(items,message)
-        onStop: Activity.stop()
 
         Message {
             id: message
@@ -72,11 +69,6 @@ ActivityBase {
             }
         }
 
-        Timer{
-            id:tux
-            onTriggered: anim.running=true
-        }
-
         Image {
             id: tuxboat
             opacity: 1
@@ -89,19 +81,21 @@ ActivityBase {
             }
             x:20
 
-            NumberAnimation on x{
+            NumberAnimation on x {
                 id: anim
                 running: false
                 to: root.width
-                duration: 10000
+                duration: 20000
                 onRunningChanged: {
                     if(!anim.running)
                     {
-                        tuxbath.opacity= 0
-                        tuxparked.opacity=1
-                        shower.visible=true
-                        tuxoff.visible=true
+                        tuxbath.opacity = 0
+                        tuxparked.opacity = 1
+                        shower.visible = true
+                        knob.visible = true
+                        tuxoff.visible = true
                         check()
+                        bonus.good
                     }
                 }
             }
@@ -109,12 +103,12 @@ ActivityBase {
 
 
         Image {
-            id:tuxparked
-            source:"resource/boat_parked.svg"
-            sourceSize.width:Math.min(120 * ApplicationInfo.ratio , parent.width*0.15)
-            sourceSize.height:Math.min(120 * ApplicationInfo.ratio , parent.height*0.15)
+            id: tuxparked
+            source: "resource/boat_parked.svg"
+            sourceSize.width: Math.min(120 * ApplicationInfo.ratio , parent.width*0.15)
+            sourceSize.height: Math.min(120 * ApplicationInfo.ratio , parent.height*0.15)
             opacity: 0
-            anchors{
+            anchors {
                 right: parent.right
                 bottom: parent.bottom
                 bottomMargin: 20
@@ -134,23 +128,54 @@ ActivityBase {
             }
 
             MouseArea{
-                anchors.fill:sun
-                onClicked:{
-                    background.state="up"
-                    sun.anchors.top=undefined
-                    sun.anchors.left=undefined
-                    vapor.anchors.top= undefined
-                    vapor.anchors.left= undefined
-                    cloud.anchors.top= undefined
-                    cloud.anchors.left= undefined
+                anchors.fill: sun
+                onClicked: {
+                    sun_info.running = true
+                    background.state = "up"
+                    sun.anchors.top = undefined
+                    sun.anchors.left = undefined
+                    vapor.anchors.top = undefined
+                    vapor.anchors.left = undefined
+                    cloud.anchors.top = undefined
+                    cloud.anchors.left = undefined
                 }
             }
-            ToolTipArea{
-                tip {
-                    text: "Sun heats up water"
-                    x: sun.width + 10
-                    y: sun.height/2 - tip.height/2
-                }
+        }
+
+
+
+        SequentialAnimation  {
+            id: sun_info
+            running: false
+            PauseAnimation {
+                duration: 2000
+            }
+
+            ScriptAction {
+                script:background.next()
+            }
+
+            PauseAnimation {
+                duration: 2000
+            }
+
+            ScriptAction {
+                script: background.next()
+            }
+
+            PauseAnimation {
+                duration: 2000
+            }
+
+            ScriptAction {
+                script:background.next()
+            }
+
+            PauseAnimation {
+                duration: 2000
+            }
+            ScriptAction {
+                script: background.next()
             }
         }
 
@@ -159,17 +184,17 @@ ActivityBase {
             id: mask
             source: "resource/mask.svg"
             width: sun.width
-            height: sun.height/2
+            height: sun.height*0.75
             anchors{
                 left: parent.left
                 top: cloud.bottom
                 leftMargin: parent.width*0.05
-                topMargin: parent.height*0.20
+                topMargin: parent.height*0.25
             }
         }
 
         Image {
-            id:vapor
+            id: vapor
             opacity: 0
             state: "vapor"
             source: "resource/vapor.svg"
@@ -181,13 +206,6 @@ ActivityBase {
                 leftMargin: parent.width*0.05
             }
 
-            ToolTipArea{
-                tip {
-                    text:qsTr( "Water vapors forms ")
-                    x: vapor.width + 10
-                    y: vapor.height/2 - tip.height/2
-                }
-            }
         }
 
         Image {
@@ -197,90 +215,105 @@ ActivityBase {
             height: sun.height
             width: sun.width*3
             anchors {
-                left:parent.left
-                top:parent.top
+                left: parent.left
+                top: parent.top
                 leftMargin: 0.05*parent.width
             }
-            MouseArea{
+            MouseArea {
                 anchors.fill: cloud
-                onClicked:{
-                    rain.visible= true
-                    river.visible= true
-                }
-                ToolTipArea{
-                    tip {
-                        text:qsTr("Water vapor condense to form cloud")
-                        x: cloud.width
-                        y: cloud.height/2 - tip.height/2
-                    }
+                onClicked: {
+                    rain.visible = true
+                    river.visible = true
+                    cloud_info.running=true
                 }
             }
+            SequentialAnimation{
+                id: cloud_info
+                running: false
+                ScriptAction {
+                    script:background.next()
+                }
+
+                PauseAnimation {
+                    duration: 2000
+                }
+
+                ScriptAction {
+                    script: background.next()
+                }
+                PauseAnimation {
+                    duration: 2000
+                }
+                ScriptAction {
+                    script: background.next()
+                }
+            }
+
+
 
             Image {
                 id: rain
                 source: "resource/rain.svg"
                 height:cloud.height*2
                 width: cloud.width
-                anchors{
+                anchors {
                     top: cloud.bottom
                 }
-                visible:false
+                visible: false
             }
         }
 
         Image {
-            id:river
+            id: river
             source: "resource/river.svg"
             height: parent.height*0.745
             width: parent.width*0.46
             anchors {
                 top: parent.top
                 left: parent.left
-                topMargin:parent.height*0.175
+                topMargin: parent.height*0.175
                 leftMargin: parent.width*0.250
             }
-            visible:false
+            visible: false
         }
 
         Image {
             id: motor
-            source:"resource/motor.svg"
+            source: "resource/motor.svg"
             height: parent.width*0.05
             width: parent.width*0.05
             anchors {
-                top:parent.top
+                top: parent.top
                 left: parent.left
                 leftMargin: parent.width*0.41
                 topMargin: parent.height*0.35
             }
-            MouseArea{
-                anchors.fill:motor
+            MouseArea {
+                anchors.fill: motor
                 onClicked: {
-                    check();
-
-                }
-            }
-            ToolTipArea{
-                tip {
-                    text: qsTr("Power Station Motor")
-                    x: motor.width + 10
-                    y: motor.height/2 - tip.height/2
+                    check()
+                    motor_info.running = true
                 }
             }
         }
+        SequentialAnimation {
+            id: motor_info
+            running: false
+            ScriptAction {
+                script:background.next()
+            }
 
-        function check(){
-            if(river.visible==true)
-            {
-                fillwater.opacity=true
+            PauseAnimation {
+                duration: 2000
             }
-            if(fillwater.opacity==1 && tuxparked.opacity==1)
-            {
-                knob.visible=true
+            ScriptAction {
+                script:background.next()
             }
+
         }
 
-        Image{
+
+        Image {
             id: tower
             source: "resource/watertower.svg"
             height: parent.height*0.08
@@ -291,23 +324,16 @@ ActivityBase {
                 topMargin: parent.height*0.27
                 rightMargin: parent.width*0.18
             }
-            ToolTipArea{
-                tip {
-                    text: qsTr("Water Supply Tower")
-                    x: tower.width + 10
-                    y: tower.height/2 - tip.height/2
-                }
-            }
         }
 
         Image {
             id: resident
-            source:"resource/resident.svg"
-            height:parent.height*0.25
+            source: "resource/resident.svg"
+            height: parent.height*0.25
             width: parent.width*0.40
             anchors {
-                bottom:parent.bottom
-                right:parent.right
+                bottom: parent.bottom
+                right: parent.right
                 rightMargin: parent.width*0.18
                 bottomMargin: parent.height*0.33
             }
@@ -315,18 +341,24 @@ ActivityBase {
 
         Image {
             id: shower
-            source:"resource/shower.svg"
-            height:parent.height*0.2
+            source: "resource/shower.svg"
+            height: parent.height*0.2
             width: parent.width*0.15
-            anchors{
+            anchors {
                 bottom: parent.bottom
                 right: parent.right
                 bottomMargin: parent.height* 0.32
                 rightMargin: parent.width*0.012
-
             }
+            MouseArea {
+                anchors.fill: shower
+                onClicked: {
+                    shower_info.running = true
+                }
+            }
+
             Image {
-                id:tuxoff
+                id: tuxoff
                 source:"resource/tuxoff.svg"
                 height: shower.height*0.4
                 width: shower.width*0.2
@@ -336,11 +368,12 @@ ActivityBase {
                     verticalCenterOffset: shower.height*0.1
                     horizontalCenterOffset: -shower.width*0.05
                 }
-                visible:false
+                visible: false
             }
+
             Image {
-                id:tuxbath
-                source:"resource/tuxbath.svg"
+                id: tuxbath
+                source: "resource/tuxbath.svg"
                 height: shower.height*0.5
                 width: shower.width*0.3
                 anchors {
@@ -349,20 +382,20 @@ ActivityBase {
                     verticalCenterOffset: shower.height*0.1
                     horizontalCenterOffset: -shower.width*0.05
                 }
-                visible:false
+                visible: false
             }
-            visible:false
+            visible: true
         }
 
         Rectangle {
             id: knob
-            color:"white"
+            color: "white"
             radius: 10
             height: parent.height*0.05
             width: parent.width*0.05
-            anchors{
-                bottom:parent.bottom
-                right:shower.left
+            anchors {
+                bottom: parent.bottom
+                right: shower.left
                 bottomMargin: parent.height*0.35
             }
 
@@ -374,73 +407,118 @@ ActivityBase {
                 MouseArea {
                     anchors.fill: showeroff
                     onClicked: {
-                        tuxbath.visible=true
-                        tuxoff.visible= false
-                        showeron.visible= true
-                        showeroff.visible= false
-                        wastewater.opacity= 1
+                        tuxbath.visible = true
+                        tuxoff.visible = false
+                        showeron.visible = true
+                        showeroff.visible = false
                     }
                 }
                 visible: true
             }
             Image {
-                id:showeron
+                id: showeron
                 source: "resource/showeron.svg"
                 anchors.horizontalCenter: knob.horizontalCenter
                 anchors.verticalCenter: knob.verticalCenter
                 MouseArea {
                     anchors.fill: showeron
                     onClicked: {
-                        tuxoff.visible= true
-                        tuxbath.visible= false
-                        showeron.visible= false
-                        showeroff.visible= true
+                        tuxoff.visible = true
+                        tuxbath.visible = false
+                        showeron.visible = false
+                        showeroff.visible = true
                     }
                 }
-                visible:false
+
+                visible: false
             }
             visible: false
+        }
+
+        SequentialAnimation {
+            id: shower_info
+            running: false
+            PauseAnimation {
+                duration: 3000
+            }
+            ScriptAction {
+                script:background.next()
+            }
+            PauseAnimation {
+                duration: 3000
+            }
+            ScriptAction {
+                script:background.next()
+            }
+            PauseAnimation {
+                duration: 3000
+            }
+            ScriptAction {
+                script:background.next()
+            }
+            PauseAnimation {
+                duration: 3000
+            }
+            ScriptAction {
+                script:background.next()
+            }
         }
 
         Image {
             id: waste
             source: "resource/wastewater.svg"
-            height:motor.height*2
-            width: motor.width*2
-            anchors{
+            height: motor.height*2
+            width:  motor.width*2
+            anchors {
                 bottom: parent.bottom
                 right: parent.right
                 rightMargin: parent.width*0.23
                 bottomMargin: parent.height*0.10
             }
+            MouseArea {
+                anchors.fill: waste
+                onClicked: {
 
-            ToolTipArea{
-                tip {
-                    text: qsTr("Waste Water Plant")
-                    x: waste.width + 10
-                    y: waste.height/2 - tip.height/2
+                    waste_info.running = true
+                    wastewater.opacity = 1
                 }
             }
         }
+
+        SequentialAnimation {
+            id: waste_info
+            running: false
+            ScriptAction {
+                script:background.next()
+            }
+
+            PauseAnimation {
+                duration: 3000
+            }
+            ScriptAction {
+                script:background.next()
+            }
+
+            PauseAnimation {
+                duration: 200
+            }
+            ScriptAction {
+                script: cyclecomplete()
+            }
+        }
+
 
         Image {
             id:fillwater
             source: "resource/fillwater.svg"
             height: parent.height*0.2
-            width :parent.width*0.4
-            anchors{
+            width : parent.width*0.4
+            anchors {
                 right: parent.right
                 top: tower.bottom
                 rightMargin: parent.width*0.15
             }
-            opacity:0.1
-            ToolTipArea{
-                tip {
-                    text:qsTr( "Drinking Water")
-                    x: fillwater.width + 10
-                    y: fillwater.height/2 - tip.height/2
-                }
-            }
+            opacity: 0.1
         }
 
         Image {
@@ -454,20 +532,13 @@ ActivityBase {
                 rightMargin: parent.width*0.12
             }
             opacity: 0.1
-            ToolTipArea{
-                tip {
-                    text: qsTr("Waste Water")
-                    x: wastewater.width + 10
-                    y: wastewater.height/2 - tip.height/2
-                }
-            }
         }
 
-        states: [ State{
+        states: [ State {
                 name:"up"
-                AnchorChanges{
+                AnchorChanges {
                     target: sun
-                    anchors{
+                    anchors {
                         left: parent.left
                         top: parent.top
                     }
@@ -481,32 +552,32 @@ ActivityBase {
                     }
                 }
 
-                AnchorChanges{
+                AnchorChanges {
                     target:vapor
-                    anchors{
-                        left:parent.left
-                        top:parent.top
+                    anchors {
+                        left: parent.left
+                        top: parent.top
                     }
                 }
                 PropertyChanges {
                     target: vapor
-                    opacity:1
+                    opacity: 1
                     anchors {
                         leftMargin: parent.width*0.05
                         topMargin: parent.width*0.10
                     }
                 }
-                AnchorChanges{
-                    target:cloud
-                    anchors{
-                        top:parent.top
-                        left:parent.left
+                AnchorChanges {
+                    target: cloud
+                    anchors {
+                        top: parent.top
+                        left: parent.left
                     }
                 }
                 PropertyChanges {
-                    target:cloud
+                    target: cloud
                     opacity: 1
-                    anchors{
+                    anchors {
                         leftMargin: parent.width*0.35
                     }
                 }
@@ -515,37 +586,96 @@ ActivityBase {
 
         transitions:[
             Transition {
-                to:"up"
+                to: "up"
                 SequentialAnimation {
 
                     AnchorAnimation {
                         targets: sun
-                        duration:3000
+                        duration: 3000
+
                     }
                     NumberAnimation{
                         target: vapor
-                        property:"opacity"
+                        property: "opacity"
                         duration:100
                     }
 
                     AnchorAnimation {
                         targets: vapor
                         loops: 5
-                        duration:1000
+                        duration: 1000
                     }
                     NumberAnimation {
-                        target:cloud
+                        target: cloud
                         property: "opacity"
-                        duration:100
+                        duration: 100
                     }
                     AnchorAnimation {
-                        targets:cloud
-                        duration:3000
+                        targets: cloud
+                        duration: 3000
                     }
 
                 }
             }
         ]
+
+
+        Rectangle {
+            id: info_rect
+            visible: false
+            border.color: "blue"
+            border.width: 2 * ApplicationInfo.ratio
+            radius: 10*ApplicationInfo.ratio
+            color: "white"
+            height: parent.height*0.15
+            width: parent.width*0.35
+            anchors {
+                right: parent.right
+                top: parent.top
+                topMargin: 5
+                rightMargin: 5
+            }
+
+            GCText {
+                id:info
+                color: "gold"
+                anchors.centerIn: parent
+                horizontalAlignment: Text.AlignHCenter
+                width: info_rect.width*0.9
+                wrapMode: Text.WordWrap
+                fontSize:parent.height*0.15
+                text: items.dataset[items.count].text
+            }
+
+        }
+
+        function check(){
+            if(river.visible == true && !cloud_info.running)
+            {
+                fillwater.opacity = 1
+            }
+        }
+
+        function next() {
+            if(items.count <= items.dataset.length - 1)
+            {
+                items.count++
+            }
+            else {
+                items.bonus.good("smiley")
+            }
+        }
+
+        function cyclecomplete(){
+            items.bonus.good("smiley")
+        }
+
+
+
+        Component.onCompleted: {
+            activity.start.connect(start)
+            activity.stop.connect(stop)
+        }
 
 
         DialogHelp {
@@ -555,11 +685,16 @@ ActivityBase {
 
         Bar {
             id: bar
-            content: BarEnumContent { value: help | home  }
+            content: BarEnumContent { value: help | home }
             onHelpClicked: {
                 displayDialog(dialogHelp)
             }
             onHomeClicked: activity.home()
+        }
+
+        Bonus {
+            id:bonus
+            Component.onCompleted: {}
         }
     }
 }

@@ -25,7 +25,7 @@ ActivityInfo {
     demo: true
     title: qsTr("Watercycle activity")
     description: qsTr("Help Tux to take bath by completing the water cycle, and giving water to Tux's home ,before Tux reaches shore.")
-    //intro: "put here in comment the text for the intro voice"
+    //intro: "Click on the various active elements that make up the water supply. Then press the shower button for Tux."
     goal: qsTr("Understand the water cycle and how it works.")
     prerequisite: "none"
     manual: ""
