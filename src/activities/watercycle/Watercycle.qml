@@ -33,6 +33,17 @@ ActivityBase {
     onStart: focus = true
     onStop: {}
 
+    property int  oldWidth: width
+    onWidthChanged: {
+        oldWidth: width
+    }
+
+    property int oldHeight: height
+    onHeightChanged: {
+        oldHeight: height
+    }
+
+
     pageComponent: Image {
         id: background
         source: "resource/background.svg"
@@ -84,18 +95,16 @@ ActivityBase {
             NumberAnimation on x {
                 id: anim
                 running: false
-                to: root.width
-                duration: 20000
+                to: background.width-tuxboat.width
+                duration: 40000
                 onRunningChanged: {
                     if(!anim.running)
                     {
-                        tuxbath.opacity = 0
+                        tuxboat.opacity = 0
                         tuxparked.opacity = 1
                         shower.visible = true
                         knob.visible = true
                         tuxoff.visible = true
-                        check()
-                        bonus.good
                     }
                 }
             }
@@ -124,10 +133,12 @@ ActivityBase {
                 left: parent.left
                 top: parent.top
                 leftMargin: parent.width*0.05
-                topMargin: parent.height*0.25
+                topMargin: parent.height*0.30
             }
 
             MouseArea{
+                id: sun_area
+                visible: false
                 anchors.fill: sun
                 onClicked: {
                     sun_info.running = true
@@ -148,15 +159,7 @@ ActivityBase {
             id: sun_info
             running: false
             PauseAnimation {
-                duration: 2000
-            }
-
-            ScriptAction {
-                script:background.next()
-            }
-
-            PauseAnimation {
-                duration: 2000
+                duration: 100
             }
 
             ScriptAction {
@@ -164,15 +167,23 @@ ActivityBase {
             }
 
             PauseAnimation {
-                duration: 2000
+                duration: 5000
             }
 
             ScriptAction {
-                script:background.next()
+                script: background.next()
             }
 
             PauseAnimation {
-                duration: 2000
+                duration: 5000
+            }
+
+            ScriptAction {
+                script: background.next()
+            }
+
+            PauseAnimation {
+                duration: 5000
             }
             ScriptAction {
                 script: background.next()
@@ -183,13 +194,13 @@ ActivityBase {
         Image {
             id: mask
             source: "resource/mask.svg"
-            width: sun.width
-            height: sun.height*0.75
+            width: parent.width*0.1
+            height: parent.height*0.1
             anchors{
                 left: parent.left
                 top: cloud.bottom
-                leftMargin: parent.width*0.05
-                topMargin: parent.height*0.25
+                leftMargin: parent.width*0.03
+                topMargin: parent.height*0.28
             }
         }
 
@@ -220,29 +231,34 @@ ActivityBase {
                 leftMargin: 0.05*parent.width
             }
             MouseArea {
+                id: cloud_area
+                visible: true
                 anchors.fill: cloud
                 onClicked: {
+                    sun_area.visible = false
+                    cloud_area.visible = false
+                    motor_area.visible = true
                     rain.visible = true
                     river.visible = true
-                    cloud_info.running=true
+                    cloud_info.running = true
                 }
             }
             SequentialAnimation{
                 id: cloud_info
                 running: false
                 ScriptAction {
-                    script:background.next()
+                    script: background.next()
                 }
 
                 PauseAnimation {
-                    duration: 2000
+                    duration: 5000
                 }
 
                 ScriptAction {
                     script: background.next()
                 }
                 PauseAnimation {
-                    duration: 2000
+                    duration: 5000
                 }
                 ScriptAction {
                     script: background.next()
@@ -289,9 +305,13 @@ ActivityBase {
                 topMargin: parent.height*0.35
             }
             MouseArea {
+                id: motor_area
+                visible: false
                 anchors.fill: motor
                 onClicked: {
                     check()
+                    motor_area.visible = false
+                    shower_area.visible = true
                     motor_info.running = true
                 }
             }
@@ -300,14 +320,14 @@ ActivityBase {
             id: motor_info
             running: false
             ScriptAction {
-                script:background.next()
+                script: background.next()
             }
 
             PauseAnimation {
-                duration: 2000
+                duration: 5000
             }
             ScriptAction {
-                script:background.next()
+                script: background.next()
             }
 
         }
@@ -324,6 +344,21 @@ ActivityBase {
                 topMargin: parent.height*0.27
                 rightMargin: parent.width*0.18
             }
+            visible: true
+        }
+
+        Image {
+            id: towerfull
+            source: "resource/watertowerfill.svg"
+            height: parent.height*0.08
+            width: motor.height
+            anchors {
+                top: parent.top
+                right: parent.right
+                topMargin: parent.height*0.27
+                rightMargin: parent.width*0.18
+            }
+            visible: false
         }
 
         Image {
@@ -351,8 +386,12 @@ ActivityBase {
                 rightMargin: parent.width*0.012
             }
             MouseArea {
+                id: shower_area
+                visible: false
                 anchors.fill: shower
                 onClicked: {
+                    shower_area.visible = false
+                    waste_area.visible = true
                     shower_info.running = true
                 }
             }
@@ -411,6 +450,8 @@ ActivityBase {
                         tuxoff.visible = false
                         showeron.visible = true
                         showeroff.visible = false
+                        tower.visible = true
+                        towerfull.visible = false
                     }
                 }
                 visible: true
@@ -439,28 +480,28 @@ ActivityBase {
             id: shower_info
             running: false
             PauseAnimation {
-                duration: 3000
+                duration: 5000
             }
             ScriptAction {
-                script:background.next()
+                script: background.next()
             }
             PauseAnimation {
-                duration: 3000
+                duration: 5000
             }
             ScriptAction {
-                script:background.next()
+                script: background.next()
             }
             PauseAnimation {
-                duration: 3000
+                duration: 5000
             }
             ScriptAction {
-                script:background.next()
+                script: background.next()
             }
             PauseAnimation {
-                duration: 3000
+                duration: 5000
             }
             ScriptAction {
-                script:background.next()
+                script: background.next()
             }
         }
 
@@ -476,9 +517,11 @@ ActivityBase {
                 bottomMargin: parent.height*0.10
             }
             MouseArea {
+                id: waste_area
+                visible: false
                 anchors.fill: waste
                 onClicked: {
-
+                    waste_area.visible = false
                     waste_info.running = true
                     wastewater.opacity = 1
                 }
@@ -489,14 +532,14 @@ ActivityBase {
             id: waste_info
             running: false
             ScriptAction {
-                script:background.next()
+                script: background.next()
             }
 
             PauseAnimation {
-                duration: 3000
+                duration: 5000
             }
             ScriptAction {
-                script:background.next()
+                script: background.next()
             }
 
             PauseAnimation {
@@ -512,7 +555,7 @@ ActivityBase {
             id:fillwater
             source: "resource/fillwater.svg"
             height: parent.height*0.2
-            width : parent.width*0.4
+            width: parent.width*0.4
             anchors {
                 right: parent.right
                 top: tower.bottom
@@ -527,8 +570,8 @@ ActivityBase {
             height: parent.height*0.1
             width: parent.width*0.35
             anchors {
-                bottom:waste.top
-                right:parent.right
+                bottom: waste.top
+                right: parent.right
                 rightMargin: parent.width*0.12
             }
             opacity: 0.1
@@ -564,7 +607,7 @@ ActivityBase {
                     opacity: 1
                     anchors {
                         leftMargin: parent.width*0.05
-                        topMargin: parent.width*0.10
+                        topMargin: parent.height*0.10
                     }
                 }
                 AnchorChanges {
@@ -584,7 +627,7 @@ ActivityBase {
             }
         ]
 
-        transitions:[
+        transitions: [
             Transition {
                 to: "up"
                 SequentialAnimation {
@@ -594,7 +637,7 @@ ActivityBase {
                         duration: 3000
 
                     }
-                    NumberAnimation{
+                    NumberAnimation {
                         target: vapor
                         property: "opacity"
                         duration:100
@@ -619,40 +662,32 @@ ActivityBase {
             }
         ]
 
-
-        Rectangle {
-            id: info_rect
+        GCText {
+            id: info
             visible: false
-            border.color: "blue"
-            border.width: 2 * ApplicationInfo.ratio
-            radius: 10*ApplicationInfo.ratio
-            color: "white"
-            height: parent.height*0.15
-            width: parent.width*0.35
+            fontSize: smallSize
+            font.weight: Font.DemiBold
+            horizontalAlignment: Text.AlignHCenter
             anchors {
-                right: parent.right
                 top: parent.top
-                topMargin: 5
-                rightMargin: 5
+                topMargin: 10 *ApplicationInfo.ratio
+                right: parent.right
+                rightMargin: 5 * ApplicationInfo.ratio
+                left: parent.left
+                leftMargin: parent.width*0.50
             }
-
-            GCText {
-                id:info
-                color: "gold"
-                anchors.centerIn: parent
-                horizontalAlignment: Text.AlignHCenter
-                width: info_rect.width*0.9
-                wrapMode: Text.WordWrap
-                fontSize:parent.height*0.15
-                text: items.dataset[items.count].text
-            }
-
+            width: parent.width
+            wrapMode: Text.WordWrap
+            text: items.dataset[items.count].text
         }
+
 
         function check(){
             if(river.visible == true && !cloud_info.running)
             {
                 fillwater.opacity = 1
+                tower.visible = false
+                towerfull.visible = true
             }
         }
 
@@ -669,7 +704,6 @@ ActivityBase {
         function cyclecomplete(){
             items.bonus.good("smiley")
         }
-
 
 
         Component.onCompleted: {
@@ -694,7 +728,6 @@ ActivityBase {
 
         Bonus {
             id:bonus
-            Component.onCompleted: {}
         }
     }
 }

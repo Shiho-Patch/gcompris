@@ -23,7 +23,7 @@ import QtQuick 2.1
 import "../../core"
 import GCompris 1.0
 
-Item{
+Item {
     id: message
     opacity: displayed ? 1 : 0
 
@@ -34,20 +34,20 @@ Item{
 
     property variant intro: [
         "",
-        qsTr("The Water Cycle (also known as the hydrologic cycle) is the journey water takes "
-             +"as it circulates from the land to the sky and back again."
-             +" The Sun's heat provides energy to evaporate water from the Earth's surface (oceans, lakes,etc)."),
-        qsTr(" Plants also lose water to the air (this is called transpiration).The water vapor eventually condenses,"
-             +" forming tiny droplets in clouds. When the clouds meet cool air over land, precipitation is triggered, "
-             +" and water returns to the land (or sea). Some of the precipitation soaks into the ground."),
-        qsTr("Some of the underground water is trapped between rock or clay layers; this is called groundwater."
-             +"But most of the water flows downhill as runoff (above ground or underground), eventually returning to the seas"),
-        qsTr("Your goal is to complete water cycle before Tux reaches home."
-             +"Click on the different components which make up the Water Cycle "
-             +"First click on sun,then cloud ,then motor near the river and"
-             +"at last regulate the switch to provide water to Tux's bath"),
-        qsTr("There is text guide to help you in understanding the course of water cycle."
-             +"Learn and Enjoy")
+        qsTr(" The Water Cycle (also known as the hydrologic cycle) is the journey water takes "
+             +" as it circulates from the land to the sky and back again. "
+             +" The Sun's heat provides energy to evaporate water from water bodies like oceans. ") ,
+        qsTr(" Plants also lose water to the air through transpiration.The water vapor eventually, "
+             +" cools forming tiny droplets in clouds.When the clouds meet cool air over land , "
+             +" precipitation is triggered and fall down as rain. ") ,
+        qsTr(" Some of the  water is trapped between rock or clay layers,called groundwater. "
+             +" But most of the water flows as runoff, eventually returning to the seas via rivers. "),
+        qsTr(" Your goal is to complete water cycle before Tux reaches home. "
+             +" Click on the different components which make up the Water Cycle. "
+             +" First click on sun,then cloud ,then motor near the river and "
+             +" at last regulate the switch to provide water to Tux's bathroom. "),
+        qsTr(" There is text guide to help you in understanding the course of water cycle. "
+             +" Learn and Enjoy. ")
     ]
 
     Behavior on opacity { NumberAnimation {duration: 100 } }
@@ -100,13 +100,13 @@ Item{
         GCText {
             id: nextText
             anchors.centerIn: parent
-            text: index != 5 ? qsTr("Next") : qsTr("Let's Go")
+            text: index != intro.length-1? qsTr("Next") : qsTr("Let's Go")
         }
 
         MouseArea {
             anchors.fill: parent
             onClicked: {
-                if(index++ == 5) {
+                if(++index == intro.length) {
                     index = 0
                     tux.start()
                 }
@@ -146,7 +146,8 @@ Item{
     Timer {
         id: tux
         onTriggered: anim.running = true,
-                     info_rect.visible = true
+                     sun_area.visible = true,
+                     info.visible= true
     }
 }
 

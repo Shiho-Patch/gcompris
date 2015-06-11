@@ -22,51 +22,51 @@
 
 var dataset = [
             {
-                "text" : qsTr("Sun is the main component of Water Cycle.Click on Sun to make it rise.")
-            },
+                "text" : qsTr("Sun is the main component of Water Cycle.Click on Sun to make it rise. ")
+            } ,
             {
-                "text" : qsTr("As sun rises,the surrounding temperature increases,and heating starts.")
-            },
+                "text" : qsTr("As sun rises,the surrounding temperature increases,and heating starts. ")
+            } ,
             {
-                "text" : qsTr("Due to increase in sea's temperature,water gets heated to form vapor.")
-            },
+                "text" : qsTr("Due to increase in sea's temperature,water gets heated to form vapor. ")
+            } ,
             {
-                "text" : qsTr("Vapor condenses to form cloud and when they become heavy,they rain.")
-            },
+                "text" : qsTr("Vapor condenses to form cloud and when they become heavy,they rain. ")
+            } ,
             {
-                "text" : qsTr("Click on cloud to start rain.")
-            },
+                "text" : qsTr("Click on cloud to start rain. ")
+            } ,
             {
-                "text" : qsTr("The heavy clouds formed from vapor,transform to rain and rivers swell up.")
-            },
+                "text" : qsTr("The heavy clouds formed from vapor,transform to rain and rivers swell up. ")
+            } ,
             {
-                "text" : qsTr("The water from rivers are used for domestic and industrial purposes,via industries.")
-            },
+                "text" : qsTr("The water from rivers are used for domestic and industrial purposes,via industries. ")
+            } ,
             {
-                "text" : qsTr("Click on motor.It will pump the water to water tower and from there to homes.")
-            },
+                "text" : qsTr("Click on motor.It will pump the water to water tower and from there to homes. ")
+            } ,
             {
-                "text" : qsTr("Great.Now water has been supplied to homes.If Tux has arrived home,a shower switch will be there.")
-            },
+                "text" : qsTr("Great.Now water has been supplied to homes.If Tux has arrived home,a shower switch will be there. ")
+            } ,
             {
-                "text" : qsTr("Click on shower,else wait for Tux to arrive.")
-            },
+                "text" : qsTr("Click on shower area,else wait for Tux to arrive. ")
+            } ,
             {
-                "text" : qsTr("Congrats.")
-            },
+                "text" : qsTr("Congrats.You can now click on the knob with shower controls.")
+            } ,
             {
-                "text" : qsTr("The water supplied is used for bathing and domestic purposes in residents through blue pipes.")
-            },
+                "text" : qsTr("The water supplied is used for bathing and domestic purposes in residents through blue pipes. ")
+            } ,
             {
                 "text" : qsTr("The used water is then dumped to resident's sewage motor which connects to waste collection station.")
-            },
+            } ,
             {
-                "text" : qsTr("Click on Waste Water station to pump sewage for treatment.")
-            },
+                "text" : qsTr("Click on Waste Water station to pump sewage for treatment. ")
+            } ,
             {
                 "text" : qsTr("The sewage is collected from homes in brown pipes and after treatment it is flowed to river bodies.")
-            },
+            } ,
             {
-                "text" : qsTr("Fantastic,you have completed Water Cycle.")
+                "text" : qsTr("Fantastic,you have completed Water Cycle. ")
             }
         ]
