@@ -90,7 +90,8 @@ ActivityBase {
                 bottom: parent.bottom
                 bottomMargin: 15
             }
-            x:20
+            x:0
+            z:20
 
             NumberAnimation on x {
                 id: anim
@@ -158,8 +159,13 @@ ActivityBase {
         SequentialAnimation  {
             id: sun_info
             running: false
+
+            ScriptAction {
+                script: background.next()
+            }
+
             PauseAnimation {
-                duration: 100
+                duration: 3000
             }
 
             ScriptAction {
@@ -175,15 +181,7 @@ ActivityBase {
             }
 
             PauseAnimation {
-                duration: 5000
-            }
-
-            ScriptAction {
-                script: background.next()
-            }
-
-            PauseAnimation {
-                duration: 5000
+                duration: 3000
             }
             ScriptAction {
                 script: background.next()

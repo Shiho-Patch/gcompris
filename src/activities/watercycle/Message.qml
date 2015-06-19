@@ -33,7 +33,6 @@ Item {
     property int index: 1
 
     property variant intro: [
-        "",
         qsTr(" The Water Cycle (also known as the hydrologic cycle) is the journey water takes "
              +" as it circulates from the land to the sky and back again. "
              +" The Sun's heat provides energy to evaporate water from water bodies like oceans. ") ,
