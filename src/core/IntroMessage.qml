@@ -2,8 +2,8 @@
 *   Copyright (C) 2015 Siddhesh suthar <siddhesh.it@gmail.com>
 *
 * Authors:
-*   Bruno Coudoin <bruno.coudoin@gcompris.net>(GTK+ version)
-*   Sagar Chand Agarwal <atomsagar@gmail.com> (Qt Quick port)
+*
+*   Sagar Chand Agarwal <atomsagar@gmail.com> (Qt Quick)
 *
 *   This program is free software; you can redistribute it and/or modify
 *   it under the terms of the GNU General Public License as published by
@@ -20,7 +20,6 @@
 */
 
 import QtQuick 2.1
-import "../../core"
 import GCompris 1.0
 
 Item {
@@ -32,22 +31,7 @@ Item {
     // The message in the intro array, set to 0 to disable
     property int index: 1
 
-    property variant intro: [
-        qsTr(" The Water Cycle (also known as the hydrologic cycle) is the journey water takes "
-             +" as it circulates from the land to the sky and back again. "
-             +" The Sun's heat provides energy to evaporate water from water bodies like oceans. ") ,
-        qsTr(" Plants also lose water to the air through transpiration.The water vapor eventually, "
-             +" cools forming tiny droplets in clouds.When the clouds meet cool air over land , "
-             +" precipitation is triggered and fall down as rain. ") ,
-        qsTr(" Some of the  water is trapped between rock or clay layers,called groundwater. "
-             +" But most of the water flows as runoff, eventually returning to the seas via rivers. "),
-        qsTr(" Your goal is to complete water cycle before Tux reaches home. "
-             +" Click on the different components which make up the Water Cycle. "
-             +" First click on sun,then cloud ,then motor near the river and "
-             +" at last regulate the switch to provide water to Tux's bathroom. "),
-        qsTr(" There is text guide to help you in understanding the course of water cycle. "
-             +" Learn and Enjoy. ")
-    ]
+    property variant intro: []
 
     Behavior on opacity { NumberAnimation {duration: 100 } }
 
@@ -103,11 +87,11 @@ Item {
         }
 
         MouseArea {
-            anchors.fill: parent
+            anchors.fill: button
             onClicked: {
                 if(++index == intro.length) {
                     index = 0
-                    tux.start()
+                    items.trigger.start()
                 }
             }
         }
@@ -137,16 +121,10 @@ Item {
             anchors.fill: parent
             onClicked: {
                 message.index = 0
-                tux.start()
+                items.trigger.start()
             }
         }
     }
 
-    Timer {
-        id: tux
-        onTriggered: anim.running = true,
-                     sun_area.visible = true,
-                     info.visible= true
-    }
 }
 

@@ -44,16 +44,14 @@ ActivityBase {
     }
 
 
+
     pageComponent: Image {
         id: background
-        source: "resource/background.svg"
-        sourceSize.width: parent.width
-        sourceSize.height: parent.height
+        source:"resource/background.svg"
         anchors.fill: parent
 
         signal start
         signal stop
-
 
         QtObject {
             id: items
@@ -62,14 +60,30 @@ ActivityBase {
             property alias bar: bar
             property int count: 0
             property alias bonus: bonus
+            property alias trigger: trigger
             property var dataset: Dataset.dataset
             property GCAudio audioEffects: activity.audioEffects
         }
 
-
-        Message {
+        IntroMessage {
             id: message
-            z: 20
+
+            intro: [""+
+                qsTr(" The Water Cycle (also known as the hydrologic cycle) is the journey water takes "
+                     +" as it circulates from the land to the sky and back again. "
+                     +" The Sun's heat provides energy to evaporate water from water bodies like oceans. ") ,
+                qsTr(" Plants also lose water to the air through transpiration.The water vapor eventually, "
+                     +" cools forming tiny droplets in clouds.When the clouds meet cool air over land , "
+                     +" precipitation is triggered and fall down as rain. ") ,
+                qsTr(" Some of the  water is trapped between rock or clay layers,called groundwater. "
+                     +" But most of the water flows as runoff, eventually returning to the seas via rivers. "),
+                qsTr(" Your goal is to complete water cycle before Tux reaches home. "
+                     +" Click on the different components which make up the Water Cycle. "
+                     +" First click on sun,then cloud ,then motor near the river and "
+                     +" at last regulate the switch to provide water to Tux's bathroom. "),
+                qsTr(" There is text guide to help you in understanding the course of water cycle. "
+                     +" Learn and Enjoy. ")
+            ]
             anchors {
                 top: parent.top
                 topMargin: 10
@@ -77,6 +91,17 @@ ActivityBase {
                 rightMargin: 5
                 left: parent.left
                 leftMargin: 5
+            }
+
+            z: 20
+        }
+
+        Timer {
+            id: trigger
+            onTriggered: {
+                anim.running = true
+                info.visible = true
+                sun_area.visible = true
             }
         }
 
@@ -96,15 +121,14 @@ ActivityBase {
             NumberAnimation on x {
                 id: anim
                 running: false
-                to: background.width-tuxboat.width
-                duration: 40000
+                to: root.width - tuxboat.width
+                duration: 15000
                 onRunningChanged: {
                     if(!anim.running)
                     {
                         tuxboat.opacity = 0
                         tuxparked.opacity = 1
                         shower.visible = true
-                        knob.visible = true
                         tuxoff.visible = true
                     }
                 }
@@ -115,8 +139,8 @@ ActivityBase {
         Image {
             id: tuxparked
             source: "resource/boat_parked.svg"
-            sourceSize.width: Math.min(120 * ApplicationInfo.ratio , parent.width*0.15)
-            sourceSize.height: Math.min(120 * ApplicationInfo.ratio , parent.height*0.15)
+            sourceSize.width: parent.width*0.15
+            sourceSize.height: parent.height*0.15
             opacity: 0
             anchors {
                 right: parent.right
@@ -180,11 +204,11 @@ ActivityBase {
                 script: background.next()
             }
 
-            PauseAnimation {
-                duration: 3000
-            }
-            ScriptAction {
-                script: background.next()
+            onRunningChanged: {
+                if(!sun_info.running)
+                {
+                    cloud_area.visible = true
+                }
             }
         }
 
@@ -230,41 +254,16 @@ ActivityBase {
             }
             MouseArea {
                 id: cloud_area
-                visible: true
+                visible: false
                 anchors.fill: cloud
                 onClicked: {
                     sun_area.visible = false
                     cloud_area.visible = false
-                    motor_area.visible = true
                     rain.visible = true
                     river.visible = true
                     cloud_info.running = true
                 }
             }
-            SequentialAnimation{
-                id: cloud_info
-                running: false
-                ScriptAction {
-                    script: background.next()
-                }
-
-                PauseAnimation {
-                    duration: 5000
-                }
-
-                ScriptAction {
-                    script: background.next()
-                }
-                PauseAnimation {
-                    duration: 5000
-                }
-                ScriptAction {
-                    script: background.next()
-                }
-            }
-
-
-
             Image {
                 id: rain
                 source: "resource/rain.svg"
@@ -276,6 +275,21 @@ ActivityBase {
                 visible: false
             }
         }
+
+        SequentialAnimation{
+            id: cloud_info
+            running: false
+            ScriptAction {
+                script: background.next()
+            }
+            onRunningChanged: {
+                if(!cloud_info.running)
+                {
+                    motor_area.visible = true
+                }
+            }
+        }
+
 
         Image {
             id: river
@@ -307,29 +321,30 @@ ActivityBase {
                 visible: false
                 anchors.fill: motor
                 onClicked: {
-                    check()
-                    motor_area.visible = false
-                    shower_area.visible = true
                     motor_info.running = true
+                    motor_area.visible = false
+                    fillwater.opacity = 1
+                    towerfull.visible = true
+                    tower.visible = false
+                    shower_area.visible = true
                 }
             }
         }
-        SequentialAnimation {
+
+        SequentialAnimation{
             id: motor_info
             running: false
             ScriptAction {
                 script: background.next()
             }
 
-            PauseAnimation {
-                duration: 5000
+            onRunningChanged: {
+                if(!motor_info.running && fillwater.opacity == 1)
+                {
+                    motor_area.visible = false
+                }
             }
-            ScriptAction {
-                script: background.next()
-            }
-
         }
-
 
         Image {
             id: tower
@@ -359,18 +374,6 @@ ActivityBase {
             visible: false
         }
 
-        Image {
-            id: resident
-            source: "resource/resident.svg"
-            height: parent.height*0.25
-            width: parent.width*0.40
-            anchors {
-                bottom: parent.bottom
-                right: parent.right
-                rightMargin: parent.width*0.18
-                bottomMargin: parent.height*0.33
-            }
-        }
 
         Image {
             id: shower
@@ -383,171 +386,120 @@ ActivityBase {
                 bottomMargin: parent.height* 0.32
                 rightMargin: parent.width*0.012
             }
-            MouseArea {
-                id: shower_area
-                visible: false
-                anchors.fill: shower
-                onClicked: {
-                    shower_area.visible = false
-                    waste_area.visible = true
-                    shower_info.running = true
-                }
-            }
 
-            Image {
-                id: tuxoff
-                source:"resource/tuxoff.svg"
-                height: shower.height*0.4
-                width: shower.width*0.2
-                anchors {
-                    horizontalCenter: shower.horizontalCenter
-                    verticalCenter: shower.verticalCenter
-                    verticalCenterOffset: shower.height*0.1
-                    horizontalCenterOffset: -shower.width*0.05
-                }
-                visible: false
-            }
-
-            Image {
-                id: tuxbath
-                source: "resource/tuxbath.svg"
-                height: shower.height*0.5
-                width: shower.width*0.3
-                anchors {
-                    horizontalCenter: shower.horizontalCenter
-                    verticalCenter: shower.verticalCenter
-                    verticalCenterOffset: shower.height*0.1
-                    horizontalCenterOffset: -shower.width*0.05
-                }
-                visible: false
-            }
-            visible: true
         }
 
-        Rectangle {
-            id: knob
-            color: "white"
-            radius: 10
-            height: parent.height*0.05
-            width: parent.width*0.05
+        Image {
+            id: tuxoff
+            source:"resource/tuxoff.svg"
+            height: shower.height*0.4
+            width: shower.width*0.2
             anchors {
-                bottom: parent.bottom
-                right: shower.left
-                bottomMargin: parent.height*0.35
-            }
-
-            Image {
-                id: showeroff
-                source: "resource/showeroff.svg"
-                anchors.horizontalCenter: knob.horizontalCenter
-                anchors.verticalCenter: knob.verticalCenter
-                MouseArea {
-                    anchors.fill: showeroff
-                    onClicked: {
-                        tuxbath.visible = true
-                        tuxoff.visible = false
-                        showeron.visible = true
-                        showeroff.visible = false
-                        tower.visible = true
-                        towerfull.visible = false
-                    }
-                }
-                visible: true
-            }
-            Image {
-                id: showeron
-                source: "resource/showeron.svg"
-                anchors.horizontalCenter: knob.horizontalCenter
-                anchors.verticalCenter: knob.verticalCenter
-                MouseArea {
-                    anchors.fill: showeron
-                    onClicked: {
-                        tuxoff.visible = true
-                        tuxbath.visible = false
-                        showeron.visible = false
-                        showeroff.visible = true
-                    }
-                }
-
-                visible: false
+                horizontalCenter: shower.horizontalCenter
+                verticalCenter: shower.verticalCenter
+                verticalCenterOffset: shower.height*0.1
+                horizontalCenterOffset: -shower.width*0.05
             }
             visible: false
         }
 
-        SequentialAnimation {
-            id: shower_info
-            running: false
-            PauseAnimation {
-                duration: 5000
+        Image {
+            id: tuxbath
+            source: "resource/tuxbath.svg"
+            height: shower.height*0.5
+            width: shower.width*0.3
+            anchors {
+                horizontalCenter: shower.horizontalCenter
+                verticalCenter: shower.verticalCenter
+                verticalCenterOffset: shower.height*0.1
+                horizontalCenterOffset: -shower.width*0.05
             }
-            ScriptAction {
-                script: background.next()
-            }
-            PauseAnimation {
-                duration: 5000
-            }
-            ScriptAction {
-                script: background.next()
-            }
-            PauseAnimation {
-                duration: 5000
-            }
-            ScriptAction {
-                script: background.next()
-            }
-            PauseAnimation {
-                duration: 5000
-            }
-            ScriptAction {
-                script: background.next()
-            }
+            visible: false
         }
 
         Image {
-            id: waste
-            source: "resource/wastewater.svg"
-            height: motor.height*2
-            width:  motor.width*2
+            id: showerhot
+            source: "resource/showerhot.svg"
             anchors {
-                bottom: parent.bottom
-                right: parent.right
-                rightMargin: parent.width*0.23
-                bottomMargin: parent.height*0.10
+                right: shower.right
+                top: shower.top
+                rightMargin: shower.width*0.15
+                topMargin: shower.height*0.25
             }
             MouseArea {
-                id: waste_area
-                visible: false
-                anchors.fill: waste
+                anchors.fill: showerhot
                 onClicked: {
-                    waste_area.visible = false
-                    waste_info.running = true
-                    wastewater.opacity = 1
+                    showerhot.visible = false
+                    showercold.visible = true
+                    tuxoff.visible = true
+                    tuxbath.visible = false
+                }
+            }
+            visible: false
+        }
+
+        Image {
+            id: showercold
+            source: "resource/showercold.svg"
+            anchors {
+                right: shower.right
+                top: shower.top
+                rightMargin: shower.width*0.15
+                topMargin: shower.height*0.25
+            }
+            MouseArea {
+                id: shower_area
+                visible: false
+                anchors.fill: showercold
+                onClicked: {
+                    shower_info.running = true
+                    showerhot.visible = true
+                    showercold.visible = false
+                    tuxoff.visible = false
+                    tuxbath.visible = true
+                    towerfull.visible = false
+                    tower.visible = true
+                }
+            }
+            visible: true
+        }
+
+
+        SequentialAnimation{
+            id: shower_info
+            running: false
+            ScriptAction {
+                script: background.next()
+            }
+
+            PauseAnimation {
+                duration: 10000
+            }
+            ScriptAction {
+                script: background.next()
+            }
+            onRunningChanged: {
+                if(!shower_info.running)
+                {
+                    waste_area.visible = true
+                    shower_area.visible = true
                 }
             }
         }
 
-        SequentialAnimation {
-            id: waste_info
-            running: false
-            ScriptAction {
-                script: background.next()
-            }
 
-            PauseAnimation {
-                duration: 5000
-            }
-            ScriptAction {
-                script: background.next()
-            }
-
-            PauseAnimation {
-                duration: 200
-            }
-            ScriptAction {
-                script: cyclecomplete()
+        Image {
+            id: resident
+            source: "resource/resident.svg"
+            height: parent.height*0.25
+            width: parent.width*0.40
+            anchors {
+                bottom: parent.bottom
+                right: parent.right
+                rightMargin: parent.width*0.18
+                bottomMargin: parent.height*0.33
             }
         }
-
 
         Image {
             id:fillwater
@@ -574,6 +526,55 @@ ActivityBase {
             }
             opacity: 0.1
         }
+
+        Image {
+            id: waste
+            source: "resource/wastewater.svg"
+            height: motor.height*2
+            width:  motor.width*2
+            anchors {
+                bottom: parent.bottom
+                right: parent.right
+                rightMargin: parent.width*0.23
+                bottomMargin: parent.height*0.10
+            }
+            MouseArea {
+                id: waste_area
+                visible: false
+                anchors.fill: waste
+                onClicked: {
+                    waste_info.running = true
+                    waste_area.visible = false
+                    wastewater.opacity = 1
+                }
+            }
+        }
+
+        SequentialAnimation{
+            id: waste_info
+            running: false
+            ScriptAction {
+                script: background.next()
+            }
+
+            PauseAnimation {
+                duration: 10000
+            }
+            ScriptAction {
+                script: background.next()
+            }
+
+            PauseAnimation {
+                duration: 200
+            }
+            ScriptAction {
+                script:cyclecomplete()
+            }
+        }
+
+
+
+
 
         states: [ State {
                 name:"up"
@@ -679,15 +680,7 @@ ActivityBase {
             text: items.dataset[items.count].text
         }
 
-
-        function check(){
-            if(river.visible == true && !cloud_info.running)
-            {
-                fillwater.opacity = 1
-                tower.visible = false
-                towerfull.visible = true
-            }
-        }
+        //functions to check the sequence of the events occuring.
 
         function next() {
             if(items.count <= items.dataset.length - 1)
@@ -702,6 +695,8 @@ ActivityBase {
         function cyclecomplete(){
             items.bonus.good("smiley")
         }
+
+
 
 
         Component.onCompleted: {

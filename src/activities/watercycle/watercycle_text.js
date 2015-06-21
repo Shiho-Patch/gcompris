@@ -22,49 +22,31 @@
 
 var dataset = [
             {
-                "text" : qsTr("Sun is the main component of Water Cycle.Click on Sun to make it rise. ")
+                "text" : qsTr("Sun is the main component of Water Cycle.Click on Sun to start the Water Cycle. ")
             } ,
             {
-                "text" : qsTr("As sun rises,the surrounding temperature increases,and heating starts. ")
+                "text" : qsTr("As sun rises,the temperature of sea rises,and heating starts.This is called evaporation.")
             } ,
             {
-                "text" : qsTr("Due to increase in sea's temperature,water gets heated to form vapor. ")
+                "text" : qsTr("Due to evaporation,water gets heated to form water-vapor. ")
             } ,
             {
-                "text" : qsTr("Vapor condenses to form cloud and when they become heavy,they rain. ")
+                "text" : qsTr("Water-vapor condenses to form cloud and when they become heavy,they rain.Click on the cloud. ")
             } ,
             {
-                "text" : qsTr("Click on cloud to start rain. ")
+                "text" : qsTr("Rain causes rivers to swell up and this water is transported to us via motor through water-tower.Click on motor. ")
             } ,
             {
-                "text" : qsTr("The heavy clouds formed from vapor,transform to rain and rivers swell up. ")
+                "text" : qsTr("Great.Now water has been supplied to residents.Tux has arrived home.See the tower filled with water.Click on shower switch. ")
             } ,
             {
-                "text" : qsTr("The water from rivers are used for domestic and industrial purposes,via industries. ")
+                "text" : qsTr("The blue pipes bring fresh water to residents including tux bathroom.After usage,the used water,now waste is sent to waste water station.")
             } ,
             {
-                "text" : qsTr("Click on motor.It will pump the water to water tower and from there to homes. ")
+                "text" : qsTr("Click on Waste water station to pump sewage for treatment. ")
             } ,
             {
-                "text" : qsTr("Great.Now water has been supplied to homes.If Tux has arrived home,a shower switch will be there. ")
-            } ,
-            {
-                "text" : qsTr("Click on shower area,else wait for Tux to arrive. ")
-            } ,
-            {
-                "text" : qsTr("Congrats.You can now click on the knob with shower controls.")
-            } ,
-            {
-                "text" : qsTr("The water supplied is used for bathing and domestic purposes in residents through blue pipes. ")
-            } ,
-            {
-                "text" : qsTr("The used water is then dumped to resident's sewage motor which connects to waste collection station.")
-            } ,
-            {
-                "text" : qsTr("Click on Waste Water station to pump sewage for treatment. ")
-            } ,
-            {
-                "text" : qsTr("The sewage is collected from homes in brown pipes and after treatment it is flowed to river bodies.")
+                "text" : qsTr("The sewage is collected from homes in brown pipes and after treatment it is flowed to river bodies. ")
             } ,
             {
                 "text" : qsTr("Fantastic,you have completed Water Cycle. ")
