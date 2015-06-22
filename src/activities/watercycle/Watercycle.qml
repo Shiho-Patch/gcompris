@@ -471,10 +471,18 @@ ActivityBase {
             ScriptAction {
                 script: background.next()
             }
+            PauseAnimation {
+                duration: 200
+            }
+
+            ScriptAction {
+                script:cyclecomplete()
+            }
 
             PauseAnimation {
                 duration: 10000
             }
+
             ScriptAction {
                 script: background.next()
             }
@@ -564,12 +572,6 @@ ActivityBase {
                 script: background.next()
             }
 
-            PauseAnimation {
-                duration: 200
-            }
-            ScriptAction {
-                script:cyclecomplete()
-            }
         }
 
 

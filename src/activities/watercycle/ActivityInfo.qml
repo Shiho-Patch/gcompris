@@ -30,5 +30,5 @@ ActivityInfo {
     prerequisite: "none"
     manual: ""
     credit: ""
-    section: "fun"
+    section: "experiments"
 }

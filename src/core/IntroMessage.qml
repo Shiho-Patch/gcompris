@@ -3,6 +3,7 @@
 *
 * Authors:
 *
+*   Siddhesh suthar <siddhesh.it@gmail.com>
 *   Sagar Chand Agarwal <atomsagar@gmail.com> (Qt Quick)
 *
 *   This program is free software; you can redistribute it and/or modify
