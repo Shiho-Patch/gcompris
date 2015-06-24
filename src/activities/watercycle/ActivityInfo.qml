@@ -23,7 +23,7 @@ ActivityInfo {
     icon: "watercycle/watercycle.svg"
     author: qsTr("Sagar Chand Agarwal")
     demo: true
-    title: qsTr("Watercycle activity")
+    title: qsTr("Watercycle")
     description: qsTr("Help Tux to take bath by completing the water cycle, and giving water to Tux's home ,before Tux reaches shore.")
     //intro: "Click on the various active elements that make up the water supply. Then press the shower button for Tux."
     goal: qsTr("Understand the water cycle and how it works.")

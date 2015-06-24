@@ -33,6 +33,8 @@ ActivityBase {
     onStart: focus = true
     onStop: {}
 
+    property string url: "qrc:/gcompris/src/activities/watercycle/resource/"
+
     property int  oldWidth: width
     onWidthChanged: {
         oldWidth: width
@@ -45,9 +47,8 @@ ActivityBase {
 
 
 
-    pageComponent: Image {
+    pageComponent: Item {
         id: background
-        source:"resource/background.svg"
         anchors.fill: parent
 
         signal start
@@ -65,10 +66,20 @@ ActivityBase {
             property GCAudio audioEffects: activity.audioEffects
         }
 
+        Timer {
+            id: trigger
+            onTriggered: {
+                anim.running = true
+                info.visible = true
+                sun_area.visible = true
+            }
+        }
+
         IntroMessage {
             id: message
 
-            intro: [""+
+            intro: [
+                "",
                 qsTr(" The Water Cycle (also known as the hydrologic cycle) is the journey water takes "
                      +" as it circulates from the land to the sky and back again. "
                      +" The Sun's heat provides energy to evaporate water from water bodies like oceans. ") ,
@@ -96,19 +107,37 @@ ActivityBase {
             z: 20
         }
 
-        Timer {
-            id: trigger
-            onTriggered: {
-                anim.running = true
-                info.visible = true
-                sun_area.visible = true
-            }
+        Image {
+            id: sky
+            anchors.top: parent.top
+            sourceSize.width: parent.width
+            source: activity.url + "sky.svg"
+            height: (background.height - landscape.paintedHeight) / 2 + landscape.paintedHeight * 0.3
         }
+
+        Image {
+            id: sea
+            anchors {
+                left: parent.left
+                bottom: parent.bottom
+            }
+            sourceSize.width: parent.width
+            source: activity.url + "sea.svg"
+            height : (background.height - landscape.paintedHeight) / 2 + landscape.paintedHeight * 0.7
+        }
+
+        Image {
+            id: landscape
+            anchors.fill: parent
+            sourceSize.width: parent.width
+            source: activity.url + "landscape.svg"
+        }
+
 
         Image {
             id: tuxboat
             opacity: 1
-            source:"resource/boat.svg"
+            source: activity.url + "boat.svg"
             sourceSize.width: root.width*0.15
             sourceSize.height: root.height*0.15
             anchors{
@@ -130,6 +159,7 @@ ActivityBase {
                         tuxparked.opacity = 1
                         shower.visible = true
                         tuxoff.visible = true
+                        showercold.visible= true
                     }
                 }
             }
@@ -138,7 +168,7 @@ ActivityBase {
 
         Image {
             id: tuxparked
-            source: "resource/boat_parked.svg"
+            source: activity.url + "boat_parked.svg"
             sourceSize.width: parent.width*0.15
             sourceSize.height: parent.height*0.15
             opacity: 0
@@ -151,16 +181,14 @@ ActivityBase {
 
         Image {
             id: sun
-            source: "resource/sun.svg"
-            width: background.width*0.05
-            height: sun.width
+            source: activity.url + "sun.svg"
+            sourceSize.width: parent.width*0.05
             anchors {
                 left: parent.left
                 top: parent.top
                 leftMargin: parent.width*0.05
                 topMargin: parent.height*0.30
             }
-
             MouseArea{
                 id: sun_area
                 visible: false
@@ -177,8 +205,6 @@ ActivityBase {
                 }
             }
         }
-
-
 
         SequentialAnimation  {
             id: sun_info
@@ -215,14 +241,13 @@ ActivityBase {
 
         Image {
             id: mask
-            source: "resource/mask.svg"
-            width: parent.width*0.1
-            height: parent.height*0.1
+            source: activity.url + "mask.svg"
+            sourceSize.width: parent.width*0.05
             anchors{
                 left: parent.left
-                top: cloud.bottom
-                leftMargin: parent.width*0.03
-                topMargin: parent.height*0.28
+                top: parent.top
+                leftMargin: parent.width*0.05
+                topMargin: parent.height*0.32
             }
         }
 
@@ -230,23 +255,44 @@ ActivityBase {
             id: vapor
             opacity: 0
             state: "vapor"
-            source: "resource/vapor.svg"
-            height: sun.height
-            width: sun.width
+            source: activity.url + "vapor.svg"
+            sourceSize.width: parent.width*0.05
             anchors {
                 top: mask.bottom
                 left: parent.left
                 leftMargin: parent.width*0.05
             }
+        }
 
+        Image {
+            id: cloud2
+            opacity: 0
+            source: activity.url + "cloud.svg"
+            sourceSize.width: parent.width * 0.20
+            sourceSize.height: parent.height*0.10
+            anchors {
+                left: parent.left
+                top: parent.top
+                leftMargin: 0.35*parent.width
+            }
+            Image {
+                id: rain
+                source: activity.url + "rain.svg"
+                height:cloud2.height*2
+                width: cloud2.width
+                anchors {
+                    top: cloud2.bottom
+                }
+                visible: false
+            }
         }
 
         Image {
             id: cloud
             opacity: 0
-            source: "resource/cloud.svg"
-            height: sun.height
-            width: sun.width*3
+            source: activity.url + "cloud.svg"
+            sourceSize.width: parent.width * 0.20
+            sourceSize.height: parent.height*0.10
             anchors {
                 left: parent.left
                 top: parent.top
@@ -257,24 +303,22 @@ ActivityBase {
                 visible: false
                 anchors.fill: cloud
                 onClicked: {
+                    background.state = "down"
+                    sun.anchors.top = undefined
+                    sun.anchors.left = undefined
+                    vapor.anchors.top = undefined
+                    vapor.anchors.left = undefined
+                    cloud.anchors.top = undefined
+                    cloud.anchors.left = undefined
+                    cloud2.opacity= 1
                     sun_area.visible = false
                     cloud_area.visible = false
-                    rain.visible = true
-                    river.visible = true
+                    check()
                     cloud_info.running = true
                 }
             }
-            Image {
-                id: rain
-                source: "resource/rain.svg"
-                height:cloud.height*2
-                width: cloud.width
-                anchors {
-                    top: cloud.bottom
-                }
-                visible: false
-            }
         }
+
 
         SequentialAnimation{
             id: cloud_info
@@ -290,10 +334,9 @@ ActivityBase {
             }
         }
 
-
         Image {
             id: river
-            source: "resource/river.svg"
+            source: activity.url + "river.svg"
             height: parent.height*0.745
             width: parent.width*0.46
             anchors {
@@ -307,14 +350,14 @@ ActivityBase {
 
         Image {
             id: motor
-            source: "resource/motor.svg"
-            height: parent.width*0.05
-            width: parent.width*0.05
+            source: activity.url + "motor.svg"
+            width: parent.width*0.07
+            height: parent.height*0.08
             anchors {
                 top: parent.top
-                left: parent.left
-                leftMargin: parent.width*0.41
-                topMargin: parent.height*0.35
+                left:parent.left
+                topMargin: parent.height*0.38
+                leftMargin: parent.width*0.4
             }
             MouseArea {
                 id: motor_area
@@ -348,13 +391,13 @@ ActivityBase {
 
         Image {
             id: tower
-            source: "resource/watertower.svg"
-            height: parent.height*0.08
-            width: motor.height
+            source: activity.url + "watertower.svg"
+            sourceSize.width: parent.width*0.18
+            sourceSize.height: parent.height*0.15
             anchors {
                 top: parent.top
                 right: parent.right
-                topMargin: parent.height*0.27
+                topMargin: parent.height*0.22
                 rightMargin: parent.width*0.18
             }
             visible: true
@@ -362,13 +405,13 @@ ActivityBase {
 
         Image {
             id: towerfull
-            source: "resource/watertowerfill.svg"
-            height: parent.height*0.08
-            width: motor.height
+            source: activity.url + "watertowerfill.svg"
+            sourceSize.width: parent.width*0.18
+            sourceSize.height: parent.height*0.15
             anchors {
                 top: parent.top
                 right: parent.right
-                topMargin: parent.height*0.27
+                topMargin: parent.height*0.22
                 rightMargin: parent.width*0.18
             }
             visible: false
@@ -377,7 +420,7 @@ ActivityBase {
 
         Image {
             id: shower
-            source: "resource/shower.svg"
+            source: activity.url + "shower.svg"
             height: parent.height*0.2
             width: parent.width*0.15
             anchors {
@@ -386,12 +429,12 @@ ActivityBase {
                 bottomMargin: parent.height* 0.32
                 rightMargin: parent.width*0.012
             }
-
+            visible: false
         }
 
         Image {
             id: tuxoff
-            source:"resource/tuxoff.svg"
+            source:activity.url + "tuxoff.svg"
             height: shower.height*0.4
             width: shower.width*0.2
             anchors {
@@ -405,7 +448,7 @@ ActivityBase {
 
         Image {
             id: tuxbath
-            source: "resource/tuxbath.svg"
+            source: activity.url + "tuxbath.svg"
             height: shower.height*0.5
             width: shower.width*0.3
             anchors {
@@ -419,7 +462,7 @@ ActivityBase {
 
         Image {
             id: showerhot
-            source: "resource/showerhot.svg"
+            source: activity.url + "showerhot.svg"
             anchors {
                 right: shower.right
                 top: shower.top
@@ -440,7 +483,7 @@ ActivityBase {
 
         Image {
             id: showercold
-            source: "resource/showercold.svg"
+            source: activity.url + "showercold.svg"
             anchors {
                 right: shower.right
                 top: shower.top
@@ -461,7 +504,7 @@ ActivityBase {
                     tower.visible = true
                 }
             }
-            visible: true
+            visible: false
         }
 
 
@@ -497,54 +540,31 @@ ActivityBase {
 
 
         Image {
-            id: resident
-            source: "resource/resident.svg"
-            height: parent.height*0.25
-            width: parent.width*0.40
-            anchors {
-                bottom: parent.bottom
-                right: parent.right
-                rightMargin: parent.width*0.18
-                bottomMargin: parent.height*0.33
-            }
-        }
-
-        Image {
-            id:fillwater
-            source: "resource/fillwater.svg"
-            height: parent.height*0.2
-            width: parent.width*0.4
-            anchors {
-                right: parent.right
-                top: tower.bottom
-                rightMargin: parent.width*0.15
-            }
+            id: fillwater
+            anchors.fill: parent
+            sourceSize.width: parent.width
+            source: activity.url + "fillwater.svg"
             opacity: 0.1
         }
 
         Image {
-            id:wastewater
-            source: "resource/waste.svg"
-            height: parent.height*0.1
-            width: parent.width*0.35
-            anchors {
-                bottom: waste.top
-                right: parent.right
-                rightMargin: parent.width*0.12
-            }
+            id: wastewater
+            anchors.fill: parent
+            sourceSize.width: parent.width
+            source: activity.url + "wastewater.svg"
             opacity: 0.1
         }
 
         Image {
             id: waste
-            source: "resource/wastewater.svg"
-            height: motor.height*2
-            width:  motor.width*2
+            source: activity.url + "waste.svg"
+            height: parent.height*0.15
+            width: parent.width*0.1
             anchors {
-                bottom: parent.bottom
-                right: parent.right
-                rightMargin: parent.width*0.23
-                bottomMargin: parent.height*0.10
+                top: parent.top
+                left: parent.left
+                topMargin: parent.height*0.74
+                leftMargin: parent.width*0.66
             }
             MouseArea {
                 id: waste_area
@@ -573,9 +593,6 @@ ActivityBase {
             }
 
         }
-
-
-
 
 
         states: [ State {
@@ -608,7 +625,7 @@ ActivityBase {
                     opacity: 1
                     anchors {
                         leftMargin: parent.width*0.05
-                        topMargin: parent.height*0.10
+                        topMargin: parent.height*0.15
                     }
                 }
                 AnchorChanges {
@@ -625,6 +642,32 @@ ActivityBase {
                         leftMargin: parent.width*0.35
                     }
                 }
+            } ,
+            State {
+                name: "down"
+                AnchorChanges {
+                    target: sun
+                    anchors {
+                        left:parent.left
+                        top:parent.top
+                    }
+                }
+                PropertyChanges {
+                    target: sun
+                    anchors {
+                        leftMargin: parent.width*0.05
+                        topMargin: parent.height*0.30
+                    }
+                }
+                PropertyChanges{
+                    target: cloud
+                    opacity:0
+                }
+                PropertyChanges {
+                    target: vapor
+                    opacity: 0
+                }
+
             }
         ]
 
@@ -649,16 +692,40 @@ ActivityBase {
                         loops: 5
                         duration: 1000
                     }
+
                     NumberAnimation {
                         target: cloud
                         property: "opacity"
-                        duration: 100
+                        duration: 50
                     }
+
                     AnchorAnimation {
                         targets: cloud
                         duration: 3000
                     }
 
+                }
+            } ,
+            Transition {
+                from: "up"
+                to: "down"
+                SequentialAnimation {
+
+                    NumberAnimation {
+                        target: cloud
+                        property: "opacity"
+                        duration: 100
+                    }
+
+                    NumberAnimation {
+                        target: vapor
+                        property: "opacity"
+                        duration: 100
+                    }
+                    AnchorAnimation {
+                        targets: sun
+                        duration: 3000
+                    }
                 }
             }
         ]
@@ -698,12 +765,12 @@ ActivityBase {
             items.bonus.good("smiley")
         }
 
-
-
-
-        Component.onCompleted: {
-            activity.start.connect(start)
-            activity.stop.connect(stop)
+        function check() {
+            if(cloud2.opacity == 1)
+            {
+                rain.visible= true
+                river.visible= true
+            }
         }
 
 

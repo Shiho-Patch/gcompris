@@ -1,10 +1,10 @@
-/*GCompris-Qt Message.qml
+/*GCompris-Qt IntroMessage.qml
 *   Copyright (C) 2015 Siddhesh suthar <siddhesh.it@gmail.com>
 *
 * Authors:
 *
 *   Siddhesh suthar <siddhesh.it@gmail.com>
-*   Sagar Chand Agarwal <atomsagar@gmail.com> (Qt Quick)
+*   Sagar Chand Agarwal <atomsagar@gmail.com>
 *
 *   This program is free software; you can redistribute it and/or modify
 *   it under the terms of the GNU General Public License as published by
@@ -26,13 +26,13 @@ import GCompris 1.0
 Item {
     id: message
     opacity: displayed ? 1 : 0
-
+    visible: true
     property bool displayed: index == 0 ? false : true
 
     // The message in the intro array, set to 0 to disable
     property int index: 1
 
-    property variant intro: []
+    property variant intro;
 
     Behavior on opacity { NumberAnimation {duration: 100 } }
 
@@ -84,15 +84,17 @@ Item {
         GCText {
             id: nextText
             anchors.centerIn: parent
-            text: index != intro.length-1? qsTr("Next") : qsTr("Let's Go")
+            text: index != intro.length - 1? qsTr("Next") : qsTr("Let's Go")
         }
 
         MouseArea {
+            id: button_area
             anchors.fill: button
             onClicked: {
-                if(++index == intro.length) {
+                if(index++ == intro.length - 1) {
                     index = 0
                     items.trigger.start()
+                    message.visible= false
                 }
             }
         }
@@ -119,9 +121,11 @@ Item {
         }
 
         MouseArea {
+            id: skipButton_area
             anchors.fill: parent
             onClicked: {
                 message.index = 0
+                message.visible= false
                 items.trigger.start()
             }
         }
