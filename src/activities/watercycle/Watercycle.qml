@@ -313,7 +313,7 @@ ActivityBase {
                     cloud2.opacity= 1
                     sun_area.visible = false
                     cloud_area.visible = false
-                    check()
+                    cloudcheck()
                     cloud_info.running = true
                 }
             }
@@ -368,7 +368,6 @@ ActivityBase {
                     motor_area.visible = false
                     fillwater.opacity = 1
                     towerfull.visible = true
-                    tower.visible = false
                     shower_area.visible = true
                 }
             }
@@ -400,23 +399,28 @@ ActivityBase {
                 topMargin: parent.height*0.22
                 rightMargin: parent.width*0.18
             }
+            Image {
+                id: towerfull
+                source: activity.url + "watertowerfill.svg"
+                sourceSize.width: tower.width*0.2
+                anchors {
+                    top: tower.top
+                    left:tower.left
+                    topMargin: tower.height*0.17
+                    leftMargin: tower.width*0.4
+                }
+                SequentialAnimation on width {
+                    id: anim2
+                    running: false
+                    NumberAnimation {
+                        to: 0
+                        duration: 10000
+                    }
+                }
+                visible: false
+            }
             visible: true
         }
-
-        Image {
-            id: towerfull
-            source: activity.url + "watertowerfill.svg"
-            sourceSize.width: parent.width*0.18
-            sourceSize.height: parent.height*0.15
-            anchors {
-                top: parent.top
-                right: parent.right
-                topMargin: parent.height*0.22
-                rightMargin: parent.width*0.18
-            }
-            visible: false
-        }
-
 
         Image {
             id: shower
@@ -495,22 +499,28 @@ ActivityBase {
                 visible: false
                 anchors.fill: showercold
                 onClicked: {
-                    shower_info.running = true
                     showerhot.visible = true
-                    showercold.visible = false
-                    tuxoff.visible = false
                     tuxbath.visible = true
-                    towerfull.visible = false
-                    tower.visible = true
+                    showercold.visible= false
+                    tuxoff.visible= false
+                    anim2.running= true
+                    shower_info.running= true
                 }
             }
             visible: false
         }
 
 
-        SequentialAnimation{
+        SequentialAnimation {
             id: shower_info
             running: false
+
+            PauseAnimation {
+                duration: 11000
+            }
+            ScriptAction {
+                script: showercheck()
+            }
             ScriptAction {
                 script: background.next()
             }
@@ -533,7 +543,7 @@ ActivityBase {
                 if(!shower_info.running)
                 {
                     waste_area.visible = true
-                    shower_area.visible = true
+                    shower_area.visible = false
                 }
             }
         }
@@ -749,7 +759,7 @@ ActivityBase {
             text: items.dataset[items.count].text
         }
 
-        //functions to check the sequence of the events occuring.
+        //functions for different checkpoints.
 
         function next() {
             if(items.count <= items.dataset.length - 1)
@@ -765,11 +775,21 @@ ActivityBase {
             items.bonus.good("smiley")
         }
 
-        function check() {
-            if(cloud2.opacity == 1)
+        function cloudcheck() {
+            if( cloud2.opacity == 1 )
             {
                 rain.visible= true
                 river.visible= true
+            }
+        }
+
+        function showercheck(){
+            if( !anim2.running )
+            {
+                showercold.visible= true
+                tuxoff.visible= true
+                showerhot.visible= false
+                tuxbath.visible= false
             }
         }
 

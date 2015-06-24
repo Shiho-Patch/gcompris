@@ -84,14 +84,14 @@ Item {
         GCText {
             id: nextText
             anchors.centerIn: parent
-            text: index != intro.length - 1? qsTr("Next") : qsTr("Let's Go")
+            text: index != (intro.length - 1)? qsTr("Next") : qsTr("Let's Go")
         }
 
         MouseArea {
             id: button_area
             anchors.fill: button
             onClicked: {
-                if(index++ == intro.length - 1) {
+                if(index++ == (intro.length - 1)) {
                     index = 0
                     items.trigger.start()
                     message.visible= false
