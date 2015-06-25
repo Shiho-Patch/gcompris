@@ -45,6 +45,7 @@ guessnumber
 hanoi
 hanoi_real
 hexagon
+hydroelectric
 imageid
 imagename
 instruments
@@ -102,5 +103,4 @@ target
 tic_tac_toe
 tic_tac_toe_2players
 traffic
-watercycle
 wordsgame
