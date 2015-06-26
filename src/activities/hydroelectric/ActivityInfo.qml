@@ -1,6 +1,6 @@
 /* GCompris - ActivityInfo.qml
  *
- * Copyright (C) 2015 Your Name <yy@zz.org>
+ * Copyright (C) 2015 Sagar Chand Agarwal <atomsagar@gmail.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,17 +18,17 @@
 import GCompris 1.0
 
 ActivityInfo {
-  name: "hydroelectric/Hydroelectric.qml"
-  difficulty: 1
-  icon: "hydroelectric/hydroelectric.svg"
-  author: "Your Name <yy@zz.org>"
-  demo: true
-  title: "Hydroelectric activity"
-  description: ""
-  //intro: "put here in comment the text for the intro voice"
-  goal: ""
-  prerequisite: ""
-  manual: ""
-  credit: ""
-  section: "fun"
+    name: "hydroelectric/Hydroelectric.qml"
+    difficulty: 1
+    icon: "hydroelectric/hydroelectric.svg"
+    author: "Sagar Chand Agarwal<atomsagar@gmail.com>"
+    demo: true
+    title: qsTr("Hydro-Electricity")
+    description: qsTr("Tux has come back from a long fishing party on his boat.Bring the electrical system back up so he can have light in his home. ")
+    //intro: "put here in comment the text for the intro voice"
+    goal: qsTr("Learn about an electrical system based on renewable energy. ")
+    manual: qsTr("Click on different active elements : sun, cloud, dam, solar array, wind farm and transformers, in order to reactivate the entire electrical system. When the system is back up and Tux is in his home, push the light button for him. To win you must switch on all the consumers while all the producers are up. ")
+    prerequisite: "none"
+    credit: qsTr("Drawing by Stephane Cabaraux. ")
+    section: "experiments"
 }

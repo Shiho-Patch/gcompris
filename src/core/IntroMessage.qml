@@ -1,10 +1,10 @@
-/*GCompris-Qt Message.qml
-*
-* Copyright (C) 2015 Siddhesh suthar <siddhesh.it@gmail.com>
+/*GCompris-Qt IntroMessage.qml
+*   Copyright (C) 2015 Siddhesh suthar <siddhesh.it@gmail.com>
 *
 * Authors:
-*   Bruno Coudoin <bruno.coudoin@gcompris.net> and Matilda Bernard (GTK+ version)
-*   Siddhesh suthar <siddhesh.it@gmail.com> (Qt Quick port)
+*
+*   Siddhesh suthar <siddhesh.it@gmail.com>
+*   Sagar Chand Agarwal <atomsagar@gmail.com>
 *
 *   This program is free software; you can redistribute it and/or modify
 *   it under the terms of the GNU General Public License as published by
@@ -21,39 +21,18 @@
 */
 
 import QtQuick 2.1
-import "../../core"
 import GCompris 1.0
-import "intro_gravity.js" as Activity
 
-Item{
-    id: message    
+Item {
+    id: message
     opacity: displayed ? 1 : 0
-
+    visible: true
     property bool displayed: index == 0 ? false : true
 
     // The message in the intro array, set to 0 to disable
     property int index: 1
 
-    property variant intro: [
-        "",
-        qsTr("Gravity is universal and Newton's law of universal gravitation extends gravity"
-             +" beyond earth. This force of gravitational attraction is directly dependent"
-             +" upon the masses of both objects and inversely proportional to"
-             +" the square of the distance that separates their centers."),
-        qsTr("Since the gravitational force is directly proportional to the mass of both interacting "
-             +"objects, more massive objects will attract each other with a greater gravitational "
-             +"force. So as the mass of either object increases, the force of gravitational "
-             +"attraction between them also increases"),
-        qsTr("But this force is inversely proportional to the square of the separation distance "
-             +"between the two interacting objects, more separation distance will "
-             +"result in weaker gravitational forces."),
-        qsTr("Your goal is to let Tux's spaceship move by changing the mass "
-             +"of its surrounding planets. Don't get too close to the planets "
-             +"or you will crash on them. "
-             +"The arrow indicates the direction of the force on your ship."),
-        qsTr("Avoid the asteroid and join the space "
-             +"shuttle to win.")
-        ]
+    property variant intro;
 
     Behavior on opacity { NumberAnimation {duration: 100 } }
 
@@ -105,17 +84,17 @@ Item{
         GCText {
             id: nextText
             anchors.centerIn: parent
-            text: index != 4 ? qsTr("Next") : qsTr("Let's Go")
+            text: index != (intro.length - 2)? qsTr("Next") : qsTr("Let's Go")
         }
 
         MouseArea {
-            anchors.fill: parent
+            id: button_area
+            anchors.fill: button
             onClicked: {
-                if(index++ == 4) {
+                if(index++ == (intro.length - 2)) {
                     index = 0
-                    items.timer.start()
-                    items.asteroidCreation.start()
-                    items.shuttleMotion.restart()
+                    items.trigger.start()
+                    message.visible= false
                 }
             }
         }
@@ -142,13 +121,15 @@ Item{
         }
 
         MouseArea {
+            id: skipButton_area
             anchors.fill: parent
             onClicked: {
                 message.index = 0
-                items.timer.start()
-                items.asteroidCreation.start()
-                items.shuttleMotion.restart()
+                message.visible= false
+                items.trigger.start()
             }
         }
     }
+
 }
+
