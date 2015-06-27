@@ -142,7 +142,8 @@ ActivityBase {
                      +"or you will crash on them. "
                      +"The arrow indicates the direction of the force on your ship."),
                 qsTr("Avoid the asteroid and join the space "
-                     +"shuttle to win.")
+                     +"shuttle to win."),
+                ""
             ]
             z: 20
             anchors {

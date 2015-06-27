@@ -22,33 +22,33 @@
 
 var dataset = [
             {
-                "text" : qsTr("Sun is the main component of Water Cycle.Click on Sun to start the Water Cycle.")
+                "text" : qsTr("Sun is the main component of water cycle. Click on the Sun to start the water cycle.")
+            },
+            {
+                "text" : qsTr("As the Sun rises, the temperature of sea rises and heating starts. This is called evaporation.")
             } ,
             {
-                "text" : qsTr("As sun rises,the temperature of sea rises,and heating starts.This is called evaporation.")
+                "text" :  qsTr("Due to evaporation, water gets heated to form water-vapor.")
             } ,
             {
-                "text" : qsTr("Due to evaporation,water gets heated to form water-vapor.")
+                "text" : qsTr("Water-vapor condenses to form cloud and when they become heavy, they rain. Click on the cloud.")
             } ,
             {
-                "text" : qsTr("Water-vapor condenses to form cloud and when they become heavy,they rain.Click on the cloud.")
+                "text" : qsTr("Rain causes rivers to swell up and this water is transported to us via motor through water-tower. Click on motor.")
             } ,
             {
-                "text" : qsTr("Rain causes rivers to swell up and this water is transported to us via motor through water-tower.Click on motor.")
+                "text" : qsTr("Great. Now water has been supplied to residents. Tux has arrived home. See the tower filled with water. Click on shower switch.")
             } ,
             {
-                "text" : qsTr("Great.Now water has been supplied to residents.Tux has arrived home.See the tower filled with water.Click on shower switch.")
+                "text" : qsTr("The blue pipes bring fresh water to residents including Tux bathroom. After usage, the used water, now waste, is sent to waste water station.")
             } ,
             {
-                "text" : qsTr("The blue pipes bring fresh water to residents including tux bathroom.After usage,the used water,now waste is sent to waste water station.")
-            } ,
-            {
-                "text" : qsTr("Click on Waste water station to pump sewage for treatment.")
+                "text" : qsTr("Click on waste water station to pump sewage for treatment.")
             } ,
             {
                 "text" : qsTr("The sewage is collected from homes in brown pipes and after treatment it is flowed to river bodies.")
-            } ,
+            },
             {
-                "text" : qsTr("Fantastic,you have completed Water Cycle.")
+                "text" :  qsTr("Fantastic, you have completed water cycle.")
             }
         ]
