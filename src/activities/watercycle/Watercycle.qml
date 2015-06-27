@@ -368,15 +368,19 @@ ActivityBase {
                     motor_info.running = true
                     motor_area.visible = false
                     fillwater.opacity = 1
-                    towerfull.visible = true
-                    shower_area.visible = true
+                    towerfull.visible= true
+                    anim3.running= true
+                    shower_area.visible= true
                 }
             }
         }
 
+
+
         SequentialAnimation{
             id: motor_info
             running: false
+
             ScriptAction {
                 script: background.next()
             }
@@ -400,8 +404,10 @@ ActivityBase {
                 topMargin: parent.height*0.22
                 rightMargin: parent.width*0.18
             }
+
             Image {
                 id: towerfull
+                scale: 0
                 source: activity.url + "watertowerfill.svg"
                 sourceSize.width: tower.width*0.4
                 anchors {
@@ -410,11 +416,19 @@ ActivityBase {
                     topMargin: tower.height*0.13
                     leftMargin: tower.width*0.3
                 }
-                SequentialAnimation on height {
+                SequentialAnimation on scale {
                     id: anim2
                     running: false
                     NumberAnimation {
                         to: 0
+                        duration: 10000
+                    }
+                }
+                SequentialAnimation on scale {
+                    id: anim3
+                    running: false
+                    NumberAnimation {
+                        to: 1
                         duration: 10000
                     }
                 }
@@ -740,6 +754,7 @@ ActivityBase {
                 }
             }
         ]
+
 
         GCText {
             id: info
