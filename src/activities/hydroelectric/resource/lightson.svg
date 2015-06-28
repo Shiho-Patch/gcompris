@@ -15,7 +15,7 @@
    id="svg5678"
    version="1.1"
    inkscape:version="0.48.4 r9939"
-   sodipodi:docname="New document 9">
+   sodipodi:docname="lightson.svg">
   <defs
      id="defs5680">
     <linearGradient
@@ -99,9 +99,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="0.35"
-     inkscape:cx="-42.876994"
-     inkscape:cy="70.437494"
+     inkscape:zoom="1.979899"
+     inkscape:cx="274.85309"
+     inkscape:cy="-12.657652"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="false"
@@ -109,11 +109,11 @@
      fit-margin-left="0"
      fit-margin-right="0"
      fit-margin-bottom="0"
-     inkscape:window-width="470"
-     inkscape:window-height="411"
+     inkscape:window-width="1366"
+     inkscape:window-height="700"
      inkscape:window-x="-2"
-     inkscape:window-y="0"
-     inkscape:window-maximized="0" />
+     inkscape:window-y="-3"
+     inkscape:window-maximized="1" />
   <metadata
      id="metadata5683">
     <rdf:RDF>
@@ -122,7 +122,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -212,7 +212,7 @@
     <g
        style="display:inline;enable-background:new"
        id="TUX_ON"
-       transform="translate(-156.57186,275.78968)">
+       transform="translate(-159.60232,274.27445)">
       <rect
          style="fill:#d3cdcd;fill-opacity:1;stroke:#000000;stroke-width:0.54619718;display:inline;enable-background:new"
          id="rect6781-9"

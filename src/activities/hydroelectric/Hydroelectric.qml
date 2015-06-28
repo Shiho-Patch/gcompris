@@ -77,10 +77,10 @@ ActivityBase {
                 leftMargin: 5
             }
             intro:["",
-                qsTr("Tux has come back from a long fishing party on his boat.Bring the electrical system back up so he can have light in his home."),
+                qsTr("Tux has come back from a long fishing party on his boat. Bring the electrical system back up so he can have light in his home. "),
                 qsTr("Click on different active elements : sun, cloud, dam, solar array, wind farm and transformers, in order to reactivate the entire electrical system."),
-                qsTr("When the system is back up and Tux is in his home, push the light button for him. To win you must switch on all the consumers while all the producers are up."),
-                qsTr("Learn about an electrical system based on renewable energy.Enjoy. "),
+                qsTr("When the system is back up and Tux is in his home, push the light button for him. To win you must switch on all the consumers while all the producers are up. "),
+                qsTr("Learn about an electrical system based on renewable energy. Enjoy. "),
                 ""
             ]
 
@@ -91,6 +91,7 @@ ActivityBase {
             onTriggered: {
                 anim.running= true
                 sun_area.visible= true
+                wind_anim.running= true
             }
         }
 
@@ -277,7 +278,7 @@ ActivityBase {
 
         Image {
             id: reservoir1
-            source: activity.url + "reservoir1.svg"
+            source: activity.url + "hydroelectric/reservoir1.svg"
             width: parent.width*0.07
             height: parent.height*0.15
             anchors {
@@ -291,7 +292,7 @@ ActivityBase {
 
         Image {
             id: reservoir2
-            source: activity.url + "reservoir2.svg"
+            source: activity.url + "hydroelectric/reservoir2.svg"
             width: parent.width*0.07
             height: parent.height*0.15
             anchors {
@@ -305,7 +306,7 @@ ActivityBase {
 
         Image {
             id: reservoir3
-            source: activity.url + "reservoir3.svg"
+            source: activity.url + "hydroelectric/reservoir3.svg"
             width: parent.width*0.12
             height: parent.height*0.155
             anchors {
@@ -319,7 +320,7 @@ ActivityBase {
 
         Image {
             id: reservoir4
-            source: activity.url + "reservoir4.svg"
+            source: activity.url + "hydroelectric/reservoir4.svg"
             width: parent.width*0.155
             height: parent.height*0.16
             anchors {
@@ -333,14 +334,14 @@ ActivityBase {
 
         Image {
             id: reservoir5
-            source: activity.url + "reservoir5.svg"
+            source: activity.url + "hydroelectric/reservoir5.svg"
             width: parent.width*0.2
             height: parent.height*0.17
             anchors {
                 top: parent.top
                 left: parent.left
                 topMargin: parent.height*0.29
-                leftMargin: parent.width*0.25
+                leftMargin: parent.width*0.245
             }
             opacity: 0
         }
@@ -404,7 +405,7 @@ ActivityBase {
 
         Image {
             id: dam
-            source: activity.url + "dam.svg"
+            source: activity.url + "hydroelectric/dam.svg"
             width: river.width*0.12
             sourceSize.height: parent.height*0.08
             anchors {
@@ -480,7 +481,7 @@ ActivityBase {
 
         Image {
             id: damwire
-            source: activity.url+ "damwire.svg"
+            source: activity.url+ "hydroelectric/damwire.svg"
             sourceSize.width: parent.width
             sourceSize.height: parent.height
             anchors.fill: parent
@@ -512,7 +513,7 @@ ActivityBase {
 
         Image {
             id: stepupwire1
-            source: activity.url + "stepupwire.svg"
+            source: activity.url + "hydroelectric/stepupwire.svg"
             sourceSize.width: parent.width
             sourceSize.height: parent.height
             anchors.fill: parent
@@ -544,7 +545,7 @@ ActivityBase {
 
         Image {
             id: stepdownwire
-            source: activity.url + "stepdown.svg"
+            source: activity.url + "hydroelectric/stepdown.svg"
             sourceSize.width: parent.width
             anchors.fill: parent
             visible: false
@@ -672,6 +673,232 @@ ActivityBase {
                         tuxoff.visible= true
                         tuxon.visible= false
                     }
+                }
+            }
+            visible: false
+        }
+
+
+        //Level 2 wind turbines
+
+        Image {
+            id: cloud_quiet
+            opacity: 1
+            source: activity.url + "wind/cloud_quiet.svg"
+            sourceSize.width: parent.width * 0.20
+            sourceSize.height: parent.height*0.10
+            anchors {
+                right: parent.right
+                top: parent.top
+                rightMargin: 0.05*parent.width
+            }
+        }
+
+        Image {
+            id: cloud_fury
+            opacity: 0
+            source: activity.url + "wind/cloud_fury.svg"
+            sourceSize.width: parent.width * 0.20
+            sourceSize.height: parent.height*0.10
+            anchors {
+                right: parent.right
+                top: parent.top
+                rightMargin: 0.05*parent.width
+            }
+        }
+
+        Image {
+            id: wind_transformer
+            source: activity.url + "transformer.svg"
+            sourceSize.width: parent.width*0.035
+            height: parent.height*0.06
+            anchors {
+                top: parent.top
+                right: parent.right
+                topMargin: parent.height*0.2
+                rightMargin: parent.width*0.18
+            }
+        }
+
+        Image {
+            id: wind_poweroff
+            source: activity.url + "wind/windpoweroff.svg"
+            sourceSize.width: parent.width
+            sourceSize.height: parent.height
+            anchors.fill: parent
+            visible: true
+        }
+
+        Image {
+            id: wind_poweron
+            source: activity.url + "wind/windpoweron.svg"
+            sourceSize.width: parent.width
+            sourceSize.height: parent.height
+            anchors.fill: parent
+            visible: false
+        }
+
+        Image {
+            id:turbine1
+            source: activity.url + "wind/turbine1.svg"
+            opacity: 0
+            sourceSize.width: parent.width*0.15
+            height: parent.height*0.15
+            anchors {
+                top: parent.top
+                right: parent.right
+                topMargin: parent.height*0.13
+                rightMargin: parent.width*0.03
+            }
+        }
+
+        Image {
+            id:turbine2
+            source: activity.url + "wind/turbine2.svg"
+            opacity: 0
+            sourceSize.width: parent.width*0.15
+            height: parent.height*0.15
+            anchors {
+                top: parent.top
+                right: parent.right
+                topMargin: parent.height*0.13
+                rightMargin: parent.width*0.03
+            }
+        }
+
+        Image {
+            id:turbine3
+            source: activity.url + "wind/turbine3.svg"
+            opacity: 0
+            sourceSize.width: parent.width*0.15
+            height: parent.height*0.15
+            anchors {
+                top: parent.top
+                right: parent.right
+                topMargin: parent.height*0.13
+                rightMargin: parent.width*0.03
+            }
+        }
+
+        Image {
+            id:turbine4
+            source: activity.url + "wind/turbine4.svg"
+            opacity: 0
+            sourceSize.width: parent.width*0.15
+            height: parent.height*0.15
+            anchors {
+                top: parent.top
+                right: parent.right
+                topMargin: parent.height*0.13
+                rightMargin: parent.width*0.03
+            }
+        }
+
+        SequentialAnimation {
+            id: wind_anim
+            running: false
+            loops: Animation.Infinite
+
+            PropertyAnimation {
+                target:turbine1
+                property: "opacity"
+                to: 1
+            }
+
+            PropertyAnimation {
+                target:turbine2
+                property: "opacity"
+                to: 1
+            }
+
+            PropertyAnimation {
+                target:turbine3
+                property: "opacity"
+                to: 1
+            }
+
+            PropertyAnimation {
+                target:turbine4
+                property: "opacity"
+                to: 1
+            }
+
+        }
+
+        // solar panels
+
+        Image {
+            id: solar_transformer
+            source: activity.url + "transformer.svg"
+            sourceSize.width: parent.width*0.05
+            height: parent.height*0.08
+            anchors {
+                top: parent.top
+                right: parent.right
+                topMargin: parent.height*0.38
+                rightMargin: parent.width*0.11
+            }
+            MouseArea {
+                id: solar_area
+                anchors.fill: solar_transformer
+                onClicked: {
+                    solarpoweron.visible= true
+                    solarpoweroff.visible= false
+                }
+            }
+        }
+
+        Image {
+            id: solarpoweron
+            source: activity.url + "solar/solarpoweron.svg"
+            sourceSize.width: parent.width
+            anchors.fill: parent
+            visible: false
+        }
+
+        Image {
+            id: solarpoweroff
+            source: activity.url + "solar/solarpoweroff.svg"
+            sourceSize.width: parent.width
+            anchors.fill: parent
+            visible: true
+        }
+
+        Image {
+            id: solarpaneloff
+            source: activity.url + "solar/solarpaneloff.svg"
+            sourceSize.width: parent.width*0.07
+            height: parent.height*0.09
+            anchors {
+                top: parent.top
+                right: parent.right
+                topMargin: parent.height*0.31
+                rightMargin: parent.width*0.14
+            }
+            visible: true
+            MouseArea {
+                anchors.fill: solarpaneloff
+                onClicked: {
+                    solarpanelon.visible= true
+                }
+            }
+        }
+
+        Image {
+            id: solarpanelon
+            source: activity.url + "solar/solarpanelon.svg"
+            sourceSize.width: parent.width*0.07
+            height: parent.height*0.09
+            anchors {
+                top: parent.top
+                right: parent.right
+                topMargin: parent.height*0.31
+                rightMargin: parent.width*0.14
+            }
+            MouseArea {
+                anchors.fill: solarpanelon
+                onClicked: {
+                    solarpanelon.visible= false
                 }
             }
             visible: false
