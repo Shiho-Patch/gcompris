@@ -25,9 +25,10 @@ import GCompris 1.0
 
 Item {
     id: message
-    opacity: displayed ? 1 : 0
-    visible: true
+    visible: displayed ? true : false
+
     property bool displayed: index == 0 ? false : true
+    property bool trig: false
 
     // The message in the intro array, set to 0 to disable
     property int index: 1
@@ -84,17 +85,27 @@ Item {
         GCText {
             id: nextText
             anchors.centerIn: parent
-            text: index != (intro.length - 2)? qsTr("Next") : qsTr("Let's Go")
+            text: index != (intro.length - 1)? qsTr("Next") : qsTr("Let's Go")
         }
 
         MouseArea {
             id: button_area
             anchors.fill: button
             onClicked: {
-                if(index++ == (intro.length - 2)) {
+                if( index <= (intro.length - 2) )
+                {
+                    index++
+                }
+                else {
                     index = 0
-                    items.trigger.start()
-                    message.visible= false
+                    if(trig == true)
+                    {
+                        items.trigger.start()
+                        message.visible= false
+                    }
+                    else {
+                        message.visible= false
+                    }
                 }
             }
         }
@@ -125,8 +136,14 @@ Item {
             anchors.fill: parent
             onClicked: {
                 message.index = 0
-                message.visible= false
-                items.trigger.start()
+                if(trig == true)
+                {
+                    items.trigger.start()
+                    message.visible= false
+                }
+                else {
+                    message.visible= false
+                }
             }
         }
     }

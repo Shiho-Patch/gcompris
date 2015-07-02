@@ -77,9 +77,8 @@ ActivityBase {
 
         IntroMessage {
             id: message
-
+            trig: true
             intro: [
-                "",
                 qsTr("The Water Cycle (also known as the hydrologic cycle) is the journey water takes"
                      +" as it circulates from the land to the sky and back again."
                      +" The Sun's heat provides energy to evaporate water from water bodies like oceans.") ,
@@ -93,8 +92,7 @@ ActivityBase {
                      +" First click on sun, then cloud, then motor near the river and"
                      +" at last regulate the switch to provide water to Tux's bathroom."),
                 qsTr("There is text guide to help you in understanding the course of water cycle. "
-                     +"Learn and Enjoy."),
-                ""
+                     +"Learn and Enjoy.")
             ]
             anchors {
                 top: parent.top
@@ -197,12 +195,7 @@ ActivityBase {
                 onClicked: {
                     sun_info.running = true
                     background.state = "up"
-                    sun.anchors.top = undefined
-                    sun.anchors.left = undefined
-                    vapor.anchors.top = undefined
-                    vapor.anchors.left = undefined
-                    cloud.anchors.top = undefined
-                    cloud.anchors.left = undefined
+
                 }
             }
         }
@@ -305,12 +298,6 @@ ActivityBase {
                 anchors.fill: cloud
                 onClicked: {
                     background.state = "down"
-                    sun.anchors.top = undefined
-                    sun.anchors.left = undefined
-                    vapor.anchors.top = undefined
-                    vapor.anchors.left = undefined
-                    cloud.anchors.top = undefined
-                    cloud.anchors.left = undefined
                     cloud2.opacity= 1
                     sun_area.visible = false
                     cloud_area.visible = false
@@ -401,8 +388,8 @@ ActivityBase {
             anchors {
                 top: parent.top
                 right: parent.right
-                topMargin: parent.height*0.22
-                rightMargin: parent.width*0.18
+                topMargin: parent.height*0.225
+                rightMargin: parent.width*0.175
             }
 
             Image {

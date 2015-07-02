@@ -113,6 +113,7 @@ ActivityBase {
             id: bonus
             Component.onCompleted: win.connect(Activity.nextLevel)
         }
+
         Timer {
             id: trigger
             onTriggered: {
@@ -124,8 +125,8 @@ ActivityBase {
 
         IntroMessage {
             id: message
+            trig: true
             intro: [
-                "",
                 qsTr("Gravity is universal and Newton's law of universal gravitation extends gravity"
                      +" beyond earth. This force of gravitational attraction is directly dependent"
                      +" upon the masses of both objects and inversely proportional to"
@@ -142,8 +143,7 @@ ActivityBase {
                      +"or you will crash on them. "
                      +"The arrow indicates the direction of the force on your ship."),
                 qsTr("Avoid the asteroid and join the space "
-                     +"shuttle to win."),
-                ""
+                     +"shuttle to win.")
             ]
             z: 20
             anchors {
