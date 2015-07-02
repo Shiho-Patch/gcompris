@@ -25,8 +25,8 @@ import GCompris 1.0
 
 Item {
     id: message
-    opacity: displayed ? 1 : 0
-    visible: true
+    visible: displayed ? 1 : 0
+   // visible: true
     property bool displayed: index == 0 ? false : true
 
     // The message in the intro array, set to 0 to disable
@@ -38,10 +38,10 @@ Item {
 
     Rectangle {
         id: intro_textbg
-        x: intro_text.x -4
-        y: intro_text.y -4
-        width: intro_text.width +4
-        height: intro_text.height +4
+        x: intro_text.x - 4
+        y: intro_text.y - 4
+        width: intro_text.width + 4
+        height: intro_text.height + 4
         color: "#d8ffffff"
         border.color: "#2a2a2a"
         border.width: 2
@@ -55,7 +55,7 @@ Item {
         horizontalAlignment: Text.AlignHCenter
         anchors {
             top: parent.top
-            topMargin: 10 *ApplicationInfo.ratio
+            topMargin: 10 * ApplicationInfo.ratio
             right: parent.right
             rightMargin: 5 * ApplicationInfo.ratio
             left: parent.left

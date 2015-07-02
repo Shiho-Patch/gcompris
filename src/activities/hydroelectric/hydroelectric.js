@@ -25,10 +25,14 @@
 var currentLevel = 0
 var numberOfLevel = 3
 var items
+var wind
+var solar
 
-function start(items_) {
+function start(items_,wind_,solar_) {
     items = items_
     currentLevel = 0
+    wind = wind_
+    solar = solar_
     initLevel()
 }
 
@@ -37,6 +41,19 @@ function stop() {
 
 function initLevel() {
     items.bar.level = currentLevel + 1
+    if(currentLevel === 0){
+        wind. visible= false
+        solar.visible= false
+    }
+    else if(currentLevel== 1){
+        wind.visible= true
+        solar.visible= false
+    }
+    else if(currentLevel == 2){
+        solar.visible= true
+        wind.visible= true
+    }
+
 }
 
 function nextLevel() {
@@ -51,4 +68,8 @@ function previousLevel() {
         currentLevel = numberOfLevel - 1
     }
     initLevel();
+}
+
+function check(){
+
 }
