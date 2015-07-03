@@ -106,13 +106,10 @@ ActivityBase {
                 leftMargin: parent.width*0.72
             }
             MouseArea {
-                id: stepdown_area
-                visible: false
                 anchors.fill: stepdown
                 onClicked: {
-                    stepdownwire.visible= true
-                    resident_area.visible= true
-                    off_area.visible= true
+                    // console.log(Activity.count)
+                    power()
                 }
             }
         }
@@ -274,24 +271,48 @@ ActivityBase {
 
         function unload( )
         {
+            stepdownwire.visible= false
+            resident_area.visible= false
+            off_area.visible= false
+            residenton.visible= false
+            tuxon.visible= false
+            residentoff.visible= true
+            residentlights.visible= false
             wind.source = ""
             hydro.source =""
             solar.source= ""
         }
 
         function reload() {
+            if(Activity.currentLevel == 0) {
+                hydro.source = "Hydro.qml"
+            }
             if(Activity.currentLevel == 1) {
                 wind.source = "Wind.qml"
                 hydro.source = "Hydro.qml"
             }
             if(Activity.currentLevel == 2) {
-
                 solar.source = "Solar.qml"
                 wind.source = "Wind.qml"
                 hydro.source = "Hydro.qml"
             }
-            if(Activity.currentLevel == 0) {
-                hydro.source = "Hydro.qml"
+        }
+
+        function power() {
+            if(Activity.currentLevel == 0 && Activity.count == 1) {
+                stepdownwire.visible= true
+                resident_area.visible= true
+                off_area.visible= true
+            }
+            if(Activity.currentLevel == 1 && Activity.count == 2) {
+                stepdownwire.visible= true
+                resident_area.visible= true
+                off_area.visible= true
+            }
+            if(Activity.currentLevel == 2 && Activity.count == 3) {
+                stepdownwire.visible= true
+                resident_area.visible= true
+                off_area.visible= true
             }
         }
 

@@ -22,7 +22,7 @@
 import QtQuick 2.1
 import GCompris 1.0
 import "../../core"
-
+import "hydroelectric.js" as Activity
 
 Item {
     id: hydro
@@ -108,8 +108,6 @@ Item {
             anchors.fill: sun
             visible: false
             onClicked: {
-                if(sun_area.visible == true)
-                {console.log("visible")}
                 hydro.state= "up"
                 sun_area.visible= false
             }
@@ -255,7 +253,7 @@ Item {
         }
 
         PauseAnimation {
-            duration: 200
+            duration: 1000
         }
 
         PropertyAnimation{
@@ -265,7 +263,7 @@ Item {
         }
 
         PauseAnimation {
-            duration: 200
+            duration: 1000
         }
         PropertyAnimation{
             target: reservoir3
@@ -318,7 +316,7 @@ Item {
         }
 
         PauseAnimation {
-            duration: 100
+            duration: 1000
         }
 
         PropertyAnimation{
@@ -328,7 +326,7 @@ Item {
         }
 
         PauseAnimation {
-            duration: 100
+            duration: 1000
         }
 
         PropertyAnimation{
@@ -372,6 +370,8 @@ Item {
             anchors.fill: stepup1
             onClicked: {
                 stepupwire1.visible= true
+                stepup1_area.visible= false
+                Activity.activate_power()
             }
         }
     }
@@ -467,9 +467,7 @@ Item {
                 AnchorAnimation {
                     targets: sun
                     duration: 3000
-
                 }
-
 
                 NumberAnimation {
                     target: vapor
@@ -500,9 +498,7 @@ Item {
             from: "up"
             to: "down"
             SequentialAnimation {
-                PauseAnimation {
-                    duration: 1000
-                }
+
                 NumberAnimation {
                     target: cloud
                     property: "opacity"
@@ -516,10 +512,9 @@ Item {
                 }
                 AnchorAnimation {
                     targets: sun
-                    duration: 1000
+                    duration: 3000
                 }
             }
         }
     ]
-
 }

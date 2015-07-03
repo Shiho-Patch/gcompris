@@ -21,7 +21,7 @@
  */
 import QtQuick 2.1
 import GCompris 1.0
-
+import "hydroelectric.js" as Activity
 
 Item {
     id: wind
@@ -79,6 +79,8 @@ Item {
             onClicked: {
                 wind_poweroff.opacity= 0
                 wind_poweron.opacity= 1
+                wind_transformer_area.visible= false
+                Activity.activate_power()
             }
         }
     }

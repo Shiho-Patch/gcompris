@@ -25,12 +25,11 @@
 var currentLevel = 0
 var numberOfLevel = 3
 var items
-
+var count = 0
 
 function start(items_) {
     items = items_
     currentLevel = 0
-
     initLevel()
 }
 
@@ -40,6 +39,7 @@ function stop() {
 function initLevel() {
     items.bar.level = currentLevel + 1
     items.background.initiate()
+    count = 0
 }
 
 function nextLevel() {
@@ -55,3 +55,9 @@ function previousLevel() {
     }
     initLevel();
 }
+
+function activate_power()
+{
+    count = count + 1
+}
+

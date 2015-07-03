@@ -21,6 +21,7 @@
  */
 import QtQuick 2.1
 import GCompris 1.0
+import "hydroelectric.js" as Activity
 
 Item {
     id: solar
@@ -43,6 +44,8 @@ Item {
             onClicked: {
                 solarpoweron.visible= true
                 solarpoweroff.visible= false
+                solar_area.visible= false
+                Activity.activate_power()
             }
         }
     }
