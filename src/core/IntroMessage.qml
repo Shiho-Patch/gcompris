@@ -25,6 +25,7 @@ import GCompris 1.0
 
 Item {
     id: message
+    signal check
     visible: displayed ? 1 : 0
    // visible: true
     property bool displayed: index == 0 ? false : true
@@ -93,7 +94,7 @@ Item {
             onClicked: {
                 if(index++ == (intro.length - 2)) {
                     index = 0
-                    items.trigger.start()
+message.check()
                     message.visible= false
                 }
             }
@@ -126,7 +127,7 @@ Item {
             onClicked: {
                 message.index = 0
                 message.visible= false
-                items.trigger.start()
+            message.check()
             }
         }
     }
