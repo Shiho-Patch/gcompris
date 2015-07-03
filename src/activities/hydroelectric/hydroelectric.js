@@ -50,7 +50,7 @@ function nextLevel() {
 }
 
 function previousLevel() {
-    if(--currentLevel < 0) {
+    if(--currentLevel < 0 ) {
         currentLevel = numberOfLevel - 1
     }
     initLevel();

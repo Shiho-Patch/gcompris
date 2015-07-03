@@ -37,17 +37,15 @@ Item {
             left: parent.left
             leftMargin: 5
         }
-        onCheck: {
+        onIntroDone: {
             anim.running= true
             sun_area.visible= true
         }
         intro:[
-            "",
             qsTr("Tux has come back from a long fishing party on his boat. Bring the electrical system back up so he can have light in his home. "),
             qsTr("Click on different active elements : sun, cloud, dam, solar array, wind farm and transformers, in order to reactivate the entire electrical system."),
             qsTr("When the system is back up and Tux is in his home, push the light button for him. To win you must switch on all the consumers while all the producers are up. "),
-            qsTr("Learn about an electrical system based on renewable energy. Enjoy. "),
-            ""
+            qsTr("Learn about an electrical system based on renewable energy. Enjoy. ")
         ]
     }
 

@@ -23,19 +23,44 @@
 import QtQuick 2.1
 import GCompris 1.0
 
+/**
+ * A QML component for multi activity introduction in GCompris.
+ * The signal emitted named as introDone helps in the occurence
+ * of events to be followed in the start of the activity.
+ * @ingroup components
+ *
+ * Contains the following basic layout elements: Introduction (intro_text), a skip
+ * button (skipButton) and Iterate(or Go) button (button) .
+ *
+ * @sa GCText
+ */
+
 Item {
     id: message
-    signal check
-    visible: displayed ? 1 : 0
-   // visible: true
-    property bool displayed: index == 0 ? false : true
 
-    // The message in the intro array, set to 0 to disable
+    /**
+     * visibility attribute of the Item. IntroMessage is
+     * visible when the index on the texts array to display
+     * is different of 0 .
+     */
+    visible: index == 0 ? false : true
+
+    /**
+     * Emitted when the index of intro is equal to its length
+     * or when skipButton is clicked .
+     */
+    signal introDone
+
+    /**
+     * The index of the intro array, set to 0 to hide the IntroMessage item .
+     */
     property int index: 1
 
+    /**
+     * intro is the texts array used as introduction .
+     * It has to be filled by the user when defining an IntroMessage item .
+     */
     property variant intro;
-
-    Behavior on opacity { NumberAnimation {duration: 100 } }
 
     Rectangle {
         id: intro_textbg
@@ -67,7 +92,9 @@ Item {
         text: parent.intro[parent.index]
     }
 
-    Rectangle { // our inlined button ui
+    /* Inlined Button User Interface for Next(or Let's Go) . */
+
+    Rectangle {
         id: button
         width: Math.max(skipText.width, nextText.width) * 1.2
         height: Math.max(skipText.height, nextText.height) * 1.4
@@ -85,23 +112,28 @@ Item {
         GCText {
             id: nextText
             anchors.centerIn: parent
-            text: index != (intro.length - 2)? qsTr("Next") : qsTr("Let's Go")
+            text: index != (intro.length - 1)? qsTr("Next") : qsTr("Let's Go")
         }
 
         MouseArea {
             id: button_area
             anchors.fill: button
             onClicked: {
-                if(index++ == (intro.length - 2)) {
+                if( index <= (intro.length - 2) )
+                {
+                    index++
+                }
+                else {
                     index = 0
-message.check()
-                    message.visible= false
+                    message.introDone()
                 }
             }
         }
     }
 
-    Rectangle { // our inlined button ui
+    /* Inlined Button User Interface for Skip . */
+
+    Rectangle {
         id: skipButton
         width: button.width
         height: button.height
@@ -126,11 +158,8 @@ message.check()
             anchors.fill: parent
             onClicked: {
                 message.index = 0
-                message.visible= false
-            message.check()
+                message.introDone()
             }
         }
     }
-
 }
-

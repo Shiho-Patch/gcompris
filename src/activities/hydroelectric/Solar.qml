@@ -24,7 +24,6 @@ import GCompris 1.0
 
 Item {
     id: solar
-    anchors.fill: parent
 
     Image {
         id: solar_transformer
