@@ -61,23 +61,17 @@ ActivityBase {
             property alias bar: bar
             property int count: 0
             property alias bonus: bonus
-            property alias trigger: trigger
             property var dataset: Dataset.dataset
             property GCAudio audioEffects: activity.audioEffects
         }
 
-        Timer {
-            id: trigger
-            onTriggered: {
+        IntroMessage {
+            id: message
+            onIntroDone: {
                 anim.running = true
                 info.visible = true
                 sun_area.visible = true
             }
-        }
-
-        IntroMessage {
-            id: message
-            trig: true
             intro: [
                 qsTr("The Water Cycle (also known as the hydrologic cycle) is the journey water takes"
                      +" as it circulates from the land to the sky and back again."
