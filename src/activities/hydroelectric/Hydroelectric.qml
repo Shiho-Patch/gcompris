@@ -244,7 +244,7 @@ ActivityBase {
                         tuxoff.visible= true
                         tuxon.visible= false
                         Activity.win()
-                   }
+                    }
                 }
             }
             visible: false
@@ -327,13 +327,14 @@ ActivityBase {
 
         Bar {
             id: bar
-            content: BarEnumContent { value: help | home | level }
+            content: BarEnumContent { value: help | home | level | reload }
             onHelpClicked: {
                 displayDialog(dialogHelp)
             }
             onPreviousLevelClicked: Activity.previousLevel()
             onNextLevelClicked: Activity.nextLevel()
             onHomeClicked: activity.home()
+            onReloadClicked: Activity.initLevel()
         }
 
         Bonus {
