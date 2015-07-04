@@ -61,3 +61,7 @@ function activate_power()
     count = count + 1
 }
 
+function win() {
+    items.bonus.good("flower")
+}
+

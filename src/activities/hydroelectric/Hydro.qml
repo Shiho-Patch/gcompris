@@ -28,6 +28,8 @@ Item {
     id: hydro
     signal hydro
     IntroMessage {
+        id: message
+        opacity: Activity.currentLevel == 0 ? true : start()
         z: 20
         anchors {
             top: parent.top
@@ -47,6 +49,12 @@ Item {
             qsTr("When the system is back up and Tux is in his home, push the light button for him. To win you must switch on all the consumers while all the producers are up. "),
             qsTr("Learn about an electrical system based on renewable energy. Enjoy. ")
         ]
+    }
+
+    function start() {
+        message.opacity = 0
+        anim.running= true
+        sun_area.visible= true
     }
 
     Image {

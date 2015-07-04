@@ -32,17 +32,11 @@ import GCompris 1.0
  * Contains the following basic layout elements: Introduction (intro_text), a skip
  * button (skipButton) and Iterate(or Go) button (button) .
  *
- * @sa GCText
  */
 
 Item {
     id: message
 
-    /**
-     * visibility attribute of the Item. IntroMessage is
-     * visible when the index on the texts array to display
-     * is different of 0 .
-     */
     visible: index == 0 ? false : true
 
     /**

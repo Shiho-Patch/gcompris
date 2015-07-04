@@ -243,7 +243,8 @@ ActivityBase {
                     onClicked: {
                         tuxoff.visible= true
                         tuxon.visible= false
-                    }
+                        Activity.win()
+                   }
                 }
             }
             visible: false
