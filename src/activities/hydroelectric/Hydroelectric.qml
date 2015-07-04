@@ -114,6 +114,23 @@ ActivityBase {
             }
         }
 
+        Rectangle{
+            width: parent.width*0.025
+            height: parent.height*0.025
+            border.color: "black"
+            radius :5
+            color:"red"
+            anchors {
+                top: stepdown.top
+                left: stepdown.right
+            }
+            Text {
+                id:stepdownvoltage
+                anchors.centerIn: parent
+                text: qsTr("0")
+            }
+        }
+
         Image {
             id: stepdownwire
             source: activity.url + "hydroelectric/stepdown.svg"
@@ -211,6 +228,7 @@ ActivityBase {
                     onClicked: {
                         tuxoff.visible= false
                         tuxon.visible= true
+                        Activity.win()
                     }
                 }
             }
@@ -243,7 +261,6 @@ ActivityBase {
                     onClicked: {
                         tuxoff.visible= true
                         tuxon.visible= false
-                        Activity.win()
                     }
                 }
             }
@@ -272,6 +289,7 @@ ActivityBase {
 
         function unload( )
         {
+            stepdownvoltage.text= qsTr("0")
             stepdownwire.visible= false
             resident_area.visible= false
             off_area.visible= false
@@ -301,16 +319,19 @@ ActivityBase {
 
         function power() {
             if(Activity.currentLevel == 0 && Activity.count == 1) {
+                stepdownvoltage.text= qsTr("400")
                 stepdownwire.visible= true
                 resident_area.visible= true
                 off_area.visible= true
             }
             if(Activity.currentLevel == 1 && Activity.count == 2) {
+                stepdownvoltage.text= qsTr("400")
                 stepdownwire.visible= true
                 resident_area.visible= true
                 off_area.visible= true
             }
             if(Activity.currentLevel == 2 && Activity.count == 3) {
+                stepdownvoltage.text= qsTr("400")
                 stepdownwire.visible= true
                 resident_area.visible= true
                 off_area.visible= true

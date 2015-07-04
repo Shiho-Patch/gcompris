@@ -15,7 +15,7 @@
    id="svg2"
    sodipodi:version="0.32"
    inkscape:version="0.48.4 r9939"
-   sodipodi:docname="7883_0_0-hydroelectric.svgz"
+   sodipodi:docname="damwire.svg"
    inkscape:output_extension="org.inkscape.output.svgz.inkscape"
    version="1.0"
    style="display:inline;enable-background:new"
@@ -2027,10 +2027,10 @@
      inkscape:cx="314.57532"
      inkscape:cy="154.67902"
      inkscape:document-units="px"
-     inkscape:current-layer="BACKGROUND"
+     inkscape:current-layer="layer1"
      showgrid="true"
      inkscape:window-width="1366"
-     inkscape:window-height="700"
+     inkscape:window-height="708"
      inkscape:window-x="-2"
      inkscape:window-y="-3"
      showguides="true"
@@ -2047,7 +2047,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
         <dc:date>28/10/2008</dc:date>
         <dc:creator>
           <cc:Agent>
@@ -2154,31 +2154,7 @@
      inkscape:groupmode="layer"
      id="layer1"
      inkscape:label="FOREGROUND2"
-     style="display:inline">
-    <g
-       style="display:inline;enable-background:new"
-       id="DAM_PROD_COUNT"
-       transform="translate(70.750668,-17.077747)">
-      <path
-         style="fill:#c8c637;fill-opacity:1;stroke:#000000;stroke-linejoin:round;stroke-opacity:1"
-         d="m 231.08529,241.01324 -0.52279,11.67426 15.80035,0.17427 -18.99463,13.88572 2.70115,-0.2614 20.56301,-13.79859 19.46137,0 0,-11.5 z"
-         id="rect4260"
-         inkscape:connector-curvature="0"
-         sodipodi:nodetypes="ccccccccc" />
-      <text
-         xml:space="preserve"
-         style="font-size:10.16046047px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
-         x="219.03162"
-         y="271.69302"
-         id="text6111"
-         sodipodi:linespacing="125%"
-         transform="scale(1.0860922,0.92073216)"><tspan
-           sodipodi:role="line"
-           id="tspan6113"
-           x="219.03162"
-           y="271.69302">400</tspan></text>
-    </g>
-  </g>
+     style="display:inline" />
   <g
      inkscape:groupmode="layer"
      id="layer2"

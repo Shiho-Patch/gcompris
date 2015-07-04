@@ -2083,10 +2083,10 @@
      inkscape:cx="499.25426"
      inkscape:cy="173.84639"
      inkscape:document-units="px"
-     inkscape:current-layer="layer5"
+     inkscape:current-layer="CONSO_COUNT-8"
      showgrid="true"
      inkscape:window-width="1366"
-     inkscape:window-height="700"
+     inkscape:window-height="708"
      inkscape:window-x="-2"
      inkscape:window-y="-3"
      showguides="true"
@@ -2192,6 +2192,10 @@
        id="CABLE_TO_TUX_ON"
        inkscape:connector-curvature="0"
        sodipodi:nodetypes="ccccc" />
+    <g
+       transform="translate(363.46545,-36.746557)"
+       style="display:inline;enable-background:new"
+       id="CONSO_COUNT-8" />
   </g>
   <g
      inkscape:groupmode="layer"

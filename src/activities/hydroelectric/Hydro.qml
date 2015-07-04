@@ -149,28 +149,6 @@ Item {
         }
     }
 
-    Image {
-        id: cloud2
-        visible: false
-        source: activity.url + "cloud.svg"
-        sourceSize.width: parent.width * 0.20
-        sourceSize.height: parent.height*0.10
-        anchors {
-            left: parent.left
-            top: parent.top
-            leftMargin: 0.35*parent.width
-        }
-        Image {
-            id: rain
-            source: activity.url + "rain.svg"
-            height:cloud2.height*2
-            width: cloud2.width
-            anchors {
-                top: cloud2.bottom
-            }
-            visible: true
-        }
-    }
 
     Image {
         id: cloud
@@ -186,11 +164,20 @@ Item {
         MouseArea {
             anchors.fill: cloud
             onClicked: {
-                hydro.state= "down"
-                cloud2.visible= true
+                rain.visible= true
                 river.visible= true
                 anim2.running= true
             }
+        }
+        Image {
+            id: rain
+            source: activity.url + "rain.svg"
+            height:cloud.height*2
+            width: cloud.width
+            anchors {
+                top: cloud.bottom
+            }
+            visible: false
         }
     }
 
@@ -281,14 +268,31 @@ Item {
         onRunningChanged: {
             if(!anim2.running)
             {
+                hydro.state= "down"
                 rain.visible= false
-                cloud2.opacity= 0
+                cloud.opacity= 0
                 dam_area.visible= true
             }
         }
     }
 
-
+    Rectangle{
+        width: parent.width*0.025
+        height: parent.height*0.025
+        border.color: "black"
+        radius :5
+        color:"yellow"
+        anchors {
+            left:dam.right
+            top: dam.top
+            topMargin: parent.height*0.025
+        }
+        Text {
+            id:dam_voltage
+            anchors.centerIn: parent
+            text: qsTr("0")
+        }
+    }
 
     Image {
         id: dam
@@ -308,6 +312,7 @@ Item {
             onClicked:{
                 anim3.running= true
                 damwire.visible= true
+                dam_voltage.text= qsTr("400")
             }
         }
     }
@@ -379,8 +384,28 @@ Item {
             onClicked: {
                 stepupwire1.visible= true
                 stepup1_area.visible= false
+                stepupvoltage.text= qsTr("400")
                 Activity.activate_power()
             }
+        }
+    }
+
+    Rectangle{
+        width: parent.width*0.025
+        height: parent.height*0.025
+        border.color: "black"
+        radius :5
+        color:"yellow"
+        anchors {
+            bottom: stepup1.bottom
+            left: stepup1.right
+            bottomMargin: parent.height*0.068
+            leftMargin: parent.width*0.1725
+        }
+        Text {
+            id:stepupvoltage
+            anchors.centerIn: parent
+            text: qsTr("0")
         }
     }
 
@@ -455,10 +480,6 @@ Item {
                 }
             }
 
-            PropertyChanges{
-                target: cloud
-                opacity:0
-            }
             PropertyChanges {
                 target: vapor
                 opacity: 0
@@ -506,12 +527,6 @@ Item {
             from: "up"
             to: "down"
             SequentialAnimation {
-
-                NumberAnimation {
-                    target: cloud
-                    property: "opacity"
-                    duration: 100
-                }
 
                 NumberAnimation {
                     target: vapor

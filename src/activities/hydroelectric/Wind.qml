@@ -40,24 +40,10 @@ Item {
         MouseArea {
             anchors.fill: cloud_quiet
             onClicked: {
-                cloud_fury.opacity= 1
-                cloud_quiet.visible= false
+                cloud_quiet.source= activity.url+ "wind/cloud_fury.svg"
                 wind_anim.running= true
                 wind_transformer_area.visible= true
             }
-        }
-    }
-
-    Image {
-        id: cloud_fury
-        opacity: 0
-        source: activity.url + "wind/cloud_fury.svg"
-        sourceSize.width: parent.width * 0.20
-        sourceSize.height: parent.height*0.10
-        anchors {
-            right: parent.right
-            top: parent.top
-            rightMargin: 0.05*parent.width
         }
     }
 
@@ -77,16 +63,16 @@ Item {
             anchors.fill: wind_transformer
             visible: false
             onClicked: {
-                wind_poweroff.opacity= 0
-                wind_poweron.opacity= 1
+                wind_power.source= activity.url + "wind/windpoweron.svg"
                 wind_transformer_area.visible= false
                 Activity.activate_power()
             }
         }
     }
 
+
     Image {
-        id: wind_poweroff
+        id: wind_power
         source: activity.url + "wind/windpoweroff.svg"
         sourceSize.width: parent.width
         sourceSize.height: parent.height
@@ -94,14 +80,7 @@ Item {
         opacity: 1
     }
 
-    Image {
-        id: wind_poweron
-        source: activity.url + "wind/windpoweron.svg"
-        sourceSize.width: parent.width
-        sourceSize.height: parent.height
-        anchors.fill: parent
-        opacity: 0
-    }
+    //wind turbines animations
 
     Image {
         id:turbine1
@@ -144,6 +123,9 @@ Item {
             to: 1
         }
 
+        PauseAnimation {
+            duration: 1000
+        }
 
         PropertyAnimation {
             target:turbine2

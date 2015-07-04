@@ -42,8 +42,7 @@ Item {
             visible: false
             anchors.fill: solar_transformer
             onClicked: {
-                solarpoweron.visible= true
-                solarpoweroff.visible= false
+                solarpower.source= activity.url + "solar/solarpoweron.svg"
                 solar_area.visible= false
                 Activity.activate_power()
             }
@@ -51,15 +50,7 @@ Item {
     }
 
     Image {
-        id: solarpoweron
-        source: activity.url + "solar/solarpoweron.svg"
-        sourceSize.width: parent.width
-        anchors.fill: parent
-        visible: false
-    }
-
-    Image {
-        id: solarpoweroff
+        id: solarpower
         source: activity.url + "solar/solarpoweroff.svg"
         sourceSize.width: parent.width
         anchors.fill: parent
@@ -81,31 +72,9 @@ Item {
         MouseArea {
             anchors.fill: solarpaneloff
             onClicked: {
-                solarpanelon.visible= true
+                solarpaneloff.source= activity.url + "solar/solarpanelon.svg"
                 solar_area.visible= true
             }
         }
     }
-
-    Image {
-        id: solarpanelon
-        source: activity.url + "solar/solarpanelon.svg"
-        sourceSize.width: parent.width*0.07
-        height: parent.height*0.09
-        anchors {
-            top: parent.top
-            right: parent.right
-            topMargin: parent.height*0.31
-            rightMargin: parent.width*0.14
-        }
-        MouseArea {
-            anchors.fill: solarpanelon
-            onClicked: {
-                solarpaneloff.visible= true
-                solarpanelon.visible= false
-            }
-        }
-        visible: false
-    }
-    visible: true
 }

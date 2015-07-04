@@ -15,7 +15,7 @@
    id="svg2"
    sodipodi:version="0.32"
    inkscape:version="0.48.4 r9939"
-   sodipodi:docname="solarpoweron.svg"
+   sodipodi:docname="solarpoweroff.svg"
    inkscape:output_extension="org.inkscape.output.svgz.inkscape"
    version="1.0"
    style="display:inline;enable-background:new"
@@ -2085,15 +2085,15 @@
      inkscape:document-units="px"
      inkscape:current-layer="BACKGROUND"
      showgrid="true"
-     inkscape:window-width="1366"
-     inkscape:window-height="715"
-     inkscape:window-x="-2"
-     inkscape:window-y="-3"
+     inkscape:window-width="679"
+     inkscape:window-height="701"
+     inkscape:window-x="683"
+     inkscape:window-y="0"
      showguides="true"
      inkscape:guide-bbox="true"
      borderlayer="true"
      inkscape:showpageshadow="false"
-     inkscape:window-maximized="1"
+     inkscape:window-maximized="0"
      inkscape:snap-grids="true" />
   <metadata
      id="metadata7">
@@ -2103,7 +2103,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
         <dc:date>28/10/2008</dc:date>
         <dc:creator>
           <cc:Agent>
@@ -2156,6 +2156,29 @@
     <g
        transform="translate(-1798.1411,-110.22771)"
        id="g6965" />
+    <g
+       style="display:inline;enable-background:new"
+       id="SOLAR_PANEL_COUNT"
+       transform="translate(471.90114,-58.375536)">
+      <path
+         style="fill:#c8c637;fill-opacity:1;stroke:#000000;stroke-linejoin:round;stroke-opacity:1"
+         d="m 231.08529,241.01324 -0.52279,11.67426 15.80035,0.17427 -18.99463,13.88572 2.70115,-0.2614 20.56301,-13.79859 19.46137,0 0,-11.5 z"
+         id="rect4260-09"
+         inkscape:connector-curvature="0"
+         sodipodi:nodetypes="ccccccccc" />
+    </g>
+    <text
+       xml:space="preserve"
+       style="font-size:18.0497036px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="553.19617"
+       y="248.94136"
+       id="text3397"
+       sodipodi:linespacing="125%"
+       transform="scale(1.2894272,0.77553817)"><tspan
+         sodipodi:role="line"
+         id="tspan3399"
+         x="553.19617"
+         y="248.94136">0</tspan></text>
   </g>
   <g
      inkscape:groupmode="layer"
