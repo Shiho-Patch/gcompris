@@ -30,5 +30,5 @@ ActivityInfo {
     prerequisite: "none"
     manual: qsTr("Click on different active elements : sun, cloud, water pump station, and water cleanup station, in order to reactivate the entire water system. When the system is back up and Tux is in the shower, push the shower button for him.")
     credit: qsTr("Drawing by Stephane Cabaraux.")
-    section: "experiments"
+    section: "experiment"
 }
