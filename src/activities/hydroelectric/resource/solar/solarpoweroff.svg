@@ -2156,29 +2156,6 @@
     <g
        transform="translate(-1798.1411,-110.22771)"
        id="g6965" />
-    <g
-       style="display:inline;enable-background:new"
-       id="SOLAR_PANEL_COUNT"
-       transform="translate(471.90114,-58.375536)">
-      <path
-         style="fill:#c8c637;fill-opacity:1;stroke:#000000;stroke-linejoin:round;stroke-opacity:1"
-         d="m 231.08529,241.01324 -0.52279,11.67426 15.80035,0.17427 -18.99463,13.88572 2.70115,-0.2614 20.56301,-13.79859 19.46137,0 0,-11.5 z"
-         id="rect4260-09"
-         inkscape:connector-curvature="0"
-         sodipodi:nodetypes="ccccccccc" />
-    </g>
-    <text
-       xml:space="preserve"
-       style="font-size:18.0497036px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
-       x="553.19617"
-       y="248.94136"
-       id="text3397"
-       sodipodi:linespacing="125%"
-       transform="scale(1.2894272,0.77553817)"><tspan
-         sodipodi:role="line"
-         id="tspan3399"
-         x="553.19617"
-         y="248.94136">0</tspan></text>
   </g>
   <g
      inkscape:groupmode="layer"
@@ -2194,12 +2171,6 @@
          id="path4922"
          d="m 685.16242,222.54609 c -2.2156,9.20686 -19.47399,13.88575 -35.46423,19.47024 -15.99024,5.58449 -30.71235,12.07456 -37.65068,3.16957"
          style="fill:none;stroke:#000000;stroke-width:1.13330007px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
-      <path
-         sodipodi:nodetypes="cccccc"
-         inkscape:connector-curvature="0"
-         d="m 658.99912,214.99561 -0.17559,-10.53556 m -18.08604,-13.69622 0,12.29148 c -0.86194,1.97748 18.37962,11.48355 27.13606,17.23326 4.58413,2.69866 8.68484,2.55018 8.94823,0.4138"
-         style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;display:inline;enable-background:new"
-         id="path5767" />
     </g>
   </g>
   <g

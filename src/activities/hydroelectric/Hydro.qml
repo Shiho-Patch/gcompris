@@ -277,8 +277,8 @@ Item {
     }
 
     Rectangle{
-        width: parent.width*0.025
-        height: parent.height*0.025
+        width: dam_voltage.width*1.5
+        height: dam_voltage.height*1.1
         border.color: "black"
         radius :5
         color:"yellow"
@@ -312,7 +312,7 @@ Item {
             onClicked:{
                 anim3.running= true
                 damwire.visible= true
-                dam_voltage.text= qsTr("400")
+                dam_voltage.text= qsTr("500")
             }
         }
     }
@@ -382,30 +382,20 @@ Item {
             visible: false
             anchors.fill: stepup1
             onClicked: {
-                stepupwire1.visible= true
-                stepup1_area.visible= false
-                stepupvoltage.text= qsTr("400")
-                Activity.activate_power()
+                if(stepupwire1.visible == true){
+                    stepupwire1.visible= false
+                    Activity.add(-500)
+                    Activity.volt(-500)
+                    Activity.update()
+                    Activity.verify()
+                }
+                else {
+                    stepupwire1.visible= true
+                    Activity.add(500)
+                    Activity.volt(500)
+                    Activity.update()
+                }
             }
-        }
-    }
-
-    Rectangle{
-        width: parent.width*0.025
-        height: parent.height*0.025
-        border.color: "black"
-        radius :5
-        color:"yellow"
-        anchors {
-            bottom: stepup1.bottom
-            left: stepup1.right
-            bottomMargin: parent.height*0.068
-            leftMargin: parent.width*0.1725
-        }
-        Text {
-            id:stepupvoltage
-            anchors.centerIn: parent
-            text: qsTr("0")
         }
     }
 

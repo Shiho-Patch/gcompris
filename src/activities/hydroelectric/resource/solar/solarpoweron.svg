@@ -15,7 +15,7 @@
    id="svg2"
    sodipodi:version="0.32"
    inkscape:version="0.48.4 r9939"
-   sodipodi:docname="hydroelectric (1).svgz"
+   sodipodi:docname="solarpoweron.svg"
    inkscape:output_extension="org.inkscape.output.svgz.inkscape"
    version="1.0"
    style="display:inline;enable-background:new"
@@ -2083,10 +2083,10 @@
      inkscape:cx="564.94154"
      inkscape:cy="287.23204"
      inkscape:document-units="px"
-     inkscape:current-layer="SOLAR_PANEL_COUNT"
+     inkscape:current-layer="layer1"
      showgrid="true"
      inkscape:window-width="1366"
-     inkscape:window-height="715"
+     inkscape:window-height="708"
      inkscape:window-x="-2"
      inkscape:window-y="-3"
      showguides="true"
@@ -2103,7 +2103,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
         <dc:date>28/10/2008</dc:date>
         <dc:creator>
           <cc:Agent>
@@ -2163,12 +2163,6 @@
      inkscape:label="MISC"
      style="display:inline">
     <path
-       id="SOLAR_PANEL_CABLE_ON"
-       style="fill:none;stroke:#dae045;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;display:inline;enable-background:new"
-       d="m 658.99912,214.99561 -0.17559,-10.53556 m -18.08604,-13.69622 0,12.29148 c -0.86194,1.97748 18.46742,11.52745 27.22386,17.27716 3.22328,2.12798 8.49762,2.87725 8.8488,0.43359"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccc" />
-    <path
        style="fill:none;stroke:#dae045;stroke-width:1.13330007px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;display:inline;enable-background:new"
        d="m 685.16242,222.54609 c -2.2156,9.20686 -19.47399,13.88575 -35.46423,19.47024 -15.99024,5.58449 -30.71235,12.07456 -37.65068,3.16957"
        id="TRANSFORMER_SOLAR_PANEL_TO_USERS"
@@ -2210,31 +2204,7 @@
      inkscape:groupmode="layer"
      id="layer1"
      inkscape:label="FOREGROUND2"
-     style="display:inline">
-    <g
-       style="display:inline;enable-background:new"
-       id="SOLAR_PANEL_COUNT"
-       transform="translate(463.85541,-63.819057)">
-      <path
-         style="fill:#c8c637;fill-opacity:1;stroke:#000000;stroke-linejoin:round;stroke-opacity:1"
-         d="m 231.08529,241.01324 -0.52279,11.67426 15.80035,0.17427 -18.99463,13.88572 2.70115,-0.2614 20.56301,-13.79859 19.46137,0 0,-11.5 z"
-         id="rect4260-09"
-         inkscape:connector-curvature="0"
-         sodipodi:nodetypes="ccccccccc" />
-      <text
-         xml:space="preserve"
-         style="font-size:14.15972424px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
-         x="216.40154"
-         y="272.2356"
-         id="text4830"
-         sodipodi:linespacing="125%"
-         transform="scale(1.0834091,0.92301236)"><tspan
-           sodipodi:role="line"
-           id="tspan4832"
-           x="216.40154"
-           y="272.2356">400</tspan></text>
-    </g>
-  </g>
+     style="display:inline" />
   <g
      inkscape:groupmode="layer"
      id="layer2"

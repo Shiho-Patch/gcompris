@@ -25,12 +25,16 @@
 var currentLevel = 0
 var numberOfLevel = 3
 var items
+var power = 0
 var count = 0
+var pow
+var voltage = 0
 
-function start(items_) {
+function start(items_,pow_) {
     items = items_
     currentLevel = 0
     initLevel()
+    pow = pow_
 }
 
 function stop() {
@@ -39,7 +43,9 @@ function stop() {
 function initLevel() {
     items.bar.level = currentLevel + 1
     items.background.initiate()
+    power = 0
     count = 0
+    voltage = 0
 }
 
 function nextLevel() {
@@ -56,13 +62,29 @@ function previousLevel() {
     initLevel();
 }
 
-function activate_power()
-{
-    count = count + 1
-}
-
 function win() {
     items.bonus.good("flower")
 }
 
+function add(power_) {
+    power = power + power_
+}
 
+function volt(voltage_) {
+    voltage = voltage + voltage_
+}
+
+function consume(count_) {
+    count = count + count_
+}
+
+
+function update() {
+    pow.text = voltage.toString()
+}
+
+function verify() {
+    if(power < count) {
+        items.background.reset()
+    }
+}

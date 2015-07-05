@@ -25,7 +25,8 @@ import "hydroelectric.js" as Activity
 
 Item {
     id: solar
-
+    property int solaractivated: 0
+    property int clicks: 0
     Image {
         id: solar_transformer
         source: activity.url + "transformer.svg"
@@ -42,19 +43,61 @@ Item {
             visible: false
             anchors.fill: solar_transformer
             onClicked: {
-                solarpower.source= activity.url + "solar/solarpoweron.svg"
-                solar_area.visible= false
-                Activity.activate_power()
+                if(clicks == 0) {
+                    solarpoweron.visible= true
+                    solarpoweroff.visible= false
+                    solar_info.text= qsTr("400")
+                    Activity.add(400)
+                    Activity.volt(400)
+                    clicks= 1
+                    Activity.update()
+                }
+                else {
+                    solarpoweron.visible= false
+                    solarpoweroff.visible= true
+                    solar_info.text= qsTr("0")
+                    Activity.add(-400)
+                    clicks= 0
+                    Activity.volt(-400)
+                    Activity.update()
+                    Activity.verify()
+                }
             }
         }
     }
 
+    Rectangle{
+        width: solar_info.width*1.5
+        height: solar_info.height*1.1
+        border.color: "black"
+        radius :5
+        color:"yellow"
+        anchors {
+            top: solarpaneloff.bottom
+            right: parent.right
+            rightMargin: parent.width*0.08
+        }
+        Text {
+            id: solar_info
+            anchors.centerIn: parent
+            text: qsTr("0")
+        }
+    }
+
     Image {
-        id: solarpower
+        id: solarpoweroff
         source: activity.url + "solar/solarpoweroff.svg"
         sourceSize.width: parent.width
         anchors.fill: parent
         visible: true
+    }
+
+    Image {
+        id: solarpoweron
+        source: activity.url + "solar/solarpoweron.svg"
+        sourceSize.width: parent.width
+        anchors.fill: parent
+        visible: false
     }
 
     Image {
@@ -72,9 +115,53 @@ Item {
         MouseArea {
             anchors.fill: solarpaneloff
             onClicked: {
-                solarpaneloff.source= activity.url + "solar/solarpanelon.svg"
                 solar_area.visible= true
+                solarpaneloff.source= activity.url + "solar/solarpanelon.svg"
+                // solarpaneloff.visible= false
+                //solarpanelon.visible= true
+                panelpoweron.visible= true
+                panelpoweroff.visible= false
             }
         }
+    }
+
+    Image {
+        id: panelpoweroff
+        source: activity.url + "solar/panelpoweroff.svg"
+        sourceSize.width: parent.width
+        anchors.fill: parent
+        visible: true
+    }
+
+    //    Image {
+    //        id: solarpanelon
+    //        source: activity.url + "solar/solarpanelon.svg"
+    //        sourceSize.width: parent.width*0.07
+    //        height: parent.height*0.09
+    //        anchors {
+    //            top: parent.top
+    //            right: parent.right
+    //            topMargin: parent.height*0.31
+    //            rightMargin: parent.width*0.14
+    //        }
+    //        visible: false
+    //        MouseArea {
+    //            anchors.fill: solarpanelon
+    //            onClicked: {
+    //                solar_area.visible= false
+    //                solarpanelon.visible= false
+    //                solarpaneloff.visible= true
+    //                panelpoweron.visible= false
+    //                panelpoweroff.visible= true
+    //            }
+    //        }
+    //    }
+
+    Image {
+        id: panelpoweron
+        source: activity.url + "solar/panelpoweron.svg"
+        sourceSize.width: parent.width
+        anchors.fill: parent
+        visible: false
     }
 }

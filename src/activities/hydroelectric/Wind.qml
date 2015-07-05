@@ -25,7 +25,7 @@ import "hydroelectric.js" as Activity
 
 Item {
     id: wind
-
+    property int click: 0
     Image {
         id: cloud_quiet
         opacity: 1
@@ -42,7 +42,7 @@ Item {
             onClicked: {
                 cloud_quiet.source= activity.url+ "wind/cloud_fury.svg"
                 wind_anim.running= true
-                wind_transformer_area.visible= true
+                turbine_area.visible= true
             }
         }
     }
@@ -63,17 +63,60 @@ Item {
             anchors.fill: wind_transformer
             visible: false
             onClicked: {
-                wind_power.source= activity.url + "wind/windpoweron.svg"
-                wind_transformer_area.visible= false
-                Activity.activate_power()
+                if(click == 0) {
+                    wind_power.source= activity.url + "wind/windpoweron.svg"
+                    click = 1
+                    Activity.add(100)
+                    Activity.volt(100)
+                    windvoltage.text= qsTr("100")
+                    Activity.update()
+                }
+                else {
+                    wind_power.source= activity.url + "wind/windpoweroff.svg"
+                    click= 0
+                    Activity.add(-100)
+                    Activity.volt(-100)
+                    windvoltage.text= qsTr("0")
+                    Activity.update()
+                    Activity.verify()
+                }
             }
         }
     }
+
+    Rectangle{
+        width: windvoltage.width*1.5
+        height: windvoltage.height*1.1
+        border.color: "black"
+        radius :5
+        color:"yellow"
+        anchors {
+            top: wind_transformer.bottom
+            right: parent.right
+            rightMargin: parent.width*0.18
+            topMargin: parent.height*0.025
+        }
+        Text {
+            id: windvoltage
+            anchors.centerIn: parent
+            text: qsTr("0")
+        }
+    }
+
 
 
     Image {
         id: wind_power
         source: activity.url + "wind/windpoweroff.svg"
+        sourceSize.width: parent.width
+        sourceSize.height: parent.height
+        anchors.fill: parent
+        opacity: 1
+    }
+
+    Image {
+        id: wind_turbine
+        source: activity.url + "wind/windturbineoff.svg"
         sourceSize.width: parent.width
         sourceSize.height: parent.height
         anchors.fill: parent
@@ -93,6 +136,15 @@ Item {
             right: parent.right
             topMargin: parent.height*0.13
             rightMargin: parent.width*0.03
+        }
+        MouseArea {
+            anchors.fill: turbine1
+            id: turbine_area
+            visible: false
+            onClicked: {
+                wind_turbine.source= activity.url + "wind/windturbineon.svg"
+                wind_transformer_area.visible= true
+            }
         }
     }
 

@@ -15,7 +15,7 @@
    id="svg2"
    sodipodi:version="0.32"
    inkscape:version="0.48.4 r9939"
-   sodipodi:docname="windpoweron.svg"
+   sodipodi:docname="windpoweroff.svg"
    inkscape:output_extension="org.inkscape.output.svgz.inkscape"
    version="1.0"
    style="display:inline;enable-background:new"
@@ -1319,7 +1319,7 @@
      inkscape:current-layer="layer1"
      showgrid="true"
      inkscape:window-width="1366"
-     inkscape:window-height="715"
+     inkscape:window-height="708"
      inkscape:window-x="-2"
      inkscape:window-y="-3"
      showguides="true"
@@ -1336,7 +1336,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
         <dc:date>28/10/2008</dc:date>
         <dc:creator>
           <cc:Agent>
@@ -1444,12 +1444,6 @@
          id="path4887"
          d="m 639.15716,121.75593 c -2.69242,12.87679 -6.15112,17.02538 -13.76013,22.87847 1.93151,4.21422 -28.2806,57.01447 -46.63809,63.24766 3.26501,4.66352 8.01836,12.75381 13.08559,14.38193"
          style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
-      <path
-         sodipodi:nodetypes="cccc"
-         inkscape:connector-curvature="0"
-         id="path5810"
-         d="m 755.15776,145.02854 c -4.1383,19.49334 -39.17892,-0.67831 -38.9871,-7.94642 -17.38278,1.98661 -24.33589,-11.91962 -36.50384,-17.87943 -13.59012,5.95981 -22.46761,8.44307 -25.08088,2.23493"
-         style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;display:inline;enable-background:new" />
     </g>
   </g>
   <g
@@ -1487,31 +1481,7 @@
      inkscape:groupmode="layer"
      id="layer1"
      inkscape:label="FOREGROUND2"
-     style="display:inline">
-    <g
-       style="display:inline;enable-background:new"
-       id="WIND_FARM_COUNT"
-       transform="matrix(1,0,0,-1,418.17014,390.61307)">
-      <path
-         style="fill:#c8c637;fill-opacity:1;stroke:#000000;stroke-linejoin:round;stroke-opacity:1"
-         d="m 231.08529,241.01324 -0.52279,11.67426 15.80035,0.17427 -10.76552,10.22582 0.70937,0.76201 14.32568,-11.1621 19.46137,0 0,-11.5 z"
-         id="rect4260-09-6"
-         inkscape:connector-curvature="0"
-         sodipodi:nodetypes="ccccccccc" />
-    </g>
-    <text
-       xml:space="preserve"
-       style="font-size:14.1841011px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
-       x="571.62671"
-       y="168.89684"
-       id="text4830"
-       sodipodi:linespacing="125%"
-       transform="scale(1.1419485,0.87569622)"><tspan
-         sodipodi:role="line"
-         id="tspan4832"
-         x="571.62671"
-         y="168.89684">  0</tspan></text>
-  </g>
+     style="display:inline" />
   <g
      inkscape:groupmode="layer"
      id="layer2"
