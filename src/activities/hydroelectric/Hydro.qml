@@ -26,7 +26,8 @@ import "hydroelectric.js" as Activity
 
 Item {
     id: hydro
-    signal hydro
+    state: "down"
+
     IntroMessage {
         id: message
         opacity: Activity.currentLevel == 0 ? true : start()
@@ -425,8 +426,8 @@ Item {
                 target: sun
                 anchors
                 {
-                    leftMargin: parent.width*0.05
-                    topMargin: parent.height*0.05
+                    leftMargin: hydro.width*0.05
+                    topMargin: hydro.height*0.05
                 }
             }
 
@@ -441,8 +442,8 @@ Item {
                 target: vapor
                 opacity: 1
                 anchors {
-                    leftMargin: parent.width*0.05
-                    topMargin: parent.height*0.15
+                    leftMargin: hydro.width*0.05
+                    topMargin: hydro.height*0.15
                 }
             }
             AnchorChanges {
@@ -456,7 +457,7 @@ Item {
                 target: cloud
                 opacity: 1
                 anchors {
-                    leftMargin: parent.width*0.35
+                    leftMargin: hydro.width*0.35
                 }
             }
         } ,
@@ -465,16 +466,34 @@ Item {
             AnchorChanges {
                 target: sun
                 anchors {
-                    left:parent.left
-                    top:parent.top
+                    left: parent.left
+                    top: parent.top
+                }
+            }
+
+            PropertyChanges {
+                target: sun
+                anchors {
+                    leftMargin: hydro.width*0.05
+                    topMargin: hydro.height*0.30
+                }
+            }
+
+            AnchorChanges {
+                target: vapor
+                anchors {
+                    top: mask.bottom
+                    left: parent.left
                 }
             }
 
             PropertyChanges {
                 target: vapor
                 opacity: 0
+                anchors {
+                    leftMargin: hydro.width*0.05
+                }
             }
-
         }
     ]
 
@@ -523,6 +542,12 @@ Item {
                     property: "opacity"
                     duration: 100
                 }
+
+                AnchorAnimation {
+                    targets: vapor
+                    duration: 100
+                }
+
                 AnchorAnimation {
                     targets: sun
                     duration: 3000

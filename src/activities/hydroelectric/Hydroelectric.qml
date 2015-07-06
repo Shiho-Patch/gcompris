@@ -96,8 +96,8 @@ ActivityBase {
         Rectangle {
             id: check
             visible: false
-            width: 400 * ApplicationInfo.ratio
-            height: 150 * ApplicationInfo.ratio
+            width: 500 * ApplicationInfo.ratio
+            height: 350 * ApplicationInfo.ratio
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.verticalCenter: parent.verticalCenter
             z: 3
@@ -110,7 +110,16 @@ ActivityBase {
                 anchors.fill: parent
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
-                text: qsTr("Blackout")
+                text: qsTr( "It is not possible to consume more electricity "+
+                           "than what is produced. This is a key limitation in the "+
+                           "distribution of electricity, with minor exceptions, "+
+                           "electrical energy cannot be stored, and therefore it "+
+                           "must be generated as it is needed. A sophisticated "+
+                           "system of control is therefore required to ensure electric "+
+                           "generation very closely matches the demand. If supply and demand "+
+                           "are not in balance, generation plants and transmission equipment "+
+                           "can shut down which, in the worst cases, can lead to a major "+
+                           "regional blackout.")
                 fontSizeMode: Text.Fit
                 minimumPointSize: 10
                 fontSize: 20

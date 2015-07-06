@@ -41,8 +41,9 @@ Item {
             anchors.fill: cloud_quiet
             onClicked: {
                 cloud_quiet.source= activity.url+ "wind/cloud_fury.svg"
-                wind_anim.running= true
                 turbine_area.visible= true
+                wind.state= "move"
+
             }
         }
     }
@@ -104,7 +105,6 @@ Item {
     }
 
 
-
     Image {
         id: wind_power
         source: activity.url + "wind/windpoweroff.svg"
@@ -126,9 +126,9 @@ Item {
     //wind turbines animations
 
     Image {
-        id:turbine1
+        id:turbine2
         source: activity.url + "wind/turbine1.svg"
-        opacity: 1
+        visible: false
         sourceSize.width: parent.width*0.15
         height: parent.height*0.15
         anchors {
@@ -137,22 +137,23 @@ Item {
             topMargin: parent.height*0.13
             rightMargin: parent.width*0.03
         }
-        MouseArea {
-            anchors.fill: turbine1
-            id: turbine_area
-            visible: false
-            onClicked: {
-                wind_turbine.source= activity.url + "wind/windturbineon.svg"
-                wind_transformer_area.visible= true
-            }
-        }
+
     }
 
+    MouseArea {
+        anchors.fill: turbine2,turbine1
+        id: turbine_area
+        visible: false
+        onClicked: {
+            wind_turbine.source= activity.url + "wind/windturbineon.svg"
+            wind_transformer_area.visible= true
+        }
+    }
 
     Image {
-        id:turbine2
+        id:turbine1
+        visible: true
         source: activity.url + "wind/turbine2.svg"
-        opacity: 0
         sourceSize.width: parent.width*0.15
         height: parent.height*0.15
         anchors {
@@ -163,26 +164,26 @@ Item {
         }
     }
 
-
-    SequentialAnimation {
-        id: wind_anim
-        running: false
-        loops: Animation.Infinite
-
-        PropertyAnimation {
-            target:turbine1
-            property: "opacity"
-            to: 1
+    states: State {
+        name: "move"
+        PropertyChanges {
+            target: turbine1
+            visible: false
         }
-
-        PauseAnimation {
-            duration: 1000
+        PropertyChanges {
+            target: turbine2
+            visible: true
         }
+    }
 
-        PropertyAnimation {
-            target:turbine2
-            property: "opacity"
-            to: 1
+    transitions: Transition {
+        SequentialAnimation {
+            loops: Animation.Infinite
+            NumberAnimation {
+                easing.type: Easing.InQuad
+                properties: "visible"
+                duration: 2000
+            }
         }
     }
 }
