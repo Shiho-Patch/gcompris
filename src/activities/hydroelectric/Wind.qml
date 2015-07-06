@@ -126,9 +126,9 @@ Item {
     //wind turbines animations
 
     Image {
-        id:turbine2
+        id:turbine1
         source: activity.url + "wind/turbine1.svg"
-        visible: false
+        visible: true
         sourceSize.width: parent.width*0.15
         height: parent.height*0.15
         anchors {
@@ -141,7 +141,7 @@ Item {
     }
 
     MouseArea {
-        anchors.fill: turbine2,turbine1
+        anchors.fill: turbine1
         id: turbine_area
         visible: false
         onClicked: {
@@ -151,8 +151,8 @@ Item {
     }
 
     Image {
-        id:turbine1
-        visible: true
+        id:turbine2
+        visible: false
         source: activity.url + "wind/turbine2.svg"
         sourceSize.width: parent.width*0.15
         height: parent.height*0.15
