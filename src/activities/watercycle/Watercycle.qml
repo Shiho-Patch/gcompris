@@ -45,8 +45,6 @@ ActivityBase {
         oldHeight: height
     }
 
-
-
     pageComponent: Item {
         id: background
         anchors.fill: parent
@@ -71,6 +69,7 @@ ActivityBase {
                 anim.running = true
                 info.visible = true
                 sun_area.visible = true
+
             }
             intro: [
                 qsTr("The Water Cycle (also known as the hydrologic cycle) is the journey water takes"
@@ -117,6 +116,20 @@ ActivityBase {
             sourceSize.width: parent.width
             source: activity.url + "sea.svg"
             height : (background.height - landscape.paintedHeight) / 2 + landscape.paintedHeight * 0.7
+            NumberAnimation on opacity {
+                id: vaporform
+                from: 1
+                to: 0.8
+                running: false
+                duration: 3000
+            }
+            NumberAnimation on opacity {
+                id: flowback
+                from: 0.8
+                to: 1
+                running: false
+                duration: 5000
+            }
         }
 
         Image {
@@ -189,7 +202,9 @@ ActivityBase {
                 onClicked: {
                     sun_info.running = true
                     background.state = "up"
-
+                    cloud_timer.start()
+                    vaporform.running= true
+                    mask_fade.running= true
                 }
             }
         }
@@ -217,13 +232,6 @@ ActivityBase {
             ScriptAction {
                 script: background.next()
             }
-
-            onRunningChanged: {
-                if(!sun_info.running)
-                {
-                    cloud_area.visible = true
-                }
-            }
         }
 
 
@@ -236,6 +244,21 @@ ActivityBase {
                 top: parent.top
                 leftMargin: parent.width*0.05
                 topMargin: parent.height*0.32
+            }
+            opacity: 1
+            NumberAnimation on opacity {
+                id: mask_fade
+                from: 1
+                to: 0.8
+                running: false
+                duration: 3000
+            }
+            NumberAnimation on opacity {
+                id: mask_glow
+                from: 0.8
+                to: 1
+                running: false
+                duration: 5000
             }
         }
 
@@ -252,28 +275,6 @@ ActivityBase {
             }
         }
 
-        Image {
-            id: cloud2
-            opacity: 0
-            source: activity.url + "cloud.svg"
-            sourceSize.width: parent.width * 0.20
-            sourceSize.height: parent.height*0.10
-            anchors {
-                left: parent.left
-                top: parent.top
-                leftMargin: 0.35*parent.width
-            }
-            Image {
-                id: rain
-                source: activity.url + "rain.svg"
-                height:cloud2.height*2
-                width: cloud2.width
-                anchors {
-                    top: cloud2.bottom
-                }
-                visible: false
-            }
-        }
 
         Image {
             id: cloud
@@ -292,13 +293,33 @@ ActivityBase {
                 anchors.fill: cloud
                 onClicked: {
                     background.state = "down"
-                    cloud2.opacity= 1
                     sun_area.visible = false
-                    cloud_area.visible = false
-                    cloudcheck()
+                    rain.visible = true
                     cloud_info.running = true
+                    river.opacity= 1
+                    cloud_opacity.start()
                 }
             }
+            NumberAnimation on opacity {
+                id: cloud_vanish
+                running: false
+                from: 1
+                to: 0
+                duration: 5000
+            }
+        }
+
+        Image {
+            id: rain
+            source: activity.url + "rain.svg"
+            height:cloud.height*2
+            width: cloud.width
+            anchors {
+                top: cloud.bottom
+                left: parent.left
+                leftMargin: 0.3*parent.width
+            }
+            visible: false
         }
 
 
@@ -318,6 +339,7 @@ ActivityBase {
 
         Image {
             id: river
+            opacity: 0
             source: activity.url + "river.svg"
             height: parent.height*0.745
             width: parent.width*0.46
@@ -327,7 +349,13 @@ ActivityBase {
                 topMargin: parent.height*0.175
                 leftMargin: parent.width*0.250
             }
-            visible: false
+            NumberAnimation on opacity {
+                id: river_dry
+                from: 1
+                to: 0
+                running: false
+                duration: 10000
+            }
         }
 
         Image {
@@ -349,9 +377,9 @@ ActivityBase {
                     motor_info.running = true
                     motor_area.visible = false
                     fillwater.opacity = 1
-                    towerfull.visible= true
-                    anim3.running= true
-                    shower_area.visible= true
+                    towerfull.visible = true
+                    anim3.running = true
+                    river_dry.running = true
                 }
             }
         }
@@ -397,20 +425,25 @@ ActivityBase {
                     topMargin: tower.height*0.13
                     leftMargin: tower.width*0.3
                 }
-                SequentialAnimation on scale {
+
+                NumberAnimation on scale{
                     id: anim2
                     running: false
-                    NumberAnimation {
-                        to: 0
-                        duration: 10000
-                    }
+                    to: 0
+                    duration: 10000
                 }
-                SequentialAnimation on scale {
+
+                NumberAnimation on scale{
                     id: anim3
                     running: false
-                    NumberAnimation {
-                        to: 1
-                        duration: 10000
+                    from: 0
+                    to: 1
+                    duration: 10000
+
+                    onRunningChanged: {
+                        if(!anim3.running){
+                            shower_area.visible= true
+                        }
                     }
                 }
                 visible: false
@@ -501,6 +534,7 @@ ActivityBase {
                     tuxoff.visible= false
                     anim2.running= true
                     shower_info.running= true
+                    fill_water.running= true
                 }
             }
             visible: false
@@ -551,6 +585,13 @@ ActivityBase {
             sourceSize.width: parent.width
             source: activity.url + "fillwater.svg"
             opacity: 0.1
+            NumberAnimation on opacity{
+                id: fill_water
+                from: 1
+                to: 0.1
+                running: false
+                duration: 10000
+            }
         }
 
         Image {
@@ -559,6 +600,20 @@ ActivityBase {
             sourceSize.width: parent.width
             source: activity.url + "wastewater.svg"
             opacity: 0.1
+            NumberAnimation on opacity{
+                id: waste_flow
+                from: 1
+                to: 0.1
+                running: false
+                duration: 5000
+            }
+            NumberAnimation on opacity{
+                id: waste_fetch
+                from: 0.1
+                to: 1
+                running: false
+                duration: 5000
+            }
         }
 
         Image {
@@ -579,7 +634,7 @@ ActivityBase {
                 onClicked: {
                     waste_info.running = true
                     waste_area.visible = false
-                    wastewater.opacity = 1
+                    waste_fetch.running= true
                 }
             }
         }
@@ -587,15 +642,29 @@ ActivityBase {
         SequentialAnimation{
             id: waste_info
             running: false
+
+            PauseAnimation {
+                duration: 5000
+            }
+
             ScriptAction {
                 script: background.next()
             }
 
+
+            ScriptAction {
+                script: waste_collect()
+            }
+
             PauseAnimation {
-                duration: 10000
+                duration: 5000
             }
             ScriptAction {
                 script: background.next()
+            }
+
+            ScriptAction {
+                script: reset()
             }
 
         }
@@ -665,15 +734,25 @@ ActivityBase {
                         topMargin: parent.height*0.30
                     }
                 }
-                PropertyChanges{
-                    target: cloud
-                    opacity:0
-                }
+
                 PropertyChanges {
                     target: vapor
                     opacity: 0
                 }
-
+                AnchorChanges {
+                    target: cloud
+                    anchors {
+                        top: parent.top
+                        left: parent.left
+                    }
+                }
+                PropertyChanges {
+                    target: cloud
+                    opacity: 1
+                    anchors {
+                        leftMargin: parent.width*0.35
+                    }
+                }
             }
         ]
 
@@ -718,19 +797,14 @@ ActivityBase {
                 SequentialAnimation {
 
                     NumberAnimation {
-                        target: cloud
-                        property: "opacity"
-                        duration: 100
-                    }
-
-                    NumberAnimation {
                         target: vapor
                         property: "opacity"
                         duration: 100
                     }
+
                     AnchorAnimation {
                         targets: sun
-                        duration: 3000
+                        duration: 5000
                     }
                 }
             }
@@ -764,20 +838,12 @@ ActivityBase {
                 items.count++
             }
             else {
-                items.bonus.good("smiley")
+                items.count= 0
             }
         }
 
         function cyclecomplete(){
             items.bonus.good("smiley")
-        }
-
-        function cloudcheck() {
-            if( cloud2.opacity == 1 )
-            {
-                rain.visible= true
-                river.visible= true
-            }
         }
 
         function showercheck(){
@@ -788,6 +854,18 @@ ActivityBase {
                 showerhot.visible= false
                 tuxbath.visible= false
             }
+        }
+
+        function waste_collect()
+        {
+            waste_flow.running= true
+            flowback.running= true
+            mask_glow.running= true
+        }
+
+        function reset() {
+            sun_area.visible= true
+            info.visible= false
         }
 
 
@@ -807,6 +885,27 @@ ActivityBase {
 
         Bonus {
             id:bonus
+        }
+
+        Timer {
+            id: cloud_timer
+            running: false
+            repeat: false
+            interval: 11150
+            onTriggered: {
+                cloud_area.visible= true
+                cloud_timer.stop()
+            }
+        }
+
+        Timer {
+            id: cloud_opacity
+            repeat: false
+            running: false
+            onTriggered: {
+                rain.visible= false
+                cloud_vanish.running= true
+            }
         }
     }
 }

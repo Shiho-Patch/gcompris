@@ -49,6 +49,6 @@ var dataset = [
                 "text" : qsTr("The sewage is collected from homes in brown pipes and after treatment it is flowed to river bodies.")
             },
             {
-                "text" :  qsTr("Fantastic, you have completed water cycle.")
+                "text" :  qsTr("Fantastic, you have completed water cycle. You can replay the whole water cycle once again.")
             }
         ]
