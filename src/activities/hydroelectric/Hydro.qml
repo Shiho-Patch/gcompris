@@ -82,6 +82,8 @@ Item {
                     tuxboat.opacity = 0
                     tuxparked.opacity = 1
                     tuxoff.visible= true
+                    Activity.tuxreached= true
+                    Activity.showtuxmeter()
                 }
             }
         }
@@ -119,6 +121,7 @@ Item {
             onClicked: {
                 hydro.state= "up"
                 sun_area.visible= false
+                Activity.panel( true )
             }
         }
     }
@@ -273,25 +276,25 @@ Item {
                 rain.visible= false
                 cloud.opacity= 0
                 dam_area.visible= true
+                if( Activity.currentLevel == 2) {
+                    panel_timer.start()
+                }
             }
         }
     }
 
-    Rectangle{
-        width: dam_voltage.width*1.5
-        height: dam_voltage.height*1.1
-        border.color: "black"
-        radius :5
-        color:"yellow"
+    Image{
+        source: activity.url + "hydroelectric/hydro.svg"
+        width: dam.width
+        height: dam.height*0.5
         anchors {
             left:dam.right
-            top: dam.top
-            topMargin: parent.height*0.025
+            bottom: dam.bottom
         }
         Text {
             id:dam_voltage
             anchors.centerIn: parent
-            text: qsTr("0")
+            text: qsTr("0 W")
         }
     }
 
@@ -313,7 +316,7 @@ Item {
             onClicked:{
                 anim3.running= true
                 damwire.visible= true
-                dam_voltage.text= qsTr("500")
+                dam_voltage.text= qsTr("900 W")
             }
         }
     }
@@ -385,15 +388,15 @@ Item {
             onClicked: {
                 if(stepupwire1.visible == true){
                     stepupwire1.visible= false
-                    Activity.add(-500)
-                    Activity.volt(-500)
+                    Activity.add(-900)
+                    Activity.volt(-900)
                     Activity.update()
                     Activity.verify()
                 }
                 else {
                     stepupwire1.visible= true
-                    Activity.add(500)
-                    Activity.volt(500)
+                    Activity.add(900)
+                    Activity.volt(900)
                     Activity.update()
                 }
             }
@@ -536,6 +539,7 @@ Item {
             from: "up"
             to: "down"
             SequentialAnimation {
+                id: down
 
                 NumberAnimation {
                     target: vapor
@@ -549,10 +553,22 @@ Item {
                 }
 
                 AnchorAnimation {
+                    id: check
                     targets: sun
-                    duration: 3000
+                    duration: Activity.currentLevel != 2 ? 3000 : 5000
                 }
             }
         }
     ]
+
+    Timer {
+        id: panel_timer
+        interval: 5200
+        running: false
+        repeat: false
+        onTriggered: {
+            Activity.paneloff()
+            panel_timer.stop()
+        }
+    }
 }

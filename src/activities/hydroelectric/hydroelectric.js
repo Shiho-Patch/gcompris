@@ -29,12 +29,23 @@ var power = 0
 var count = 0
 var pow
 var voltage = 0
+var panel_activate = false
+var solar
+var clicks = 0
+var flag = 0
+var tux
+var tuxreached = false
 
-function start(items_,pow_) {
+function start(items_,pow_,solar_,tux_) {
     items = items_
     currentLevel = 0
     initLevel()
     pow = pow_
+    solar = solar_
+    panel_activate= false
+    tux = tux_
+    tux.visible = false
+    tuxreached = false
 }
 
 function stop() {
@@ -46,6 +57,8 @@ function initLevel() {
     power = 0
     count = 0
     voltage = 0
+    flag = 0
+    panel_activate = false
 }
 
 function nextLevel() {
@@ -80,11 +93,38 @@ function consume(count_) {
 
 
 function update() {
-    pow.text = voltage.toString()
+    pow.text = (voltage.toString()).concat("W")
 }
 
 function verify() {
     if(power < count) {
         items.background.reset()
+    }
+}
+
+function panel(panel_activate_) {
+    panel_activate = panel_activate_
+}
+
+function paneloff() {
+    solar.source= ""
+    solar.source="Solar.qml"
+    if(clicks == 1) {
+        add(-400)
+        volt(-400)
+        update()
+        verify()
+    }
+    flag = 1
+}
+
+function solargrid(clicks_) {
+    clicks = clicks_
+}
+
+function showtuxmeter() {
+    if(tuxreached == true)
+    {
+        tux.visible = true
     }
 }

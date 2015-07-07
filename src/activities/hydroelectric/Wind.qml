@@ -43,7 +43,7 @@ Item {
                 cloud_quiet.source= activity.url+ "wind/cloud_fury.svg"
                 turbine_area.visible= true
                 wind.state= "move"
-
+                wind_timer.restart()
             }
         }
     }
@@ -69,15 +69,15 @@ Item {
                     click = 1
                     Activity.add(100)
                     Activity.volt(100)
-                    windvoltage.text= qsTr("100")
+                    windvoltage.text= qsTr("100W")
                     Activity.update()
                 }
                 else {
+                    click = 0
                     wind_power.source= activity.url + "wind/windpoweroff.svg"
-                    click= 0
                     Activity.add(-100)
                     Activity.volt(-100)
-                    windvoltage.text= qsTr("0")
+                    windvoltage.text= qsTr("0W")
                     Activity.update()
                     Activity.verify()
                 }
@@ -85,22 +85,20 @@ Item {
         }
     }
 
-    Rectangle{
-        width: windvoltage.width*1.5
-        height: windvoltage.height*1.1
-        border.color: "black"
-        radius :5
-        color:"yellow"
+    Image{
+        sourceSize.width: wind_transformer.width
+        sourceSize.height: wind_transformer.height
+        source: activity.url + "wind/wind.svg"
         anchors {
-            top: wind_transformer.bottom
+            top: wind_transformer.top
+            topMargin: wind_transformer.height*0.9
             right: parent.right
-            rightMargin: parent.width*0.18
-            topMargin: parent.height*0.025
+            rightMargin: parent.width*0.15
         }
         Text {
             id: windvoltage
             anchors.centerIn: parent
-            text: qsTr("0")
+            text: qsTr("0W")
         }
     }
 
@@ -164,17 +162,30 @@ Item {
         }
     }
 
-    states: State {
-        name: "move"
-        PropertyChanges {
-            target: turbine1
-            visible: false
+    states: [
+        State {
+            name: "move"
+            PropertyChanges {
+                target: turbine1
+                visible: false
+            }
+            PropertyChanges {
+                target: turbine2
+                visible: true
+            }
+        },
+        State {
+            name: "off"
+            PropertyChanges {
+                target: turbine2
+                visible: false
+            }
+            PropertyChanges {
+                target: turbine1
+                visible: true
+            }
         }
-        PropertyChanges {
-            target: turbine2
-            visible: true
-        }
-    }
+    ]
 
     transitions: Transition {
         SequentialAnimation {
@@ -185,5 +196,42 @@ Item {
                 duration: 2000
             }
         }
+    }
+
+
+    Timer {
+        id: wind_timer
+        interval: 10000
+        running: false
+        repeat: false
+        onTriggered: click == 0 ? wind_reset() : wind_power_reset()
+    }
+
+
+    function wind_reset() {
+        cloud_quiet.source = activity.url+ "wind/cloud_quiet.svg"
+        wind_power.source=  activity.url + "wind/windpoweroff.svg"
+        wind_turbine.source= activity.url + "wind/windturbineoff.svg"
+        turbine_area.visible= false
+        state= "off"
+        windvoltage.text= qsTr("0")
+        wind_transformer_area.visible= false
+        wind_timer.stop()
+    }
+
+    function wind_power_reset() {
+        cloud_quiet.source = activity.url+ "wind/cloud_quiet.svg"
+        wind_turbine.source= activity.url + "wind/windturbineoff.svg"
+        state= "off"
+        wind_power.source= activity.url + "wind/windpoweroff.svg"
+        wind_transformer_area.visible= false
+        turbine_area.visible= false
+        click= 0
+        Activity.add(-100)
+        Activity.volt(-100)
+        windvoltage.text= qsTr("0")
+        Activity.update()
+        Activity.verify()
+        wind_timer.stop()
     }
 }

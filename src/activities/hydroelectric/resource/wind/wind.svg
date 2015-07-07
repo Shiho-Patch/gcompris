@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   id="svg3884"
+   sodipodi:docname="wind.svg"
+   viewBox="0 0 7.717903 7.9310582"
+   version="1.1"
+   inkscape:version="0.48.4 r9939"
+   width="100%"
+   height="100%">
+  <defs
+     id="defs3886" />
+  <sodipodi:namedview
+     id="base"
+     bordercolor="#666666"
+     inkscape:pageshadow="2"
+     inkscape:window-y="-3"
+     pagecolor="#ffffff"
+     inkscape:window-height="708"
+     inkscape:window-maximized="1"
+     inkscape:zoom="31.678384"
+     inkscape:window-x="-2"
+     showgrid="false"
+     borderopacity="1.0"
+     inkscape:current-layer="g3938"
+     inkscape:cx="8.3200215"
+     inkscape:cy="4.9756604"
+     inkscape:window-width="1366"
+     inkscape:pageopacity="0.0"
+     inkscape:document-units="px"
+     borderlayer="true"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0" />
+  <g
+     id="layer1"
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     transform="translate(-344.3109,-477.51019)">
+    <g
+       id="g3938"
+       transform="matrix(3.8479,0,0,3.8479,-1177.6,-344.71)">
+      <g
+         id="g3935"
+         transform="matrix(0,0.32632865,1.365613,0,112.4513,85.362513)">
+        <path
+           id="path3897"
+           style="fill:#ffff00;stroke:#000000;stroke-width:0.0217573;stroke-linecap:round;stroke-linejoin:round"
+           d="m 399.43864,207.41387 c -0.001,-0.0475 0.0211,-0.0857 -0.21733,-0.0859 l -4.35595,-0.002 c -0.23806,-3e-5 -0.21251,0.0733 -0.21115,0.1208 l 0.009,0.29689 c -0.0839,0.0122 -1.17104,-0.14323 -1.3905,-0.14829 0.19846,0.0435 1.34721,0.23799 1.39467,0.29308 l 1.4e-4,0.004 0.0207,0.72033 c 10e-4,0.0475 -0.0211,0.0858 0.21733,0.086 l 4.35598,0.002 c 0.23807,2e-5 0.21369,-0.0382 0.21233,-0.0857 l -0.0382,-1.20113 z"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="ssssccccsssscs" />
+      </g>
+    </g>
+  </g>
+  <metadata
+     id="metadata12">
+    <rdf:RDF>
+      <cc:Work>
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <cc:license
+           rdf:resource="http://creativecommons.org/licenses/publicdomain/" />
+        <dc:publisher>
+          <cc:Agent
+             rdf:about="http://openclipart.org/">
+            <dc:title>Openclipart</dc:title>
+          </cc:Agent>
+        </dc:publisher>
+        <dc:title />
+        <dc:date>2010-04-06T21:01:40</dc:date>
+        <dc:description>Speech bubble</dc:description>
+        <dc:source>https://openclipart.org/detail/38605/speech-bubble-by-pascallapalme-38605</dc:source>
+        <dc:creator>
+          <cc:Agent>
+            <dc:title>pascallapalme</dc:title>
+          </cc:Agent>
+        </dc:creator>
+        <dc:subject>
+          <rdf:Bag>
+            <rdf:li>cartoon</rdf:li>
+            <rdf:li>speech bubble</rdf:li>
+          </rdf:Bag>
+        </dc:subject>
+      </cc:Work>
+      <cc:License
+         rdf:about="http://creativecommons.org/licenses/publicdomain/">
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#Reproduction" />
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#Distribution" />
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#DerivativeWorks" />
+      </cc:License>
+    </rdf:RDF>
+  </metadata>
+</svg>

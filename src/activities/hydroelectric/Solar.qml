@@ -25,8 +25,8 @@ import "hydroelectric.js" as Activity
 
 Item {
     id: solar
-    property int solaractivated: 0
     property int clicks: 0
+
     Image {
         id: solar_transformer
         source: activity.url + "transformer.svg"
@@ -43,13 +43,14 @@ Item {
             visible: false
             anchors.fill: solar_transformer
             onClicked: {
-                if(clicks == 0) {
+                if(clicks == 0 ) {
                     solarpoweron.visible= true
                     solarpoweroff.visible= false
                     solar_info.text= qsTr("400")
                     Activity.add(400)
                     Activity.volt(400)
                     clicks= 1
+                    Activity.solargrid(clicks)
                     Activity.update()
                 }
                 else {
@@ -59,6 +60,7 @@ Item {
                     Activity.add(-400)
                     clicks= 0
                     Activity.volt(-400)
+                    Activity.solargrid(clicks)
                     Activity.update()
                     Activity.verify()
                 }
@@ -66,21 +68,20 @@ Item {
         }
     }
 
-    Rectangle{
-        width: solar_info.width*1.5
-        height: solar_info.height*1.1
-        border.color: "black"
-        radius :5
-        color:"yellow"
+    Image{
+        source: activity.url + "solar/solar.svg"
+        sourceSize.width: solar_transformer.width
+        sourceSize.height: solar_transformer.height
         anchors {
-            top: solarpaneloff.bottom
-            right: parent.right
-            rightMargin: parent.width*0.08
+            top: solarpaneloff.top
+            left:solar_transformer.left
+            leftMargin: solar_transformer.width
+            topMargin: solar_transformer.height
         }
         Text {
             id: solar_info
             anchors.centerIn: parent
-            text: qsTr("0")
+            text: qsTr("0W")
         }
     }
 
@@ -113,17 +114,22 @@ Item {
         }
         visible: true
         MouseArea {
+            id: solarpanelarea
             anchors.fill: solarpaneloff
             onClicked: {
-                solar_area.visible= true
-                solarpaneloff.source= activity.url + "solar/solarpanelon.svg"
-                // solarpaneloff.visible= false
-                //solarpanelon.visible= true
-                panelpoweron.visible= true
-                panelpoweroff.visible= false
+                if( Activity.panel_activate == true  && Activity.flag == 0) {
+                    solar_area.visible= true
+                    solarpaneloff.source= activity.url + "solar/solarpanelon.svg"
+                    // solarpaneloff.visible= false
+                    //solarpanelon.visible= true
+                    panelpoweron.visible= true
+                    panelpoweroff.visible= false
+                    solarpanelarea.visible= false
+                }
             }
         }
     }
+
 
     Image {
         id: panelpoweroff
@@ -164,4 +170,6 @@ Item {
         anchors.fill: parent
         visible: false
     }
+
+
 }
