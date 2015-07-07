@@ -46,7 +46,7 @@ Item {
                 if(clicks == 0 ) {
                     solarpoweron.visible= true
                     solarpoweroff.visible= false
-                    solar_info.text= qsTr("400")
+                    solar_info.text= qsTr("400 W")
                     Activity.add(400)
                     Activity.volt(400)
                     clicks= 1
@@ -56,7 +56,7 @@ Item {
                 else {
                     solarpoweron.visible= false
                     solarpoweroff.visible= true
-                    solar_info.text= qsTr("0")
+                    solar_info.text= qsTr("0 W")
                     Activity.add(-400)
                     clicks= 0
                     Activity.volt(-400)
@@ -69,20 +69,31 @@ Item {
     }
 
     Image{
-        source: activity.url + "solar/solar.svg"
-        sourceSize.width: solar_transformer.width
-        sourceSize.height: solar_transformer.height
+        source: activity.url + "left.svg"
+        sourceSize.width: solar_transformer.width/2
+        sourceSize.height: solar_transformer.height/2
         anchors {
             top: solarpaneloff.top
             left:solar_transformer.left
             leftMargin: solar_transformer.width
             topMargin: solar_transformer.height
         }
-        Text {
-            id: solar_info
-            anchors.centerIn: parent
-            text: qsTr("0W")
+        Rectangle{
+            width: solar_info.width*1.5
+            height: solar_info.height*1.1
+            border.color: "black"
+            radius :5
+            color:"yellow"
+            anchors {
+                left: parent.right
+            }
+            Text {
+                id: solar_info
+                anchors.centerIn: parent
+                text: qsTr("0 W")
+            }
         }
+
     }
 
     Image {

@@ -122,6 +122,7 @@ Item {
                 hydro.state= "up"
                 sun_area.visible= false
                 Activity.panel( true )
+                cloudarea.start()
             }
         }
     }
@@ -166,6 +167,8 @@ Item {
             leftMargin: 0.05*parent.width
         }
         MouseArea {
+            id: cloud_area
+            visible: false
             anchors.fill: cloud
             onClicked: {
                 rain.visible= true
@@ -284,17 +287,28 @@ Item {
     }
 
     Image{
-        source: activity.url + "hydroelectric/hydro.svg"
-        width: dam.width
+        source: activity.url + "left.svg"
+        width: dam.width/2
         height: dam.height*0.5
         anchors {
-            left:dam.right
-            bottom: dam.bottom
+            left:dam.left
+            leftMargin: parent.width*0.05
+            top: dam.top
         }
-        Text {
-            id:dam_voltage
-            anchors.centerIn: parent
-            text: qsTr("0 W")
+        Rectangle{
+            width: dam_voltage.width*1.5
+            height: dam_voltage.height*1.1
+            border.color: "black"
+            radius :5
+            color:"yellow"
+            anchors {
+                left: parent.right
+            }
+            Text {
+                id: dam_voltage
+                anchors.centerIn: parent
+                text: qsTr("0 W")
+            }
         }
     }
 
@@ -504,7 +518,7 @@ Item {
         Transition {
             to: "up"
             SequentialAnimation {
-
+                id: rainform
                 AnchorAnimation {
                     targets: sun
                     duration: 3000
@@ -569,6 +583,17 @@ Item {
         onTriggered: {
             Activity.paneloff()
             panel_timer.stop()
+        }
+    }
+
+    Timer {
+        id: cloudarea
+        interval: 11150
+        running: false
+        repeat: false
+        onTriggered: {
+            cloud_area.visible= true
+            cloudarea.stop()
         }
     }
 }

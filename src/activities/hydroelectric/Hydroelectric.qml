@@ -96,8 +96,8 @@ ActivityBase {
         Rectangle {
             id: check
             visible: false
-            width: 500 * ApplicationInfo.ratio
-            height: 350 * ApplicationInfo.ratio
+            width: 400 * ApplicationInfo.ratio
+            height: 200 * ApplicationInfo.ratio
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.verticalCenter: parent.verticalCenter
             z: 3
@@ -105,7 +105,7 @@ ActivityBase {
             radius: 5
             color: "#00d635"
 
-            GCText {
+            Text {
                 id: warning
                 anchors.fill: parent
                 horizontalAlignment: Text.AlignHCenter
@@ -122,7 +122,6 @@ ActivityBase {
                            "regional blackout.")
                 fontSizeMode: Text.Fit
                 minimumPointSize: 10
-                fontSize: 20
                 wrapMode: Text.WordWrap
             }
 
@@ -165,34 +164,61 @@ ActivityBase {
         }
 
         Image{
-            source: activity.url + "power.svg"
-            sourceSize.width: stepdown.width
-            sourceSize.height: stepdown.height
+            source:  activity.url + "right.svg"
+            sourceSize.width: stepdown.width/2
+            sourceSize.height: stepdown.height/2
             anchors {
                 right:stepdown.left
                 bottom:stepdown.bottom
-                bottomMargin: parent.height*0.05
+                bottomMargin: parent.height*0.03
             }
-            Text {
-                id: pow
-                anchors.centerIn: parent
+
+
+            Rectangle{
+                width: pow.width*1.5
+                height: pow.height*1.1
+                border.color: "black"
+                radius :5
+                color:"yellow"
+                anchors {
+                    top: parent.top
+                    right: parent.left
+
+                }
+                Text {
+                    id: pow
+                    anchors.centerIn: parent
+                }
             }
         }
 
         Image{
-            source: activity.url + "consume.svg"
-            sourceSize.width: stepdown.width
-            sourceSize.height: stepdown.height
+            source: activity.url + "down.svg"
+            sourceSize.width: stepdown.width/2
+            sourceSize.height: stepdown.height/2
             anchors {
                 left: stepdown.left
                 top: stepdown.top
-                leftMargin: parent.width*0.05
+                leftMargin: parent.width*0.04
             }
-            Text {
-                id: stepdown_info
-                anchors.centerIn: parent
+
+
+            Rectangle{
+                width: stepdown_info.width*1.5
+                height: stepdown_info.height*1.1
+                border.color: "black"
+                radius :5
+                color:"red"
+                anchors {
+                    bottom: parent.top
+                }
+                Text {
+                    id: stepdown_info
+                    anchors.centerIn: parent
+                }
             }
         }
+
 
         Image {
             id: stepdownwire
@@ -225,7 +251,7 @@ ActivityBase {
                         residentsmalloff.visible= false
                         residentsmallon.visible= true
                         Activity.consume(300)
-                        stepdown_info.text = (Activity.count.toString()).concat("W")
+                        stepdown_info.text = (Activity.count.toString()).concat(" W")
                         small_consume.text= qsTr("300 W")
                         checkbonus()
                     }
@@ -261,7 +287,7 @@ ActivityBase {
                     residentsmallon.visible= false
                     residentsmalloff.visible= true
                     small_consume.text= qsTr("0 W")
-                    stepdown_info.text = (Activity.count.toString()).concat("W")
+                    stepdown_info.text = (Activity.count.toString()).concat(" W")
                 }
             }
         }
@@ -291,7 +317,7 @@ ActivityBase {
                         residentbigoff.visible= false
                         residentbigon.visible= true
                         Activity.consume(600)
-                        stepdown_info.text = (Activity.count.toString()).concat("W")
+                        stepdown_info.text = (Activity.count.toString()).concat(" W")
                         big_consume.text= qsTr("600 W")
                         checkbonus()
                     }
@@ -325,7 +351,7 @@ ActivityBase {
                     residentbigon.visible= false
                     residentbigoff.visible= true
                     resident_biglights.visible= false
-                    stepdown_info.text = (Activity.count.toString()).concat("W")
+                    stepdown_info.text = (Activity.count.toString()).concat(" W")
                     big_consume.text= qsTr("0 W")
                 }
             }
@@ -424,7 +450,7 @@ ActivityBase {
                             tuxon.visible= true
                             tuxoff.visible= false
                             Activity.consume(100)
-                            stepdown_info.text = (Activity.count.toString()).concat("W")
+                            stepdown_info.text = (Activity.count.toString()).concat(" W")
                             checkbonus()
                             tux_consume.text= qsTr("100 W")
                         }
@@ -462,7 +488,7 @@ ActivityBase {
                         Activity.consume(-100)
                         tuxon.visible= false
                         tuxoff.visible= true
-                        stepdown_info.text = (Activity.count.toString()).concat("W")
+                        stepdown_info.text = (Activity.count.toString()).concat(" W")
                         tux_consume.text= qsTr("0 W")
                     }
                 }
@@ -486,6 +512,7 @@ ActivityBase {
                 anchors.centerIn: parent
                 text: qsTr("0 W")
             }
+            visible: false
         }
 
 
@@ -528,6 +555,7 @@ ActivityBase {
             resident_biglights.visible= false
             small_consume_rect.visible= false
             big_consume_rect.visible= false
+            tux_meter.visible= false
             small_consume.text= qsTr("0 W")
             big_consume.text= qsTr("0 W")
             tux_consume.text= qsTr("0 W")
@@ -580,7 +608,7 @@ ActivityBase {
             tuxoff.visible= true
             Activity.update()
             tux_consume.text= qsTr("0 W")
-            stepdown_info.text = (Activity.count.toString()).concat("W")
+            stepdown_info.text = (Activity.count.toString()).concat(" W")
         }
 
         function small() {
@@ -591,7 +619,7 @@ ActivityBase {
             Activity.consume(-300)
             Activity.update()
             small_consume.text= qsTr("0 W")
-            stepdown_info.text = (Activity.count.toString()).concat("W")
+            stepdown_info.text = (Activity.count.toString()).concat(" W")
         }
 
         function big() {
@@ -602,39 +630,47 @@ ActivityBase {
             Activity.consume(-600)
             Activity.update()
             big_consume.text= qsTr("0 W")
-            stepdown_info.text = (Activity.count.toString()).concat("W")
+            stepdown_info.text = (Activity.count.toString()).concat(" W")
         }
 
         function reset() {
-            if(Activity.currentLevel == 0 && Activity.voltage == 0) {
-                stepdownwire.visible= false
-                tux()
+            if(Activity.currentLevel == 0) {
+                if(Activity.voltage == 0 && tuxon.visible != true) {
+                    stepdownwire.visible= false
+                }
+
             }
             if(Activity.currentLevel == 1) {
+
                 if(Activity.voltage == 0  && residentsmallon.visible != true && tuxon.visible != true)
                 {
                     stepdownwire.visible= false
                 }
+
                 if(Activity.voltage == 0  && residentsmallon.visible == true && tuxon.visible == true)
                 {
                     tux()
                     small()
                     stepdownwire.visible= false
                 }
+
                 if(Activity.voltage == 0  && residentsmallon.visible != true && tuxon.visible == true)
                 {
                     tux()
                     stepdownwire.visible= false
                 }
+
                 if(Activity.voltage == 0  && residentsmallon.visible == true && tuxon.visible != true)
                 {
                     small()
                     stepdownwire.visible= false
                 }
+
                 if(Activity.voltage == 100  && residentsmallon.visible == true && tuxon.visible == true)
                 {
                     small()
                 }
+
                 if(Activity.voltage == 100  && residentsmallon.visible == true && tuxon.visible != true)
                 {
                     small()
@@ -699,7 +735,7 @@ ActivityBase {
                 {
                     small()
                 }
-                if (Activity.voltage ==400 && residentbigon.visible == true)
+                if (Activity.voltage == 400 && residentbigon.visible == true)
                 {
                     big()
                 }

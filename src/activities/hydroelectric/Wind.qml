@@ -69,7 +69,7 @@ Item {
                     click = 1
                     Activity.add(100)
                     Activity.volt(100)
-                    windvoltage.text= qsTr("100W")
+                    windvoltage.text= qsTr("100 W")
                     Activity.update()
                 }
                 else {
@@ -77,7 +77,7 @@ Item {
                     wind_power.source= activity.url + "wind/windpoweroff.svg"
                     Activity.add(-100)
                     Activity.volt(-100)
-                    windvoltage.text= qsTr("0W")
+                    windvoltage.text= qsTr("0 W")
                     Activity.update()
                     Activity.verify()
                 }
@@ -86,19 +86,30 @@ Item {
     }
 
     Image{
-        sourceSize.width: wind_transformer.width
-        sourceSize.height: wind_transformer.height
-        source: activity.url + "wind/wind.svg"
+        sourceSize.width: wind_transformer.width/2
+        sourceSize.height: wind_transformer.height/2
+        source: activity.url + "up.svg"
         anchors {
             top: wind_transformer.top
             topMargin: wind_transformer.height*0.9
             right: parent.right
-            rightMargin: parent.width*0.15
+            rightMargin: parent.width*0.18
         }
-        Text {
-            id: windvoltage
-            anchors.centerIn: parent
-            text: qsTr("0W")
+
+        Rectangle{
+            width: windvoltage.width*1.5
+            height: windvoltage.height*1.1
+            border.color: "black"
+            radius :5
+            color:"yellow"
+            anchors {
+                top: parent.bottom
+            }
+            Text {
+                id: windvoltage
+                anchors.centerIn: parent
+                text: qsTr("0 W")
+            }
         }
     }
 
@@ -214,7 +225,7 @@ Item {
         wind_turbine.source= activity.url + "wind/windturbineoff.svg"
         turbine_area.visible= false
         state= "off"
-        windvoltage.text= qsTr("0")
+        windvoltage.text= qsTr("0 W")
         wind_transformer_area.visible= false
         wind_timer.stop()
     }
@@ -229,7 +240,7 @@ Item {
         click= 0
         Activity.add(-100)
         Activity.volt(-100)
-        windvoltage.text= qsTr("0")
+        windvoltage.text= qsTr("0 W")
         Activity.update()
         Activity.verify()
         wind_timer.stop()
