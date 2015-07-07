@@ -33,18 +33,18 @@ var panel_activate = false
 var solar
 var clicks = 0
 var flag = 0
-var tux
+var tux_meter
 var tuxreached = false
 
-function start(items_,pow_,solar_,tux_) {
+function start(items_,pow_,solar_,tux_meter_) {
     items = items_
     currentLevel = 0
     initLevel()
     pow = pow_
     solar = solar_
     panel_activate= false
-    tux = tux_
-    tux.visible = false
+    tux_meter = tux_meter_
+    tux_meter.visible = false
     tuxreached = false
 }
 
@@ -125,6 +125,6 @@ function solargrid(clicks_) {
 function showtuxmeter() {
     if(tuxreached == true)
     {
-        tux.visible = true
+        tux_meter.visible = true
     }
 }

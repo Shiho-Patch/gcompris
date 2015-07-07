@@ -471,7 +471,7 @@ ActivityBase {
         }
 
         Rectangle{
-            id: tux
+            id: tux_meter
             width: tux_consume.width*1.5
             height: tux_consume.height*1.1
             border.color: "black"
@@ -722,7 +722,7 @@ ActivityBase {
             }
         }
 
-        onStart: { Activity.start(items,pow,solar,tux) }
+        onStart: { Activity.start(items,pow,solar,tux_meter) }
         onStop: { Activity.stop() }
 
         DialogHelp {
