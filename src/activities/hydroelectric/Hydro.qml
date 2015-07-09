@@ -27,7 +27,8 @@ import "hydroelectric.js" as Activity
 Item {
     id: hydro
     state: "down"
-
+    property int click: 0
+    property bool scenery: false
     IntroMessage {
         id: message
         opacity: Activity.currentLevel == 0 ? true : start()
@@ -119,10 +120,21 @@ Item {
             anchors.fill: sun
             visible: false
             onClicked: {
-                hydro.state= "up"
-                sun_area.visible= false
-                Activity.panel( true )
-                cloudarea.start()
+                if(click == 0){
+                    hydro.state= "up"
+                    click = 1
+                    Activity.panel( true )
+                    cloudarea.start()
+                }
+                else {
+                    if(Activity.currentLevel == 2) {
+                        hydro.state= "rise"
+                        click = 1
+                        Activity.panel( true )
+                        sunset.start()
+                    }
+
+                }
             }
         }
     }
@@ -511,6 +523,43 @@ Item {
                     leftMargin: hydro.width*0.05
                 }
             }
+        },
+        State {
+            name: "rise"
+            AnchorChanges {
+                target: sun
+                anchors {
+                    left: parent.left
+                    top: parent.top
+                }
+            }
+            PropertyChanges {
+                target: sun
+                anchors
+                {
+                    leftMargin: hydro.width*0.05
+                    topMargin: hydro.height*0.05
+                }
+            }
+        },
+
+        State {
+            name: "set"
+            AnchorChanges {
+                target: sun
+                anchors {
+                    left: parent.left
+                    top: parent.top
+                }
+            }
+
+            PropertyChanges {
+                target: sun
+                anchors {
+                    leftMargin: hydro.width*0.05
+                    topMargin: hydro.height*0.30
+                }
+            }
         }
     ]
 
@@ -572,6 +621,21 @@ Item {
                     duration: Activity.currentLevel != 2 ? 3000 : 5000
                 }
             }
+        },
+        Transition {
+            to: "rise"
+            AnchorAnimation {
+                targets: sun
+                duration: 3000
+            }
+        },
+        Transition {
+            from: "rise"
+            to: "set"
+            AnchorAnimation {
+                targets: sun
+                duration: 3000
+            }
         }
     ]
 
@@ -582,6 +646,8 @@ Item {
         repeat: false
         onTriggered: {
             Activity.paneloff()
+            Activity.flag = 0
+            Activity.panel_activate= false
             panel_timer.stop()
         }
     }
@@ -594,6 +660,60 @@ Item {
         onTriggered: {
             cloud_area.visible= true
             cloudarea.stop()
+        }
+    }
+
+    Timer {
+        id: sunset
+        interval: 13000
+        running: false
+        repeat: false
+        onTriggered: {
+            hydro.state= "set"
+            Activity.paneloff()
+            Activity.flag = 0
+            Activity.panel_activate= false
+            sunset.stop()
+        }
+    }
+
+    Timer {
+        id: scene
+        interval: 20000
+        running: Activity.currentLevel == 2 ? true : false
+        repeat: true
+        onTriggered: {
+            if(scenery == false ) {
+                console.log("night")
+                Activity.sceneload(true)
+                sun_area.visible= false
+                hydro.state= "down"
+                scenery= true
+                Activity.paneloff()
+                Activity.flag = 0
+                Activity.panel_activate= false
+                sun.visible= false
+            }
+            else {
+                if(river.visible == false){
+                    click = 0
+                    console.log("day")
+                    Activity.sceneload(false)
+                    sun_area.visible= true
+                    scenery= false
+                    sun.visible= true
+                }
+                else {
+                    console.log("day")
+                    Activity.sceneload(false)
+                    sun_area.visible= true
+                    scenery= false
+                    Activity.paneloff()
+                    Activity.flag = 0
+                    Activity.panel_activate= false
+                    sun.visible= true
+                }
+            }
         }
     }
 }

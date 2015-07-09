@@ -64,14 +64,36 @@ ActivityBase {
             property alias background: background
             property alias bar: bar
             property alias bonus: bonus
+            property alias daysky: daysky
+//            property alias nightsky: nightsky
+            //            property alias night_rise: night_rise
+            //            property alias day_rise: day_rise
+            //            property alias night_set: night_set
+            //            property alias day_set: day_set
+            property alias moon: moon
         }
 
         Image {
-            id: sky
+            id: daysky
             anchors.top: parent.top
             sourceSize.width: parent.width
             source: activity.url + "sky.svg"
             height: (background.height - landscape.paintedHeight) / 2 + landscape.paintedHeight * 0.3
+            visible: true
+//            NumberAnimation on opacity {
+//                id: day_set
+//                running: false
+//                from: 1
+//                to: 0
+//                duration: 1000
+//            }
+//            NumberAnimation on opacity {
+//                id: day_rise
+//                running: false
+//                from: 0
+//                to: 1
+//                duration: 1000
+//            }
         }
 
         Image {
@@ -83,7 +105,31 @@ ActivityBase {
             sourceSize.width: parent.width
             source: activity.url + "sea.svg"
             height : (background.height - landscape.paintedHeight) / 2 + landscape.paintedHeight * 0.7
+            visible: true
         }
+
+//        Image {
+//            id: nightsky
+//            anchors.top: parent.top
+//            sourceSize.width: parent.width
+//            source: "../intro_gravity/resource/background.svg"
+//            height: (background.height - landscape.paintedHeight) / 2 + landscape.paintedHeight * 0.3
+//            visible: false
+//            NumberAnimation on opacity {
+//                id: night_rise
+//                running: false
+//                from: 0
+//                to: 1
+//                duration: 1000
+//            }
+//            NumberAnimation on opacity {
+//                id: night_set
+//                running: false
+//                from: 1
+//                to: 0
+//                duration: 1000
+//            }
+//        }
 
         Image {
             id: landscape
@@ -91,6 +137,19 @@ ActivityBase {
             sourceSize.width: parent.width
             sourceSize.height: parent.height
             source: activity.url + "landscape.svg"
+        }
+
+        Image {
+            id: moon
+            source: activity.url + "moon.svg"
+            sourceSize.width: parent.width*0.05
+            anchors {
+                left: parent.left
+                top: parent.top
+                leftMargin: parent.width*0.05
+                topMargin: parent.height*0.05
+            }
+            visible: false
         }
 
         Rectangle {

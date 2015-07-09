@@ -35,6 +35,7 @@ var clicks = 0
 var flag = 0
 var tux_meter
 var tuxreached = false
+var scene = false
 
 function start(items_,pow_,solar_,tux_meter_) {
     items = items_
@@ -59,6 +60,7 @@ function initLevel() {
     voltage = 0
     flag = 0
     panel_activate = false
+    scene = false
 }
 
 function nextLevel() {
@@ -126,5 +128,19 @@ function showtuxmeter() {
     if(tuxreached == true)
     {
         tux_meter.visible = true
+    }
+}
+
+function sceneload(scene_) {
+    scene = scene_
+    if(scene == false) {
+
+        items.daysky.source= "resource/sky.svg"
+        items.moon.visible= false
+    }
+    else {
+        items.daysky.source = "../intro_gravity/resource/background.svg"
+        items.moon.visible= true
+
     }
 }
