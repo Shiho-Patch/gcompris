@@ -65,11 +65,6 @@ ActivityBase {
             property alias bar: bar
             property alias bonus: bonus
             property alias daysky: daysky
-//            property alias nightsky: nightsky
-            //            property alias night_rise: night_rise
-            //            property alias day_rise: day_rise
-            //            property alias night_set: night_set
-            //            property alias day_set: day_set
             property alias moon: moon
         }
 
@@ -80,20 +75,6 @@ ActivityBase {
             source: activity.url + "sky.svg"
             height: (background.height - landscape.paintedHeight) / 2 + landscape.paintedHeight * 0.3
             visible: true
-//            NumberAnimation on opacity {
-//                id: day_set
-//                running: false
-//                from: 1
-//                to: 0
-//                duration: 1000
-//            }
-//            NumberAnimation on opacity {
-//                id: day_rise
-//                running: false
-//                from: 0
-//                to: 1
-//                duration: 1000
-//            }
         }
 
         Image {
@@ -108,28 +89,7 @@ ActivityBase {
             visible: true
         }
 
-//        Image {
-//            id: nightsky
-//            anchors.top: parent.top
-//            sourceSize.width: parent.width
-//            source: "../intro_gravity/resource/background.svg"
-//            height: (background.height - landscape.paintedHeight) / 2 + landscape.paintedHeight * 0.3
-//            visible: false
-//            NumberAnimation on opacity {
-//                id: night_rise
-//                running: false
-//                from: 0
-//                to: 1
-//                duration: 1000
-//            }
-//            NumberAnimation on opacity {
-//                id: night_set
-//                running: false
-//                from: 1
-//                to: 0
-//                duration: 1000
-//            }
-//        }
+
 
         Image {
             id: landscape
@@ -794,11 +754,10 @@ ActivityBase {
                 {
                     small()
                 }
-                if (Activity.voltage == 400 && residentbigon.visible == true)
+                if (Activity.voltage == 500 || Activity.voltage == 400 && residentbigon.visible == true)
                 {
                     big()
                 }
-
             }
         }
 

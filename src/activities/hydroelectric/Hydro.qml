@@ -708,9 +708,6 @@ Item {
                     Activity.sceneload(false)
                     sun_area.visible= true
                     scenery= false
-                    Activity.paneloff()
-                    Activity.flag = 0
-                    Activity.panel_activate= false
                     sun.visible= true
                 }
             }

@@ -15,7 +15,7 @@
    id="svg5120"
    version="1.1"
    inkscape:version="0.48.4 r9939"
-   sodipodi:docname="turbine2.svg">
+   sodipodi:docname="turbine1.svg">
   <defs
      id="defs5122">
     <linearGradient
@@ -156,7 +156,7 @@
      inkscape:cx="38.045676"
      inkscape:cy="42.321093"
      inkscape:document-units="px"
-     inkscape:current-layer="g6818-2"
+     inkscape:current-layer="g6360-1-2"
      showgrid="false"
      fit-margin-top="0"
      fit-margin-left="0"
@@ -262,13 +262,15 @@
              sodipodi:nodetypes="ccccc"
              inkscape:connector-curvature="0"
              id="rect6181-6-89-6-7"
-             d="m 775.0164,182.17362 c -5.62402,-6.3057 -10.49609,-12.09946 -15.19835,-18.92859 l 1.28091,-0.97354 2.8278,3.55465 c 1.72726,-0.0973 11.5499,15.13337 11.08962,16.3475 z"
-             style="color:#000000;fill:#ffffff;fill-opacity:1;stroke:#0e0b0b;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dashoffset:0;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:new" />
+             d="m 757.46622,187.88105 c -0.3449,-8.4423 -0.43353,-16.01177 0.26612,-24.27366 l 1.60775,0.0605 -0.0703,4.54169 c 1.39665,1.02092 -0.67735,19.02526 -1.80356,19.6715 z"
+             style="color:#000000;fill:#ffffff;fill-opacity:1;stroke:#0e0b0b;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dashoffset:0;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:new"
+             inkscape:transform-center-x="11.421612"
+             inkscape:transform-center-y="44.299791" />
           <path
              sodipodi:nodetypes="ccccc"
              inkscape:connector-curvature="0"
              id="rect6181-6-8-6-8-4"
-             d="m 750.69082,227.19705 c 6.77682,-5.04639 12.97741,-9.38888 20.19439,-13.47099 l 0.85686,1.36173 -3.79003,2.50351 c -0.0553,1.72912 -16.09241,10.17124 -17.26124,9.60573 z"
+             d="m 756.14014,232.31037 c 5.25061,-6.61985 10.12545,-12.41126 16.04946,-18.21252 l 1.17832,1.09549 -3.01847,3.39421 c 0.39136,1.68516 -12.93437,13.96861 -14.20934,13.72281 z"
              style="color:#000000;fill:#ffffff;fill-opacity:1;stroke:#0e0b0b;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dashoffset:0;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:new" />
         </g>
         <path
@@ -304,8 +306,9 @@
              sodipodi:nodetypes="ccccc"
              inkscape:connector-curvature="0"
              id="rect6181-0-1-1"
-             d="m 608.92404,176.34467 c 8.44013,-0.39458 16.00894,-0.52777 24.2748,0.12323 l -0.051,1.60808 -4.54203,-0.0436 c -1.01268,1.40263 -19.02892,-0.56534 -19.68177,-1.68774 z"
-             style="color:#000000;fill:#ffffff;fill-opacity:1;stroke:#0e0b0b;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dashoffset:0;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:new" />
+             d="m 609.75228,172.17529 c 8.35266,1.27458 15.7996,2.6339 23.77558,4.89929 l -0.36655,1.56658 -4.44458,-0.93684 c -1.26897,1.17584 -18.54531,-4.3001 -18.96444,-5.52906 z"
+             style="color:#000000;fill:#ffffff;fill-opacity:1;stroke:#0e0b0b;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dashoffset:0;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:new"
+             inkscape:transform-center-y="9.5964491" />
           <path
              sodipodi:nodetypes="ccccc"
              inkscape:connector-curvature="0"
@@ -318,7 +321,7 @@
              sodipodi:nodetypes="ccccc"
              inkscape:connector-curvature="0"
              id="rect6181-6-8-5-7-0"
-             d="m 642.11876,154.80484 c -1.56188,7.39197 -3.15506,13.9721 -5.58995,20.98232 l -1.39167,-0.39931 1.06386,-3.92145 c -0.99521,-1.18625 4.79096,-16.34442 5.91779,-16.66154 z"
+             d="m 649.79726,159.4422 c -4.02726,6.39233 -7.80247,12.0123 -12.51629,17.74395 l -1.16699,-0.85694 2.35716,-3.30959 c -0.52233,-1.45766 10.15924,-13.67052 11.32614,-13.5774 z"
              style="color:#000000;fill:#ffffff;fill-opacity:1;stroke:#0e0b0b;stroke-width:0.44863605;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dashoffset:0;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:new" />
         </g>
         <path
