@@ -116,20 +116,6 @@ ActivityBase {
             sourceSize.width: parent.width
             source: activity.url + "sea.svg"
             height : (background.height - landscape.paintedHeight) / 2 + landscape.paintedHeight * 0.7
-            NumberAnimation on opacity {
-                id: vaporform
-                from: 1
-                to: 0.8
-                running: false
-                duration: 3000
-            }
-            NumberAnimation on opacity {
-                id: flowback
-                from: 0.8
-                to: 1
-                running: false
-                duration: 5000
-            }
         }
 
         Image {
@@ -203,8 +189,6 @@ ActivityBase {
                     sun_info.running = true
                     background.state = "up"
                     cloud_timer.start()
-                    vaporform.running= true
-                    mask_fade.running= true
                 }
             }
         }
@@ -244,21 +228,6 @@ ActivityBase {
                 top: parent.top
                 leftMargin: parent.width*0.05
                 topMargin: parent.height*0.32
-            }
-            opacity: 1
-            NumberAnimation on opacity {
-                id: mask_fade
-                from: 1
-                to: 0.8
-                running: false
-                duration: 3000
-            }
-            NumberAnimation on opacity {
-                id: mask_glow
-                from: 0.8
-                to: 1
-                running: false
-                duration: 5000
             }
         }
 
@@ -352,7 +321,7 @@ ActivityBase {
             NumberAnimation on opacity {
                 id: river_dry
                 from: 1
-                to: 0
+                to: 0.5
                 running: false
                 duration: 10000
             }
@@ -502,15 +471,6 @@ ActivityBase {
                 rightMargin: shower.width*0.15
                 topMargin: shower.height*0.25
             }
-            MouseArea {
-                anchors.fill: showerhot
-                onClicked: {
-                    showerhot.visible = false
-                    showercold.visible = true
-                    tuxoff.visible = true
-                    tuxbath.visible = false
-                }
-            }
             visible: false
         }
 
@@ -651,6 +611,9 @@ ActivityBase {
                 script: background.next()
             }
 
+            PauseAnimation {
+                duration: 5000
+            }
 
             ScriptAction {
                 script: waste_collect()
@@ -659,8 +622,14 @@ ActivityBase {
             PauseAnimation {
                 duration: 5000
             }
+
             ScriptAction {
                 script: background.next()
+            }
+
+
+            PauseAnimation {
+                duration: 5000
             }
 
             ScriptAction {
@@ -753,6 +722,23 @@ ActivityBase {
                         leftMargin: parent.width*0.35
                     }
                 }
+            },
+            State {
+                name: "origin"
+                AnchorChanges {
+                    target: cloud
+                    anchors {
+                        top: parent.top
+                        left: parent.left
+                    }
+                }
+                PropertyChanges {
+                    target: cloud
+                    opacity: 0
+                    anchors {
+                        leftMargin: parent.width*0.05
+                    }
+                }
             }
         ]
 
@@ -833,12 +819,12 @@ ActivityBase {
         //functions for different checkpoints.
 
         function next() {
-            if(items.count <= items.dataset.length - 1)
+            if(items.count <= items.dataset.length - 2)
             {
                 items.count++
             }
             else {
-                items.count= 0
+                items.count = 0
             }
         }
 
@@ -846,26 +832,34 @@ ActivityBase {
             items.bonus.good("smiley")
         }
 
+
         function showercheck(){
             if( !anim2.running )
             {
+                anim3.running= true
                 showercold.visible= true
                 tuxoff.visible= true
                 showerhot.visible= false
                 tuxbath.visible= false
+                shower_area.visible= false
+                river.opacity= 0
             }
         }
 
         function waste_collect()
         {
             waste_flow.running= true
-            flowback.running= true
-            mask_glow.running= true
         }
 
         function reset() {
             sun_area.visible= true
-            info.visible= false
+            background.next()
+            towerfull.scale =0
+            towerfull.visible= false
+            anim2.running= false
+            anim3.running= false
+            shower_area.visible= false
+            background.state = "origin"
         }
 
 
