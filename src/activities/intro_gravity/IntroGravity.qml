@@ -86,7 +86,6 @@ ActivityBase {
             // the center value for the spaceship
             property double spaceshipX
             property double spaceshipY: parent.height / 2
-            property alias trigger: trigger
         }
 
         onStart: Activity.start(items,message)
@@ -114,18 +113,13 @@ ActivityBase {
             Component.onCompleted: win.connect(Activity.nextLevel)
         }
 
-        Timer {
-            id: trigger
-            onTriggered: {
+        IntroMessage {
+            id: message
+            onIntroDone: {
                 items.timer.start()
                 items.asteroidCreation.start()
                 items.shuttleMotion.restart()
             }
-        }
-
-        IntroMessage {
-            id: message
-            trig: true
             intro: [
                 qsTr("Gravity is universal and Newton's law of universal gravitation extends gravity"
                      +" beyond earth. This force of gravitational attraction is directly dependent"

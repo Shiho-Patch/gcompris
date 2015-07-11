@@ -1,6 +1,6 @@
-/* GCompris - details.qml
+/* GCompris - Details.qml
  *
- * Copyright (C) 2015 Pulkit Gupta
+ * Copyright (C) 2015 Pulkit Gupta <pulkitgenius@gmail.com>
  *
  * Authors:
  *   Bruno Coudoin (bruno.coudoin@gcompris.net) / Andre Connes (andre.connes@toulouse.iufm.fr) (GTK+ version)
@@ -31,6 +31,6 @@ Babymatch {
 
     url: "qrc:/gcompris/src/activities/details/resource/"
     answerGlow: false
-    levelCount: 22
+    levelCount: 21
     displayDropCircle: false
 }

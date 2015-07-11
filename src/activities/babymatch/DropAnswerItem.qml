@@ -1,23 +1,23 @@
 /* gcompris - DropAnswerItem.qml
-
- Copyright (C)
- 2003, 2014: Bruno Coudoin: initial version
- 2015: Pulkit Gupta: Qt port
-
- This program is free software; you can redistribute it and/or modify
- it under the terms of the GNU General Public License as published by
- the Free Software Foundation; either version 3 of the License, or
- (at your option) any later version.
-
- This program is distributed in the hope that it will be useful,
- but WITHOUT ANY WARRANTY; without even the implied warranty of
- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- GNU General Public License for more details.
-
- You should have received a copy of the GNU General Public License
- along with this program; if not, see <http://www.gnu.org/licenses/>.
-*/
-
+ *
+ * Copyright (C) 2015 Pulkit Gupta <pulkitgenius@gmail.com>
+ *
+ * Authors:
+ *   Pulkit Gupta <pulkitgenius@gmail.com>
+ *
+ *   This program is free software; you can redistribute it and/or modify
+ *   it under the terms of the GNU General Public License as published by
+ *   the Free Software Foundation; either version 3 of the License, or
+ *   (at your option) any later version.
+ *
+ *   This program is distributed in the hope that it will be useful,
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *   GNU General Public License for more details.
+ *
+ *   You should have received a copy of the GNU General Public License
+ *   along with this program; if not, see <http://www.gnu.org/licenses/>.
+ */
 import QtQuick 2.1
 import GCompris 1.0
 import "babymatch.js" as Activity
@@ -60,16 +60,8 @@ Rectangle {
     DropArea {
         id: dragTarget
         
-        width: Math.max(Math.min((imgWidth ? imgWidth * dropCircle.parent.width : (dropCircle.parent.source == "" ? 
-			   dropCircle.parent.width * dropAreaImage.sourceSize.width/dropCircle.parent.width : 
-			   dropCircle.parent.width * dropAreaImage.sourceSize.width/dropCircle.parent.sourceSize.width)), 
-			   12 * dropCircle.width), 3 * dropCircle.width)
-			   
-        height: Math.max(Math.min((imgHeight ? imgHeight * dropCircle.parent.height : (dropCircle.parent.source == "" ? 
-				dropCircle.parent.height * dropAreaImage.sourceSize.height/dropCircle.parent.height : 
-				dropCircle.parent.height * dropAreaImage.sourceSize.height/dropCircle.parent.sourceSize.height)), 
-			    12 * dropCircle.width), 3 * dropCircle.width)
-                        
+        width: 3 * dropCircle.width
+        height: 3 * dropCircle.width
         z: dropCircle.z
         anchors.centerIn: parent
         
