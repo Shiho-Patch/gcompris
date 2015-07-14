@@ -29,13 +29,12 @@ var power = 0
 var count = 0
 var pow
 var voltage = 0
-var panel_activate = false
 var solar
-var clicks = 0
-var flag = 0
+var click = false
 var tux_meter
 var tuxreached = false
 var scene = false
+var panel_activate = false
 
 function start(items_,pow_,solar_,tux_meter_) {
     items = items_
@@ -58,9 +57,9 @@ function initLevel() {
     power = 0
     count = 0
     voltage = 0
-    flag = 0
-    panel_activate = false
     scene = false
+    panel_activate = false
+    click = false
 }
 
 function nextLevel() {
@@ -104,24 +103,20 @@ function verify() {
     }
 }
 
-function panel(panel_activate_) {
-    panel_activate = panel_activate_
-}
-
 function paneloff() {
-    solar.source= ""
-    solar.source="Solar.qml"
-    if(clicks == 1) {
+    solar.source = ""
+    solar.source = "Solar.qml"
+    if(click == true) {
         add(-400)
         volt(-400)
         update()
         verify()
+        click = false
     }
-    flag = 1
 }
 
-function solargrid(clicks_) {
-    clicks = clicks_
+function panel() {
+    panel_activate = true
 }
 
 function showtuxmeter() {
@@ -134,13 +129,9 @@ function showtuxmeter() {
 function sceneload(scene_) {
     scene = scene_
     if(scene == false) {
-
-        items.daysky.source= "resource/sky.svg"
-        items.moon.visible= false
+        items.daysky.source = "resource/sky.svg"
     }
     else {
         items.daysky.source = "../intro_gravity/resource/background.svg"
-        items.moon.visible= true
-
     }
 }

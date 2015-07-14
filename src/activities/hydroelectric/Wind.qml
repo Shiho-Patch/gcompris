@@ -22,10 +22,11 @@
 import QtQuick 2.1
 import GCompris 1.0
 import "hydroelectric.js" as Activity
+import "../../core"
 
 Item {
     id: wind
-    property int click: 0
+    property bool active: false
     Image {
         id: cloud_quiet
         opacity: 1
@@ -40,9 +41,9 @@ Item {
         MouseArea {
             anchors.fill: cloud_quiet
             onClicked: {
-                cloud_quiet.source= activity.url+ "wind/cloud_fury.svg"
-                turbine_area.visible= true
-                wind.state= "move"
+                cloud_quiet.source = activity.url+ "wind/cloud_fury.svg"
+                turbine_area.visible = true
+                wind.state = "move"
                 wind_timer.restart()
             }
         }
@@ -64,20 +65,20 @@ Item {
             anchors.fill: wind_transformer
             visible: false
             onClicked: {
-                if(click == 0) {
-                    wind_power.source= activity.url + "wind/windpoweron.svg"
-                    click = 1
+                if(active == false) {
+                    wind_power.source = activity.url + "wind/windpoweron.svg"
+                    active = true
                     Activity.add(100)
                     Activity.volt(100)
-                    windvoltage.text= qsTr("100 W")
+                    windvoltage.text = "100 W"
                     Activity.update()
                 }
                 else {
-                    click = 0
-                    wind_power.source= activity.url + "wind/windpoweroff.svg"
+                    active = false
+                    wind_power.source = activity.url + "wind/windpoweroff.svg"
                     Activity.add(-100)
                     Activity.volt(-100)
-                    windvoltage.text= qsTr("0 W")
+                    windvoltage.text = "0 W"
                     Activity.update()
                     Activity.verify()
                 }
@@ -88,27 +89,28 @@ Item {
     Image{
         sourceSize.width: wind_transformer.width/2
         sourceSize.height: wind_transformer.height/2
-        source: activity.url + "up.svg"
+        source: activity.url + "down.svg"
         anchors {
-            top: wind_transformer.top
-            topMargin: wind_transformer.height*0.9
+            bottom: wind_transformer.top
             right: parent.right
-            rightMargin: parent.width*0.18
+            rightMargin: parent.width*0.20
         }
 
         Rectangle{
-            width: windvoltage.width*1.5
+            width: windvoltage.width*1.1
             height: windvoltage.height*1.1
             border.color: "black"
             radius :5
             color:"yellow"
             anchors {
-                top: parent.bottom
+                bottom: parent.top
+                right: parent.right
             }
-            Text {
+            GCText {
                 id: windvoltage
                 anchors.centerIn: parent
-                text: qsTr("0 W")
+                text: "0 W"
+                fontSize: smallSize * 0.5
             }
         }
     }
@@ -155,7 +157,7 @@ Item {
         visible: false
         onClicked: {
             wind_turbine.source= activity.url + "wind/windturbineon.svg"
-            wind_transformer_area.visible= true
+            wind_transformer_area.visible = true
         }
     }
 
@@ -215,32 +217,32 @@ Item {
         interval: 10000
         running: false
         repeat: false
-        onTriggered: click == 0 ? wind_reset() : wind_power_reset()
+        onTriggered: active == false ? wind_reset() : wind_power_reset()
     }
 
 
     function wind_reset() {
         cloud_quiet.source = activity.url+ "wind/cloud_quiet.svg"
         wind_power.source=  activity.url + "wind/windpoweroff.svg"
-        wind_turbine.source= activity.url + "wind/windturbineoff.svg"
-        turbine_area.visible= false
-        state= "off"
-        windvoltage.text= qsTr("0 W")
-        wind_transformer_area.visible= false
+        wind_turbine.source = activity.url + "wind/windturbineoff.svg"
+        turbine_area.visible = false
+        state = "off"
+        windvoltage.text = "0 W"
+        wind_transformer_area.visible = false
         wind_timer.stop()
     }
 
     function wind_power_reset() {
         cloud_quiet.source = activity.url+ "wind/cloud_quiet.svg"
-        wind_turbine.source= activity.url + "wind/windturbineoff.svg"
-        state= "off"
+        wind_turbine.source = activity.url + "wind/windturbineoff.svg"
+        state = "off"
         wind_power.source= activity.url + "wind/windpoweroff.svg"
-        wind_transformer_area.visible= false
+        wind_transformer_area.visible = false
         turbine_area.visible= false
-        click= 0
+        active = false
         Activity.add(-100)
         Activity.volt(-100)
-        windvoltage.text= qsTr("0 W")
+        windvoltage.text = "0 W"
         Activity.update()
         Activity.verify()
         wind_timer.stop()

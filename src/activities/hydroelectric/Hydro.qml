@@ -27,11 +27,11 @@ import "hydroelectric.js" as Activity
 Item {
     id: hydro
     state: "down"
-    property int click: 0
+    property bool check: false
     property bool scenery: false
     IntroMessage {
         id: message
-        opacity: Activity.currentLevel == 0 ? true : start()
+        opacity: Activity.currentLevel == 0 ? 1 : start()
         z: 20
         anchors {
             top: parent.top
@@ -42,8 +42,8 @@ Item {
             leftMargin: 5
         }
         onIntroDone: {
-            anim.running= true
-            sun_area.visible= true
+            anim.running = true
+            sun_area.visible = true
         }
         intro:[
             qsTr("Tux has come back from a long fishing party on his boat. Bring the electrical system back up so he can have light in his home. "),
@@ -55,8 +55,8 @@ Item {
 
     function start() {
         message.opacity = 0
-        anim.running= true
-        sun_area.visible= true
+        anim.running = true
+        sun_area.visible = true
     }
 
     Image {
@@ -82,14 +82,13 @@ Item {
                 {
                     tuxboat.opacity = 0
                     tuxparked.opacity = 1
-                    tuxoff.visible= true
-                    Activity.tuxreached= true
+                    tuxoff.visible = true
+                    Activity.tuxreached = true
                     Activity.showtuxmeter()
                 }
             }
         }
     }
-
 
     Image {
         id: tuxparked
@@ -120,20 +119,18 @@ Item {
             anchors.fill: sun
             visible: false
             onClicked: {
-                if(click == 0){
-                    hydro.state= "up"
-                    click = 1
-                    Activity.panel( true )
+                if(check == false){
+                    hydro.state = "up"
+                    check = true
+                    Activity.panel()
                     cloudarea.start()
                 }
                 else {
                     if(Activity.currentLevel == 2) {
-                        hydro.state= "rise"
-                        click = 1
-                        Activity.panel( true )
+                        hydro.state = "rise"
+                        Activity.panel()
                         sunset.start()
                     }
-
                 }
             }
         }
@@ -183,9 +180,9 @@ Item {
             visible: false
             anchors.fill: cloud
             onClicked: {
-                rain.visible= true
-                river.visible= true
-                anim2.running= true
+                rain.visible = true
+                river.visible = true
+                anim2.running = true
             }
         }
         Image {
@@ -287,10 +284,10 @@ Item {
         onRunningChanged: {
             if(!anim2.running)
             {
-                hydro.state= "down"
-                rain.visible= false
-                cloud.opacity= 0
-                dam_area.visible= true
+                hydro.state = "down"
+                rain.visible = false
+                cloud.opacity = 0
+                dam_area.visible = true
                 if( Activity.currentLevel == 2) {
                     panel_timer.start()
                 }
@@ -308,7 +305,7 @@ Item {
             top: dam.top
         }
         Rectangle{
-            width: dam_voltage.width*1.5
+            width: dam_voltage.width*1.1
             height: dam_voltage.height*1.1
             border.color: "black"
             radius :5
@@ -316,10 +313,11 @@ Item {
             anchors {
                 left: parent.right
             }
-            Text {
+            GCText {
+                fontSize: smallSize * 0.5
                 id: dam_voltage
                 anchors.centerIn: parent
-                text: qsTr("0 W")
+                text: "0 W"
             }
         }
     }
@@ -340,9 +338,9 @@ Item {
             visible: false
             anchors.fill: dam
             onClicked:{
-                anim3.running= true
-                damwire.visible= true
-                dam_voltage.text= qsTr("900 W")
+                anim3.running = true
+                damwire.visible = true
+                dam_voltage.text = "900 W"
             }
         }
     }
@@ -413,14 +411,14 @@ Item {
             anchors.fill: stepup1
             onClicked: {
                 if(stepupwire1.visible == true){
-                    stepupwire1.visible= false
+                    stepupwire1.visible = false
                     Activity.add(-900)
                     Activity.volt(-900)
                     Activity.update()
                     Activity.verify()
                 }
                 else {
-                    stepupwire1.visible= true
+                    stepupwire1.visible = true
                     Activity.add(900)
                     Activity.volt(900)
                     Activity.update()
@@ -533,6 +531,7 @@ Item {
                     top: parent.top
                 }
             }
+
             PropertyChanges {
                 target: sun
                 anchors
@@ -616,7 +615,6 @@ Item {
                 }
 
                 AnchorAnimation {
-                    id: check
                     targets: sun
                     duration: Activity.currentLevel != 2 ? 3000 : 5000
                 }
@@ -634,7 +632,7 @@ Item {
             to: "set"
             AnchorAnimation {
                 targets: sun
-                duration: 3000
+                duration: 5000
             }
         }
     ]
@@ -646,8 +644,7 @@ Item {
         repeat: false
         onTriggered: {
             Activity.paneloff()
-            Activity.flag = 0
-            Activity.panel_activate= false
+            Activity.panel_activate = false
             panel_timer.stop()
         }
     }
@@ -658,28 +655,26 @@ Item {
         running: false
         repeat: false
         onTriggered: {
-            cloud_area.visible= true
+            cloud_area.visible = true
             cloudarea.stop()
         }
     }
 
     Timer {
         id: sunset
-        interval: 13000
+        interval: 5000
         running: false
         repeat: false
         onTriggered: {
             hydro.state= "set"
-            Activity.paneloff()
-            Activity.flag = 0
-            Activity.panel_activate= false
+            panel_timer.start()
             sunset.stop()
         }
     }
 
     Timer {
         id: scene
-        interval: 20000
+        interval: 40000
         running: Activity.currentLevel == 2 ? true : false
         repeat: true
         onTriggered: {
@@ -687,28 +682,27 @@ Item {
                 console.log("night")
                 Activity.sceneload(true)
                 sun_area.visible= false
-                hydro.state= "down"
-                scenery= true
+                hydro.state = "down"
+                scenery = true
                 Activity.paneloff()
-                Activity.flag = 0
-                Activity.panel_activate= false
-                sun.visible= false
+                Activity.panel_activate = false
+                sun.visible = false
             }
             else {
                 if(river.visible == false){
-                    click = 0
+                    check = false
                     console.log("day")
                     Activity.sceneload(false)
-                    sun_area.visible= true
-                    scenery= false
-                    sun.visible= true
+                    sun_area.visible = true
+                    scenery = false
+                    sun.visible = true
                 }
                 else {
                     console.log("day")
                     Activity.sceneload(false)
-                    sun_area.visible= true
-                    scenery= false
-                    sun.visible= true
+                    sun_area.visible = true
+                    scenery = false
+                    sun.visible = true
                 }
             }
         }

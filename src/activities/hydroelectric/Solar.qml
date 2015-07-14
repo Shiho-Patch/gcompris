@@ -22,10 +22,10 @@
 import QtQuick 2.1
 import GCompris 1.0
 import "hydroelectric.js" as Activity
+import "../../core"
 
 Item {
     id: solar
-    property int clicks: 0
 
     Image {
         id: solar_transformer
@@ -43,24 +43,20 @@ Item {
             visible: false
             anchors.fill: solar_transformer
             onClicked: {
-                if(clicks == 0 ) {
-                    solarpoweron.visible= true
-                    solarpoweroff.visible= false
-                    solar_info.text= qsTr("400 W")
+                if(Activity.click == false && Activity.panel_activate == true) {
+                    solarpower.source = activity.url + "solar/solarpoweron.svg"
+                    solar_info.text = "400 W"
+                    Activity.click = true
                     Activity.add(400)
                     Activity.volt(400)
-                    clicks= 1
-                    Activity.solargrid(clicks)
                     Activity.update()
                 }
                 else {
-                    solarpoweron.visible= false
-                    solarpoweroff.visible= true
-                    solar_info.text= qsTr("0 W")
+                    solarpower.source = activity.url + "solar/solarpoweroff.svg"
+                    solar_info.text = "0 W"
+                    Activity.click = false
                     Activity.add(-400)
-                    clicks= 0
                     Activity.volt(-400)
-                    Activity.solargrid(clicks)
                     Activity.update()
                     Activity.verify()
                 }
@@ -79,7 +75,7 @@ Item {
             topMargin: solar_transformer.height
         }
         Rectangle{
-            width: solar_info.width*1.5
+            width: solar_info.width*1.1
             height: solar_info.height*1.1
             border.color: "black"
             radius :5
@@ -87,29 +83,21 @@ Item {
             anchors {
                 left: parent.right
             }
-            Text {
+            GCText {
                 id: solar_info
+                fontSize: smallSize * 0.5
                 anchors.centerIn: parent
-                text: qsTr("0 W")
+                text: "0 W"
             }
         }
-
     }
 
     Image {
-        id: solarpoweroff
+        id: solarpower
         source: activity.url + "solar/solarpoweroff.svg"
         sourceSize.width: parent.width
         anchors.fill: parent
         visible: true
-    }
-
-    Image {
-        id: solarpoweron
-        source: activity.url + "solar/solarpoweron.svg"
-        sourceSize.width: parent.width
-        anchors.fill: parent
-        visible: false
     }
 
     Image {
@@ -128,59 +116,21 @@ Item {
             id: solarpanelarea
             anchors.fill: solarpaneloff
             onClicked: {
-                if( Activity.panel_activate == true  && Activity.flag == 0) {
-                    solar_area.visible= true
-                    solarpaneloff.source= activity.url + "solar/solarpanelon.svg"
-                    // solarpaneloff.visible= false
-                    //solarpanelon.visible= true
-                    panelpoweron.visible= true
-                    panelpoweroff.visible= false
+                if( Activity.panel_activate == true ) {
+                    solar_area.visible = true
+                    solarpaneloff.source = activity.url + "solar/solarpanelon.svg"
+                    panelpower.source = activity.url + "solar/panelpoweron.svg"
                     solarpanelarea.visible= false
                 }
             }
         }
     }
 
-
     Image {
-        id: panelpoweroff
+        id: panelpower
         source: activity.url + "solar/panelpoweroff.svg"
         sourceSize.width: parent.width
         anchors.fill: parent
         visible: true
     }
-
-    //    Image {
-    //        id: solarpanelon
-    //        source: activity.url + "solar/solarpanelon.svg"
-    //        sourceSize.width: parent.width*0.07
-    //        height: parent.height*0.09
-    //        anchors {
-    //            top: parent.top
-    //            right: parent.right
-    //            topMargin: parent.height*0.31
-    //            rightMargin: parent.width*0.14
-    //        }
-    //        visible: false
-    //        MouseArea {
-    //            anchors.fill: solarpanelon
-    //            onClicked: {
-    //                solar_area.visible= false
-    //                solarpanelon.visible= false
-    //                solarpaneloff.visible= true
-    //                panelpoweron.visible= false
-    //                panelpoweroff.visible= true
-    //            }
-    //        }
-    //    }
-
-    Image {
-        id: panelpoweron
-        source: activity.url + "solar/panelpoweron.svg"
-        sourceSize.width: parent.width
-        anchors.fill: parent
-        visible: false
-    }
-
-
 }
