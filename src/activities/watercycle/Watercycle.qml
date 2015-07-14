@@ -34,6 +34,7 @@ ActivityBase {
     onStop: {}
 
     property string url: "qrc:/gcompris/src/activities/watercycle/resource/"
+    property bool shower_deactivate: false
 
     property int  oldWidth: width
     onWidthChanged: {
@@ -151,7 +152,7 @@ ActivityBase {
                         tuxparked.opacity = 1
                         shower.visible = true
                         tuxoff.visible = true
-                        showercold.visible= true
+                        showercold.visible = true
                     }
                 }
             }
@@ -189,6 +190,7 @@ ActivityBase {
                     sun_info.running = true
                     background.state = "up"
                     cloud_timer.start()
+                    sun_area.visible = false
                 }
             }
         }
@@ -265,8 +267,9 @@ ActivityBase {
                     sun_area.visible = false
                     rain.visible = true
                     cloud_info.running = true
-                    river.opacity= 1
+                    river.opacity = 1
                     cloud_opacity.start()
+                    cloud_area.visible = false
                 }
             }
             NumberAnimation on opacity {
@@ -410,8 +413,9 @@ ActivityBase {
                     duration: 10000
 
                     onRunningChanged: {
-                        if(!anim3.running){
-                            shower_area.visible= true
+                        if(!anim3.running &&  shower_deactivate == false){
+                            shower_area.visible = true
+                            shower_deactivate = true
                         }
                     }
                 }
@@ -490,11 +494,12 @@ ActivityBase {
                 onClicked: {
                     showerhot.visible = true
                     tuxbath.visible = true
-                    showercold.visible= false
-                    tuxoff.visible= false
-                    anim2.running= true
-                    shower_info.running= true
-                    fill_water.running= true
+                    showercold.visible = false
+                    tuxoff.visible = false
+                    anim2.running = true
+                    shower_info.running = true
+                    empty_water.running = true
+                    shower_area.visible = false
                 }
             }
             visible: false
@@ -533,7 +538,6 @@ ActivityBase {
                 if(!shower_info.running)
                 {
                     waste_area.visible = true
-                    shower_area.visible = false
                 }
             }
         }
@@ -546,9 +550,16 @@ ActivityBase {
             source: activity.url + "fillwater.svg"
             opacity: 0.1
             NumberAnimation on opacity{
-                id: fill_water
+                id: empty_water
                 from: 1
-                to: 0.1
+                to: 0.5
+                running: false
+                duration: 10000
+            }
+            NumberAnimation on opacity{
+                id: fill_water
+                from: 0.5
+                to: 1
                 running: false
                 duration: 10000
             }
@@ -594,7 +605,7 @@ ActivityBase {
                 onClicked: {
                     waste_info.running = true
                     waste_area.visible = false
-                    waste_fetch.running= true
+                    waste_fetch.running = true
                 }
             }
         }
@@ -836,30 +847,33 @@ ActivityBase {
         function showercheck(){
             if( !anim2.running )
             {
-                anim3.running= true
-                showercold.visible= true
-                tuxoff.visible= true
-                showerhot.visible= false
-                tuxbath.visible= false
-                shower_area.visible= false
-                river.opacity= 0
+                anim3.running = true
+                showercold.visible = true
+                tuxoff.visible = true
+                showerhot.visible = false
+                tuxbath.visible = false
+                shower_area.visible = false
+                fill_water.running = true
             }
         }
 
         function waste_collect()
         {
-            waste_flow.running= true
+            waste_flow.running = true
         }
 
         function reset() {
-            sun_area.visible= true
+            sun_area.visible = true
             background.next()
-            towerfull.scale =0
-            towerfull.visible= false
-            anim2.running= false
-            anim3.running= false
-            shower_area.visible= false
+            towerfull.scale = 0
+            towerfull.visible = false
+            anim2.running = false
+            anim3.running = false
+            shower_area.visible = false
             background.state = "origin"
+            fillwater.opacity = 0
+            river.opacity = 0
+           shower_deactivate = false
         }
 
 
