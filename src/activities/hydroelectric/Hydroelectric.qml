@@ -5,6 +5,7 @@
  * Authors:
  *   Bruno Coudoin <bruno.coudoin@gcompris.net> (GTK+ version)
  *   Sagar Chand Agarwal <atomsagar@gmail.com> (Qt Quick port)
+ *   Johnny Jazeix <jazeix@gmail.com> (Qt Quick)
  *
  *   This program is free software; you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -312,7 +313,7 @@ ActivityBase {
                         residentsmalloff.visible = false
                         residentsmallon.visible = true
                         Activity.consume(300)
-                        stepdown_info.text = "%1 W".arg(Activity.count)
+                        Activity.update()
                         small_consume.text = "300 W"
                         checkbonus()
                     }
@@ -348,7 +349,8 @@ ActivityBase {
                     residentsmallon.visible = false
                     residentsmalloff.visible = true
                     small_consume.text= "0 W"
-                    stepdown_info.text = "%1 W".arg(Activity.count)
+                    Activity.update()
+
                 }
             }
         }
@@ -378,7 +380,8 @@ ActivityBase {
                         residentbigoff.visible = false
                         residentbigon.visible = true
                         Activity.consume(600)
-                        stepdown_info.text = "%1 W".arg(Activity.count)
+                        Activity.update()
+
                         big_consume.text = "600 W"
                         checkbonus()
                     }
@@ -412,7 +415,8 @@ ActivityBase {
                     residentbigon.visible = false
                     residentbigoff.visible = true
                     resident_biglights.visible = false
-                    stepdown_info.text = "%1 W".arg(Activity.count)
+                    Activity.update()
+
                     big_consume.text = "0 W"
                 }
             }
@@ -513,7 +517,8 @@ ActivityBase {
                             tuxon.visible = true
                             tuxoff.visible = false
                             Activity.consume(100)
-                            stepdown_info.text = "%1 W".arg(Activity.count)
+                            Activity.update()
+
                             checkbonus()
                             tux_consume.text = "100 W"
                         }
@@ -551,7 +556,8 @@ ActivityBase {
                         Activity.consume(-100)
                         tuxon.visible = false
                         tuxoff.visible = true
-                        stepdown_info.text = "%1 W".arg(Activity.count)
+                        Activity.update()
+
                         tux_consume.text = "0 W"
                     }
                 }
@@ -630,6 +636,7 @@ ActivityBase {
             moon_rise.running = false
             moon.opacity = 0
             moon_anim.running= false
+            daysky.source = activity.url + "sky.svg"
         }
 
         function reload() {
@@ -678,7 +685,6 @@ ActivityBase {
             tuxoff.visible = true
             Activity.update()
             tux_consume.text = "0 W"
-            stepdown_info.text = "%1 W".arg(Activity.count)
         }
 
         function small() {
@@ -689,7 +695,7 @@ ActivityBase {
             Activity.consume(-300)
             Activity.update()
             small_consume.text= "0 W"
-            stepdown_info.text = "%1 W".arg(Activity.count)
+
         }
 
         function big() {
@@ -700,7 +706,6 @@ ActivityBase {
             Activity.consume(-600)
             Activity.update()
             big_consume.text= "0 W"
-            stepdown_info.text = "%1 W".arg(Activity.count)
         }
 
         function reset() {
@@ -807,7 +812,20 @@ ActivityBase {
                     small()
                 }
 
-                if (Activity.voltage == 400 && residentsmallon.visible == true && residentbigon.visible == true)
+                if (Activity.voltage == 100 && tuxon.visible != true && residentsmallon.visible == true && residentbigon.visible == true) {
+                    big()
+                    small()
+                }
+
+                if (Activity.voltage == 100 && tuxon.visible != true && residentsmallon.visible != true && residentbigon.visible == true) {
+                    big()
+                }
+
+                if (Activity.voltage == 100 && tuxon.visible != true && residentsmallon.visible == true && residentbigon.visible != true) {
+                    small()
+                }
+
+                if (Activity.voltage == 400 && residentbigon.visible == true)
                 {
                     big()
                 }
@@ -835,7 +853,7 @@ ActivityBase {
             }
         }
 
-        onStart: { Activity.start(items,pow,solar,tux_meter) }
+        onStart: { Activity.start(items,pow,solar,tux_meter,stepdown_info) }
         onStop: { Activity.stop() }
 
         DialogHelp {

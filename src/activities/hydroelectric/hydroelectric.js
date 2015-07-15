@@ -5,6 +5,7 @@
  * Authors:
  *   Bruno Coudoin <bruno.coudoin@gcompris.net> (GTK+ version)
  *   Sagar Chand Agarwal <atomsagar@gmail.com> (Qt Quick port)
+ *   Johnny Jazeix <jazeix@gmail.com> (Qt Quick)
  *
  *   This program is free software; you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -35,8 +36,9 @@ var tux_meter
 var tuxreached = false
 var scene = false
 var panel_activate = false
+var stepdown_info
 
-function start(items_,pow_,solar_,tux_meter_) {
+function start(items_,pow_,solar_,tux_meter_,stepdown_info_) {
     items = items_
     currentLevel = 0
     initLevel()
@@ -46,6 +48,7 @@ function start(items_,pow_,solar_,tux_meter_) {
     tux_meter = tux_meter_
     tux_meter.visible = false
     tuxreached = false
+    stepdown_info = stepdown_info_
 }
 
 function stop() {
@@ -94,7 +97,8 @@ function consume(count_) {
 
 
 function update() {
-    pow.text = (voltage.toString()).concat("W")
+    pow.text = "%1 W".arg(voltage)
+    stepdown_info.text = "%1 W".arg(count)
 }
 
 function verify() {

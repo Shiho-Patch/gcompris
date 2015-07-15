@@ -19,7 +19,7 @@ import GCompris 1.0
 
 ActivityInfo {
     name: "hydroelectric/Hydroelectric.qml"
-    difficulty: 1
+    difficulty: 2
     icon: "hydroelectric/hydroelectric.svg"
     author: "Sagar Chand Agarwal &lt;atomsagar@gmail.com&gt;"
     demo: true
