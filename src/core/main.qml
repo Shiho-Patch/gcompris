@@ -43,9 +43,9 @@ import "qrc:/gcompris/src/core/core.js" as Core
  */
 Window {
     id: main
-    // Start in 500x500 window adpapted to the screen aspect ratio
-    width: Math.min(Screen.width, 500 * (Screen.width / Screen.height) * ApplicationInfo.ratio)
-    height: Math.max(Screen.height, 500 * ApplicationInfo.ratio)
+    // Start in window mode at full screen size
+    width: Screen.width
+    height: Screen.height
     minimumWidth: 400 * ApplicationInfo.ratio
     minimumHeight: 400 * ApplicationInfo.ratio
     title: "GCompris"
@@ -124,14 +124,14 @@ Window {
                         + qsTr("Have Fun!")
                         + "\n"
                         + qsTr("Your current language is %1 (%2).")
-                          .arg(Qt.locale(ApplicationInfo.localeShort).nativeLanguageName)
-                          .arg(ApplicationInfo.localeShort)
+                          .arg(Qt.locale(ApplicationInfo.getVoicesLocale(ApplicationSettings.locale)).nativeLanguageName)
+                          .arg(ApplicationInfo.getVoicesLocale(ApplicationSettings.locale))
                         + "\n"
                         + qsTr("Do you want to download the corresponding sound files now?"),
                         qsTr("Yes"),
                         function() {
                             if (DownloadManager.downloadResource(
-                                        DownloadManager.getVoicesResourceForLocale(ApplicationInfo.localeShort)))
+                                        DownloadManager.getVoicesResourceForLocale(ApplicationSettings.locale)))
                                 var downloadDialog = Core.showDownloadDialog(pageView.currentItem, {});
                         },
                         qsTr("No"), null,
