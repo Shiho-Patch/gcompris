@@ -20,8 +20,6 @@
  *   along with this program; if not, see <http://www.gnu.org/licenses/>.
  */
 import QtQuick 2.1
-import QtQuick.Layouts 1.1
-import QtQuick.Controls 1.1
 import GCompris 1.0
 
 import "../../core"
@@ -167,7 +165,7 @@ Rectangle {
             GCText {
                 id: heading
                 text: qsTr("Arrange the events in the order in which they happened. " +
-                           "Select the line to move then touch it's target position.")
+                           "Select the line to move, then touch its target position.")
                 width: parent.width - 4
                 wrapMode: Text.WordWrap
                 fontSize: regularSize

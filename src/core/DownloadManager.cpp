@@ -132,7 +132,7 @@ inline QString DownloadManager::getAbsoluteResourcePath(const QString& path) con
     return QString();
 }
 
-// @FIXME should support a variable subpath lenght like data2/full.rcc"
+// @FIXME should support a variable subpath length like data2/full.rcc"
 inline QString DownloadManager::getRelativeResourcePath(const QString& path) const
 {
     QStringList parts = path.split('/', QString::SkipEmptyParts);
@@ -274,13 +274,13 @@ bool DownloadManager::download(DownloadJob* job)
     QDir dir;
     if (!dir.exists(fi.path()) && !dir.mkpath(fi.path())) {
         qDebug() << "Could not create resource path " << fi.path();
-        emit error(QNetworkReply::InternalServerError, "Could not create resource path");
+        emit error(QNetworkReply::ProtocolUnknownError, "Could not create resource path");
         return false;
     }
 
     job->file.setFileName(tempFilenameForFilename(fi.filePath()));
     if (!job->file.open(QIODevice::WriteOnly)) {
-        emit error(QNetworkReply::InternalServerError,
+        emit error(QNetworkReply::ProtocolUnknownError,
                 QString("Could not open target file %1").arg(job->file.fileName()));
         return false;
     }
@@ -337,7 +337,8 @@ inline QString  DownloadManager::getSystemDownloadPath() const
 
 inline QStringList DownloadManager::getSystemResourcePaths() const
 {
-    return QStringList({
+
+    QStringList results({
         getSystemDownloadPath(),
 #if defined(Q_OS_ANDROID)
         "assets:",
@@ -345,6 +346,13 @@ inline QStringList DownloadManager::getSystemResourcePaths() const
         QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) +
             '/' + GCOMPRIS_APPLICATION_NAME
     });
+
+    // Append standard application directories (like /usr/share/applications/)
+    foreach(const QString &path, QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation)) {
+        results.append(path + '/' + GCOMPRIS_APPLICATION_NAME);
+    }
+
+    return results;
 }
 
 bool DownloadManager::checkDownloadRestriction() const
@@ -562,7 +570,7 @@ void DownloadManager::downloadFinished()
         if (code != NoChange)  // nothing is up2date locally -> download it
             if (download(job))
                 goto outNext;
-    }
+        }
 
     // none left, DownloadJob finished
     if (job->file.isOpen())

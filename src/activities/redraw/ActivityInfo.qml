@@ -21,10 +21,11 @@ ActivityInfo {
   name: "redraw/Redraw.qml"
   difficulty: 3
   icon: "redraw/redraw.svg"
-  author: "Bruno Coudoin <bruno.coudoin@gcompris.net>"
+  author: "Bruno Coudoin &lt;bruno.coudoin@gcompris.net&gt;"
   demo: false
   title: qsTr("Redraw the given image")
   description: qsTr("Draw perfectly the given image on the empty grid.")
+  //intro: "Use the drawing tools to reproduce a symmetrical figure on the right hand side."
   goal: ""
   prerequisite: ""
   manual: qsTr("First, select the proper color from the toolbar. Then drag to paint.") + " " +

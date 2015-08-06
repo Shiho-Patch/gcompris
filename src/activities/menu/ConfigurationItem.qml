@@ -20,10 +20,10 @@
  */
 
 import QtQuick 2.2
-import QtQuick.Controls 1.1
-import QtQuick.Controls.Styles 1.1
+import QtQuick.Controls 1.0
+import QtQuick.Controls.Styles 1.0
 import GCompris 1.0
-import QtQuick.Layouts 1.1
+
 import "../../core"
 import "qrc:/gcompris/src/core/core.js" as Core
 
@@ -170,7 +170,6 @@ Item {
             GCComboBox {
                 id: fontBox
                 model: fonts
-                width: 250 * ApplicationInfo.ratio
                 background: dialogActivityConfig
                 label: qsTr("Font selector")
             }
@@ -209,7 +208,6 @@ Item {
             GCComboBox {
                 id: fontCapitalizationBox
                 model: fontCapitalizationModel
-                width: 250 * ApplicationInfo.ratio
                 background: dialogActivityConfig
                 label: qsTr("Font Capitalization")
             }
@@ -220,7 +218,6 @@ Item {
             GCComboBox {
                 id: languageBox
                 model: dialogConfig.languages
-                width: 300 * ApplicationInfo.ratio
                 background: dialogActivityConfig
                 onCurrentIndexChanged: voicesRow.localeChanged();
                 label: qsTr("Language selector")
@@ -236,7 +233,6 @@ Item {
 
             function localeChanged() {
                 var language = dialogConfig.languages[languageBox.currentIndex].text;
-                voicesText.text = language;
                 voicesRow.haveLocalResource = DownloadManager.isDataRegistered(
                             "voices-" + ApplicationInfo.CompressedAudio + "/" +
                             ApplicationInfo.getVoicesLocale(dialogConfig.languages[languageBox.currentIndex].locale)
@@ -251,7 +247,7 @@ Item {
 
             GCText {
                 id: voicesText
-                text: qsTr("Sounds")
+                text: qsTr("Localized voices")
             }
 
             Image {
@@ -481,12 +477,11 @@ Item {
             {
                 // ask for downloading new voices
                 Core.showMessageDialog(main,
-                qsTr("You selected a new locale") + '\n'
-                + qsTr("Do you want to download the corresponding sound files now?"),
+                qsTr("You selected a new locale. You need to restart GCompris to play in your new locale.<br/>Do you want to download the corresponding sound files now?"),
                 qsTr("Yes"), function() {
                     // yes -> start download
                     if (DownloadManager.downloadResource(
-                    DownloadManager.getVoicesResourceForLocale(ApplicationInfo.localeShort)))
+                    DownloadManager.getVoicesResourceForLocale(ApplicationSettings.locale)))
                     var downloadDialog = Core.showDownloadDialog(main, {});
                 },
                 qsTr("No"), null,

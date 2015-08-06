@@ -75,6 +75,9 @@ function start(items_, uppercaseOnly_,  _mode) {
 
     var locale = items.locale == "system" ? "$LOCALE" : items.locale
 
+    // register the voices for the locale
+    GCompris.DownloadManager.updateResource(GCompris.DownloadManager.getVoicesResourceForLocale(GCompris.ApplicationInfo.getVoicesLocale(items.locale)));
+
     items.wordlist.loadFromFile(GCompris.ApplicationInfo.getLocaleFilePath(
             items.ourActivity.dataSetUrl + "default-"+locale+".json"));
     // If wordlist is empty, we try to load from short locale and if not present again, we switch to default one
@@ -140,15 +143,28 @@ function initLevel() {
         var letters = new Array();
         items.keyboard.shiftKey = false;
         for (var i = 0; i < level.words.length; i++) {
-            for (var j = 0; j < level.words[i].length; j++) {
-                var letter = level.words[i].charAt(j);
+            if(mode ==='letter') {
+                // The word is a letter, even if it has several chars (digraph)
+                var letter = level.words[i];
                 var isUpper = (letter == letter.toLocaleUpperCase());
                 if (isUpper && letters.indexOf(letter.toLocaleLowerCase()) !== -1)
                     items.keyboard.shiftKey = true;
                 else if (!isUpper && letters.indexOf(letter.toLocaleUpperCase()) !== -1)
                     items.keyboard.shiftKey = true;
                 else if (letters.indexOf(letter) === -1)
-                    letters.push(level.words[i].charAt(j));
+                    letters.push(level.words[i]);
+            } else {
+                // We split each word in char to create the keyboard
+                for (var j = 0; j < level.words[i].length; j++) {
+                    var letter = level.words[i].charAt(j);
+                    var isUpper = (letter == letter.toLocaleUpperCase());
+                    if (isUpper && letters.indexOf(letter.toLocaleLowerCase()) !== -1)
+                        items.keyboard.shiftKey = true;
+                    else if (!isUpper && letters.indexOf(letter.toLocaleUpperCase()) !== -1)
+                        items.keyboard.shiftKey = true;
+                    else if (letters.indexOf(letter) === -1)
+                        letters.push(level.words[i].charAt(j));
+                }
             }
         }
         letters.sort();
@@ -284,7 +300,7 @@ function createWord()
                     "x": Math.random() * (items.main.width - 25),
                     "y": -25,
                 });
-        } else if(items.ourActivity.getDominoValues(text)) {
+        } else if(items.ourActivity.getDominoValues(text).length) {
             word = wordComponent.createObject( items.background,
                 {
                     "text": text,
@@ -300,6 +316,7 @@ function createWord()
                     // assume x=width-25px for now, Word auto-adjusts onCompleted():
                     "x": Math.random() * (items.main.width - 25),
                     "y": -25,
+                    "mode": mode,
                 });
         }
 
@@ -381,13 +398,14 @@ function previousLevel() {
 function nextSubLevel() {
     if( ++currentSubLevel >= maxSubLevel) {
         currentSubLevel = 0
-        items.bonus.good("lion");
+        items.bonusTimer.start();
     } else
         initSubLevel();
 }
 
 function playLetter(letter) {
-    var locale = items.locale == "system" ? "$LOCALE" : items.locale
+    var locale = GCompris.ApplicationInfo.getVoicesLocale(items.locale)
+
     items.audioVoices.append(GCompris.ApplicationInfo.getAudioFilePath("voices-$CA/"+locale+"/alphabet/"
                                                                        + Core.getSoundFilenamForChar(letter)))
 }

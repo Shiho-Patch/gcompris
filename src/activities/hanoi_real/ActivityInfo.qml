@@ -21,10 +21,11 @@ ActivityInfo {
   name: "hanoi_real/HanoiReal.qml"
   difficulty: 5
   icon: "hanoi_real/hanoi_real.svg"
-  author: "Amit Tomar <a.tomar@outlook.com>"
+  author: "Amit Tomar &lt;a.tomar@outlook.com&gt;"
   demo: true
   title: qsTr("The Tower of Hanoi")
   description: qsTr("Reproduce the tower on the right side")
+  //intro: "Rebuild the model tower on the right support. Take care, no disc may be placed atop a smaller disc."
   goal: qsTr("The object of the game is to move the entire stack to another peg, obeying the following rules:
     only one disc may be moved at a time
     no disc may be placed atop a smaller disc

@@ -58,6 +58,51 @@ bool loadAndroidTranslation(QTranslator &translator, const QString &locale)
     return true;
 }
 
+// Return the locale
+QString loadTranslation(QSettings &config, QTranslator &translator)
+{
+    QString locale;
+    // Get locale
+    if(config.contains("General/locale")) {
+        locale = config.value("General/locale").toString();
+    } else {
+        locale = GC_DEFAULT_LOCALE;
+    }
+    if(locale == GC_DEFAULT_LOCALE)
+        locale = QString(QLocale::system().name() + ".UTF-8");
+
+    if(locale == "C.UTF-8")
+        locale = "en_US.UTF-8";
+
+    // Load translation
+    // Remove .UTF8
+    locale.remove(".UTF-8");
+
+#if defined(Q_OS_ANDROID)
+    if(!loadAndroidTranslation(translator, locale))
+        loadAndroidTranslation(translator, ApplicationInfo::localeShort(locale));
+#else
+
+#if (defined(Q_OS_LINUX) || defined(Q_OS_UNIX))
+    // only useful for translators: load from $application_dir/../share/... if exists as it is where kde scripts install translations
+    if(translator.load("gcompris_qt.qm", QString("%1/../share/locale/%2/LC_MESSAGES").arg(QCoreApplication::applicationDirPath(), locale))) {
+        qDebug() << "load translation for locale " << locale << " in " <<
+            QString("%1/../share/locale/%2/LC_MESSAGES").arg(QCoreApplication::applicationDirPath(), locale);
+    }
+    else if(translator.load("gcompris_qt.qm", QString("%1/../share/locale/%2/LC_MESSAGES").arg(QCoreApplication::applicationDirPath(), locale.split('_')[0]))) {
+        qDebug() << "load translation for locale " << locale << " in " <<
+            QString("%1/../share/locale/%2/LC_MESSAGES").arg(QCoreApplication::applicationDirPath(), locale.split('_')[0]);
+    }
+    else
+#endif
+    if(!translator.load("gcompris_" + locale, QString("%1/%2/translations").arg(QCoreApplication::applicationDirPath(), GCOMPRIS_DATA_FOLDER))) {
+        qDebug() << "Unable to load translation for locale " <<
+                    locale << ", use en_US by default";
+    }
+#endif
+    return locale;
+}
+
 int main(int argc, char *argv[])
 {
 	QGuiApplication app(argc, argv);
@@ -66,6 +111,17 @@ int main(int argc, char *argv[])
     app.setOrganizationDomain("kde.org");
     app.setApplicationVersion(ApplicationInfo::GCVersion());
 
+    // Local scope for config
+    QSettings config(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) +
+                     "/gcompris/" + GCOMPRIS_APPLICATION_NAME + ".conf",
+                     QSettings::IniFormat);
+
+    // Load translations
+    QTranslator translator;
+    QString locale = loadTranslation(config, translator);
+    // Apply translation
+    app.installTranslator(&translator);
+
     QCommandLineParser parser;
     parser.setApplicationDescription("GCompris is an educational software for children 2 to 10");
     parser.addHelpOption();
@@ -73,12 +129,30 @@ int main(int argc, char *argv[])
     QCommandLineOption exportActivitiesAsSQL("export-activities-as-sql", "Export activities as SQL");
     parser.addOption(exportActivitiesAsSQL);
 	QCommandLineOption clDefaultCursor(QStringList() << "c" << "cursor",
-									   "run GCompris with the default system cursor.");
+                                       QObject::tr("Run GCompris with the default system cursor."));
 	parser.addOption(clDefaultCursor);
-	QCommandLineOption clNoCursor(QStringList() << "C" << "nocursor",
-									   "run GCompris without cursor (touch screen mode).");
-	parser.addOption(clNoCursor);
-	parser.process(app);
+    QCommandLineOption clNoCursor(QStringList() << "C" << "nocursor",
+                                       QObject::tr("Run GCompris without cursor (touch screen mode)."));
+    parser.addOption(clNoCursor);
+    QCommandLineOption clFullscreen(QStringList() << "f" << "fullscreen",
+                                       QObject::tr("Run GCompris in fullscreen mode."));
+    parser.addOption(clFullscreen);
+    QCommandLineOption clWindow(QStringList() << "w" << "window",
+                                       QObject::tr("Run GCompris in window mode."));
+    parser.addOption(clWindow);
+    QCommandLineOption clSound(QStringList() << "s" << "sound",
+                                       QObject::tr("Run GCompris with sound enabled."));
+    parser.addOption(clSound);
+    QCommandLineOption clMute(QStringList() << "m" << "mute",
+                                       QObject::tr("Run GCompris without sound."));
+    parser.addOption(clMute);
+    QCommandLineOption clWithoutConfig(QStringList() << "disable-config",
+                                       QObject::tr("Disable the configuration button."));
+    parser.addOption(clWithoutConfig);
+    QCommandLineOption clWithConfig(QStringList() << "enable-config",
+                                       QObject::tr("Enable the configuration button (default)."));
+    parser.addOption(clWithConfig);
+    parser.process(app);
 
 
     ApplicationInfo::init();
@@ -94,23 +168,9 @@ int main(int argc, char *argv[])
     // async callback from the payment system
     ApplicationSettings::getInstance()->checkPayment();
 
-    // Load configuration
-    QString locale;
     // Getting fullscreen mode from config if exist, else true is default value
     bool isFullscreen = true;
     {
-        // Local scope for config
-        QSettings config(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) +
-                         "/gcompris/" + GCOMPRIS_APPLICATION_NAME + ".conf",
-                         QSettings::IniFormat);
-        // Get locale
-        if(config.contains("General/locale")) {
-            locale = config.value("General/locale").toString();
-        } else {
-            locale = GC_DEFAULT_LOCALE;
-        }
-        if(locale == GC_DEFAULT_LOCALE)
-            locale = QString(QLocale::system().name() + ".UTF-8");
 
         if(config.contains("General/fullscreen")) {
             isFullscreen = config.value("General/fullscreen").toBool();
@@ -135,26 +195,6 @@ int main(int argc, char *argv[])
 			QGuiApplication::setOverrideCursor(QCursor(Qt::BlankCursor));
     }
 
-    // Load translation
-    // Remove .UTF8
-    locale.remove(".UTF-8");
-    // Look for a translation using this
-    QTranslator translator;
-
-#if defined(Q_OS_ANDROID)
-    if(!loadAndroidTranslation(translator, locale))
-        loadAndroidTranslation(translator, ApplicationInfo::localeShort(locale));
-#else
-
-    if(!translator.load("gcompris_" + locale, QString("%1/%2/translations").arg(QCoreApplication::applicationDirPath(), GCOMPRIS_DATA_FOLDER))) {
-        qDebug() << "Unable to load translation for locale " <<
-                    locale << ", use en_US by default";
-    }
-#endif
-
-    // Apply translation
-    app.installTranslator(&translator);
-
     // Update execution counter
     ApplicationSettings::getInstance()->setExeCount(ApplicationSettings::getInstance()->exeCount() + 1);
 
@@ -164,7 +204,28 @@ int main(int argc, char *argv[])
         DownloadManager::getInstance()->updateResource(DownloadManager::getInstance()
             ->getVoicesResourceForLocale(locale));
 
-	QQmlApplicationEngine engine(QUrl("qrc:/gcompris/src/core/main.qml"));
+    if(parser.isSet(clFullscreen)) {
+        isFullscreen = true;
+    }
+    if(parser.isSet(clWindow)) {
+        isFullscreen = false;
+    }
+    if(parser.isSet(clMute)) {
+        ApplicationSettings::getInstance()->setIsAudioEffectsEnabled(false);
+        ApplicationSettings::getInstance()->setIsAudioVoicesEnabled(false);
+    }
+    if(parser.isSet(clSound)) {
+        ApplicationSettings::getInstance()->setIsAudioEffectsEnabled(true);
+        ApplicationSettings::getInstance()->setIsAudioVoicesEnabled(true);
+    }
+    if(parser.isSet(clWithConfig)) {
+        ApplicationSettings::getInstance()->setKioskMode(false);
+    }
+    if(parser.isSet(clWithoutConfig)) {
+        ApplicationSettings::getInstance()->setKioskMode(true);
+    }
+
+    QQmlApplicationEngine engine(QUrl("qrc:/gcompris/src/core/main.qml"));
 	QObject::connect(&engine, SIGNAL(quit()), DownloadManager::getInstance(),
             SLOT(shutdown()));
 
