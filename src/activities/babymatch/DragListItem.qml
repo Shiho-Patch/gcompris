@@ -1,23 +1,23 @@
 /* gcompris - DragListItem.qml
-
- Copyright (C)
- 2003, 2014: Bruno Coudoin: initial version
- 2015: Pulkit Gupta: Qt port
-
- This program is free software; you can redistribute it and/or modify
- it under the terms of the GNU General Public License as published by
- the Free Software Foundation; either version 3 of the License, or
- (at your option) any later version.
-
- This program is distributed in the hope that it will be useful,
- but WITHOUT ANY WARRANTY; without even the implied warranty of
- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- GNU General Public License for more details.
-
- You should have received a copy of the GNU General Public License
- along with this program; if not, see <http://www.gnu.org/licenses/>.
-*/
-
+ *
+ * Copyright (C) 2015 Pulkit Gupta <pulkitgenius@gmail.com>
+ *
+ * Authors:
+ *   Pulkit Gupta <pulkitgenius@gmail.com>
+ *
+ *   This program is free software; you can redistribute it and/or modify
+ *   it under the terms of the GNU General Public License as published by
+ *   the Free Software Foundation; either version 3 of the License, or
+ *   (at your option) any later version.
+ *
+ *   This program is distributed in the hope that it will be useful,
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *   GNU General Public License for more details.
+ *
+ *   You should have received a copy of the GNU General Public License
+ *   along with this program; if not, see <http://www.gnu.org/licenses/>.
+ */
 import QtQuick 2.1
 import QtGraphicalEffects 1.0
 import GCompris 1.0
@@ -34,10 +34,14 @@ Item {
     property double tileWidth
     property double tileHeight
     property string imageName: imgName
+    property string imageSound: imgSound
     property alias tileImageGlow: tileImageGlow
     property QtObject answer: tileImage.parent
     property bool isInList: tileImage.parent == tile
-    
+    property bool selected: false
+
+    signal pressed
+
     ParallelAnimation {
         id: tileImageAnimation
         NumberAnimation { 
@@ -85,9 +89,9 @@ Item {
         id: tile
         width: tileWidth
         height: tileHeight
-        color: "transparent"
-        border.color: "transparent"
-        border.width: 2
+        color: (parent.selected && tileImage.parent == tile) ? "#33FF294D" : "transparent"
+        border.color: (parent.selected && tileImage.parent == tile) ? "white" : "transparent"
+        border.width: 3
         radius: 2
         
         property double xCenter: tile.x + tile.width/2
@@ -111,7 +115,7 @@ Item {
             
             function imageRemove() {
                 if(backgroundImage.source == "")
-                    leftContainer.z = 1
+                    leftWidget.z = 1
                 
                 tileImage.state = "INITIAL"
                 var coord = tileImage.parent.mapFromItem(tile, tile.xCenter - tileImage.width/2, 
@@ -139,31 +143,28 @@ Item {
                 hoverEnabled: true
 
                 onEntered: {
-                    if(tile.colorChange) {
-                        tile.color = "#FF294D"
-                        tile.border.color = "white"
-                    }
+                    item.pressed()
                     if(toolTipText != "") {
                         toolTip.text = toolTipText
                         toolTip.visible = true
                     }
                 }
                 onExited: {
-                    if(!pressed) {
-                        tile.color = "transparent"
-                        tile.border.color = "transparent"
-                        toolTip.visible = false
-                    }
                 }
 
                 onPressed: {
+                    item.pressed()
+                    if(toolTipText != "") {
+                        toolTip.text = toolTipText
+                        toolTip.visible = true
+                    }
                     if(tileImage.parent == tile)
-                        leftContainer.z = 3
+                        leftWidget.z = 3
                     else
-                        leftContainer.z = 1
+                        leftWidget.z = 1
                     
-                    //activity.audioEffects.stop()
-                    //activity.audioEffects.play(pressSound)
+                    if(imageSound)
+                        activity.audioVoices.play(ApplicationInfo.getAudioFilePath(imageSound))
                     
                     tileImage.anchors.centerIn = undefined
                     if (tileImage.dragTarget != null) {
@@ -173,12 +174,6 @@ Item {
                 }
 
                 onReleased: {
-                    tile.color = "transparent"
-                    tile.border.color = "transparent"
-                    
-                    //activity.audioEffects.stop()
-                    //activity.audioEffects.play("qrc:/gcompris/src/activities/babymatch/resource/sound/drop.wav")
-                    
                     if(tileImage.Drag.target === null)
                         tileImage.imageRemove()
                     else {

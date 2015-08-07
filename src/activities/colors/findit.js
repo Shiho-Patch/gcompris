@@ -71,9 +71,10 @@ function initQuestion() {
 }
 
 function nextQuestion() {
-    if(dataset[currentLevel].length <= ++currentQuestion) {
-        items.bonus.good("flower")
+    if(dataset[currentLevel].length <= currentQuestion + 1) {
+        items.bonusTimer.good()
     } else {
+        currentQuestion++
         items.score.currentSubLevel++
         initQuestion()
     }

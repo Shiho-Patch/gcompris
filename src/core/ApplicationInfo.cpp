@@ -5,7 +5,7 @@
  * Authors:
  *   Bruno Coudoin <bruno.coudoin@gcompris.net>
  *
- * This file was originaly created from Digia example code under BSD licence
+ * This file was originally created from Digia example code under BSD license
  * and heavily modified since then.
  *
  *   This program is free software; you can redistribute it and/or modify
@@ -67,9 +67,7 @@ ApplicationInfo::ApplicationInfo(QObject *parent): QObject(parent)
 #endif
 
     QRect rect = qApp->primaryScreen()->geometry();
-//    m_ratio = 2;
-//    m_ratio = 2.56;
-    m_ratio = m_isMobile ? qMin(qMax(rect.width(), rect.height())/800. , qMin(rect.width(), rect.height())/520.) : 1;
+    m_ratio = qMin(qMax(rect.width(), rect.height())/800. , qMin(rect.width(), rect.height())/520.);
     // calculate a factor for font-scaling, cf.
     // http://doc.qt.io/qt-5/scalability.html#calculating-scaling-ratio
     qreal refDpi = 216.;
@@ -78,7 +76,7 @@ ApplicationInfo::ApplicationInfo(QObject *parent): QObject(parent)
     qreal height = qMax(rect.width(), rect.height());
     qreal width = qMin(rect.width(), rect.height());
     qreal dpi = qApp->primaryScreen()->logicalDotsPerInch();
-    m_fontRatio = m_isMobile ? qMax(qreal(1.0), qMin(height*refDpi/(dpi*refHeight), width*refDpi/(dpi*refWidth))) : 1;
+    m_fontRatio = qMax(qreal(1.0), qMin(height*refDpi/(dpi*refHeight), width*refDpi/(dpi*refWidth)));
     m_isPortraitMode = m_isMobile ? rect.height() > rect.width() : false;
     m_applicationWidth = m_isMobile ? rect.width() : 1120;
 
@@ -132,7 +130,7 @@ QString ApplicationInfo::getAudioFilePath(const QString &file)
     filename.replace("$LOCALE", localeName);
     filename.replace("$CA", COMPRESSED_AUDIO);
 
-    if(file.startsWith("/") || file.startsWith("qrc:") || file.startsWith(":"))
+    if(file.startsWith('/') || file.startsWith(QLatin1String("qrc:")) || file.startsWith(':'))
         return filename;
     else
         return getResourceDataPath() + '/' + filename;
@@ -200,7 +198,9 @@ QString ApplicationInfo::getVoicesLocale(const QString &locale)
         _locale = QLocale::system().name();
     }
     // locales we have country-specific voices for:
-    if (_locale.startsWith(QLatin1String("pt_BR")) || _locale.startsWith(QLatin1String("zh_CN")))
+    if (_locale.startsWith(QLatin1String("pt_BR")) ||
+        _locale.startsWith(QLatin1String("zh_CN")) ||
+        _locale.startsWith(QLatin1String("zh_TW")))
         return QLocale(_locale).name();
     // short locale for all the rest:
     return localeShort(_locale);

@@ -83,6 +83,7 @@ ActivityBase {
             property GCAudio audioVoices: activity.audioVoices
             property alias background: background
             property alias bar: bar
+            property alias bonusTimer: bonusTimer
             property alias bonus: bonus
             property alias wordlist: wordlist
             property alias score: score
@@ -142,7 +143,6 @@ ActivityBase {
                                 id: localeBox
                                 model: langs.languages
                                 background: dialogActivityConfig
-                                width: 250 * ApplicationInfo.ratio
                                 label: qsTr("Select your locale")
                             }
                         }
@@ -221,6 +221,13 @@ ActivityBase {
                 dialogActivityConfig.setDefaultValues()
                 displayDialog(dialogActivityConfig)
             }
+        }
+
+        Timer {
+            id: bonusTimer
+            repeat: false
+            interval: 2000
+            onTriggered: bonus.good("lion")
         }
 
         Bonus {
