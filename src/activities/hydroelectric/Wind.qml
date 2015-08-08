@@ -215,7 +215,7 @@ Item {
 
     Timer {
         id: wind_timer
-        interval: 10000
+        interval: 30000
         running: false
         repeat: false
         onTriggered: active == false ? wind_reset() : wind_power_reset()

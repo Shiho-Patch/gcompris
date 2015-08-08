@@ -340,8 +340,6 @@ Item {
             anchors.fill: dam
             onClicked:{
                 anim3.running = true
-                damwire.visible = true
-                dam_voltage.text = "900 W"
             }
         }
     }
@@ -381,6 +379,8 @@ Item {
             {
                 stepup1_area.visible= true
                 dam_area.visible= false
+                damwire.visible = true
+                dam_voltage.text = "900 W"
             }
         }
     }
@@ -663,7 +663,7 @@ Item {
 
     Timer {
         id: sunset
-        interval: 5000
+        interval: 15000
         running: false
         repeat: false
         onTriggered: {
@@ -675,7 +675,7 @@ Item {
 
     Timer {
         id: scene
-        interval: 40000
+        interval: 60000
         running: Activity.currentLevel == 2 ? true : false
         repeat: true
         onTriggered: {

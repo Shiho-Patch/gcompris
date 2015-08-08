@@ -120,7 +120,7 @@ ActivityBase {
             id: moon_anim
             running: false
             repeat: true
-            interval :30000
+            interval: 50000
             onTriggered: if(Activity.scene == false) {
                              moon_rise.running = true
                              anim_pause.start()
@@ -487,8 +487,8 @@ ActivityBase {
         Image {
             id: tuxoff
             source: activity.url + "lightsoff.svg"
-            height: parent.height*0.2
-            width: parent.width*0.15
+            sourceSize.height: parent.height*0.2
+            sourceSize.width: parent.width*0.15
             anchors {
                 bottom: parent.bottom
                 right: parent.right
@@ -530,8 +530,8 @@ ActivityBase {
         Image {
             id: tuxon
             source: activity.url + "lightson.svg"
-            height: parent.height*0.2
-            width: parent.width*0.15
+            sourceSize.height: parent.height*0.2
+            sourceSize.width: parent.width*0.15
             anchors {
                 bottom: parent.bottom
                 right: parent.right
@@ -557,7 +557,6 @@ ActivityBase {
                         tuxon.visible = false
                         tuxoff.visible = true
                         Activity.update()
-
                         tux_consume.text = "0 W"
                     }
                 }
