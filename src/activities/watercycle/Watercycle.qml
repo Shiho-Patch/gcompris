@@ -516,15 +516,17 @@ ActivityBase {
             id: shower_info
             running: false
 
+            ScriptAction {
+                script: background.next()
+            }
+
             PauseAnimation {
                 duration: 11000
             }
             ScriptAction {
                 script: showercheck()
             }
-            ScriptAction {
-                script: background.next()
-            }
+
             PauseAnimation {
                 duration: 200
             }
@@ -582,7 +584,7 @@ ActivityBase {
                 from: 0
                 to: 0.4
                 running: false
-                duration: 10000
+                duration: 1
             }
             NumberAnimation on opacity{
                 id: waste_flow
