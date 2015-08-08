@@ -37,7 +37,10 @@ var dataset = [
                 "text" : qsTr("Rain causes rivers to swell up and this water is transported to us via motor through water-tower. Click on motor to supply water to residents.")
             } ,
             {
-                "text" : qsTr("See the tower filled with water. Click on shower switch, when Tux arrives and activate the waste station by clicking on it.")
+                "text" : qsTr("See the tower filled with water. Activate the waste station by clicking on it.")
+            } ,
+            {
+                "text" : qsTr("Great, Click on the shower, as Tux arrives home. ")
             } ,
             {
                 "text" : qsTr("The blue pipes bring fresh water to residents including Tux bathroom. After usage, the used water, now waste, is sent to waste water station.")

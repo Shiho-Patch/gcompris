@@ -365,15 +365,23 @@ ActivityBase {
             running: false
 
             ScriptAction {
-                script: background.next()
-            }
-
-            onRunningChanged: {
-                if(!motor_info.running && fillwater.opacity == 1)
-                {
-                    motor_area.visible = false
+                script: {
+                    background.next()
+                    wastearea()
                 }
             }
+
+            PauseAnimation {
+                duration: 10000
+            }
+
+            ScriptAction {
+                script: background.next()
+            }
+        }
+
+        function wastearea() {
+            waste_area.visible = false
         }
 
         Image {
@@ -536,7 +544,7 @@ ActivityBase {
             }
 
             PauseAnimation {
-                duration: 5000
+                duration: 2000
             }
 
             ScriptAction {
