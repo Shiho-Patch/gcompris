@@ -42,7 +42,7 @@ ButtonStyle {
 
     /**
      * type:string
-     * theme of the button. For now, two themes are accepted: "light" and "dark"
+     * theme of the button. For now, three themes are accepted: "light" and "dark" and "highContrast"
      *
      * Default is dark.
     */
@@ -73,9 +73,35 @@ ButtonStyle {
             selectedColorGradient1: "#803ACAFF",
             borderColor: "white",
             textColor: "white"
+        },
+        "highContrast": {
+            backgroundColorGradient0: "#EEFFFFFF",
+            selectedColorGradient0: "#C03ACAFF",
+            backgroundColorGradient1: "#AAFFFFFF",
+            selectedColorGradient1: "#803ACAFF",
+            borderColor: "white",
+            textColor: "373737"
+            
         }
     }
 
+    property string textSize: "regular"
+    
+    property variant textSizes: {
+        "regular": {
+            fontSize: 14,
+            fontBold: false
+        },
+        "subtitle": {
+            fontSize: 16,
+            fontBold: true
+        },
+        "title": {
+            fontSize: 24,
+            fontBold: true
+        }
+    }
+    
     background: Rectangle {
         border.width: control.activeFocus ? 4 : 2
         border.color: themes[theme].borderColor
@@ -95,7 +121,8 @@ ButtonStyle {
             id: labelText
             color: themes[theme].textColor
             text: control.text
-            fontSize: regularSize
+            fontSize: textSizes[textSize].fontSize
+            font.bold: textSizes[textSize].fontBold
             anchors.verticalCenter: parent.verticalCenter
             anchors.horizontalCenter: parent.horizontalCenter
             wrapMode: Text.WordWrap
