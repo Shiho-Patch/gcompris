@@ -59,6 +59,7 @@ Flow {
                     property bool isRight: isRight
                     property string currPosition: "middle"
                     property string initialPosition: "middle"
+                    property string prevPosition
                     property string imageSource: image.source.toString()
 
                     onPressed: {
@@ -69,10 +70,12 @@ Flow {
                         if(Activity.isDragInLeftArea(leftScreen.width, imagePos.x + parent.width)) {
                             currPosition = "left"
                             initialPosition = "left"
+                            prevPosition = "left"
                         }
                         else if(Activity.isDragInRightArea(middleScreen.width + leftScreen.width,imagePos.x)) {
                             currPosition = "right"
                             initialPosition = "right"
+                            prevPosition = "right"
                         }
                         else
                             currPosition = "middle"
@@ -96,7 +99,7 @@ Flow {
                         if(leftAreaContainsDrag) {
                             if(initialPosition === "middle")
                                 Activity.dropControl("middle","left",imageSource,index)
-                            else if(currPosition === "left" || currPosition === "middle")
+                            else if(currPosition === "left" || (currPosition === "middle" && prevPosition ==="left"))
                                 Activity.dropControl("left","left",imageSource,index)
                             else if(currPosition === "right" || currPosition === "middle")
                                 Activity.dropControl("right","left",imageSource,index)
@@ -105,7 +108,7 @@ Flow {
                         else if(rightAreaContainsDrag) {
                             if(initialPosition === "middle")
                                 Activity.dropControl("middle","right",imageSource,index)
-                            else if(currPosition === "right" || currPosition === "middle")
+                            else if(currPosition === "right" || (currPosition === "middle" && prevPosition === "right"))
                                 Activity.dropControl("right","right",imageSource,index)
                             else if(currPosition === "left" || currPosition === "middle")
                                 Activity.dropControl("left","right",imageSource,index)
