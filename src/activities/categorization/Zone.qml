@@ -96,19 +96,19 @@ Flow {
                         if(leftAreaContainsDrag) {
                             if(initialPosition === "middle")
                                 Activity.dropControl("middle","left",imageSource,index)
+                            else if(currPosition === "left" || currPosition === "middle")
+                                Activity.dropControl("left","left",imageSource,index)
                             else if(currPosition === "right" || currPosition === "middle")
                                 Activity.dropControl("right","left",imageSource,index)
-                            else
-                                Activity.dropControl("left","left",imageSource,index)
                             image.source = ""
                         }
                         else if(rightAreaContainsDrag) {
                             if(initialPosition === "middle")
                                 Activity.dropControl("middle","right",imageSource,index)
+                            else if(currPosition === "right" || currPosition === "middle")
+                                Activity.dropControl("right","right",imageSource,index)
                             else if(currPosition === "left" || currPosition === "middle")
                                 Activity.dropControl("left","right",imageSource,index)
-                            else
-                                Activity.dropControl("right","right",imageSource,index)
                             image.source = ""
                         }
                         Activity.setValues()
