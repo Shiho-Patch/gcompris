@@ -96,22 +96,28 @@ Flow {
                         if(lastX == point1.x && lastY == point1.y)
                             return;
                         //Drag.drop();
-                        if(leftAreaContainsDrag) {
-                            if(initialPosition === "middle")
+                        if(!leftAreaContainsDrag && !rightAreaContainsDrag) {
+                            if(prevPosition === "left")
+                                Activity.dropControl("left","middle",imageSource,index)
+                            else if(prevPosition === "right")
+                                Activity.dropControl("right","middle",imageSource,index)
+                        }
+                        else if(leftAreaContainsDrag) {
+                            if(currPosition == "middle")
                                 Activity.dropControl("middle","left",imageSource,index)
-                            else if(currPosition === "left" || (currPosition === "middle" && prevPosition ==="left"))
-                                Activity.dropControl("left","left",imageSource,index)
-                            else if(currPosition === "right" || currPosition === "middle")
+                            else if(currPosition == "right")
                                 Activity.dropControl("right","left",imageSource,index)
+                            else if(currPosition == "left")
+                                Activity.dropControl("left","left",imageSource,index)
                             image.source = ""
                         }
                         else if(rightAreaContainsDrag) {
-                            if(initialPosition === "middle")
+                            if(currPosition === "middle")
                                 Activity.dropControl("middle","right",imageSource,index)
-                            else if(currPosition === "right" || (currPosition === "middle" && prevPosition === "right"))
-                                Activity.dropControl("right","right",imageSource,index)
-                            else if(currPosition === "left" || currPosition === "middle")
+                            else if(currPosition == "left")
                                 Activity.dropControl("left","right",imageSource,index)
+                            else if(currPosition == "right")
+                                Activity.dropControl("right","right",imageSource,index)
                             image.source = ""
                         }
                         Activity.setValues()

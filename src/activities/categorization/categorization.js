@@ -37,6 +37,8 @@ var categoriesCount
 var imagesData = []
 var categoriesData = []
 var boardsUrl
+var answerTable = {}
+var totalImages
 
 function init(items_,boardsUrl_) {
     boardsUrl = boardsUrl_
@@ -46,10 +48,7 @@ function init(items_,boardsUrl_) {
 }
 
 function start() {
-    if(items.demoVersion)
-        categoriesCount = 6
-    else
-        categoriesCount = 18
+    categoriesCount = items.demoVersion ? 6 : 18
     categoriesData = []
     items.categoryReview.stop()
     var categoriesFilename;
@@ -168,30 +167,27 @@ function previousLevel() {
 function allPlaced() {
     items.categoryReview.score.currentSubLevel = 0;
     for(var i = 0 ; i < items.categoryReview.leftZone.count; ++i) {
-        for(var j = 0; j < items.categoryReview.middleZone.count; j++) {
+        for(var answer in answerTable) {
             var droppedZoneItem = items.categoryReview.leftZone.get(i)
-            var middleZoneItem = items.categoryReview.middleZone.get(j)
-            if(middleZoneItem.name === droppedZoneItem.name &&
-                    ((droppedZoneItem.droppedZone === "right" && middleZoneItem.isRight)
-                     || (droppedZoneItem.droppedZone === "left" && !middleZoneItem.isRight)))
+            if(answer === droppedZoneItem.name &&
+                    ((droppedZoneItem.droppedZone === "right" && answerTable[answer])
+                     || (droppedZoneItem.droppedZone === "left" && !answerTable[answer])))
                 items.categoryReview.score.currentSubLevel ++
         }
     }
     for(var i = 0 ; i < items.categoryReview.rightZone.count; ++i) {
-        for(var j = 0; j < items.categoryReview.middleZone.count; j++) {
+        for(var answer in answerTable) {
             var droppedZoneItem = items.categoryReview.rightZone.get(i)
-            var middleZoneItem = items.categoryReview.middleZone.get(j)
-            if(middleZoneItem.name === droppedZoneItem.name &&
-                    ((droppedZoneItem.droppedZone === "right" && middleZoneItem.isRight)
-                     || (droppedZoneItem.droppedZone === "left" && !middleZoneItem.isRight)))
+            if(answer === droppedZoneItem.name &&
+                    ((droppedZoneItem.droppedZone === "right" && answerTable[answer])
+                     || (droppedZoneItem.droppedZone === "left" && !answerTable[answer])))
                 items.categoryReview.score.currentSubLevel ++
         }
     }
-    if(items.categoryReview.score.currentSubLevel == items.categoryReview.middleZone.count) {
-        items.bonus.good("flower");
-    }
+    if(items.categoryReview.score.currentSubLevel == totalImages)
+        items.bonus.good("flower")
     else
-        items.bonus.bad("flower");
+        items.bonus.bad("flower")
 }
 
 // Save properties to lessons
@@ -240,9 +236,11 @@ function getCategoryLevels() {
     var allImages = goodZoneImages.concat(badZoneImages);
     Core.shuffle(allImages);
     for(var i = 0; i < allImages.length; i++) {
+        answerTable[allImages[i].name] = allImages[i].isRight
         items.categoryReview.middleZone.append({"isRight": allImages[i].isRight,"name": allImages[i].name})
     }
-    items.categoryReview.score.numberOfSubLevels = items.categoryReview.middleZone.count
+    totalImages = allImages.length
+    items.categoryReview.score.numberOfSubLevels = totalImages
 }
 
 // get categories details from the complete dataset
@@ -286,10 +284,36 @@ function isDragInRightArea(rightAreaLeftBorderPos, elementLeftPos) {
 }
 
 function dropControl(sourcePosition,destinationPosition,image,index) {
-    var destinationZone = (destinationPosition === "left") ? items.categoryReview.leftZone : items.categoryReview.rightZone
-    destinationZone.append({"name": image, "droppedZone": destinationPosition})
-    if(sourcePosition == "left")
+    if(sourcePosition == "left" && destinationPosition == "middle") {
+        items.categoryReview.middleZone.append({"name": image, "droppedZone": destinationPosition})
         items.categoryReview.leftZone.remove(index)
-    else if(sourcePosition == "right")
+    }
+    else if(sourcePosition == "right" && destinationPosition == "middle") {
+        items.categoryReview.middleZone.append({"name": image, "droppedZone": destinationPosition})
         items.categoryReview.rightZone.remove(index)
+    }
+    else if(sourcePosition == "middle" && destinationPosition == "left") {
+        items.categoryReview.leftZone.append({"name": image, "droppedZone": destinationPosition})
+        items.categoryReview.middleZone.remove(index)
+    }
+    else if(sourcePosition == "middle" && destinationPosition == "right") {
+        items.categoryReview.rightZone.append({"name": image, "droppedZone": destinationPosition})
+        items.categoryReview.middleZone.remove(index)
+    }
+    else if(sourcePosition == "right" && destinationPosition == "left") {
+        items.categoryReview.leftZone.append({"name": image, "droppedZone": destinationPosition})
+        items.categoryReview.rightZone.remove(index)
+    }
+    else if(sourcePosition == "left" && destinationPosition == "right") {
+        items.categoryReview.rightZone.append({"name": image, "droppedZone": destinationPosition})
+        items.categoryReview.leftZone.remove(index)
+    }
+    else if(sourcePosition == "right" && destinationPosition == "right") {
+        items.categoryReview.rightZone.append({"name": image, "droppedZone": destinationPosition})
+        items.categoryReview.rightZone.remove(index)
+    }
+    else if(sourcePosition == "left" && destinationPosition == "left") {
+        items.categoryReview.leftZone.append({"name": image, "droppedZone": destinationPosition})
+        items.categoryReview.leftZone.remove(index)
+    }
 }
