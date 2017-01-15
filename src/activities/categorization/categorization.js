@@ -284,36 +284,8 @@ function isDragInRightArea(rightAreaLeftBorderPos, elementLeftPos) {
 }
 
 function dropControl(sourcePosition,destinationPosition,image,index) {
-    if(sourcePosition == "left" && destinationPosition == "middle") {
-        items.categoryReview.middleZone.append({"name": image, "droppedZone": destinationPosition})
-        items.categoryReview.leftZone.remove(index)
-    }
-    else if(sourcePosition == "right" && destinationPosition == "middle") {
-        items.categoryReview.middleZone.append({"name": image, "droppedZone": destinationPosition})
-        items.categoryReview.rightZone.remove(index)
-    }
-    else if(sourcePosition == "middle" && destinationPosition == "left") {
-        items.categoryReview.leftZone.append({"name": image, "droppedZone": destinationPosition})
-        items.categoryReview.middleZone.remove(index)
-    }
-    else if(sourcePosition == "middle" && destinationPosition == "right") {
-        items.categoryReview.rightZone.append({"name": image, "droppedZone": destinationPosition})
-        items.categoryReview.middleZone.remove(index)
-    }
-    else if(sourcePosition == "right" && destinationPosition == "left") {
-        items.categoryReview.leftZone.append({"name": image, "droppedZone": destinationPosition})
-        items.categoryReview.rightZone.remove(index)
-    }
-    else if(sourcePosition == "left" && destinationPosition == "right") {
-        items.categoryReview.rightZone.append({"name": image, "droppedZone": destinationPosition})
-        items.categoryReview.leftZone.remove(index)
-    }
-    else if(sourcePosition == "right" && destinationPosition == "right") {
-        items.categoryReview.rightZone.append({"name": image, "droppedZone": destinationPosition})
-        items.categoryReview.rightZone.remove(index)
-    }
-    else if(sourcePosition == "left" && destinationPosition == "left") {
-        items.categoryReview.leftZone.append({"name": image, "droppedZone": destinationPosition})
-        items.categoryReview.leftZone.remove(index)
-    }
+    var destinationZone = ((destinationPosition == "left") || (destinationPosition =="right")) ? (destinationPosition == "left" ? items.categoryReview.leftZone : items.categoryReview.rightZone) : items.categoryReview.middleZone
+    destinationZone.append({"name": image, "droppedZone": destinationPosition})
+    var sourceZone = ((sourcePosition == "left") || (sourcePosition == "right")) ? (sourcePosition == "left" ? items.categoryReview.leftZone : items.categoryReview.rightZone) : items.categoryReview.middleZone
+    sourceZone.remove(index)
 }

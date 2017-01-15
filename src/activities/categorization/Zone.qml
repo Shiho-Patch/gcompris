@@ -70,12 +70,10 @@ Flow {
                         if(Activity.isDragInLeftArea(leftScreen.width, imagePos.x + parent.width)) {
                             currPosition = "left"
                             initialPosition = "left"
-                            prevPosition = "left"
                         }
                         else if(Activity.isDragInRightArea(middleScreen.width + leftScreen.width,imagePos.x)) {
                             currPosition = "right"
                             initialPosition = "right"
-                            prevPosition = "right"
                         }
                         else
                             currPosition = "middle"
@@ -96,12 +94,6 @@ Flow {
                         if(lastX == point1.x && lastY == point1.y)
                             return;
                         //Drag.drop();
-                        if(!leftAreaContainsDrag && !rightAreaContainsDrag) {
-                            if(prevPosition === "left")
-                                Activity.dropControl("left","middle",imageSource,index)
-                            else if(prevPosition === "right")
-                                Activity.dropControl("right","middle",imageSource,index)
-                        }
                         else if(leftAreaContainsDrag) {
                             if(currPosition == "middle")
                                 Activity.dropControl("middle","left",imageSource,index)
@@ -119,6 +111,12 @@ Flow {
                             else if(currPosition == "right")
                                 Activity.dropControl("right","right",imageSource,index)
                             image.source = ""
+                        }
+                        else {
+                            if(currPosition === "left")
+                                Activity.dropControl("left","middle",imageSource,index)
+                            else if(currPosition === "right")
+                                Activity.dropControl("right","middle",imageSource,index)
                         }
                         Activity.setValues()
                         lastX = point1.x
