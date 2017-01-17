@@ -45,7 +45,7 @@ ActivityBase {
         signal start
         signal stop
 
-        property bool categoriesFallback: true
+        property bool categoriesFallback: DownloadManager.checkChangeInRcc(":/gcompris/data/words/README/")
 
         Component.onCompleted: {
             activity.start.connect(start)
@@ -75,6 +75,7 @@ ActivityBase {
         }
 
         onStart: {
+            print(categoriesFallback)
             Activity.init(items, boardsUrl)
             dialogActivityConfig.getInitialConfiguration()
             Activity.start()

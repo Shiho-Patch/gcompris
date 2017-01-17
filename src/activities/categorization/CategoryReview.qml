@@ -75,7 +75,7 @@ Item {
             x: leftScreen.width + middleScreen.width + 0.01 * parent.width
             z: 2
             anchors.top: categoryBackground.top
-            anchors.topMargin: items.mode === "easy" ? 0.25 * categoryBackground.height : ''
+            anchors.topMargin: items.mode === "easy" ? 0.23 * categoryBackground.height : (items.mode == "medium" ? 0.16 * categoryBackground.height : 0.05 * categoryBackground.height)
         }
 
         Rectangle {
