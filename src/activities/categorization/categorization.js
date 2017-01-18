@@ -33,26 +33,28 @@ var items
 var currentLevel = 1
 var numberOfLevel
 var index
-var categoriesCount
 var imagesData = []
 var categoriesData = []
 var boardsUrl
 var answerTable = {}
 var totalImages
+var fileName = ":/gcompris/data/words/README/"
 
 function init(items_,boardsUrl_) {
     boardsUrl = boardsUrl_
     items = items_
     items.menuModel.clear()
     currentSubLevel = 0
+    items.categoriesCount = items.file.exists(fileName) ? 18 : 6
+    print(items.file.exists(fileName))
 }
 
 function start() {
-    categoriesCount = items.demoVersion ? 6 : 18
+    print("working")
     categoriesData = []
     items.categoryReview.stop()
     var categoriesFilename;
-    for(var i = 1; i <= categoriesCount; i++) {
+    for(var i = 1; i <= items.categoriesCount; i++) {
         categoriesFilename = boardsUrl + "board" + "/" + "category" + i + ".qml"
         items.categoryReview.categoryDataset.source = categoriesFilename
         categoriesData.push(items.categoryReview.categoryDataset.item)

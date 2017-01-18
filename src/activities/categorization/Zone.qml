@@ -94,30 +94,13 @@ Flow {
                         if(lastX == point1.x && lastY == point1.y)
                             return;
                         //Drag.drop();
-                        else if(leftAreaContainsDrag) {
-                            if(currPosition == "middle")
-                                Activity.dropControl("middle","left",imageSource,index)
-                            else if(currPosition == "right")
-                                Activity.dropControl("right","left",imageSource,index)
-                            else if(currPosition == "left")
-                                Activity.dropControl("left","left",imageSource,index)
-                            image.source = ""
-                        }
-                        else if(rightAreaContainsDrag) {
-                            if(currPosition === "middle")
-                                Activity.dropControl("middle","right",imageSource,index)
-                            else if(currPosition == "left")
-                                Activity.dropControl("left","right",imageSource,index)
-                            else if(currPosition == "right")
-                                Activity.dropControl("right","right",imageSource,index)
-                            image.source = ""
-                        }
-                        else {
-                            if(currPosition === "left")
-                                Activity.dropControl("left","middle",imageSource,index)
-                            else if(currPosition === "right")
-                                Activity.dropControl("right","middle",imageSource,index)
-                        }
+                        else if(leftAreaContainsDrag)
+                            Activity.dropControl(currPosition,"left",imageSource,index)
+                        else if(rightAreaContainsDrag)
+                                Activity.dropControl(currPosition,"right",imageSource,index)
+                        else
+                                Activity.dropControl(currPosition,"middle",imageSource,index)
+                        image.source = ""
                         Activity.setValues()
                         lastX = point1.x
                         lastY = point1.y

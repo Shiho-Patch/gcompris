@@ -193,8 +193,6 @@ private:
 
     QStringList getLocalResources();
 
-    bool checkChangeInRcc(const QString& filename);
-
 private slots:
 
     /** Handle a finished download.

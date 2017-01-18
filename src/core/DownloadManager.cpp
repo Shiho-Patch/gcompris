@@ -699,10 +699,3 @@ QStringList DownloadManager::getLocalResources()
     }
     return result;
 }
-
-bool DownloadManager::checkChangeInRcc(const QString& filename) {
-    if (QFile::exists(filename))
-        return true;
-    else
-        return false;
-}

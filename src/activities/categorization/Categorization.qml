@@ -20,7 +20,7 @@
 */
 
 import QtQuick 2.1
-import QtQuick.Controls 1.3
+import QtQuick.Controls 1.1
 import GCompris 1.0
 
 import "../../core"
@@ -45,7 +45,7 @@ ActivityBase {
         signal start
         signal stop
 
-        property bool categoriesFallback: DownloadManager.checkChangeInRcc(":/gcompris/data/words/README/")
+        property bool categoriesFallback: false
 
         Component.onCompleted: {
             activity.start.connect(start)
@@ -69,13 +69,12 @@ ActivityBase {
             property bool categoryImageChecked: (mode === "easy")
             property bool scoreChecked: (mode === "easy" || mode === "medium")
             property bool iAmReadyChecked: (mode === "expert")
-            property bool demoVersion:  (DownloadManager.haveLocalResource(ApplicationSettings.wordset)) ? false : true
             property var details
-            property alias categoriesFallbackDialog: categoriesFallbackDialog
+            property alias file: file
+            property var categoriesCount
         }
 
         onStart: {
-            print(categoriesFallback)
             Activity.init(items, boardsUrl)
             dialogActivityConfig.getInitialConfiguration()
             Activity.start()
@@ -87,6 +86,11 @@ ActivityBase {
 
         MenuScreen {
             id: menuScreen
+
+        File {
+            id: file
+            onError: console.error("File error: " + msg);
+        }
         }
 
         CategoryReview {
@@ -193,6 +197,7 @@ ActivityBase {
             id: bonus
             Component.onCompleted: win.connect(Activity.nextLevel)
         }
+
         Loader {
             id: categoriesFallbackDialog
             sourceComponent: GCDialog {
@@ -204,7 +209,7 @@ ActivityBase {
             }
             anchors.fill: parent
             focus: true
-            active: background.categoriesFallback
+            active: (items.categoriesCount == 6) ? true : false
             onStatusChanged: if (status == Loader.Ready) item.start()
         }
     }
