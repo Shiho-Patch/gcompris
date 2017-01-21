@@ -38,7 +38,7 @@ var categoriesData = []
 var boardsUrl
 var answerTable = {}
 var totalImages
-var fileName = ":/gcompris/data/words/README/"
+var fileName = ":/gcompris/data/words/animals/camel.jpg"
 
 function init(items_,boardsUrl_) {
     boardsUrl = boardsUrl_
@@ -46,11 +46,9 @@ function init(items_,boardsUrl_) {
     items.menuModel.clear()
     currentSubLevel = 0
     items.categoriesCount = items.file.exists(fileName) ? 18 : 6
-    print(items.file.exists(fileName))
 }
 
 function start() {
-    print("working")
     categoriesData = []
     items.categoryReview.stop()
     var categoriesFilename;
