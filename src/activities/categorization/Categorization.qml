@@ -45,7 +45,7 @@ ActivityBase {
         signal start
         signal stop
 
-        property bool categoriesFallback: false
+        property bool categoriesFallback: (items.categoriesCount == 6) ? true : false
 
         Component.onCompleted: {
             activity.start.connect(start)
@@ -209,7 +209,7 @@ ActivityBase {
             }
             anchors.fill: parent
             focus: true
-            active: (items.categoriesCount == 6) ? true : false
+            active: background.categoriesFallback
             onStatusChanged: if (status == Loader.Ready) item.start()
         }
     }
