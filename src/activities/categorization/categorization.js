@@ -112,6 +112,7 @@ function sortByFavorites() {
 }
 
 function launchMenuScreen() {
+    items.instructionsVisible = true
     items.categoryReview.stop()
     items.menuScreen.start()
 }
@@ -132,10 +133,6 @@ function storeCategoriesLevels(index_) {
 }
 
 function initLevel() {
-    if(items.mode == "easy")
-        items.instructionsChecked = true
-    else
-        items.instructionsChecked = false
     items.bar.level = currentLevel + 1
     items.categoryReview.score.currentSubLevel = 0
     getCategoryLevels(index);
@@ -198,8 +195,10 @@ function getCategoryLevels() {
     /* If easy or medium mode is selected, store the details of levels of category of that respective index in items.details. */
     if(items.mode !== "expert") {
         items.details = lessons[index].map(function(ele) {
-            return { "instructions": ele.instructions,  "image": ele.image,
-                "numberOfGood": ele.maxNumberOfGood, "numberofBad": ele.maxNumberOfBad, "categoryImages": ele.levelImages ,"good": ele.good,"bad": ele.bad ,"prefix": ele.prefix}
+            return { "instructions": ele.instructions, "image": ele.image,
+                "numberOfGood": ele.maxNumberOfGood, "numberofBad": ele.maxNumberOfBad,
+                "categoryImages": ele.levelImages ,"good": ele.good,
+                "bad": ele.bad ,"prefix": ele.prefix }
         });
     }
     // If expert mode is selected, select a random level (selectedLevel) from a random category (selectedCategory)
@@ -209,7 +208,9 @@ function getCategoryLevels() {
         selectedLevel[0] = lessons[selectedCategory][Math.floor(Math.random() * lessons[selectedCategory].length)]
         items.details = selectedLevel.map(function(ele) {
             return { "instructions": ele.instructions,  "image": ele.image,
-                "numberOfGood": ele.maxNumberOfGood, "numberofBad": ele.maxNumberOfBad, "categoryImages": ele.levelImages ,"good": ele.good,"bad": ele.bad, "prefix": ele.prefix }
+                "numberOfGood": ele.maxNumberOfGood, "numberofBad": ele.maxNumberOfBad,
+                "categoryImages": ele.levelImages ,"good": ele.good,
+                "bad": ele.bad, "prefix": ele.prefix }
         });
     }
 
@@ -219,18 +220,18 @@ function getCategoryLevels() {
     var numberOfGood = Math.min(goodImages.length,items.details[items.bar.level-1].numberOfGood);
     var goodZoneImages = goodImages.map(function(obj) {
         obj = imagesPrefix + obj
-        return {"name": obj, "isRight": true}
+        return { "name": obj, "isRight": true }
     });
-    goodZoneImages = goodZoneImages.splice(0,numberOfGood);
+    goodZoneImages = goodZoneImages.splice(0, numberOfGood);
 
     // Bad set of images
     var badImages = items.details[items.bar.level - 1].bad
     var badZoneImages = badImages.map(function(obj) {
         obj = imagesPrefix + obj
-        return {"name": obj, "isRight": false}
+        return { "name": obj, "isRight": false }
     });
-    var numberofBad = Math.min(badImages.length,items.details[items.bar.level-1].numberofBad);
-    badZoneImages = badZoneImages.splice(0,numberofBad);
+    var numberOfBad = Math.min(badImages.length,items.details[items.bar.level-1].numberofBad);
+    badZoneImages = badZoneImages.splice(0, numberOfBad);
 
     // Concat both set of images(good and bad) in allImages and store in middleZone model
     var allImages = goodZoneImages.concat(badZoneImages);
@@ -283,9 +284,9 @@ function isDragInRightArea(rightAreaLeftBorderPos, elementLeftPos) {
         return false;
 }
 
-function dropControl(sourcePosition,destinationPosition,image,index) {
-    var destinationZone = ((destinationPosition == "left") || (destinationPosition =="right")) ? (destinationPosition == "left" ? items.categoryReview.leftZone : items.categoryReview.rightZone) : items.categoryReview.middleZone
+function dropControl(sourcePosition, destinationPosition, image, index) {
+    var destinationZone = destinationPosition == "left" ? items.categoryReview.leftZone : destinationPosition == "right" ? items.categoryReview.rightZone : items.categoryReview.middleZone
+    var sourceZone = sourcePosition == "left" ? items.categoryReview.leftZone : sourcePosition == "right" ? items.categoryReview.rightZone : items.categoryReview.middleZone
     destinationZone.append({"name": image, "droppedZone": destinationPosition})
-    var sourceZone = ((sourcePosition == "left") || (sourcePosition == "right")) ? (sourcePosition == "left" ? items.categoryReview.leftZone : items.categoryReview.rightZone) : items.categoryReview.middleZone
     sourceZone.remove(index)
 }

@@ -58,22 +58,18 @@ Flow {
                     property real lastY
                     property bool isRight: isRight
                     property string currPosition: "middle"
-                    property string initialPosition: "middle"
-                    property string prevPosition
                     property string imageSource: image.source.toString()
 
                     onPressed: {
-                        items.instructionsChecked = false
+                        items.instructionsVisible = false
                         positionX = point1.x
                         positionY = point1.y
                         var imagePos = image.mapToItem(null,0,0)
                         if(Activity.isDragInLeftArea(leftScreen.width, imagePos.x + parent.width)) {
                             currPosition = "left"
-                            initialPosition = "left"
                         }
                         else if(Activity.isDragInRightArea(middleScreen.width + leftScreen.width,imagePos.x)) {
                             currPosition = "right"
-                            initialPosition = "right"
                         }
                         else
                             currPosition = "middle"
@@ -91,16 +87,24 @@ Flow {
                     }
 
                     onReleased: {
+                        var droppedPosition = "middle";
                         if(lastX == point1.x && lastY == point1.y)
                             return;
-                        //Drag.drop();
                         else if(leftAreaContainsDrag)
-                            Activity.dropControl(currPosition,"left",imageSource,index)
+                            droppedPosition = "left"
                         else if(rightAreaContainsDrag)
-                                Activity.dropControl(currPosition,"right",imageSource,index)
-                        else
-                                Activity.dropControl(currPosition,"middle",imageSource,index)
-                        image.source = ""
+                            droppedPosition = "right"
+
+                        // If we drop on same zone, we move it at its initial place
+                        if(currPosition == droppedPosition) {
+                            image.x = 0
+                            image.y = 0
+                        }
+                        else {
+                            Activity.dropControl(currPosition, droppedPosition, imageSource, index)
+                            image.source = ""
+                        }
+
                         Activity.setValues()
                         lastX = point1.x
                         lastY = point1.y

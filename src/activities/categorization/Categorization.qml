@@ -64,11 +64,11 @@ ActivityBase {
             property alias menuModel: menuScreen.menuModel
             property alias dialogActivityConfig: dialogActivityConfig
             property string mode: "easy"
-            property bool instructionsChecked: (mode === "easy")
-            property bool categoryNameChecked: (mode === "easy")
-            property bool categoryImageChecked: (mode === "easy")
-            property bool scoreChecked: (mode === "easy" || mode === "medium")
+            property bool instructionsVisible: true
+            property bool categoryImageChecked: (mode === "easy" || mode === "medium")
+            property bool scoreChecked: (mode === "easy")
             property bool iAmReadyChecked: (mode === "expert")
+            property bool displayUpdateDialogAtStart: true
             property var details
             property alias file: file
             property var categoriesCount
@@ -105,6 +105,7 @@ ActivityBase {
             id: dialogActivityConfig
             content: Component {
                 Column {
+                    id: column
                     spacing: 5
                     width: dialogActivityConfig.width
                     height: dialogActivityConfig.height
@@ -114,8 +115,8 @@ ActivityBase {
 
                     GCDialogCheckBox {
                         id: easyModeBox
-                        width: 250 * ApplicationInfo.ratio
-                        text: qsTr("Easy mode")
+                        width: column.width - 50
+                        text: qsTr("Instructions and score visible")
                         checked: (items.mode == "easy") ? true : false
                         exclusiveGroup: configOptions
                         onCheckedChanged: {
@@ -128,12 +129,12 @@ ActivityBase {
 
                     GCDialogCheckBox {
                         id: mediumModeBox
-                        width: 250 * ApplicationInfo.ratio
-                        text: qsTr("Medium mode")
+                        width: easyModeBox.width
+                        text: qsTr("Instructions visible and score invisible")
                         checked: (items.mode == "medium") ? true : false
                         exclusiveGroup: configOptions
                         onCheckedChanged: {
-                            if(mediumModeBox.checked){
+                            if(mediumModeBox.checked) {
                                 items.mode = "medium"
                                 menuScreen.iAmReady.visible = false
                             }
@@ -142,8 +143,8 @@ ActivityBase {
 
                     GCDialogCheckBox {
                         id: expertModeBox
-                        width: 250 * ApplicationInfo.ratio
-                        text: qsTr("Expert mode")
+                        width: easyModeBox.width
+                        text: qsTr("Instructions and score invisible")
                         checked: (items.mode == "expert") ? true : false
                         exclusiveGroup: configOptions
                         onCheckedChanged: {
@@ -156,12 +157,16 @@ ActivityBase {
                 }
             }
             onLoadData: {
-                items.mode = dataToSave["mode"]
+                if(dataToSave && dataToSave["mode"])
+                    items.mode = dataToSave["mode"]
+                if(dataToSave && dataToSave["displayUpdateDialogAtStart"])
+                    items.displayUpdateDialogAtStart = (dataToSave["displayUpdateDialogAtStart"] == "true") ? true : false
             }
 
             onSaveData: {
                 dataToSave["data"] = Activity.categoriesToSavedProperties(dataToSave)
                 dataToSave["mode"] = items.mode
+                dataToSave["displayUpdateDialogAtStart"] = items.displayUpdateDialogAtStart ? "true" : "false"
             }
             onClose: home()
         }
@@ -202,14 +207,18 @@ ActivityBase {
             id: categoriesFallbackDialog
             sourceComponent: GCDialog {
                 parent: activity.main
-                message: qsTr("We are sorry, you don't have all the images for this activity.") + " " +
-                         qsTr("Kindly update the images to get all of them.") + " " +
-                         qsTr("We switched to demo version till that time.")
+                message: qsTr("You don't have all the images for this activity. " +
+                              "Press Update to get the complete dataset. " +
+                              "Press the Cross to play with demo version or 'Never show this dialog later' if you want to never see again this dialog.")
+                button1Text: qsTr("Update the image set")
+                button2Text: qsTr("Never show this dialog later")
                 onClose: background.categoriesFallback = false
+                onButton1Hit: DownloadManager.downloadResource('data2/words_categorization/words.rcc')
+                onButton2Hit: { items.displayUpdateDialogAtStart = false; dialogActivityConfig.saveDatainConfiguration() }
             }
             anchors.fill: parent
             focus: true
-            active: background.categoriesFallback
+            active: background.categoriesFallback && items.displayUpdateDialogAtStart
             onStatusChanged: if (status == Loader.Ready) item.start()
         }
     }

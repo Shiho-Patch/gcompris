@@ -98,11 +98,11 @@ Item {
         Rectangle {
             id: instructionBox
             anchors.left: categoryBackground.left
-            anchors.right: categoryimage.left
+            anchors.right: categoryImage.left
             anchors.leftMargin: 0.32 * parent.width
             anchors.rightMargin: 0.03 * parent.width
             color: "black"
-            opacity: items.instructionsChecked ? 0.85 : 0
+            opacity: items.instructionsVisible ? 0.85 : 0
             z: 3
             radius: 10
             border.width: 2
@@ -130,8 +130,8 @@ Item {
 
         GCText {
             id: instructions
-            text: items.details ? items.details[bar.level - 1].instructions : ""
-            visible: items.instructionsChecked
+            text: items.mode !== "expert" && items.details && items.details[bar.level-1] && items.details[bar.level - 1].instructions ? items.details[bar.level - 1].instructions : qsTr("Place the majority category images to the right and other images to the left")
+            visible: items.instructionsVisible
             anchors.fill: instructionBox
             anchors.bottom: instructionBox.bottom
             fontSizeMode: Text.Fit
@@ -143,8 +143,8 @@ Item {
         }
 
         Image {
-            id:categoryimage
-            source: items.details ? items.details[bar.level-1].image : ""
+            id: categoryImage
+            source: items.details && items.details[bar.level-1] && items.details[bar.level-1].image ? items.details[bar.level-1].image : ""
             width: horizontalLayout ? rightZone.width * 0.35 : rightZone.width * 0.35
             height: horizontalLayout ? rightZone.height * 0.18 : rightZone.height * 0.15
             y: 0.015*parent.height
@@ -162,7 +162,7 @@ Item {
             height: horizontalLayout ? rightZone.width * 0.20 : rightZone.width * 0.35
             y: parent.height*0.8
             z: 2
-            anchors{
+            anchors {
                 rightMargin: 14 * ApplicationInfo.ratio
                 right: parent.right
             }
@@ -199,7 +199,7 @@ Item {
             anchors {
                 top: parent.top
                 right: categoryBackground.right
-                left: categoryimage.right
+                left: categoryImage.right
                 bottom: undefined
             }
         }

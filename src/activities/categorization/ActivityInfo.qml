@@ -19,7 +19,7 @@ import GCompris 1.0
 
 ActivityInfo {
   name: "categorization/Categorization.qml"
-  difficulty: 1
+  difficulty: 4
   icon: "categorization/categorization.svg"
   author: "Divyam Madaan &lt;divyam3897@gmail.com&gt;"
   demo: true
@@ -31,5 +31,5 @@ ActivityInfo {
   manual: qsTr("Review the instructions and then drag and drop the elements as specified")
   credit: ""
   section: "fun"
-  createdInVersion: 7000
+  createdInVersion: 8000
 }

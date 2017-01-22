@@ -44,6 +44,8 @@ Image {
 
     Behavior on opacity { PropertyAnimation { duration: 200 } }
 
+    visible: opacity != 0
+
     function start() {
         focus = true
         forceActiveFocus()
