@@ -112,7 +112,6 @@ function sortByFavorites() {
 }
 
 function launchMenuScreen() {
-    items.instructionsVisible = true
     items.categoryReview.stop()
     items.menuScreen.start()
 }
@@ -135,6 +134,7 @@ function storeCategoriesLevels(index_) {
 function initLevel() {
     items.bar.level = currentLevel + 1
     items.categoryReview.score.currentSubLevel = 0
+    items.instructionsVisible = true
     getCategoryLevels(index);
     numberOfLevel = items.details.length;
     items.categoryReview.leftZone.clear();

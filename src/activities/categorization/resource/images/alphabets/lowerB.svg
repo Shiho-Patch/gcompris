@@ -12,7 +12,7 @@
    stroke-miterlimit="10"
    id="svg2"
    inkscape:version="0.91 r13725"
-   sodipodi:docname="b.svg"
+   sodipodi:docname="lowerB.svg"
    width="80.119537"
    height="129.00009"
    style="fill:none;stroke:none;stroke-linecap:square;stroke-miterlimit:10">
@@ -24,20 +24,12 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
   <defs
-     id="defs17">
-    <inkscape:perspective
-       sodipodi:type="inkscape:persp3d"
-       inkscape:vp_x="0 : 270 : 1"
-       inkscape:vp_y="0 : 999.99999 : 0"
-       inkscape:vp_z="960 : 270 : 1"
-       inkscape:persp3d-origin="480 : 180 : 1"
-       id="perspective4147" />
-  </defs>
+     id="defs17" />
   <sodipodi:namedview
      pagecolor="#ffffff"
      bordercolor="#666666"

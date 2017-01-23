@@ -12,7 +12,7 @@
    stroke-miterlimit="10"
    id="svg2"
    inkscape:version="0.91 r13725"
-   sodipodi:docname="G.svg"
+   sodipodi:docname="upperG.svg"
    width="115.49069"
    height="128.99994"
    style="fill:none;stroke:none;stroke-linecap:square;stroke-miterlimit:10">
@@ -24,7 +24,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
