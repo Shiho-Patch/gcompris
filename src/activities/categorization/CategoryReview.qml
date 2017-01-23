@@ -29,6 +29,7 @@ Item {
     property alias score: score
     property alias categoryDataset: categoryDataset
     property alias instructionBox: instructionBox
+    property alias categoryImage: categoryImage
     property bool isDropped: true
     property bool leftAreaContainsDrag: false
     property bool rightAreaContainsDrag: false
@@ -75,7 +76,7 @@ Item {
             x: leftScreen.width + middleScreen.width + 0.01 * parent.width
             z: 2
             anchors.top: categoryBackground.top
-            anchors.topMargin: items.mode === "easy" ? 0.23 * categoryBackground.height : (items.mode == "medium" ? 0.16 * categoryBackground.height : 0.05 * categoryBackground.height)
+            anchors.topMargin: items.mode != "expert" ? rootItem.categoryImage.height + 0.027 * rightScreen.height : 0.05 * categoryBackground.height
         }
 
         Rectangle {
