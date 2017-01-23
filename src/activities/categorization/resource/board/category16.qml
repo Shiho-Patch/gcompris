@@ -30,49 +30,49 @@ QtObject{
             "content": [
                 {
                     "instructions": "Place the objects matching GREEN color to right and others to the left",
-                    "image": imagesPrefix + "words/green.png",
+                    "image": imagesPrefix + "green.png",
                     "maxNumberOfGood": 5,
                     "maxNumberOfBad": 4,
                     "prefix": "qrc:/gcompris/data/words/",
-                    "good": ["words/artichoke.png","words/cabbage.png","words/cucumber.png","words/cactus.png","words/clover.png"],
-                    "bad": ["words/left.png","words/lobster.png","words/mail.png","words/post.png"]
+                    "good": ["artichoke.png","cabbage.png","cucumber.png","cactus.png","clover.png"],
+                    "bad": ["left.png","lobster.png","mail.png","post.png"]
                 },
                 {
                     "instructions": "Place the objects matching WHITE color to right and others to the left",
-                    "image": imagesPrefix + "words/white.png",
+                    "image": imagesPrefix + "white.png",
                     "maxNumberOfGood": 6,
                     "maxNumberOfBad": 6,
                     "prefix": "qrc:/gcompris/data/words/",
-                    "good": ["words/milk.png","words/paper.png","words/dove.png","words/mail.png","words/egg.png", "words/bead.png"],
-                    "bad": ["words/flash.png","words/plum.png","words/potato.png","words/pumpkin.png","words/rabbit.png","words/kiwi.png"]
+                    "good": ["milk.png","paper.png","dove.png","mail.png","egg.png", "bead.png"],
+                    "bad": ["flash.png","plum.png","potato.png","pumpkin.png","rabbit.png","kiwi.png"]
                 },
                 {
                     "instructions": "Place the objects matching PINK color to right and others to the left",
-                    "image": imagesPrefix + "words/pink.png",
+                    "image": imagesPrefix + "pink.png",
                     "maxNumberOfGood": 5,
                     "maxNumberOfBad": 4,
                     "prefix": "qrc:/gcompris/data/words/",
-                    "good": ["words/hair_dryer.png","words/flamingo.png","words/raspberry.png","words/pencil.png","words/flash.png"],
-                    "bad": ["words/ink.png","words/kiwi.png","words/ladybug.png","words/phone.png"]
+                    "good": ["hair_dryer.png","flamingo.png","raspberry.png","pencil.png","flash.png"],
+                    "bad": ["ink.png","kiwi.png","ladybug.png","phone.png"]
                 },
                 {
                     "tags": ["red"],
                     "instructions": "Place the objects matching RED color to right and others to the left",
-                    "image": imagesPrefix + "words/red.png",
+                    "image": imagesPrefix + "red.png",
                     "maxNumberOfGood": 5,
                     "maxNumberOfBad": 4,
                     "prefix": "qrc:/gcompris/data/words/",
-                    "good": ["shapes/dice.svg","words/lobster.png","words/pair.png","words/ladybug.png","words/post.png"],
-                    "bad": ["shapes/halforange.svg","words/radio.png","words/ramp.png","words/wheat.png"]
+                    "good": ["shapes/dice.svg","lobster.png","pair.png","ladybug.png","post.png"],
+                    "bad": ["shapes/halforange.svg","radio.png","ramp.png","wheat.png"]
                 },
                 {
                     "instructions": "Place the objects matching BROWN color to right and others to the left",
-                    "image": imagesPrefix + "words/brown.png",
+                    "image": imagesPrefix + "brown.png",
                     "maxNumberOfGood": 6,
                     "maxNumberOfBad": 6,
                     "prefix": "qrc:/gcompris/data/words/",
-                    "good": ["shapes/cookie.svg","words/date_fruit.png","words/chocolate.png","words/board.png","words/potato.png","words/kiwi.png"],
-                    "bad": ["words/cheese.png","words/bright.png","shapes/conehat.svg","words/dolphin.png","shapes/cd.svg","words/drip.png"]
+                    "good": ["shapes/cookie.svg","date_fruit.png","chocolate.png","board.png","potato.png","kiwi.png"],
+                    "bad": ["cheese.png","bright.png","shapes/conehat.svg","dolphin.png","shapes/cd.svg","drip.png"]
                 },
                 {
                     "instructions": "Place the objects matching PURPLE color to right and others to the left",
@@ -81,36 +81,36 @@ QtObject{
                     "maxNumberOfGood": 6,
                     "maxNumberOfBad": 6,
                     "prefix": "qrc:/gcompris/data/words/",
-                    "good": ["words/grape.png","words/eggplant.png","shapes/conehat.svg","words/phone.png","words/plum.png","words/ink.png"],
-                    "bad": ["words/bulb.png","words/bell.png","words/blackbird.png","words/umbrella.png","words/pumpkin.png","shapes/halfmoon.svg"]
+                    "good": ["grape.png","eggplant.png","shapes/conehat.svg","phone.png","plum.png","ink.png"],
+                    "bad": ["bulb.png","bell.png","blackbird.png","umbrella.png","pumpkin.png","shapes/halfmoon.svg"]
                 },
                 {
                     "instructions": "Place the objects matching GREY color to right and others to the left",
-                    "image": imagesPrefix + "words/gray.png",
+                    "image": imagesPrefix + "gray.png",
                     "maxNumberOfGood": 6,
                     "maxNumberOfBad": 6,
                     "prefix": "qrc:/gcompris/data/words/",
-                    "good": ["words/chain.png","words/rabbit.png","words/ramp.png","words/dolphin.png","words/faucet.png","shapes/halfmoon.svg"],
-                    "bad": ["shapes/backcard.svg","words/radio.png","words/clover.png","words/left.png","words/flash.png","words/ink.png"]
+                    "good": ["chain.png","rabbit.png","ramp.png","dolphin.png","faucet.png","shapes/halfmoon.svg"],
+                    "bad": ["shapes/backcard.svg","radio.png","clover.png","left.png","flash.png","ink.png"]
                 },
                 {
                     "instructions": "Place the objects matching ORANGE color to right and others to the left",
-                    "image": imagesPrefix + "words/orange-color.png",
+                    "image": imagesPrefix + "orange-color.png",
                     "maxNumberOfGood": 3,
                     "maxNumberOfBad": 3,
                     "prefix": "qrc:/gcompris/data/words/",
-                    "good": ["words/pumpkin.png","shapes/halforange.svg","words/orange.png"],
-                    "bad": ["words/plum.png","words/potato.png","words/post.png"]
+                    "good": ["pumpkin.png","shapes/halforange.svg","orange.png"],
+                    "bad": ["plum.png","potato.png","post.png"]
                 },
                 {
                     "instructions": "Place the objects matching YELLOW color to right and others to the left",
                     "categorise":"YELLOW",
-                    "image": imagesPrefix + "words/yellow.png",
+                    "image": imagesPrefix + "yellow.png",
                     "maxNumberOfGood": 6,
                     "maxNumberOfBad": 6,
                     "prefix": "qrc:/gcompris/data/words/",
-                    "good": ["words/anchor.png","words/cheese.png","words/bright.png","shapes/rectangle_led.svg","words/bulb.png","words/bell.png"],
-                    "bad": ["words/blackbird.png","words/pair.png","words/plum.png","words/potato.png","words/drip.png","words/ladybug.png"]
+                    "good": ["anchor.png","cheese.png","bright.png","shapes/rectangle_led.svg","bulb.png","bell.png"],
+                    "bad": ["blackbird.png","pair.png","plum.png","potato.png","drip.png","ladybug.png"]
                 }
             ]
         }

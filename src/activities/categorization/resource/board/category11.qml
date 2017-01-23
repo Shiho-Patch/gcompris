@@ -36,7 +36,7 @@ QtObject{
                     "maxNumberOfGood": 5,
                     "maxNumberOfBad": 4,
                     "prefix": "qrc:/gcompris/data/words/",
-                    "good": ["shapes/cd.svg","shapes/clock.svg","shapes/coin.svg","words/ball.png","shapes/cookie.svg"],
+                    "good": ["shapes/cd.svg","shapes/clock.svg","shapes/coin.svg","ball.png","shapes/cookie.svg"],
                     "bad": ["shapes/backcard.svg","shapes/can.svg","shapes/can1.svg","shapes/conehat.svg"]
                 },
                 {
@@ -46,7 +46,7 @@ QtObject{
                     "maxNumberOfBad": 4,
                     "prefix": "qrc:/gcompris/data/words/",
                     "good": ["shapes/paper.svg","shapes/rectangle_led.svg","shapes/backcard.svg","shapes/slate.svg","shapes/diceface.svg"],
-                    "bad": ["shapes/icecream.svg","shapes/icecube.svg","shapes/juice1.svg","words/strainer.png"]
+                    "bad": ["shapes/icecream.svg","shapes/icecube.svg","shapes/juice1.svg","strainer.png"]
                 },
                 {
                     "instructions": qsTr("Place the objects matching HEMISPHERE to right and others to the left"),
@@ -73,7 +73,7 @@ QtObject{
                     "maxNumberOfBad": 5,
                     "prefix": "qrc:/gcompris/data/words/",
                     "good": ["shapes/pizza.svg","shapes/trianglehat.svg","shapes/warning.svg","shapes/warning1.svg"],
-                    "bad": ["shapes/sun.svg","shapes/sunrays.svg","words/tape_measure.png","shapes/trapezium1.svg","shapes/rainbowsquare.svg"]
+                    "bad": ["shapes/sun.svg","shapes/sunrays.svg","tape_measure.png","shapes/trapezium1.svg","shapes/rainbowsquare.svg"]
                 },
                 {
                     "instructions": qsTr("Place the objects matching SEMICIRCLE to right and others to the left"),
@@ -82,7 +82,7 @@ QtObject{
                     "maxNumberOfBad": 5,
                     "prefix": "qrc:/gcompris/data/words/",
                     "good": ["shapes/fan.svg","shapes/halfmoon.svg","shapes/sunrise.svg","shapes/rainbow.svg"],
-                    "bad": ["shapes/diceface.svg","shapes/tin.png","shapes/torch.png","shapes/trianglehat.svg","words/trap.png"]
+                    "bad": ["shapes/diceface.svg","shapes/tin.png","shapes/torch.png","shapes/trianglehat.svg","trap.png"]
                 },
                 {
                     "instructions": qsTr("Place the objects matching PENTAGON to right and others to the left"),
@@ -100,7 +100,7 @@ QtObject{
                     "maxNumberOfBad": 4,
                     "prefix": "qrc:/gcompris/data/words/",
                     "good": ["shapes/rsquare.svg","shapes/rainbowsquare.svg","shapes/square.png","shapes/squareclock.svg","shapes/stickynote.svg"],
-                    "bad": ["shapes/shapes.png","shapes/slate.svg","words/glass.png","shapes/globe.svg"]
+                    "bad": ["shapes/shapes.png","shapes/slate.svg","glass.png","shapes/globe.svg"]
                 },
                 {
                     "instructions": qsTr("Place the objects matching CONE to right and others to the left"),
@@ -109,7 +109,7 @@ QtObject{
                     "maxNumberOfBad": 6,
                     "prefix": "qrc:/gcompris/data/words/",
                     "good": ["shapes/icecone.svg","shapes/ice_cream.png","shapes/wcone.svg","shapes/torch.png","shapes/icecream.svg","shapes/conehat.svg"],
-                    "bad": ["words/flour.png","shapes/yellowtriangle.svg","shapes/glass.svg","shapes/sugar.png","words/book.png","shapes/dice.svg"]
+                    "bad": ["flour.png","shapes/yellowtriangle.svg","shapes/glass.svg","shapes/sugar.png","book.png","shapes/dice.svg"]
                 },
                 {
                     "instructions": qsTr("Place the objects matching PARELLELOGRAM to right and others to the left"),
@@ -136,7 +136,7 @@ QtObject{
                     "maxNumberOfBad": 6,
                     "prefix": "qrc:/gcompris/data/words/",
                     "good": ["shapes/icecube.svg","shapes/sugar.png","shapes/cube1.svg","shapes/dice.svg","shapes/rubikscube.svg","shapes/rubikscube1.svg"],
-                    "bad": ["shapes/juice2.svg","words/mattress.png","shapes/squareclock.svg","shapes/stickynote.svg","shapes/backcard.svg","shapes/diceface.svg"]
+                    "bad": ["shapes/juice2.svg","mattress.png","shapes/squareclock.svg","shapes/stickynote.svg","shapes/backcard.svg","shapes/diceface.svg"]
                 },
                 {
                     "instructions": qsTr("Place the objects matching RHOMBUS to right and others to the left"),
@@ -162,7 +162,7 @@ QtObject{
                     "maxNumberOfGood": 6,
                     "maxNumberOfBad": 6,
                     "prefix": "qrc:/gcompris/data/words/",
-                    "good": ["shapes/juice2.svg","words/mattress.png","words/radio.png","shapes/rectbin.svg","words/book.png","words/trap.png"],
+                    "good": ["shapes/juice2.svg","mattress.png","radio.png","shapes/rectbin.svg","book.png","trap.png"],
                     "bad": ["shapes/dice.svg","shapes/rubikscube.svg","shapes/rectangle_led.svg","shapes/slate.svg","shapes/rsquare.svg","shapes/rainbowsquare.svg"]
                 },
                 {
@@ -189,8 +189,8 @@ QtObject{
                     "maxNumberOfGood": 7,
                     "maxNumberOfBad": 5,
                     "prefix": "qrc:/gcompris/data/words/",
-                    "good": ["shapes/rolling_pin.png","words/spool.png","shapes/bin.png","words/bucket.png","shapes/can.svg","shapes/gascylinder.svg","shapes/glass.svg"],
-                    "bad": ["shapes/halforange.svg","words/radio.png","shapes/sugar.png","shapes/ice_cream.png","shapes/juice2.svg"]
+                    "good": ["shapes/rolling_pin.png","spool.png","shapes/bin.png","bucket.png","shapes/can.svg","shapes/gascylinder.svg","shapes/glass.svg"],
+                    "bad": ["shapes/halforange.svg","radio.png","shapes/sugar.png","shapes/ice_cream.png","shapes/juice2.svg"]
                 },
                 {
                     "instructions": qsTr("Place the objects matching DECAGON to right and others to the left"),
