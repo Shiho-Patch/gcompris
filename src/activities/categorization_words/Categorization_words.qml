@@ -29,6 +29,6 @@ Categorization {
     onStart: focus = true
     onStop: {}
     boardsUrl: "qrc:/gcompris/src/activities/categorization_words/resource/board/"
-    categoriesCount: 5
+    categoriesCount: 7
     type: "words"
 }
