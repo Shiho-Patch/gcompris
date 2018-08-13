@@ -1,0 +1,12 @@
+color
+properties
+winSound
+looseSound
+icon
+name
+value
+pixmapfile
+soundFile
+source
+difficulty
+author
