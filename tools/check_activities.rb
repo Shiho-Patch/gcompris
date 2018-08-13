@@ -157,11 +157,13 @@ module ActivityCheck
 
     def self.check_every_gcompris_activities
         dirArray = Dir.glob("../src/activities/*").select { |fn| File.directory?(fn) }
-
+        dirArray.sort!
+        
         dirArray.each { |dirName|
             dirName = File.basename(dirName)
+
             if (dirName != "." and dirName != "..")
-                puts "\n\n\n********************************* File analysed " + dirName + "***************************************"
+                puts "\n\n\n*********************************--  " + dirName + " --***************************************"
                 ActivityCheck.initialize(dirName)
                 ActivityCheck.empty_directory?
                 ActivityCheck.check_js_files
