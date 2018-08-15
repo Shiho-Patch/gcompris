@@ -70,8 +70,8 @@ module ActivityCheck
             print_error "Replace original GTK VERSION AUTHOR label by your own name"
         end
 
-        if lineStr.include?("THE GTK VERSION AUTHOR")
-            print_warning "Replace original QT Quick copyright label email by your own email address"
+        if lineStr.include?("YOUR NAME <YOUR EMAIL>")
+            print_warning "Replace original Qt Quick copyright label email by your own email address"
         end
     end
 
