@@ -89,7 +89,8 @@ module ActivityCheck
     def self.activityInfo_QmlFile(lineStr, directoryName)
         valuesToTestArray = ["author: \"Your Name &lt;yy@zz.org&gt;\"", "name: \"test/Test.qml\"", "difficulty: 1", "icon: \"test/test.svg\"",
                              "demo: false", "title: \"Test activity\"", "description: \"\"", "goal: \"\"", "prerequisite: \"\"",
-                             "manual: \"\"", "credit: \"\"", "section: \"\""]
+                             "manual: \"\"", "credit: \"\"", "section: \"\"",
+                             "intro: \"put here in comment the text for the intro voice\""]
 
         valuesToTestArray.each do |valueToTestStr|
             if lineStr.include?(valueToTestStr)
