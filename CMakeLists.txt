@@ -441,7 +441,7 @@ else()
     # make sure submodule is up2date
     find_package(Git)
     if(GIT_FOUND)
-      execute_process(COMMAND ${GIT_EXECUTABLE} submodule update --init)
+      execute_process(COMMAND ${GIT_EXECUTABLE} submodule update --init WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
     endif()
 
     # for visual studio, we need to create a vcxproj
