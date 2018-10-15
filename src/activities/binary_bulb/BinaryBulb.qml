@@ -36,7 +36,7 @@ ActivityBase {
     pageComponent: Image {
         id: background
         anchors.fill: parent
-        source: "../digital_electricity/resource/texture02.png"
+        source: "../digital_electricity/resource/texture01.png"
         fillMode: Image.Tile
         signal start
         signal stop
