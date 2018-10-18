@@ -58,7 +58,7 @@ Rectangle {
         anchors.left: parent.left
         anchors.leftMargin: parent.width * 0.05
         Repeater {
-            model: ["128", "64", "32", "16", "8", "4", "2", "1"]
+            model: ["", "", "", "", "", "", "", ""]
             Item {
                 id: item128
                 width: parent.width / 8

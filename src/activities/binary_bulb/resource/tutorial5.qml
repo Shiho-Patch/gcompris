@@ -38,7 +38,7 @@ Rectangle {
                 verticalCenter: parent.verticalCenter
             }
             text: 
-            "5 ="
+            "0 to 255 with"
             fontSizeMode: Text.Fit
             minimumPixelSize: 15
             color: "black"
@@ -58,7 +58,7 @@ Rectangle {
         anchors.left: parent.left
         anchors.leftMargin: parent.width * 0.05
         Repeater {
-            model: ["", "", "", "", "", "4", "+", "1"]
+            model: ["128", "64", "32", "16", "8", "4", "2", "1"]
             Item {
                 id: item128
                 width: parent.width / 8
@@ -85,6 +85,29 @@ Rectangle {
     }
     
     Row {
+        id: tableBlock2
+        width: parent.width * 0.9
+        height: parent.height * 0.1
+        anchors.verticalCenter: tableBlock1.top
+        anchors.left: parent.left
+        anchors.leftMargin: parent.width * 0.05 + tableBlock1.width/20
+        Repeater {
+            model: 7
+            Item {
+                width: parent.width / 8
+                height: parent.height
+                anchors.verticalCenter: parent.verticalCenter
+                Image {
+                    source: "multipleTwo.svg"
+                    fillMode: Image.PreserveAspectFit
+                    anchors.fill: parent
+                    sourceSize.width: implicitWidth
+                }
+            }
+        }
+    }
+    
+    Row {
         id: bulbBlock
         width: parent.width * 0.9
         height: parent.height * 0.4
@@ -92,7 +115,7 @@ Rectangle {
         anchors.left: parent.left
         anchors.leftMargin: parent.width * 0.05
         Repeater {
-            model: ["off", "off", "off", "off", "off", "on", "off", "on"]
+            model: ["off", "off", "off", "off", "off", "off", "off", "off"]
             Item {
                 id: item128
                 width: parent.width / 8
@@ -115,7 +138,7 @@ Rectangle {
         anchors.left: parent.left
         anchors.leftMargin: parent.width * 0.05
         Repeater {
-            model: ["0", "0", "0", "0", "0", "1", "0", "1"]
+            model: ["0", "0", "0", "0", "0", "0", "0", "0"]
             Item {
                 id: item128
                 width: parent.width / 8

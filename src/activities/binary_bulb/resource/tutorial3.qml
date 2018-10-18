@@ -28,116 +28,90 @@ Rectangle {
     color: "#80FFFFFF"
     
     Item {
-        id: topBlock
         width: parent.width
-        height: parent.height * 0.2
+        height: parent.height * 0.5
         
+        Image {
+            source: "transistor.svg"
+            fillMode: Image.PreserveAspectFit
+            anchors.fill: parent
+            sourceSize.height: implicitHeight
+        }
+    }
+    
+    Item {
+        width: parent.width * 0.2
+        height: parent.height * 0.5
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+
         GCText {
             anchors {
                 right: parent.right
                 verticalCenter: parent.verticalCenter
             }
             text: 
-            "0 to 255 with"
-            fontSizeMode: Text.Fit
-            minimumPixelSize: 15
+            "0"
+            font.pixelSize: parent.height * 0.5
             color: "black"
-            horizontalAlignment: Text.AlignHCenter
+            horizontalAlignment: Text.AlignRight
             width: 0.9 * parent.width
             height: 0.9 * parent.height
-            wrapMode: Text.WordWrap
             z: 2
         }
     }
     
-    Row {
-        id: tableBlock1
-        width: parent.width * 0.9
-        height: parent.height * 0.2
-        anchors.top: topBlock.bottom
-        anchors.left: parent.left
-        anchors.leftMargin: parent.width * 0.05
-        Repeater {
-            model: ["", "", "", "", "", "", "", ""]
-            Item {
-                id: item128
-                width: parent.width / 8
-                height: parent.height
-                anchors.verticalCenter: parent.verticalCenter
-                GCText {
-                    anchors {
-                        right: parent.right
-                        verticalCenter: parent.verticalCenter
-                        horizontalCenter: parent.horizontalCenter
-                    }
-                    text: modelData
-                    fontSizeMode: Text.Fit
-                    minimumPixelSize: 15
-                    color: "black"
-                    horizontalAlignment: Text.AlignHCenter
-                    width: 0.9 * parent.width
-                    height: 0.9 * parent.height
-                    wrapMode: Text.WordWrap
-                    z: 2
-                }
-            }
-        }
-    }
-    
-    Row {
-        id: bulbBlock
-        width: parent.width * 0.9
+    Item {
+        width: parent.width * 0.3
         height: parent.height * 0.4
-        anchors.top: tableBlock1.bottom
-        anchors.left: parent.left
-        anchors.leftMargin: parent.width * 0.05
-        Repeater {
-            model: ["off", "off", "off", "off", "off", "off", "off", "off"]
-            Item {
-                id: item128
-                width: parent.width / 8
-                height: parent.height
-                anchors.verticalCenter: parent.verticalCenter
-                Image {
-                    source: "bulb_" + modelData + ".svg"
-                    fillMode: Image.PreserveAspectFit
-                    anchors.fill: parent
-                    sourceSize.width: implicitWidth
-                }
-            }
+        anchors.bottom: parent.bottom
+        anchors.right: parent.horizontalCenter
+        anchors.bottomMargin: parent.height * 0.05
+        
+        Image {
+            source: "bulb_off.svg"
+            fillMode: Image.PreserveAspectFit
+            anchors.fill: parent
+            sourceSize.width: implicitWidth
         }
+        
     }
     
-    Row {
-        width: parent.width * 0.9
-        height: parent.height * 0.2
-        anchors.top: bulbBlock.bottom
-        anchors.left: parent.left
-        anchors.leftMargin: parent.width * 0.05
-        Repeater {
-            model: ["0", "0", "0", "0", "0", "0", "0", "0"]
-            Item {
-                id: item128
-                width: parent.width / 8
-                height: parent.height
-                anchors.verticalCenter: parent.verticalCenter
-                GCText {
-                    anchors {
-                        right: parent.right
-                        verticalCenter: parent.verticalCenter
-                        horizontalCenter: parent.horizontalCenter
-                    }
-                    text: modelData
-                    fontSizeMode: Text.Fit
-                    minimumPixelSize: 15
-                    color: "black"
-                    horizontalAlignment: Text.AlignHCenter
-                    width: 0.9 * parent.width
-                    height: 0.9 * parent.height
-                    wrapMode: Text.WordWrap
-                    z: 2
-                }
+    Item {
+        width: parent.width * 0.3
+        height: parent.height * 0.4
+        anchors.bottom: parent.bottom
+        anchors.left: parent.horizontalCenter
+        anchors.bottomMargin: parent.height * 0.05
+        
+        Image {
+            source: "bulb_on.svg"
+            fillMode: Image.PreserveAspectFit
+            anchors.fill: parent
+            sourceSize.width: implicitWidth
+        }
+        
+    }
+
+    Item {
+        width: parent.width * 0.2
+        height: parent.height * 0.5
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+
+        GCText {
+            anchors {
+                left: parent.left
+                verticalCenter: parent.verticalCenter
             }
+            text: 
+            "1"
+            font.pixelSize: parent.height * 0.5
+            color: "black"
+            horizontalAlignment: Text.AlignLeft
+            width: 0.9 * parent.width
+            height: 0.9 * parent.height
+            z: 2
         }
     }
 }

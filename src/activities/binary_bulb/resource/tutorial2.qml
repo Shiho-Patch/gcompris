@@ -69,7 +69,7 @@ Rectangle {
         anchors.bottomMargin: parent.height * 0.05
         
         Image {
-            source: "bulb_off.svg"
+            source: ""
             fillMode: Image.PreserveAspectFit
             anchors.fill: parent
             sourceSize.width: implicitWidth
@@ -85,7 +85,7 @@ Rectangle {
         anchors.bottomMargin: parent.height * 0.05
         
         Image {
-            source: "bulb_on.svg"
+            source: ""
             fillMode: Image.PreserveAspectFit
             anchors.fill: parent
             sourceSize.width: implicitWidth
