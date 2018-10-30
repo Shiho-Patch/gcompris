@@ -37,8 +37,7 @@ Rectangle {
                 right: parent.right
                 verticalCenter: parent.verticalCenter
             }
-            text: 
-            "0 to 255 with"
+            text: qsTr("0 to 255 with")
             fontSizeMode: Text.Fit
             minimumPixelSize: 15
             color: "black"

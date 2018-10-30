@@ -37,8 +37,7 @@ Rectangle {
                 right: parent.right
                 verticalCenter: parent.verticalCenter
             }
-            text: 
-            "5 ="
+            text: "5 ="
             fontSizeMode: Text.Fit
             minimumPixelSize: 15
             color: "black"

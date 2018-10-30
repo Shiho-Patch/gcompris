@@ -50,8 +50,7 @@ Rectangle {
                 right: parent.right
                 verticalCenter: parent.verticalCenter
             }
-            text: 
-            "0"
+            text: "0"
             font.pixelSize: parent.height * 0.5
             color: "black"
             horizontalAlignment: Text.AlignRight
@@ -104,8 +103,7 @@ Rectangle {
                 left: parent.left
                 verticalCenter: parent.verticalCenter
             }
-            text: 
-            "1"
+            text: "1"
             font.pixelSize: parent.height * 0.5
             color: "black"
             horizontalAlignment: Text.AlignLeft
