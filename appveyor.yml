@@ -2,6 +2,7 @@ version: 1.0.{build}
 branches:
   only:
   - KDE/0.95
+  - windows_multiple_links
 skip_tags: true
 image: Visual Studio 2015
 configuration: Release
