@@ -82,7 +82,7 @@ ActivityBase {
         // automatically the menu at start.
         target: ApplicationInfo
         onIsBox2DInstalledChanged: {
-            ActivityInfoTree.filterByTag(activity.currentTag)
+            ActivityInfoTree.filterByTag(activity.currentTag, currentCategory)
             ActivityInfoTree.filterLockedActivities()
             ActivityInfoTree.filterEnabledActivities()
         }
@@ -101,11 +101,19 @@ ActivityBase {
         },
         {
             icon: activity.url + "discovery.svg",
-            tag: "discovery"
+            tag: "discovery",
+            categories: [{ "logic": qsTr("Logic") },
+                         { "arts": qsTr("Fine Arts") },
+                         { "music": qsTr("Music") }
+            ]
         },
         {
             icon: activity.url + "experience.svg",
-            tag: "experiment"
+            tag: "experiment",
+            categories: [{ "sciences": qsTr("Sciences") },
+                         { "history": qsTr("History") },
+                         { "geography": qsTr("Geography") }
+            ]
         },
         {
             icon: activity.url + "fun.svg",
@@ -113,7 +121,11 @@ ActivityBase {
         },
         {
             icon: activity.url + "math.svg",
-            tag: "math"
+            tag: "math",
+            categories: [{ "numeration": qsTr("Numeration") },
+                         { "arithmetic": qsTr("Arithmetic") },
+                         { "measures": qsTr("Measures") }
+                        ]
         },
         {
             icon: activity.url + "puzzle.svg",
@@ -121,7 +133,11 @@ ActivityBase {
         },
         {
             icon: activity.url + "reading.svg",
-            tag: "reading"
+            tag: "reading",
+            categories: [{ "letters": qsTr("Lettres") },
+                         { "words": qsTr("Words") },
+                         { "vocabulary": qsTr("Vocabulary") }
+                        ]
         },
         {
             icon: activity.url + "strategy.svg",
@@ -133,6 +149,8 @@ ActivityBase {
         }
     ]
     property string currentTag: sections[0].tag
+    property var currentTagCategories: []
+    property string currentCategory: ""
     /// @endcond
 
     pageComponent: Image {
@@ -273,12 +291,19 @@ ActivityBase {
                     function selectCurrentItem() {
                         section.currentIndex = index
                         activity.currentTag = modelData.tag
+                        activity.currentTagCategories = modelData.categories
+                        if(modelData.categories != undefined) {
+                            currentCategory = Object.keys(modelData.categories[0])[0];
+                        }
+                        else {
+                            currentCategory = ""
+                        }
                         particles.burst(10)
                         if(modelData.tag === "search") {
                             ActivityInfoTree.filterBySearch(searchTextField.text);
                         }
                         else {
-                            ActivityInfoTree.filterByTag(modelData.tag)
+                            ActivityInfoTree.filterByTag(modelData.tag, currentCategory)
                             ActivityInfoTree.filterLockedActivities()
                             ActivityInfoTree.filterEnabledActivities()
                         }
@@ -354,6 +379,35 @@ ActivityBase {
         }
 
         GridView {
+            id: categoriesGrid
+            model: currentTagCategories
+            anchors.top: section.bottom
+            width: main.width
+            x: currentTagCategories ? categoriesGrid.width / (4 * (currentTagCategories.length+1)) : 0
+            cellWidth: currentTagCategories ? categoriesGrid.width / currentTagCategories.length : 0
+            cellHeight: height
+            height: {
+               if(horizontal)
+                   return sectionCellHeight / 1.5
+            }
+            delegate: Button {
+                id: button
+                style: GCButtonStyle {
+                    selected: currentCategory === button.category
+                }
+                width: categoriesGrid.width / (currentTagCategories.length + 1)
+                height: categoriesGrid.cellHeight
+                text: Object.values(modelData)[0]
+                property string category: Object.keys(modelData)[0]
+                onClicked: {
+                    currentCategory = Object.keys(modelData)[0]
+                    ActivityInfoTree.filterByTag(currentTag, currentCategory)
+                    ActivityInfoTree.filterLockedActivities()
+                    ActivityInfoTree.filterEnabledActivities()
+                }
+            }
+        }
+        GridView {
             id: activitiesGrid
 
             anchors {
@@ -361,7 +415,7 @@ ActivityBase {
                     if(activity.currentTag === "search")
                         return searchBar.bottom
                     else
-                        return horizontal ? section.bottom : parent.top
+                        return horizontal ? categoriesGrid.bottom : parent.top
                 }
                 bottom: bar.top
                 left: horizontal ? parent.left : section.right
@@ -532,7 +586,18 @@ ActivityBase {
             upVisible: activitiesGrid.visibleArea.yPosition <= 0 ? false : true
             downVisible: activitiesGrid.visibleArea.yPosition >= 1 ? false : true
         }
-        
+
+        Rectangle {
+            id: categories
+            width: horizontal ? parent.width : parent.width - (section.width+10)
+            height: searchTextField.height
+            visible: sections[activity.currentTag] === "search"
+            anchors {
+                top: horizontal ? section.bottom : parent.top
+                left: horizontal ? undefined : section.right
+            }
+        }
+
         Rectangle {
             id: searchBar
             width: horizontal ?  parent.width/2 : parent.width - (section.width+10)
@@ -721,7 +786,7 @@ ActivityBase {
             }
             onClose: {
                 if(activity.currentTag != "search") {
-                    ActivityInfoTree.filterByTag(activity.currentTag)
+                    ActivityInfoTree.filterByTag(activity.currentTag, currentCategory)
                     ActivityInfoTree.filterLockedActivities()
                     ActivityInfoTree.filterEnabledActivities()
                 } else
