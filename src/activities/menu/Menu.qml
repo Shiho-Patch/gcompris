@@ -134,7 +134,7 @@ ActivityBase {
         {
             icon: activity.url + "reading.svg",
             tag: "reading",
-            categories: [{ "letters": qsTr("Lettres") },
+            categories: [{ "letters": qsTr("Letters") },
                          { "words": qsTr("Words") },
                          { "vocabulary": qsTr("Vocabulary") }
                         ]
@@ -231,8 +231,22 @@ ActivityBase {
             keyboardMode = true
             event.accepted = false
         }
-        Keys.onTabPressed: currentActiveGrid = ((currentActiveGrid == activitiesGrid) ?
-                                                    section : activitiesGrid);
+        Keys.onTabPressed: {
+            if(currentActiveGrid == section) {
+                if(currentTagCategories && currentTagCategories.length != 0) {
+                    currentActiveGrid = categoriesGrid;
+                }
+                else {
+                    currentActiveGrid = activitiesGrid;
+                }
+            }
+            else if(currentActiveGrid == categoriesGrid) {
+                currentActiveGrid = activitiesGrid;
+            }
+            else {
+                currentActiveGrid = section;
+            }
+        }
         Keys.onEnterPressed: if(currentActiveGrid.currentItem) currentActiveGrid.currentItem.selectCurrentItem();
         Keys.onReturnPressed: if(currentActiveGrid.currentItem) currentActiveGrid.currentItem.selectCurrentItem();
         Keys.onRightPressed: if(currentActiveGrid.currentItem) currentActiveGrid.moveCurrentIndexRight();
@@ -382,6 +396,8 @@ ActivityBase {
             id: categoriesGrid
             model: currentTagCategories
             anchors.top: section.bottom
+            interactive: false
+            keyNavigationWraps: true
             width: main.width
             x: currentTagCategories ? categoriesGrid.width / (4 * (currentTagCategories.length+1)) : 0
             cellWidth: currentTagCategories ? categoriesGrid.width / currentTagCategories.length : 0
@@ -400,13 +416,29 @@ ActivityBase {
                 text: Object.values(modelData)[0]
                 property string category: Object.keys(modelData)[0]
                 onClicked: {
+                    selectCurrentItem()
+                }
+
+                function selectCurrentItem() {
+                    categoriesGrid.currentIndex = index
                     currentCategory = Object.keys(modelData)[0]
                     ActivityInfoTree.filterByTag(currentTag, currentCategory)
                     ActivityInfoTree.filterLockedActivities()
                     ActivityInfoTree.filterEnabledActivities()
                 }
             }
+            highlight: Rectangle {
+                width: activityCellWidth - activitiesGrid.spacing
+                height: activityCellHeight - activitiesGrid.spacing
+                color:  "#AAFFFFFF"
+                border.width: 3
+                border.color: "black"
+                visible: background.keyboardMode
+                Behavior on x { SpringAnimation { spring: 2; damping: 0.2 } }
+                Behavior on y { SpringAnimation { spring: 2; damping: 0.2 } }
+            }
         }
+
         GridView {
             id: activitiesGrid
 
