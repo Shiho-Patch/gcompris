@@ -395,17 +395,29 @@ ActivityBase {
         GridView {
             id: categoriesGrid
             model: currentTagCategories
-            anchors.top: section.bottom
+            anchors.top: horizontal ? section.bottom : parent.top
             interactive: false
             keyNavigationWraps: true
-            width: main.width
-            x: currentTagCategories ? categoriesGrid.width / (4 * (currentTagCategories.length+1)) : 0
+            width: horizontal ? main.width : main.width - section.width
+            visible: activity.currentTag !== "search"
+            x: {
+                if(currentTagCategories) {
+                    if(horizontal) {
+                        return categoriesGrid.width / (4 * (currentTagCategories.length+1))
+                    }
+                    else {
+                        return categoriesGrid.width / (4 * (currentTagCategories.length+1)) + section.width
+                    }
+                }
+                else {
+                    return 0
+                }
+            }
+
             cellWidth: currentTagCategories ? categoriesGrid.width / currentTagCategories.length : 0
             cellHeight: height
-            height: {
-               if(horizontal)
-                   return sectionCellHeight / 1.5
-            }
+            height: searchTextField.height
+
             delegate: Button {
                 id: button
                 style: GCButtonStyle {
@@ -447,7 +459,7 @@ ActivityBase {
                     if(activity.currentTag === "search")
                         return searchBar.bottom
                     else
-                        return horizontal ? categoriesGrid.bottom : parent.top
+                        return categoriesGrid.bottom
                 }
                 bottom: bar.top
                 left: horizontal ? parent.left : section.right
@@ -625,14 +637,14 @@ ActivityBase {
             height: searchTextField.height
             visible: sections[activity.currentTag] === "search"
             anchors {
-                top: horizontal ? section.bottom : parent.top
+                top: horizontal ? section.bottom : categoriesGrid.top
                 left: horizontal ? undefined : section.right
             }
         }
 
         Rectangle {
             id: searchBar
-            width: horizontal ?  parent.width/2 : parent.width - (section.width+10)
+            width: horizontal ? parent.width/2 : parent.width - (section.width+10)
             height: searchTextField.height
             visible: activity.currentTag === "search"
             anchors {
