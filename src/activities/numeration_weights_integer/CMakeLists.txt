@@ -1,1 +1,1 @@
-GCOMPRIS_ADD_RCC(activities/numeration_weights_integer *.qml *.svg *.js resource/*)
+GCOMPRIS_ADD_RCC(activities/numeration *.qml *.svg *.js resource/*)

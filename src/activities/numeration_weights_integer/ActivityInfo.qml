@@ -1,6 +1,6 @@
 /* GCompris - ActivityInfo.qml
  *
- * Copyright (C) 2018 Your Name <yy@zz.org>
+ * Copyright (C) 2019 Emmanuel Charruau <echarruau@gmail.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,16 +18,16 @@
 import GCompris 1.0
 
 ActivityInfo {
-  name: "numeration_weights_integer/Numeration_weights_integer.qml"
+  name: "numeration/Numeration.qml"
   difficulty: 1
-  icon: "numeration_weights_integer/numeration_weights_integer.svg"
-  author: "Your Name &lt;yy@zz.org&gt;"
+  icon: "numeration/numeration.svg"
+  author: "Emmanuel Charruau <echarruau@gmail.com>"
   demo: true
   //: Activity title
-  title: "Numeration_weights_integer activity"
+  title: "Numeration activity"
   //: Help title
   description: ""
-  //intro: "put here in comment the text for the intro voice"
+  //intro: "put here in comment the text for the intro voice"  //?
   //: Help goal
   goal: ""
   //: Help prerequisite
@@ -37,4 +37,5 @@ ActivityInfo {
   credit: ""
   section: "fun"
   createdInVersion: 9800
+  levels: "1,2,3"
 }

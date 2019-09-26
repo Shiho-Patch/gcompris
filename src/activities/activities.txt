@@ -123,8 +123,8 @@ numbers-odd-even
 numeration_weights_integer
 paintings
 penalty
-piano_composition
 photo_hunter
+piano_composition
 planegame
 play_piano
 play_rhythm
