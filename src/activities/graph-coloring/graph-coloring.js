@@ -278,6 +278,7 @@ function initLevel() {
     }
 }
 
+// function to checkGuess answer
 function checkGuess() {
     var flag = false;
     var levelData = levels[currentLevel].graph
