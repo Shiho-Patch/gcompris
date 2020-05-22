@@ -40,16 +40,12 @@ You can help by:
 
 * [Creating new activities](https://gcompris.net/wiki/Qt_Quick_development_process).
 * Providing fancy graphics to incorporate as icons or backgrounds.
-* [Translating GCompris]
-  (https://gcompris.net/wiki/Developer%27s_corner#Translation).
-* [Recording voices] (https://gcompris.net/wiki/Voice_translation_Qt).
-* [Just giving your ideas]
-  (https://gcompris.net/wiki/Ideas_for_activities).
+* [Translating GCompris](https://gcompris.net/wiki/Developer%27s_corner#Translation).
+* [Recording voices](https://gcompris.net/wiki/Voice_translation_Qt).
+* [Just giving your ideas](https://gcompris.net/wiki/Ideas_for_activities).
 
-Get more information on our [developer's wiki]
-(https://gcompris.net/wiki/Developer%27s_corner).
+Get more information on our [developer's wiki](https://gcompris.net/wiki/Developer%27s_corner).
 
 ## Licence
 
-GCompris is free software released under the [GPL V3+]
-(https://www.gnu.org/licenses/gpl-3.0.fr.html).
+GCompris is free software released under the [GPL V3+](https://www.gnu.org/licenses/gpl-3.0.fr.html).
