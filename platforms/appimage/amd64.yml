@@ -1,7 +1,4 @@
 version: 1
-script:
-- rm -rf AppDir || true
-- DESTDIR=AppDir make install
 
 AppDir:
   path: ./AppDir
@@ -16,9 +13,6 @@ AppDir:
     debug: No
     env:
       APPDIR_LIBRARY_PATH: $APPDIR/usr/lib/:$APPDIR/lib/x86_64-linux-gnu:$APPDIR/usr/lib/x86_64-linux-gnu:$APPDIR/usr/lib/x86_64-linux-gnu/pulseaudio
-    path_mappings:
-    - /usr/share/gcompris-qt:$APPDIR/usr/share/gcompris-qt
-    - /usr/lib/x86_64-linux-gnu/gstreamer-1.0:$APPDIR/usr/lib/x86_64-linux-gnu/gstreamer-1.0
   apt:
     arch: amd64
     sources:
@@ -27,8 +21,6 @@ AppDir:
     - sourceline: deb [arch=amd64] http://archive.ubuntu.com/ubuntu/ bionic-updates main restricted universe multiverse
     - sourceline: deb [arch=amd64] http://archive.ubuntu.com/ubuntu/ bionic-backports main restricted universe multiverse
     - sourceline: deb [arch=amd64] http://security.ubuntu.com/ubuntu bionic-security main restricted universe multiverse
-    - sourceline: deb [arch=amd64] http://archive.neon.kde.org/user bionic main
-      key_url: 'http://archive.neon.kde.org/public.key'
     include:
     - gstreamer1.0-plugins-bad
     - gstreamer1.0-plugins-good

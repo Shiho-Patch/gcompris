@@ -7,8 +7,6 @@ appimage-amd64:
       - pip3 install --upgrade git+https://github.com/AppImageCrafters/appimage-builder.git
 
       # app build requirements
-      - echo 'deb http://archive.neon.kde.org/user/ bionic main' > /etc/apt/sources.list.d/neon.list
-      - wget -qO - https://archive.neon.kde.org/public.key | apt-key add -
       - apt-get update
       - apt-get install -y git cmake extra-cmake-modules qt5-default qtdeclarative5-dev qttools5-dev libqt5sensors5-dev libqt5xmlpatterns5-dev qtmultimedia5-dev libqt5svg5-dev libssl-dev
     script:
