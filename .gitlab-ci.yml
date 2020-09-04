@@ -12,6 +12,9 @@ appimage-amd64:
     script:
       - mkdir -p build; cd build
       - cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+      - make getSvnTranslations
+      - cmake .. -DCMAKE_INSTALL_PREFIX=/usr
+      - make BuildTranslations
       - make -j$(nproc)
       - make install DESTDIR=AppDir
       - export GCOMPRIS_VERSION="latest"
