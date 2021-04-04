@@ -97,7 +97,7 @@ Data {
                 "placedInBoys": 2
             },
             {
-                "instruction": qsTr("Harry wants to share 12 pieces of candy between 3 of her friends: 1 boy and 2 girls. The boy already has some pieces of candy. Can he split the pieces of candy so that they all have the same amount?"),
+                "instruction": qsTr("Harry wants to share 12 pieces of candy between 3 of his friends: 1 boy and 2 girls. The boy already has some pieces of candy. Can he split the pieces of candy so that they all have the same amount?"),
                 "randomisedInputData": false,
                 "totalBoys": 1,
                 "totalGirls": 2,
