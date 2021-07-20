@@ -22,7 +22,7 @@ Image {
 
     // values: UP, DOWN, LEFT, RIGHT
     property string direction
-    rotation: ['DOWN', 'LEFT', 'UP', 'RIGHT'].indexOf(direction) * 90
+    rotation: [Activity.Directions.DOWN, Activity.Directions.LEFT, Activity.Directions.UP, Activity.Directions.RIGHT].indexOf(direction) * 90
 
     signal init(string initialDirection)
 

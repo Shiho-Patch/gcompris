@@ -257,9 +257,9 @@ ActivityBase {
             Component.onCompleted: win.connect(Activity.nextLevel)
         }
 
-        Keys.onLeftPressed: (items.mode === 'encode') ? Activity.moveTowards('LEFT') : null
-        Keys.onRightPressed: (items.mode === 'encode') ? Activity.moveTowards('RIGHT') : null
-        Keys.onUpPressed: (items.mode === 'encode') ? Activity.moveTowards('UP') : null
-        Keys.onDownPressed: (items.mode === 'encode') ? Activity.moveTowards('DOWN') : null
+        Keys.onLeftPressed: (items.mode === 'encode') ? Activity.moveTowards(Activity.Directions.LEFT) : null
+        Keys.onRightPressed: (items.mode === 'encode') ? Activity.moveTowards(Activity.Directions.RIGHT) : null
+        Keys.onUpPressed: (items.mode === 'encode') ? Activity.moveTowards(Activity.Directions.UP) : null
+        Keys.onDownPressed: (items.mode === 'encode') ? Activity.moveTowards(Activity.Directions.DOWN) : null
     }
 }

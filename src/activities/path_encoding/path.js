@@ -19,6 +19,13 @@ var decodeIndex
 var successSoundPath = 'qrc:/gcompris/src/core/resource/sounds/completetask.wav'
 var errorSoundPath = 'qrc:/gcompris/src/core/resource/sounds/crash.wav'
 
+var Directions = {
+    UP: 'UP',
+    RIGHT: 'RIGHT',
+    DOWN: 'DOWN',
+    LEFT: 'LEFT'
+}
+
 var mapModel = {
     "path": false,
     "flag": false,
@@ -100,29 +107,29 @@ function loadMoves() {
 }
 
 function absoluteDirectionToRelative(absoluteDirection, currentDirection) {
-    var directions = ['DOWN', 'LEFT', 'UP', 'RIGHT']
+    var directions = [Directions.DOWN, Directions.LEFT, Directions.UP, Directions.RIGHT]
 
     var diff = directions.indexOf(absoluteDirection) - directions.indexOf(currentDirection)
 
     if(diff === -1 || diff === 3)
-        return 'LEFT'
+        return Directions.LEFT
     else if(diff === 1 || diff === -3)
-        return 'RIGHT'
+        return Directions.RIGHT
     else if(diff === 0)
-        return 'UP'
+        return Directions.UP
     else
-        return 'DOWN'
+        return Directions.DOWN
 }
 
 function findCorrectDirectionAbsolute(fromX, fromY, prevX, prevY) {
     if(isValidPos([fromX, fromY + 1]) && !(fromX === prevX && fromY + 1 === prevY))
-        return 'DOWN'
+        return Directions.DOWN
     else if(isValidPos([fromX + 1, fromY]) && !(fromX + 1 === prevX && fromY === prevY))
-        return 'RIGHT'
+        return Directions.RIGHT
     else if(isValidPos([fromX - 1, fromY]) && !(fromX - 1 === prevX && fromY === prevY))
-        return 'LEFT'
+        return Directions.LEFT
     else if(isValidPos([fromX, fromY - 1]) && !(fromX === prevX && fromY - 1 === prevY))
-        return 'UP'
+        return Directions.UP
     return null
 }
 
@@ -193,21 +200,21 @@ function updateTux() {
 
 function findNextPositionAbsolute(fromX, fromY, direction) {
     // find direction change in case of absolute movement
-    if(direction === 'DOWN')
+    if(direction === Directions.DOWN)
         return  [fromX, fromY + 1]
-    else if(direction === 'UP')
+    else if(direction === Directions.UP)
         return [fromX, fromY - 1]
-    else if(direction === 'RIGHT')
+    else if(direction === Directions.RIGHT)
         return [fromX + 1, fromY]
-    else if(direction === 'LEFT')
+    else if(direction === Directions.LEFT)
         return [fromX - 1, fromY]
     return [-1, -1]
 }
 
 function findNextDirectionRelative(fromX, fromY, direction) {
     // find direction change in case of relative movement
-    var directions = ['DOWN', 'LEFT', 'UP', 'RIGHT']
-    var keyboardDirections = ['UP', 'RIGHT', 'DOWN', 'LEFT']
+    var directions = [Directions.DOWN, Directions.LEFT, Directions.UP, Directions.RIGHT]
+    var keyboardDirections = [Directions.UP, Directions.RIGHT, Directions.DOWN, Directions.LEFT]
     var newRelativeCardinalDirection = items.tux.rotation + keyboardDirections.indexOf(direction) * 90
 
     if(newRelativeCardinalDirection < 0)

@@ -29,7 +29,7 @@ Item {
             source: "qrc:/gcompris/src/activities/path_encoding/resource/right-arrow.png"
             rotation: -90
             sourceSize.width: size
-            onClicked: Activity.moveTowards('UP')
+            onClicked: Activity.moveTowards(Activity.Directions.UP)
         }
 
         BarButton {
@@ -37,7 +37,7 @@ Item {
             source: "qrc:/gcompris/src/activities/path_encoding/resource/right-arrow.png"
             rotation: 90
             sourceSize.width: size
-            onClicked: Activity.moveTowards('DOWN')
+            onClicked: Activity.moveTowards(Activity.Directions.DOWN)
         }
 
         BarButton {
@@ -45,7 +45,7 @@ Item {
             source: "qrc:/gcompris/src/activities/path_encoding/resource/right-arrow.png"
             rotation: -180
             sourceSize.width: size
-            onClicked: Activity.moveTowards('LEFT')
+            onClicked: Activity.moveTowards(Activity.Directions.LEFT)
         }
 
         BarButton {
@@ -53,7 +53,7 @@ Item {
             source: "qrc:/gcompris/src/activities/path_encoding/resource/right-arrow.png"
             rotation: 0
             sourceSize.width: size
-            onClicked: Activity.moveTowards('RIGHT')
+            onClicked: Activity.moveTowards(Activity.Directions.RIGHT)
         }
     }
 }

@@ -49,7 +49,7 @@ Rectangle {
                         horizontalCenter: parent.horizontalCenter
                         verticalCenter: parent.verticalCenter
                     }
-                    rotation: ["RIGHT", "DOWN", "LEFT", "UP"].indexOf(direction) * 90
+                    rotation: [Activity.Directions.RIGHT, Activity.Directions.DOWN, Activity.Directions.LEFT, Activity.Directions.UP].indexOf(direction) * 90
                 }
             }
         }
