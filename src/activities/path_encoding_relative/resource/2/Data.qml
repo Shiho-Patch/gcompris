@@ -10,36 +10,46 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("6 rows, 6 cols, 14 length.")
+    objective: qsTr("%1x%2 grids.").arg(8).arg(8)
     difficulty: 4
     data: [
-        {
-            rows: 6,
-            cols: 6,
+        /*
+            Symbols used:
+            * -> path
+            . -> empty
+            S -> starting point
+            E -> ending point
+            I -> invisible tile
+            R -> rock
+            T -> tree
+            B -> bush
+            G -> grass
+            W -> water
             
-            /*
-                Symbols used:
-                * -> path
-                . -> empty
-                S -> starting point
-                E -> ending point
-                I -> invisible tile
-                R -> rock
-                T -> tree
-                B -> bush
-                G -> grass
-                W -> water
-                
-                Note: Make sure you have a unique path.
-            */
-            
+            Note: Make sure you have a unique path.
+        */
+        {            
             path: [
-                ['.', 'R', '*', '*', '*', '.'],
-                ['.', '.', '*', 'G', '*', '.'],
-                ['R', '*', '*', '.', '*', 'B'],
-                ['T', '*', 'B', '*', '*', '.'],
-                ['.', '*', '.', '*', 'W', '.'],
-                ['W', 'S', '.', 'E', 'G', '.'],
+                ['B', '.', '*', 'S', '.', '.', 'W', '.'],
+                ['.', '*', '*', '.', '.', 'W', '.', '.'],
+                ['*', '*', 'T', '.', '.', '.', '*', 'E'],
+                ['*', '.', '.', '.', 'B', '*', '*', '.'],
+                ['*', 'G', 'B', '.', '.', '*', '.', '.'],
+                ['*', '*', '.', '*', '*', '*', '.', '.'],
+                ['.', '*', '*', '*', 'R', '.', 'B', '.'],
+                ['.', '.', '.', 'G', 'W', '.', '.', '.'],
+            ]
+        },
+        {
+            path: [
+                ['W', '*', '*', '*', '.', '.', '.', '.'],
+                ['.', '*', 'B', '*', '*', 'W', '.', '.'],
+                ['.', '*', 'R', '.', '*', '*', 'G', 'R'],
+                ['.', '*', '*', '.', 'T', '*', '.', '.'],
+                ['.', 'W', '*', '.', '.', '*', '*', '*'],
+                ['B', '*', '*', 'R', '.', '.', '.', '*'],
+                ['S', '*', '.', '.', '.', 'G', '*', '*'],
+                ['.', '.', '.', 'B', '.', '.', 'E', 'T'],
             ]
         }
     ]

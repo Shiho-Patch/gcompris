@@ -43,8 +43,8 @@ function stop() {
 function initLevel() {
     items.bar.level = currentLevel + 1
 
-    items.rows = items.levels[currentLevel].rows
-    items.cols = items.levels[currentLevel].cols
+    items.rows = items.levels[currentLevel].path.length
+    items.cols = items.levels[currentLevel].path[0].length
 
     items.mapListModel.clear()
     items.movesListModel.clear()

@@ -10,29 +10,25 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("6 rows, 6 cols, 13 length.")
+    objective: qsTr("%1x%2 grids.").arg(6).arg(6)
     difficulty: 4
     data: [
+        /*
+            Symbols used:
+            * -> path
+            . -> empty
+            S -> starting point
+            E -> ending point
+            I -> invisible tile
+            R -> rock
+            T -> tree
+            B -> bush
+            G -> grass
+            W -> water
+            
+            Note: Make sure you have a unique path.
+        */
         {
-            rows: 6,
-            cols: 6,
-            
-            /*
-                Symbols used:
-                * -> path
-                . -> empty
-                S -> starting point
-                E -> ending point
-                I -> invisible tile
-                R -> rock
-                T -> tree
-                B -> bush
-                G -> grass
-                W -> water
-                
-                Note: Make sure you have a unique path.
-            */
-            
             path: [
                 ['B', 'T', '*', '*', '*', 'T'],
                 ['.', '*', '*', 'R', '*', '*'],
@@ -40,6 +36,16 @@ Data {
                 ['S', '*', '.', 'W', 'B', '*'],
                 ['.', 'R', '.', '.', 'T', '*'],
                 ['.', '.', 'W', '.', '.', 'E'],
+            ]
+        },
+        {
+            path: [
+                ['.', 'R', '*', '*', '*', 'E'],
+                ['.', '*', '*', 'G', '.', '.'],
+                ['R', '*', '.', '.', '*', 'S'],
+                ['T', '*', 'B', '*', '*', '.'],
+                ['.', '*', '*', '*', 'W', '.'],
+                ['W', '.', '.', '.', 'G', '.'],
             ]
         }
     ]
