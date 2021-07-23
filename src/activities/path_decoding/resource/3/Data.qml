@@ -25,7 +25,7 @@ Data {
             B -> bush
             G -> grass
             W -> water
-            
+
             Note: Make sure you have a unique path.
         */
         {

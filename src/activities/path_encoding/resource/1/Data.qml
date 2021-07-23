@@ -25,10 +25,10 @@ Data {
             B -> bush
             G -> grass
             W -> water
-            
+
             Note: Make sure you have a unique path.
         */
-        {            
+        {
             path: [
                 ['.', '.', 'S', '.', '.', '.'],
                 ['.', 'G', '*', '*', 'T', '.'],
@@ -39,7 +39,7 @@ Data {
             ]
         },
         {
-            
+
             path: [
                 ['.', '.', 'S', '.', '.', '.'],
                 ['.', '.', '*', '*', 'T', '.'],
