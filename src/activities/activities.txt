@@ -79,10 +79,10 @@ instruments
 land_safe
 lang
 learn_additions
-learn_digits
 learn_decimals
 learn_decimals_additions
 learn_decimals_subtractions
+learn_digits
 learn_subtractions
 leftright
 letter-in-word
@@ -123,6 +123,7 @@ money_back
 money_back_cents
 money_cents
 mosaic
+mouse_control_action
 nine_men_morris
 nine_men_morris_2players
 note_names
