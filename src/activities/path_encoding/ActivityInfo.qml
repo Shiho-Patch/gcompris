@@ -11,16 +11,19 @@ ActivityInfo {
   icon: "path_encoding/path_encoding.svg"
   author: "Harsh Kumar &lt;hadron43@yahoo.com&gt;"
   //: Activity title
-  title: "Path Encoding"
+  title: qsTr("Path Encoding")
   //: Help title
-  description: ""
-  //intro: "put here in comment the text for the intro voice"
+  description: qsTr("Help Tux to reach the target.")
+  //intro: "Use the arrow keys to help Tux reach the target."
   //: Help goal
   goal: ""
   //: Help prerequisite
   prerequisite: ""
   //: Help manual
-  manual: ""
+  manual: qsTr("Use the arrow keys or the on screen buttons to give instructions to Tux to help him reach the target, via the path marked on the grid.") + "<br><br>" +
+          qsTr("The instructions are absolute, and do not depend on the current direction of Tux.") + "<br><br>" +
+          qsTr("<b>Keyboard controls:</b>") + ("<ul><li>") +
+          qsTr("Arrows: navigate") + ("</li></ul>")
   credit: ""
   section: "fun maze"
   createdInVersion: 20000

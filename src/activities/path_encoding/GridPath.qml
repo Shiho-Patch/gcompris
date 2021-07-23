@@ -107,7 +107,7 @@ ActivityBase {
             id: errorsText
             fontSize: tinySize
             color: 'red'
-            text: 'Errors ' + items.errors.toString()
+            text: qsTr("Errors %1").arg(items.errors.toString())
 
             anchors {
                 bottom: mapView.top
