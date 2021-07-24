@@ -51,51 +51,52 @@ ActivityBase {
 
             Image {
                 id: upArrow
-                source: "qrc:/gcompris/src/activities/learn_decimals/resource/arrow.svg"
-                sourceSize.width: 0.25 * arrowsArea.width
+                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                sourceSize.width: 0.2 * arrowsArea.width
                 sourceSize.height: 0.25 * arrowsArea.height
                 anchors.top: arrowsArea.top
+                anchors.topMargin: 0.1 * arrowsArea.height
                 anchors.horizontalCenter: arrowsArea.horizontalCenter
+                rotation: -90
             }
 
             Image {
                 id: rightArrow
-                source: "qrc:/gcompris/src/activities/learn_decimals/resource/arrow.svg"
-                sourceSize.width: 0.25 * arrowsArea.width
+                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                sourceSize.width: 0.2 * arrowsArea.width
                 sourceSize.height: 0.25 * arrowsArea.height
                 anchors.left: upArrow.right
                 anchors.top: upArrow.bottom
-                rotation: 90
+                rotation: 0
             }
 
             Image {
                 id: downArrow
-                source: "qrc:/gcompris/src/activities/learn_decimals/resource/arrow.svg"
-                sourceSize.width: 0.25 * arrowsArea.width
+                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                sourceSize.width: 0.2 * arrowsArea.width
                 sourceSize.height: 0.25 * arrowsArea.height
                 anchors.top: upArrow.bottom
-                anchors.topMargin: 0.25 * arrowsArea.height
+                anchors.topMargin: rightArrow.height
                 anchors.left: upArrow.left
-                rotation: 180
+                rotation: 90
             }
 
             Image {
                 id: leftArrow
-                source: "qrc:/gcompris/src/activities/learn_decimals/resource/arrow.svg"
-                sourceSize.width: 0.25 * arrowsArea.width
+                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                sourceSize.width: 0.2 * arrowsArea.width
                 sourceSize.height: 0.25 * arrowsArea.height
                 anchors.right: upArrow.left
                 anchors.top: upArrow.bottom
-                rotation: -90
+                rotation: 180
             }
         }
 
-        //Testing
         Image {
             id: mainDuck
             source: "qrc:/gcompris/src/activities/colors/resource/blue_duck.svg"
-            sourceSize.width: 0.125 * parent.width
-            sourceSize.height: 0.125 * parent.height
+            sourceSize.width: 0.1 * parent.width
+            sourceSize.height: 0.15 * parent.height
             anchors.centerIn: parent
         }
 
@@ -106,9 +107,9 @@ ActivityBase {
             anchors.left: parent.left
             anchors.leftMargin: 0.05 * parent.height
             anchors.top: parent.top
-            anchors.topMargin: 0.1 * parent.height
+            anchors.topMargin: 0.07 * parent.height
             anchors.verticalCenter: parent.verticalCenter
-            spacing: mainDuck.height * 0.25
+            spacing: 0.3 * mainDuck.height
 
             Repeater {
                 id: imageRepeater
@@ -119,7 +120,7 @@ ActivityBase {
                     id: duckImage
                     source: "qrc:/gcompris/src/activities/colors/resource/" + modelData
                     sourceSize.width: imageRepeater.width
-                    sourceSize.height: imageRepeater.height * 0.25
+                    sourceSize.height: imageRepeater.height * 0.15
                 }
             }
         }
