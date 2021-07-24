@@ -17,7 +17,7 @@ ActivityBase {
 
     pageComponent: Image {
         id: background
-        source: "qrc:/gcompris/src/activities/smallnumbers2/resource/background.svg"
+        source: "qrc:/gcompris/src/activities/colors/resource/background.svg"
         sourceSize.width: width
         sourceSize.height: height
         fillMode: Image.PreserveAspectCrop
@@ -43,73 +43,177 @@ ActivityBase {
         onStop: { Activity.stop() }
 
         Item {
-            id: arrowsArea
-            width: background.width * 0.25
-            height: background.height * 0.25
-            anchors.top: background.top
-            anchors.right: background.right
+            id: mainArea
+            width: background.width - duckColumn.width
+            height: background.height
+            anchors.left: duckColumn.right
 
-            Image {
-                id: upArrow
-                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
-                sourceSize.width: 0.2 * arrowsArea.width
-                sourceSize.height: 0.25 * arrowsArea.height
-                anchors.top: arrowsArea.top
-                anchors.topMargin: 0.1 * arrowsArea.height
-                anchors.horizontalCenter: arrowsArea.horizontalCenter
-                rotation: -90
+            readonly property double rightDirectionLimit: mainArea.width - mainDuck.width * 1.3
+            readonly property double downDirectionLimit: mainArea.height - mainDuck.height
+
+            states: [
+                State {
+                    name: "upDirection"
+                    PropertyChanges {
+                        target: upArrow
+                        scale: 1.3
+                    }
+                    PropertyChanges {
+                        target: mainDuck
+                        y: mouseMovements.mouseY < 0 ? 0 : mouseMovements.mouseY
+                    }
+                },
+                State {
+                    name: "rightDirection"
+                    PropertyChanges {
+                        target: rightArrow
+                        scale: 1.3
+                    }
+                    PropertyChanges {
+                        target: mainDuck
+                        x: mouseMovements.mouseX > mainArea.rightDirectionLimit ? mainArea.rightDirectionLimit : mouseMovements.mouseX
+                    }
+                },
+                State {
+                    name: "downDirection"
+                    PropertyChanges {
+                        target: downArrow
+                        scale: 1.3
+                    }
+                    PropertyChanges {
+                        target: mainDuck
+                        y: mouseMovements.mouseY > mainArea.downDirectionLimit ? mainArea.downDirectionLimit : mouseMovements.mouseY
+                    }
+                },
+                State {
+                    name: "leftDirection"
+                    PropertyChanges {
+                        target: leftArrow
+                        scale: 1.3
+                    }
+                    PropertyChanges {
+                        target: mainDuck
+                        x: mouseMovements.mouseX < 0 ? 0 : mouseMovements.mouseX
+                    }
+                }
+            ]
+
+            transitions: Transition {
+                NumberAnimation { properties: "x,y"; duration: 2000 }
+            }
+
+            // Area for displaying the 4 arrows.
+            Item {
+                id: arrowsArea
+                width: mainArea.width * 0.25
+                height: mainArea.height * 0.25
+                anchors.top: mainArea.top
+                anchors.right: mainArea.right
+                anchors.rightMargin: 0.01 * mainArea.width
+
+                Image {
+                    id: upArrow
+                    source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                    sourceSize.width: 0.2 * arrowsArea.width
+                    sourceSize.height: 0.25 * arrowsArea.height
+                    anchors.top: arrowsArea.top
+                    anchors.topMargin: 0.1 * arrowsArea.height
+                    anchors.horizontalCenter: arrowsArea.horizontalCenter
+                    rotation: -90
+                }
+
+                Image {
+                    id: rightArrow
+                    source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                    sourceSize.width: 0.2 * arrowsArea.width
+                    sourceSize.height: 0.25 * arrowsArea.height
+                    anchors.left: upArrow.right
+                    anchors.top: upArrow.bottom
+                    rotation: 0
+                }
+
+                Image {
+                    id: downArrow
+                    source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                    sourceSize.width: 0.2 * arrowsArea.width
+                    sourceSize.height: 0.25 * arrowsArea.height
+                    anchors.top: upArrow.bottom
+                    anchors.topMargin: rightArrow.height
+                    anchors.left: upArrow.left
+                    rotation: 90
+                }
+
+                Image {
+                    id: leftArrow
+                    source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                    sourceSize.width: 0.2 * arrowsArea.width
+                    sourceSize.height: 0.25 * arrowsArea.height
+                    anchors.right: upArrow.left
+                    anchors.top: upArrow.bottom
+                    rotation: 180
+                }
             }
 
             Image {
-                id: rightArrow
-                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
-                sourceSize.width: 0.2 * arrowsArea.width
-                sourceSize.height: 0.25 * arrowsArea.height
-                anchors.left: upArrow.right
-                anchors.top: upArrow.bottom
-                rotation: 0
+                id: mainDuck
+                source: "qrc:/gcompris/src/activities/colors/resource/blue_duck.svg"
+                sourceSize.width: 0.12 * parent.width
+                sourceSize.height: 0.13 * parent.height
+                x: parent.width / 2
+                y: parent.height / 2
             }
 
-            Image {
-                id: downArrow
-                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
-                sourceSize.width: 0.2 * arrowsArea.width
-                sourceSize.height: 0.25 * arrowsArea.height
-                anchors.top: upArrow.bottom
-                anchors.topMargin: rightArrow.height
-                anchors.left: upArrow.left
-                rotation: 90
-            }
+            MouseArea {
+                id: mouseMovements
+                anchors.fill: parent
+                //drag.target: mainDuck
 
-            Image {
-                id: leftArrow
-                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
-                sourceSize.width: 0.2 * arrowsArea.width
-                sourceSize.height: 0.25 * arrowsArea.height
-                anchors.right: upArrow.left
-                anchors.top: upArrow.bottom
-                rotation: 180
-            }
-        }
+                property real prevMouseX: mainDuck.x
+                property real prevMouseY: mainDuck.y
 
-        Image {
-            id: mainDuck
-            source: "qrc:/gcompris/src/activities/colors/resource/blue_duck.svg"
-            sourceSize.width: 0.1 * parent.width
-            sourceSize.height: 0.15 * parent.height
-            anchors.centerIn: parent
+                onPressed: {
+                    specifyDuckDirection()
+                }
+
+                function specifyDuckDirection() {
+                    // Comparing the current mouse position with the previous mouse position
+                    var diffX = mouseX - prevMouseX
+                    var diffY = mouseY - prevMouseY
+
+                    // Move the mainDuck to the left direction or the right direction.
+                    if(Math.abs(diffX) > Math.abs(diffY)) {
+                        if(diffX > 0) {
+                            mainArea.state = "rightDirection"
+                        }
+                        else {
+                            mainArea.state = "leftDirection"
+                        }
+                    }
+                    else {
+                        if(diffY > 0) {
+                            mainArea.state = "downDirection"
+                        }
+                        else {
+                            mainArea.state = "upDirection"
+                        }
+                    }
+
+                    prevMouseX = mouseX
+                    prevMouseY = mouseY
+                }
+            }
         }
 
         Column {
             id: duckColumn
-            width: mainDuck.width
-            height: mainDuck.height * 5
+            width: parent.width * 0.1
+            height: parent.height - bar.height
             anchors.left: parent.left
             anchors.leftMargin: 0.05 * parent.height
             anchors.top: parent.top
             anchors.topMargin: 0.07 * parent.height
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 0.3 * mainDuck.height
+            spacing: 0.05 * parent.height
 
             Repeater {
                 id: imageRepeater
