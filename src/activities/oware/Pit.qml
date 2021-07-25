@@ -1,0 +1,93 @@
+/* GCompris - Pit.qml
+ *
+ * SPDX-FileCopyrightText: 2021 Harsh Kumar <hadron43@yahoo.com>
+ *
+ * Authors:
+ *   Harsh Kumar <hadron43@yahoo.com>
+ *
+ *   SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import QtQuick 2.9
+import GCompris 1.0
+
+import "../../core"
+
+Item {
+    id: pit
+    height: circle.height + text.height
+    
+    Component.onCompleted: {
+        for(var i = 0; i < representation.length; ++i)
+            representationListModel.append({ display: false })
+        updateListModel()
+    }
+
+    // the number of seeds to be displayed in the pit
+    property int seeds: 0
+    
+    onSeedsChanged: updateListModel
+
+    // representation of the number
+    property string representation: ['000000000', '000010000', '100000001',
+                                     '000111000', '101000101', '101010101',
+                                     '101101101', '111010111', '111101111',
+                                     '111111111'] [Math.min(seeds, 9)]
+    ListModel {
+        id: representationListModel
+    }
+    
+    function updateListModel () {
+        for(var i = 0; i < representation.length; ++i)
+            representationListModel.set(i, { 
+                display: representation.charAt(i) == '1' 
+            })
+    }
+
+    Rectangle {
+        id: circle
+        color: '#c4c4c4'
+        width: parent.width
+        height: width
+        radius: width / 2
+
+        GridView {
+            id: gridView
+            width: 1.414 * circle.radius
+            height: width
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.horizontalCenter: parent.horizontalCenter
+            cellWidth: width / 3
+            cellHeight: cellWidth
+            interactive: false
+
+            model: representationListModel
+            delegate: Item {
+                width: gridView.cellWidth
+                height: gridView.cellHeight
+
+                Rectangle {
+                    width: 0.6 * parent.width
+                    height: width
+                    color: 'black'
+                    visible: display
+                    radius: width / 2
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+            }
+        }
+    }
+
+    GCText {
+        id: text
+        anchors {
+            top: circle.bottom
+            horizontalCenter: circle.horizontalCenter
+        }
+        color: "#373737"
+        verticalAlignment: Text.AlignVCenter
+        horizontalAlignment: Text.AlignHCenter
+        text: seeds.toString()
+    }
+}

@@ -14,10 +14,10 @@ ActivityBase {
     onStart: focus = true
     onStop: {}
 
-    pageComponent: Rectangle {
+    pageComponent: Image {
         id: background
         anchors.fill: parent
-        color: "#ABCDEF"
+        source: "qrc:/gcompris/src/activities/memory/resource/background.svg"
         signal start
         signal stop
 
@@ -33,15 +33,60 @@ ActivityBase {
             property alias background: background
             property alias bar: bar
             property alias bonus: bonus
+            property alias board: board
         }
 
         onStart: { Activity.start(items) }
         onStop: { Activity.stop() }
 
-        GCText {
-            anchors.centerIn: parent
-            text: "oware activity"
-            fontSize: largeSize
+        Item {
+            id: layoutArea
+            anchors {
+                top: parent.top
+                left: parent.left
+                right: parent.right
+                bottom: bar.top
+            }
+
+            Board {
+                id: board
+                anchors {
+                    horizontalCenter: layoutArea.horizontalCenter
+                    verticalCenter: layoutArea.verticalCenter
+                }
+                width: Math.min(layoutArea.width / 7, layoutArea.height / 5) * 6
+            }
+            
+            ScoreItem {
+                id: player1score
+                player: 1
+                height: Math.min(layoutArea.height/7, Math.min(layoutArea.width/7, bar.height * 1.05))
+                width: height*11/8
+                anchors {
+                    top: layoutArea.top
+                    topMargin: 5
+                    left: layoutArea.left
+                    leftMargin: 5
+                }
+                playerImageSource: Activity.url + "player_1.svg"
+                backgroundImageSource: Activity.url + "score_1.svg"
+            }
+
+            ScoreItem {
+                id: player2score
+                player: 2
+                height: Math.min(layoutArea.height/7, Math.min(layoutArea.width/7, bar.height * 1.05))
+                width: height*11/8
+                anchors {
+                    top: layoutArea.top
+                    topMargin: 5
+                    right: layoutArea.right
+                    rightMargin: 5
+                }
+                playerImageSource: Activity.url + "player_2.svg"
+                backgroundImageSource: Activity.url + "score_2.svg"
+                playerScaleOriginX: player2score.width
+            }
         }
 
         DialogHelp {

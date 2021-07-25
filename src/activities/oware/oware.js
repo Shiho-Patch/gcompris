@@ -10,6 +10,7 @@
 var currentLevel = 0
 var numberOfLevel = 4
 var items
+var url = "qrc:/gcompris/src/activities/oware/resource/";
 
 function start(items_) {
     items = items_
@@ -22,6 +23,7 @@ function stop() {
 
 function initLevel() {
     items.bar.level = currentLevel + 1
+    items.board.init()
 }
 
 function nextLevel() {
