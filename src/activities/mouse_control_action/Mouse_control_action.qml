@@ -45,7 +45,7 @@ ActivityBase {
         Item {
             id: mainArea
             width: background.width - duckColumn.width
-            height: background.height
+            height: background.height - bar.height
             anchors.left: duckColumn.right
 
             readonly property double rightDirectionLimit: mainArea.width - mainDuck.width * 1.3
@@ -60,7 +60,7 @@ ActivityBase {
                     }
                     PropertyChanges {
                         target: mainDuck
-                        y: mouseMovements.mouseY < 0 ? 0 : mouseMovements.mouseY
+                        y: 0
                     }
                 },
                 State {
@@ -71,7 +71,7 @@ ActivityBase {
                     }
                     PropertyChanges {
                         target: mainDuck
-                        x: mouseMovements.mouseX > mainArea.rightDirectionLimit ? mainArea.rightDirectionLimit : mouseMovements.mouseX
+                        x: mainArea.rightDirectionLimit
                     }
                 },
                 State {
@@ -82,7 +82,7 @@ ActivityBase {
                     }
                     PropertyChanges {
                         target: mainDuck
-                        y: mouseMovements.mouseY > mainArea.downDirectionLimit ? mainArea.downDirectionLimit : mouseMovements.mouseY
+                        y: mainArea.downDirectionLimit
                     }
                 },
                 State {
@@ -93,13 +93,18 @@ ActivityBase {
                     }
                     PropertyChanges {
                         target: mainDuck
-                        x: mouseMovements.mouseX < 0 ? 0 : mouseMovements.mouseX
+                        x: 0
                     }
                 }
             ]
 
             transitions: Transition {
-                NumberAnimation { properties: "x,y"; duration: 2000 }
+                NumberAnimation {
+                    target: mainDuck
+                    properties: "x,y"
+                    duration: 3000
+                    onStarted: activity.audioEffects.play("qrc:/gcompris/src/core/resource/sounds/click.wav")
+                }
             }
 
             // Area for displaying the 4 arrows.
@@ -163,22 +168,43 @@ ActivityBase {
                 y: parent.height / 2
             }
 
+            SequentialAnimation {
+                id: anim
+                running: true
+                loops: Animation.Infinite
+                NumberAnimation {
+                    target: mainDuck
+                    property: "rotation"
+                    from: -10; to: 10
+                    duration: 400 + Math.floor(Math.random() * 400)
+                    easing.type: Easing.InOutQuad
+                }
+                NumberAnimation {
+                    target: mainDuck
+                    property: "rotation"
+                    from: 10; to: -10
+                    duration: 400 + Math.floor(Math.random() * 400)
+                    easing.type: Easing.InOutQuad
+                }
+            }
+
             MouseArea {
                 id: mouseMovements
                 anchors.fill: parent
-                //drag.target: mainDuck
-
-                property real prevMouseX: mainDuck.x
-                property real prevMouseY: mainDuck.y
+                hoverEnabled: true
 
                 onPressed: {
                     specifyDuckDirection()
                 }
 
+                onPositionChanged: {
+                    specifyDuckDirection()
+                }
+
                 function specifyDuckDirection() {
-                    // Comparing the current mouse position with the previous mouse position
-                    var diffX = mouseX - prevMouseX
-                    var diffY = mouseY - prevMouseY
+                    // Comparing the current mouse position with the current duck position.
+                    var diffX = mouseX - mainDuck.x
+                    var diffY = mouseY - mainDuck.y
 
                     // Move the mainDuck to the left direction or the right direction.
                     if(Math.abs(diffX) > Math.abs(diffY)) {
@@ -197,9 +223,6 @@ ActivityBase {
                             mainArea.state = "upDirection"
                         }
                     }
-
-                    prevMouseX = mouseX
-                    prevMouseY = mouseY
                 }
             }
         }
