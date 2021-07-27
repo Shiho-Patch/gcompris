@@ -150,20 +150,24 @@ ActivityBase {
                 TouchPoint { id: point2 }
             ]
 
-            property real moveX
-            property real moveY
+            property real previousX: point1.startX
+            property real previousY: point1.startY
 
             onUpdated: {
-                moveX = point1.x - point1.startX;
-                moveY = point1.y - point1.startY;
+                var moveX = point1.x - previousX;
+                var moveY = point1.y - previousY;
+                background.movingMainDuck(moveX,moveY)
+
+                previousX = point1.x
+                previousY = point1.y
             }
 
             onReleased: {
-                pressCircle.x = point1.x
-                pressCircle.y = point1.y
-                pressCircle.visible = true
-
-                background.movingMainDuck(moveX,moveY)
+                if(point1.x == point1.startX && point1.y == point1.startY) {
+                    pressCircle.x = point1.x - pressCircle.width / 2
+                    pressCircle.y = point1.y - pressCircle.height / 2
+                    pressCircle.visible = true
+                }
             }
         }
 
