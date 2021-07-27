@@ -44,185 +44,126 @@ ActivityBase {
 
         Item {
             id: mainArea
-            width: background.width - duckColumn.width
+            width: background.width - duckColumn.width - arrowsArea.width
             height: background.height - bar.height
             anchors.left: duckColumn.right
 
             readonly property double rightDirectionLimit: mainArea.width - mainDuck.width * 1.3
             readonly property double downDirectionLimit: mainArea.height - mainDuck.height
 
-            states: [
-                State {
-                    name: "upDirection"
-                    PropertyChanges {
-                        target: upArrow
-                        scale: 1.3
-                    }
-                    PropertyChanges {
-                        target: mainDuck
-                        y: 0
-                    }
-                },
-                State {
-                    name: "rightDirection"
-                    PropertyChanges {
-                        target: rightArrow
-                        scale: 1.3
-                    }
-                    PropertyChanges {
-                        target: mainDuck
-                        x: mainArea.rightDirectionLimit
-                    }
-                },
-                State {
-                    name: "downDirection"
-                    PropertyChanges {
-                        target: downArrow
-                        scale: 1.3
-                    }
-                    PropertyChanges {
-                        target: mainDuck
-                        y: mainArea.downDirectionLimit
-                    }
-                },
-                State {
-                    name: "leftDirection"
-                    PropertyChanges {
-                        target: leftArrow
-                        scale: 1.3
-                    }
-                    PropertyChanges {
-                        target: mainDuck
-                        x: 0
-                    }
-                }
-            ]
-
-            transitions: Transition {
-                NumberAnimation {
-                    target: mainDuck
-                    properties: "x,y"
-                    duration: 3000
-                    onStarted: activity.audioEffects.play("qrc:/gcompris/src/core/resource/sounds/click.wav")
-                }
-            }
-
-            // Area for displaying the 4 arrows.
-            Item {
-                id: arrowsArea
-                width: mainArea.width * 0.25
-                height: mainArea.height * 0.25
-                anchors.top: mainArea.top
-                anchors.right: mainArea.right
-                anchors.rightMargin: 0.01 * mainArea.width
-
-                Image {
-                    id: upArrow
-                    source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
-                    sourceSize.width: 0.2 * arrowsArea.width
-                    sourceSize.height: 0.25 * arrowsArea.height
-                    anchors.top: arrowsArea.top
-                    anchors.topMargin: 0.1 * arrowsArea.height
-                    anchors.horizontalCenter: arrowsArea.horizontalCenter
-                    rotation: -90
-                }
-
-                Image {
-                    id: rightArrow
-                    source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
-                    sourceSize.width: 0.2 * arrowsArea.width
-                    sourceSize.height: 0.25 * arrowsArea.height
-                    anchors.left: upArrow.right
-                    anchors.top: upArrow.bottom
-                    rotation: 0
-                }
-
-                Image {
-                    id: downArrow
-                    source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
-                    sourceSize.width: 0.2 * arrowsArea.width
-                    sourceSize.height: 0.25 * arrowsArea.height
-                    anchors.top: upArrow.bottom
-                    anchors.topMargin: rightArrow.height
-                    anchors.left: upArrow.left
-                    rotation: 90
-                }
-
-                Image {
-                    id: leftArrow
-                    source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
-                    sourceSize.width: 0.2 * arrowsArea.width
-                    sourceSize.height: 0.25 * arrowsArea.height
-                    anchors.right: upArrow.left
-                    anchors.top: upArrow.bottom
-                    rotation: 180
-                }
-            }
+            property alias mainDuckX: mainDuck.x
+            property alias mainDuckY: mainDuck.y
 
             Image {
                 id: mainDuck
                 source: "qrc:/gcompris/src/activities/colors/resource/blue_duck.svg"
                 sourceSize.width: 0.12 * parent.width
                 sourceSize.height: 0.13 * parent.height
-                x: parent.width / 2
-                y: parent.height / 2
+                x: mainArea.width / 2
+                y: mainArea.height / 2
             }
 
-            SequentialAnimation {
-                id: anim
-                running: true
-                loops: Animation.Infinite
-                NumberAnimation {
-                    target: mainDuck
-                    property: "rotation"
-                    from: -10; to: 10
-                    duration: 400 + Math.floor(Math.random() * 400)
-                    easing.type: Easing.InOutQuad
-                }
-                NumberAnimation {
-                    target: mainDuck
-                    property: "rotation"
-                    from: 10; to: -10
-                    duration: 400 + Math.floor(Math.random() * 400)
-                    easing.type: Easing.InOutQuad
-                }
+            function resetDuckPosition() {
+                mainDuck.x = mainArea.width / 2
+                mainArea.y = mainArea.height / 2
             }
 
-            MouseArea {
-                id: mouseMovements
-                anchors.fill: parent
-                hoverEnabled: true
+            Behavior on x { PropertyAnimation { duration: 500 } }
+            Behavior on y { PropertyAnimation { duration: 500 } }
+        }
 
-                onPressed: {
-                    specifyDuckDirection()
+        // Area for displaying the 4 arrows.
+        Item {
+            id: arrowsArea
+            width: parent.width * 0.15
+            height: parent.height * 0.15
+            anchors.top: parent.top
+            anchors.right: parent.right
+
+            Image {
+                id: upArrow
+                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                sourceSize.width: 0.2 * arrowsArea.width
+                sourceSize.height: 0.25 * arrowsArea.height
+                anchors.top: arrowsArea.top
+                anchors.topMargin: 0.1 * arrowsArea.height
+                anchors.horizontalCenter: arrowsArea.horizontalCenter
+                rotation: -90
+            }
+
+            Image {
+                id: rightArrow
+                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                sourceSize.width: 0.2 * arrowsArea.width
+                sourceSize.height: 0.25 * arrowsArea.height
+                anchors.left: upArrow.right
+                anchors.top: upArrow.bottom
+                rotation: 0
+            }
+
+            Image {
+                id: downArrow
+                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                sourceSize.width: 0.2 * arrowsArea.width
+                sourceSize.height: 0.25 * arrowsArea.height
+                anchors.top: upArrow.bottom
+                anchors.topMargin: rightArrow.height
+                anchors.left: upArrow.left
+                rotation: 90
+            }
+
+            Image {
+                id: leftArrow
+                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                sourceSize.width: 0.2 * arrowsArea.width
+                sourceSize.height: 0.25 * arrowsArea.height
+                anchors.right: upArrow.left
+                anchors.top: upArrow.bottom
+                rotation: 180
+            }
+        }
+
+        MultiPointTouchArea {
+            id: touchArea
+            anchors.fill: parent
+            minimumTouchPoints: 1
+            maximumTouchPoints: 2
+            touchPoints: [
+                TouchPoint { id: point1 },
+                TouchPoint { id: point2 }
+            ]
+
+            property real moveX
+            property real moveY
+
+            onUpdated: {
+                moveX = point1.x - point1.startX;
+                moveY = point1.y - point1.startY;
+            }
+
+            onReleased: {
+                pressCircle.x = point1.x
+                pressCircle.y = point1.y
+                pressCircle.visible = true
+
+                if(mainArea.mainDuckX + moveX >= mainArea.rightDirectionLimit) {
+                    mainArea.mainDuckX = mainArea.rightDirectionLimit
+                }
+                else if(mainArea.mainDuckX + moveX <= 0) {
+                    mainArea.mainDuckX = 0;
+                }
+                else {
+                    mainArea.mainDuckX += moveX;
                 }
 
-                onPositionChanged: {
-                    specifyDuckDirection()
+                if(mainArea.mainDuckY + moveY >= mainArea.downDirectionLimit) {
+                    mainArea.mainDuckY = mainArea.downDirectionLimit
                 }
-
-                function specifyDuckDirection() {
-                    // Comparing the current mouse position with the current duck position.
-                    var diffX = mouseX - mainDuck.x
-                    var diffY = mouseY - mainDuck.y
-
-                    // Move the mainDuck to the left direction or the right direction.
-                    if(Math.abs(diffX) > Math.abs(diffY)) {
-                        if(diffX > 0) {
-                            mainArea.state = "rightDirection"
-                        }
-                        else {
-                            mainArea.state = "leftDirection"
-                        }
-                    }
-                    else {
-                        if(diffY > 0) {
-                            mainArea.state = "downDirection"
-                        }
-                        else {
-                            mainArea.state = "upDirection"
-                        }
-                    }
+                else if(mainArea.mainDuckY + moveY <= 0) {
+                    mainArea.mainDuckY = 0;
+                }
+                else {
+                    mainArea.mainDuckY += moveY;
                 }
             }
         }
@@ -251,6 +192,26 @@ ActivityBase {
                 }
             }
         }
+
+        Rectangle {
+            id: pressCircle
+            width: parent.width * 0.03
+            height: pressCircle.width
+            color: "#ff77a9"
+            border.width: 0.02 * pressCircle.width
+            visible: false
+            radius: 100
+        }
+
+        /*onWidthChanged: {
+            mainArea.resetDuckPosition()
+            pressCircle.visible = false;
+        }
+
+        onHeightChanged: {
+            mainArea.resetDuckPosition()
+            pressCircle.visible = false;
+        }*/
 
         DialogHelp {
             id: dialogHelp
