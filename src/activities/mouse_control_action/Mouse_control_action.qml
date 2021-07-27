@@ -39,7 +39,10 @@ ActivityBase {
             property alias bonus: bonus
         }
 
-        onStart: { Activity.start(items) }
+        onStart: {
+            Activity.start(items);
+            resetDuckPosition();
+        }
         onStop: { Activity.stop() }
 
         Item {
@@ -59,13 +62,27 @@ ActivityBase {
                 source: "qrc:/gcompris/src/activities/colors/resource/blue_duck.svg"
                 sourceSize.width: 0.12 * parent.width
                 sourceSize.height: 0.13 * parent.height
-                x: mainArea.width / 2
-                y: mainArea.height / 2
             }
 
-            function resetDuckPosition() {
-                mainDuck.x = mainArea.width / 2
-                mainArea.y = mainArea.height / 2
+            MouseArea {
+                id: mouseMovement
+                anchors.fill: parent
+                enabled: false
+                hoverEnabled: true
+
+                property real startX: 0
+                property real startY: 0
+
+                onPositionChanged: {
+                    // Comparing the current mouse position with the previous mouse position
+                    var moveX = mouseX - startX
+                    var moveY = mouseY - startY
+
+                    background.movingMainDuck(moveX,moveY)
+
+                    startX = mouseX
+                    startY = mouseY
+                }
             }
 
             Behavior on x { PropertyAnimation { duration: 500 } }
@@ -146,25 +163,29 @@ ActivityBase {
                 pressCircle.y = point1.y
                 pressCircle.visible = true
 
-                if(mainArea.mainDuckX + moveX >= mainArea.rightDirectionLimit) {
-                    mainArea.mainDuckX = mainArea.rightDirectionLimit
-                }
-                else if(mainArea.mainDuckX + moveX <= 0) {
-                    mainArea.mainDuckX = 0;
-                }
-                else {
-                    mainArea.mainDuckX += moveX;
-                }
+                background.movingMainDuck(moveX,moveY)
+            }
+        }
 
-                if(mainArea.mainDuckY + moveY >= mainArea.downDirectionLimit) {
-                    mainArea.mainDuckY = mainArea.downDirectionLimit
-                }
-                else if(mainArea.mainDuckY + moveY <= 0) {
-                    mainArea.mainDuckY = 0;
-                }
-                else {
-                    mainArea.mainDuckY += moveY;
-                }
+        function movingMainDuck(moveX, moveY) {
+            if(mainArea.mainDuckX + moveX >= mainArea.rightDirectionLimit) {
+                mainArea.mainDuckX = mainArea.rightDirectionLimit
+            }
+            else if(mainArea.mainDuckX + moveX <= 0) {
+                mainArea.mainDuckX = 0;
+            }
+            else {
+                mainArea.mainDuckX += moveX;
+            }
+
+            if(mainArea.mainDuckY + moveY >= mainArea.downDirectionLimit) {
+                mainArea.mainDuckY = mainArea.downDirectionLimit
+            }
+            else if(mainArea.mainDuckY + moveY <= 0) {
+                mainArea.mainDuckY = 0;
+            }
+            else {
+                mainArea.mainDuckY += moveY;
             }
         }
 
@@ -203,15 +224,20 @@ ActivityBase {
             radius: 100
         }
 
-        /*onWidthChanged: {
-            mainArea.resetDuckPosition()
+        onWidthChanged: {
+            resetDuckPosition()
             pressCircle.visible = false;
         }
 
         onHeightChanged: {
-            mainArea.resetDuckPosition()
+            resetDuckPosition()
             pressCircle.visible = false;
-        }*/
+        }
+
+        function resetDuckPosition() {
+            mainArea.mainDuckX = mainArea.width / 2
+            mainArea.mainDuckY = mainArea.height / 2
+        }
 
         DialogHelp {
             id: dialogHelp
