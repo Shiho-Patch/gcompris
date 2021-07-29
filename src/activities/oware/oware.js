@@ -12,6 +12,11 @@ var numberOfLevel = 4
 var items
 var url = "qrc:/gcompris/src/activities/oware/resource/";
 
+// 1 -> player1, 2 ->player2
+var turn
+
+
+
 function start(items_) {
     items = items_
     currentLevel = 0
@@ -24,6 +29,85 @@ function stop() {
 function initLevel() {
     items.bar.level = currentLevel + 1
     items.board.init()
+    items.player1score.beginTurn();
+    items.hand1count = items.hand2count = 0
+    turn = 1
+}
+
+function processMove(player, index) {
+    if(turn !== player)
+        return
+
+    if(player === 1) {
+        items.hand1count = items.pitListModel1.get(index).count
+        items.pitListModel1.get(index).count = 0
+    }
+    else {
+        items.hand2count = items.pitListModel2.get(index).count
+        items.pitListModel2.get(index).count = 0
+    }
+
+    redistribute(index)
+    switchTurn()
+}
+
+function switchTurn() {
+    if(turn === 1) {
+        turn = 2
+        items.player1score.endTurn()
+        items.player2score.beginTurn()
+    }
+    else {
+        turn = 1
+        items.player2score.endTurn()
+        items.player1score.beginTurn()
+    }
+}
+
+function nextAntiClockwise(posObject) {
+    // posObject.player, posObject.index
+    if(posObject.player === 1) {
+        if(posObject.index === 0)
+            posObject.player++
+        else
+            posObject.index--
+    }
+    else {
+        if(posObject.index === items.pitListModel1.count - 1)
+            posObject.player--
+        else
+            posObject.index++
+    }
+}
+
+function redistribute(beginIndex) {
+    var posObject = {
+        player: turn,
+        index: beginIndex
+    }
+
+    var count = (turn === 1) ? items.hand1count : items.hand2count
+    while(count) {
+        nextAntiClockwise(posObject)
+
+        // skip if back to original pit
+        if(posObject.player === turn && posObject.index === beginIndex)
+            continue
+
+        // incremement count of seeds in corresponding pit
+        if(posObject.player === 1)
+            items.pitListModel1.get(posObject.index).count++
+        else
+            items.pitListModel2.get(posObject.index).count++
+
+        // reduce count in hand
+        if(turn === 1)
+            items.hand1count--
+        else
+            items.hand2count--
+        
+        count--
+    }
 }
 
 function nextLevel() {

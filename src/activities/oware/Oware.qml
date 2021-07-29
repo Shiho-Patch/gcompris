@@ -34,6 +34,12 @@ ActivityBase {
             property alias bar: bar
             property alias bonus: bonus
             property alias board: board
+            property alias player1score: player1score
+            property alias player2score: player2score
+            property alias pitListModel1: pitListModel1
+            property alias pitListModel2: pitListModel2
+            property int hand1count
+            property int hand2count
         }
 
         onStart: { Activity.start(items) }
@@ -46,6 +52,14 @@ ActivityBase {
                 left: parent.left
                 right: parent.right
                 bottom: bar.top
+            }
+
+            ListModel {
+                id: pitListModel1
+            }
+
+            ListModel {
+                id: pitListModel2
             }
 
             Board {

@@ -33,14 +33,6 @@ Rectangle {
         }
     }
 
-    ListModel {
-        id: pitListModel1
-    }
-
-    ListModel {
-        id: pitListModel2
-    }
-
     Row {
         id: rowPlayer1
         anchors{
@@ -55,6 +47,7 @@ Rectangle {
             model: pitListModel1
             delegate: Pit {
                 seeds: count
+                player: 1
                 width: pitWidth
             }
         }
@@ -74,6 +67,7 @@ Rectangle {
             model: pitListModel2
             delegate: Pit {
                 seeds: count
+                player: 2
                 width: pitWidth
             }
         }

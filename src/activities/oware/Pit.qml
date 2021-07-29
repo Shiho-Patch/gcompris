@@ -12,13 +12,16 @@ import QtQuick 2.9
 import GCompris 1.0
 
 import "../../core"
+import "oware.js" as Activity
 
 Item {
     id: pit
+    property int player
+
     height: circle.height + text.height
     
     Component.onCompleted: {
-        for(var i = 0; i < representation.length; ++i)
+        for(var i = 0; i < 9; ++i)
             representationListModel.append({ display: false })
         updateListModel()
     }
@@ -26,19 +29,18 @@ Item {
     // the number of seeds to be displayed in the pit
     property int seeds: 0
     
-    onSeedsChanged: updateListModel
+    onSeedsChanged: updateListModel()
 
-    // representation of the number
-    property string representation: ['000000000', '000010000', '100000001',
-                                     '000111000', '101000101', '101010101',
-                                     '101101101', '111010111', '111101111',
-                                     '111111111'] [Math.min(seeds, 9)]
     ListModel {
         id: representationListModel
     }
     
     function updateListModel () {
-        for(var i = 0; i < representation.length; ++i)
+        var representation = ['000000000', '000010000', '100000001',
+                        '000111000', '101000101', '101010101',
+                        '101101101', '111010111', '111101111',
+                        '111111111'] [Math.min(seeds, 9)]
+        for(var i = 0; i < 9; ++i)
             representationListModel.set(i, { 
                 display: representation.charAt(i) == '1' 
             })
@@ -89,5 +91,12 @@ Item {
         verticalAlignment: Text.AlignVCenter
         horizontalAlignment: Text.AlignHCenter
         text: seeds.toString()
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        onClicked: {
+            Activity.processMove(player, index)
+        }
     }
 }
