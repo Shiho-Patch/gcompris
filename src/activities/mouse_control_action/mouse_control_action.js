@@ -10,6 +10,7 @@
 var currentLevel = 0
 var numberOfLevel = 4
 var items
+var duckImages = ["red_duck.svg", "purple_duck.svg", "orange_duck.svg", "grey_duck.svg"]
 
 function start(items_) {
     items = items_

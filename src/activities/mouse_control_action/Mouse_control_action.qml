@@ -34,6 +34,7 @@ ActivityBase {
         QtObject {
             id: items
             property Item main: activity.main
+            property GCSfx audioEffects: activity.audioEffects
             property alias background: background
             property alias bar: bar
             property alias bonus: bonus
@@ -89,6 +90,83 @@ ActivityBase {
             Behavior on y { PropertyAnimation { duration: 500 } }
         }
 
+        MultiPointTouchArea {
+            id: touchArea
+            anchors.fill: parent
+
+            property real previousX
+            property real previousY
+
+            onPressed: {
+                for(var i in touchPoints) {
+                    var touch = touchPoints[i]
+                    previousX = touch.startX
+                    previousY = touch.startY
+                }
+            }
+
+            onTouchUpdated: {
+                for(var i in touchPoints) {
+                    var touch = touchPoints[i]
+                    var moveX = touch.x - previousX;
+                    var moveY = touch.y - previousY;
+                    background.movingMainDuck(moveX,moveY)
+
+                    previousX = touch.x
+                    previousY = touch.y
+                }
+            }
+
+            onReleased: {
+                for(var i in touchPoints) {
+                    var touch = touchPoints[i]
+
+                    if(touch.x === touch.startX && touch.y === touch.startY) {
+                        var arrowsBlock = arrowsArea.childAt(touch.x, touch.y)
+                        var ducksBlock = duckColumn.childAt(touch.x, touch.y)
+
+                        console.log(ducksBlock);
+
+                        if(arrowsBlock) {
+                        }
+                        else if(ducksBlock) {
+                            var startDuckColumn = duckColumn.y
+                            var duckHeight = duckColumn.height * 0.15 + duckColumn.spacing
+                            var currentDuck = Math.floor(Math.abs(touch.y - startDuckColumn) / duckHeight)
+                            ducksBlock.playAudio(currentDuck);
+                        }
+                        else {
+                            pressCircle.x = touch.x - pressCircle.width / 2
+                            pressCircle.y = touch.y - pressCircle.height / 2
+                            pressCircle.visible = true
+                        }
+                    }
+                }
+            }
+        }
+
+        function movingMainDuck(moveX, moveY) {
+            if(mainArea.mainDuckX + moveX >= mainArea.rightDirectionLimit) {
+                mainArea.mainDuckX = mainArea.rightDirectionLimit
+            }
+            else if(mainArea.mainDuckX + moveX <= 0) {
+                mainArea.mainDuckX = 0;
+            }
+            else {
+                mainArea.mainDuckX += moveX;
+            }
+
+            if(mainArea.mainDuckY + moveY >= mainArea.downDirectionLimit) {
+                mainArea.mainDuckY = mainArea.downDirectionLimit
+            }
+            else if(mainArea.mainDuckY + moveY <= 0) {
+                mainArea.mainDuckY = 0;
+            }
+            else {
+                mainArea.mainDuckY += moveY;
+            }
+        }
+
         // Area for displaying the 4 arrows.
         Item {
             id: arrowsArea
@@ -140,59 +218,6 @@ ActivityBase {
             }
         }
 
-        MultiPointTouchArea {
-            id: touchArea
-            anchors.fill: parent
-            minimumTouchPoints: 1
-            maximumTouchPoints: 2
-            touchPoints: [
-                TouchPoint { id: point1 },
-                TouchPoint { id: point2 }
-            ]
-
-            property real previousX: point1.startX
-            property real previousY: point1.startY
-
-            onUpdated: {
-                var moveX = point1.x - previousX;
-                var moveY = point1.y - previousY;
-                background.movingMainDuck(moveX,moveY)
-
-                previousX = point1.x
-                previousY = point1.y
-            }
-
-            onReleased: {
-                if(point1.x == point1.startX && point1.y == point1.startY) {
-                    pressCircle.x = point1.x - pressCircle.width / 2
-                    pressCircle.y = point1.y - pressCircle.height / 2
-                    pressCircle.visible = true
-                }
-            }
-        }
-
-        function movingMainDuck(moveX, moveY) {
-            if(mainArea.mainDuckX + moveX >= mainArea.rightDirectionLimit) {
-                mainArea.mainDuckX = mainArea.rightDirectionLimit
-            }
-            else if(mainArea.mainDuckX + moveX <= 0) {
-                mainArea.mainDuckX = 0;
-            }
-            else {
-                mainArea.mainDuckX += moveX;
-            }
-
-            if(mainArea.mainDuckY + moveY >= mainArea.downDirectionLimit) {
-                mainArea.mainDuckY = mainArea.downDirectionLimit
-            }
-            else if(mainArea.mainDuckY + moveY <= 0) {
-                mainArea.mainDuckY = 0;
-            }
-            else {
-                mainArea.mainDuckY += moveY;
-            }
-        }
-
         Column {
             id: duckColumn
             width: parent.width * 0.1
@@ -206,14 +231,62 @@ ActivityBase {
 
             Repeater {
                 id: imageRepeater
-                model: ["red_duck.svg", "purple_duck.svg", "orange_duck.svg", "grey_duck.svg"]
+                model: Activity.duckImages
                 anchors.fill: parent
+
+                property int currentIndex: 0
+                property bool isClicked: false
+                property string audioSource
+
+                function playAudio(index) {
+                    imageRepeater.currentIndex = index
+                    imageRepeater.isClicked = true
+                    if(index === 0) {
+                        audioSource = 'qrc:/gcompris/src/core/resource/sounds/bleep.wav';
+                    }
+                    else if(index === 1) {
+                        audioSource = 'qrc:/gcompris/src/core/resource/sounds/brick.wav';
+                    }
+                    else if(index === 2) {
+                        audioSource = 'qrc:/gcompris/src/core/resource/sounds/flip.wav';
+                    }
+                    else {
+                        audioSource = 'qrc:/gcompris/src/core/resource/sounds/crash.wav';
+                    }
+                    items.audioEffects.play(audioSource)
+                }
 
                 Image {
                     id: duckImage
                     source: "qrc:/gcompris/src/activities/colors/resource/" + modelData
                     sourceSize.width: imageRepeater.width
                     sourceSize.height: imageRepeater.height * 0.15
+
+                    SequentialAnimation {
+                        id: anim
+                        running: Activity.duckImages[imageRepeater.currentIndex] === modelData && imageRepeater.isClicked
+                        loops: 5
+                        NumberAnimation {
+                            target: duckImage
+                            property: "rotation"
+                            from: -10; to: 10
+                            duration: 400 + Math.floor(Math.random() * 400)
+                            easing.type: Easing.InOutQuad
+                        }
+                        NumberAnimation {
+                            target: duckImage
+                            property: "rotation"
+                            from: 10; to: -10
+                            duration: 400 + Math.floor(Math.random() * 400)
+                            easing.type: Easing.InOutQuad
+                        }
+                        onRunningChanged: {
+                            if(running == false) {
+                                rotation = 0;
+                                imageRepeater.isClicked = false
+                            }
+                        }
+                    }
                 }
             }
         }
