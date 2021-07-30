@@ -122,12 +122,28 @@ ActivityBase {
                     var touch = touchPoints[i]
 
                     if(touch.x === touch.startX && touch.y === touch.startY) {
-                        var arrowsBlock = arrowsArea.childAt(touch.x, touch.y)
-                        var ducksBlock = duckColumn.childAt(touch.x, touch.y)
+                        var ducksPoint = parent.mapToItem(duckColumn, touch.x, touch.y);
+                        var ducksBlock = duckColumn.childAt(ducksPoint.x, ducksPoint.y);
 
-                        console.log(ducksBlock);
+                        var arrowsPoint = parent.mapToItem(arrowsArea, touch.x, touch.y);
+                        var arrowsBlock = arrowsArea.childAt(arrowsPoint.x, arrowsPoint.y);
 
                         if(arrowsBlock) {
+                            if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.upArrow)) {
+                                background.movingMainDuck(0, -mainArea.downDirectionLimit)
+                            }
+                            else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.downArrow)) {
+                                background.movingMainDuck(0, mainArea.downDirectionLimit)
+                            }
+                            else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.leftArrow)) {
+                                background.movingMainDuck(-mainArea.rightDirectionLimit, 0);
+                            }
+                            else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.rightArrow)) {
+                                background.movingMainDuck(mainArea.rightDirectionLimit, 0);
+                            }
+                            else {
+                                items.audioEffects.play('qrc:/gcompris/src/core/resource/sounds/win.wav')
+                            }
                         }
                         else if(ducksBlock) {
                             var startDuckColumn = duckColumn.y
@@ -171,17 +187,32 @@ ActivityBase {
         Item {
             id: arrowsArea
             width: parent.width * 0.15
-            height: parent.height * 0.15
+            height: parent.height * 0.2
             anchors.top: parent.top
             anchors.right: parent.right
+
+            Rectangle {
+                anchors.fill: parent
+                color: "transparent"
+            }
+
+            property alias upArrow: upArrow
+            property alias leftArrow: leftArrow
+            property alias downArrow: downArrow
+            property alias rightArrow: rightArrow
+
+            function contains(x, y, dest) {
+                return (x > dest.x && x < dest.x + dest.width &&
+                        y > dest.y && y < dest.y + dest.height);
+            }
 
             Image {
                 id: upArrow
                 source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
                 sourceSize.width: 0.2 * arrowsArea.width
-                sourceSize.height: 0.25 * arrowsArea.height
+                sourceSize.height: 0.25* arrowsArea.height
                 anchors.top: arrowsArea.top
-                anchors.topMargin: 0.1 * arrowsArea.height
+                anchors.topMargin: 0.05 * arrowsArea.height
                 anchors.horizontalCenter: arrowsArea.horizontalCenter
                 rotation: -90
             }
@@ -253,7 +284,7 @@ ActivityBase {
                     else {
                         audioSource = 'qrc:/gcompris/src/core/resource/sounds/crash.wav';
                     }
-                    items.audioEffects.play(audioSource)
+                    items.audioEffects.play(audioSource);
                 }
 
                 Image {
