@@ -11,17 +11,17 @@ ActivityInfo {
   icon: "path_decoding/path_decoding.svg"
   author: "Harsh Kumar &lt;hadron43@yahoo.com&gt;"
   //: Activity title
-  title: qsTr("Path Decoding")
+  title: qsTr("Path decoding")
   //: Help title
-  description: qsTr("Help Tux to reach the target.")
-  //intro: "Click on the grid blocks to help Tux move ahead and reach the target."
+  description: qsTr("Follow the given directions to help Tux reach the target.")
+  //intro: "Click on the grid squares following the given directions to help Tux reach the target."
   //: Help goal
   goal: ""
   //: Help prerequisite
   prerequisite: ""
   //: Help manual
-  manual: qsTr("Click on the grid blocks to move Tux to help him reach the target. There can be multiple paths to reach the target, however instructions corresponding to the correct path are indicated in the right pane, which Tux must follow.") + "<br><br>" +
-          qsTr("The instructions are absolute, and do not depend on the current direction of Tux.")
+  manual: qsTr("Click on the grid squares to move Tux following the given directions.") + "<br><br>" +
+          qsTr("The directions are absolute, they do not depend on the current orientation of Tux.")
   credit: ""
   section: "fun maze"
   createdInVersion: 20000

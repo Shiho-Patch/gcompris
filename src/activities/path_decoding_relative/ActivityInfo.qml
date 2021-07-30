@@ -11,17 +11,18 @@ ActivityInfo {
   icon: "path_decoding_relative/path_decoding_relative.svg"
   author: "Harsh Kumar &lt;hadron43@yahoo.com&gt;"
   //: Activity title
-  title: qsTr("Path Decoding Relative")
+  title: qsTr("Path decoding relative")
   //: Help title
-  description: qsTr("Help Tux to reach the target.")
-  //intro: "Click on the grid blocks to help Tux move ahead and reach the target."
+  description: qsTr("Follow the given directions to help Tux reach the target.")
+  //intro: "Click on the grid squares following the given directions to help Tux reach the target."
   //: Help goal
   goal: ""
   //: Help prerequisite
   prerequisite: ""
   //: Help manual
-  manual: qsTr("Click on the grid blocks to move Tux to help him reach the target. There can be multiple paths to reach the target, however instructions corresponding to the correct path are indicated in the right pane, which Tux must follow.") + "<br><br>" +
-          qsTr("The instructions are relative, and do depend on the current direction of Tux.")
+  manual: qsTr("Click on the grid squares to move Tux following the given directions.") + "<br><br>" +
+          qsTr("The directions are relative to the current orientation of Tux.") "<br><br>" +
+          qsTr("This means that UP moves forward, DOWN moves backward, LEFT moves to the left side of Tux and RIGHT moves to the right side of Tux.")
   credit: ""
   section: "fun maze"
   createdInVersion: 20000

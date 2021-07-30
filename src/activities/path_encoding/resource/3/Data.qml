@@ -29,9 +29,6 @@ Data {
             Note: Make sure you have a unique path.
         */
         {
-            rows: 10,
-            cols: 10,
-
             path: [
                 ['.', '*', '*', '*', '*', '.', '*', '*', '*', '.'],
                 ['R', '*', 'B', '.', '*', 'R', '*', 'B', '*', '.'],

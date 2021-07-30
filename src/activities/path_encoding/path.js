@@ -71,7 +71,7 @@ function initLevel() {
     items.mapView.init()
 
     // reset the error counter
-    items.errors = 0
+    items.errorsCount = 0
 
     // load the moves if in decode mode
     if(items.mode === 'decode') {
@@ -267,7 +267,7 @@ function moveTowards(direction) {
     }
     else {
         items.audioEffects.play(errorSoundPath)
-        items.errors ++
+        items.errorsCount ++
     }
 }
 
@@ -295,7 +295,7 @@ function processBlockClick(pos) {
     }
     else {
         items.audioEffects.play(errorSoundPath)
-        items.errors ++
+        items.errorsCount ++
     }
 }
 

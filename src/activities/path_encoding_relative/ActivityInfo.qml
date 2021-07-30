@@ -11,20 +11,20 @@ ActivityInfo {
   icon: "path_encoding_relative/path_encoding_relative.svg"
   author: "Harsh Kumar &lt;hadron43@yahoo.com&gt;"
   //: Activity title
-  title: qsTr("Path Encoding Relative")
+  title: qsTr("Path encoding relative")
   //: Help title
-  description: qsTr("Help Tux to reach the target.")
-  //intro: "Use the arrow keys to help Tux reach the target. Left and right are used to turn and up to go forward."
+  description: qsTr("Move Tux along the path to reach the target.")
+  //intro: "Use the arrows to move Tux along the path and reach the target."
   //: Help goal
   goal: ""
   //: Help prerequisite
   prerequisite: ""
   //: Help manual
-  manual: qsTr("Use the arrow keys or the on screen buttons to give instructions to Tux to help him reach the target, via the path marked on the grid.") + "<br><br>" +
-          qsTr("The instructions are relative, and do depend on the current direction of Tux.") + "<br><br>" +
-          qsTr("<b>Keyboard controls:</b>") + ("<ul><li>") +
-          qsTr("Left and Right arrows: turn left and right") + ("</li><li>") +
-          qsTr("Up arrow: move forward") + ("</li></ul>")
+  manual: qsTr("Use the arrow buttons to move Tux along the path until he reaches the target.") + "<br><br>" +
+          qsTr("The directions are relative to the current orientation of Tux.") + "<br><br>" +
+          qsTr("This means that UP moves forward, DOWN moves backward, LEFT moves to the left side of Tux and RIGHT moves to the right side of Tux.") + "<br><br>" +
+          qsTr("Keyboard controls:") + ("<ul><li>") +
+          qsTr("Arrows: directions") + ("</li></ul>")
   credit: ""
   section: "fun maze"
   createdInVersion: 20000

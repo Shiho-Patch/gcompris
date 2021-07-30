@@ -43,7 +43,7 @@ ActivityBase {
             readonly property string movement: activity.movement
             property int rows
             property int cols
-            property int errors
+            property int errorsCount
             property var levels: activity.datasetLoader.data
             property alias mapView: mapView
             property alias tux: tux
@@ -107,7 +107,7 @@ ActivityBase {
             id: errorsText
             fontSize: tinySize
             color: 'red'
-            text: qsTr("Errors %1").arg(items.errors.toString())
+            text: qsTr("Errors %1").arg(items.errorsCount.toString())
 
             anchors {
                 bottom: mapView.top
