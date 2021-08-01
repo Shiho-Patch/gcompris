@@ -35,14 +35,12 @@ ActivityBase {
             id: items
             property Item main: activity.main
             property GCSfx audioEffects: activity.audioEffects
-            property alias background: background
-            property alias bar: bar
-            property alias bonus: bonus
+            property alias duckModel: duckModel
         }
 
         onStart: {
-            Activity.start(items);
-            resetDuckPosition();
+            Activity.start(items)
+            resetDuckPosition()
         }
         onStop: { Activity.stop() }
 
@@ -60,7 +58,7 @@ ActivityBase {
 
             Image {
                 id: mainDuck
-                source: "qrc:/gcompris/src/activities/colors/resource/blue_duck.svg"
+                source: Activity.duckColorURL + "blue_duck.svg"
                 sourceSize.width: 0.12 * parent.width
                 sourceSize.height: 0.13 * parent.height
             }
@@ -108,8 +106,8 @@ ActivityBase {
             onTouchUpdated: {
                 for(var i in touchPoints) {
                     var touch = touchPoints[i]
-                    var moveX = touch.x - previousX;
-                    var moveY = touch.y - previousY;
+                    var moveX = touch.x - previousX
+                    var moveY = touch.y - previousY
                     background.movingMainDuck(moveX,moveY)
 
                     previousX = touch.x
@@ -122,11 +120,11 @@ ActivityBase {
                     var touch = touchPoints[i]
 
                     if(touch.x === touch.startX && touch.y === touch.startY) {
-                        var ducksPoint = parent.mapToItem(duckColumn, touch.x, touch.y);
-                        var ducksBlock = duckColumn.childAt(ducksPoint.x, ducksPoint.y);
+                        var ducksPoint = parent.mapToItem(duckColumn, touch.x, touch.y)
+                        var ducksBlock = duckColumn.childAt(ducksPoint.x, ducksPoint.y)
 
-                        var arrowsPoint = parent.mapToItem(arrowsArea, touch.x, touch.y);
-                        var arrowsBlock = arrowsArea.childAt(arrowsPoint.x, arrowsPoint.y);
+                        var arrowsPoint = parent.mapToItem(arrowsArea, touch.x, touch.y)
+                        var arrowsBlock = arrowsArea.childAt(arrowsPoint.x, arrowsPoint.y)
 
                         if(arrowsBlock) {
                             if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.upArrow)) {
@@ -136,20 +134,20 @@ ActivityBase {
                                 background.movingMainDuck(0, mainArea.downDirectionLimit)
                             }
                             else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.leftArrow)) {
-                                background.movingMainDuck(-mainArea.rightDirectionLimit, 0);
+                                background.movingMainDuck(-mainArea.rightDirectionLimit, 0)
                             }
                             else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.rightArrow)) {
-                                background.movingMainDuck(mainArea.rightDirectionLimit, 0);
+                                background.movingMainDuck(mainArea.rightDirectionLimit, 0)
                             }
                             else {
-                                items.audioEffects.play('qrc:/gcompris/src/core/resource/sounds/win.wav')
+                                items.audioEffects.play(Activity.audioURL + "win.wav")
                             }
                         }
                         else if(ducksBlock) {
                             var startDuckColumn = duckColumn.y
                             var duckHeight = duckColumn.height * 0.15 + duckColumn.spacing
                             var currentDuck = Math.floor(Math.abs(touch.y - startDuckColumn) / duckHeight)
-                            ducksBlock.playAudio(currentDuck);
+                            ducksBlock.identifyCurrentDuck(currentDuck)
                         }
                         else {
                             pressCircle.x = touch.x - pressCircle.width / 2
@@ -162,24 +160,29 @@ ActivityBase {
         }
 
         function movingMainDuck(moveX, moveY) {
-            if(mainArea.mainDuckX + moveX >= mainArea.rightDirectionLimit) {
+            var previousDuckX = mainArea.mainDuckX
+            var previousDuckY = mainArea.mainDuckY
+
+            // Duck Motion in x-direction.
+            if(previousDuckX + moveX >= mainArea.rightDirectionLimit) {
                 mainArea.mainDuckX = mainArea.rightDirectionLimit
             }
-            else if(mainArea.mainDuckX + moveX <= 0) {
-                mainArea.mainDuckX = 0;
+            else if(previousDuckX + moveX <= 0) {
+                mainArea.mainDuckX = 0
             }
             else {
-                mainArea.mainDuckX += moveX;
+                mainArea.mainDuckX += moveX
             }
 
-            if(mainArea.mainDuckY + moveY >= mainArea.downDirectionLimit) {
+            // Duck Motion in y-direction.
+            if(previousDuckY + moveY >= mainArea.downDirectionLimit) {
                 mainArea.mainDuckY = mainArea.downDirectionLimit
             }
-            else if(mainArea.mainDuckY + moveY <= 0) {
-                mainArea.mainDuckY = 0;
+            else if(previousDuckY + moveY <= 0) {
+                mainArea.mainDuckY = 0
             }
             else {
-                mainArea.mainDuckY += moveY;
+                mainArea.mainDuckY += moveY
             }
         }
 
@@ -189,6 +192,7 @@ ActivityBase {
             width: parent.width * 0.15
             height: parent.height * 0.2
             anchors.top: parent.top
+            anchors.topMargin: parent.height * 0.01
             anchors.right: parent.right
 
             Rectangle {
@@ -203,12 +207,12 @@ ActivityBase {
 
             function contains(x, y, dest) {
                 return (x > dest.x && x < dest.x + dest.width &&
-                        y > dest.y && y < dest.y + dest.height);
+                        y > dest.y && y < dest.y + dest.height)
             }
 
             Image {
                 id: upArrow
-                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                source: Activity.arrowImageURL
                 sourceSize.width: 0.2 * arrowsArea.width
                 sourceSize.height: 0.25* arrowsArea.height
                 anchors.top: arrowsArea.top
@@ -219,7 +223,7 @@ ActivityBase {
 
             Image {
                 id: rightArrow
-                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                source: Activity.arrowImageURL
                 sourceSize.width: 0.2 * arrowsArea.width
                 sourceSize.height: 0.25 * arrowsArea.height
                 anchors.left: upArrow.right
@@ -229,7 +233,7 @@ ActivityBase {
 
             Image {
                 id: downArrow
-                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                source: Activity.arrowImageURL
                 sourceSize.width: 0.2 * arrowsArea.width
                 sourceSize.height: 0.25 * arrowsArea.height
                 anchors.top: upArrow.bottom
@@ -240,13 +244,17 @@ ActivityBase {
 
             Image {
                 id: leftArrow
-                source: "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg"
+                source: Activity.arrowImageURL
                 sourceSize.width: 0.2 * arrowsArea.width
                 sourceSize.height: 0.25 * arrowsArea.height
                 anchors.right: upArrow.left
                 anchors.top: upArrow.bottom
                 rotation: 180
             }
+        }
+
+        ListModel {
+            id: duckModel
         }
 
         Column {
@@ -261,41 +269,25 @@ ActivityBase {
             spacing: 0.05 * parent.height
 
             Repeater {
-                id: imageRepeater
-                model: Activity.duckImages
+                id: duckRepeater
+                model: duckModel
                 anchors.fill: parent
 
-                property int currentIndex: 0
-                property bool isClicked: false
-                property string audioSource
+                property int currentIndex: -1
 
-                function playAudio(index) {
-                    imageRepeater.currentIndex = index
-                    imageRepeater.isClicked = true
-                    if(index === 0) {
-                        audioSource = 'qrc:/gcompris/src/core/resource/sounds/bleep.wav';
-                    }
-                    else if(index === 1) {
-                        audioSource = 'qrc:/gcompris/src/core/resource/sounds/brick.wav';
-                    }
-                    else if(index === 2) {
-                        audioSource = 'qrc:/gcompris/src/core/resource/sounds/flip.wav';
-                    }
-                    else {
-                        audioSource = 'qrc:/gcompris/src/core/resource/sounds/crash.wav';
-                    }
-                    items.audioEffects.play(audioSource);
+                function identifyCurrentDuck(index) {
+                    duckRepeater.currentIndex = index
                 }
 
                 Image {
                     id: duckImage
-                    source: "qrc:/gcompris/src/activities/colors/resource/" + modelData
-                    sourceSize.width: imageRepeater.width
-                    sourceSize.height: imageRepeater.height * 0.15
+                    source: Activity.duckColorURL + image + ".svg"
+                    sourceSize.width: duckRepeater.width
+                    sourceSize.height: duckRepeater.height * 0.15
 
                     SequentialAnimation {
                         id: anim
-                        running: Activity.duckImages[imageRepeater.currentIndex] === modelData && imageRepeater.isClicked
+                        running: duckRepeater !== -1 && Activity.duckImages[duckRepeater.currentIndex] === image
                         loops: 5
                         NumberAnimation {
                             target: duckImage
@@ -312,9 +304,11 @@ ActivityBase {
                             easing.type: Easing.InOutQuad
                         }
                         onRunningChanged: {
-                            if(running == false) {
+                            if(running) {
+                                Activity.playSound(model.index)
+                            }
+                            else {
                                 rotation = 0;
-                                imageRepeater.isClicked = false
                             }
                         }
                     }
@@ -354,19 +348,11 @@ ActivityBase {
 
         Bar {
             id: bar
-            content: BarEnumContent { value: help | home | level }
+            content: BarEnumContent { value: help | home }
             onHelpClicked: {
                 displayDialog(dialogHelp)
             }
-            onPreviousLevelClicked: Activity.previousLevel()
-            onNextLevelClicked: Activity.nextLevel()
             onHomeClicked: activity.home()
         }
-
-        Bonus {
-            id: bonus
-            Component.onCompleted: win.connect(Activity.nextLevel)
-        }
     }
-
 }
