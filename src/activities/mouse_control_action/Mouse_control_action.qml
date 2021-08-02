@@ -127,17 +127,22 @@ ActivityBase {
                         var arrowsBlock = arrowsArea.childAt(arrowsPoint.x, arrowsPoint.y)
 
                         if(arrowsBlock) {
+                            background.resetArrowScale()
                             if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.upArrow)) {
                                 background.movingMainDuck(0, -mainArea.downDirectionLimit)
+                                arrowsArea.upArrow.scale = 1.4
                             }
                             else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.downArrow)) {
                                 background.movingMainDuck(0, mainArea.downDirectionLimit)
+                                arrowsArea.downArrow.scale = 1.4
                             }
                             else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.leftArrow)) {
                                 background.movingMainDuck(-mainArea.rightDirectionLimit, 0)
+                                arrowsArea.leftArrow.scale = 1.4
                             }
                             else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.rightArrow)) {
                                 background.movingMainDuck(mainArea.rightDirectionLimit, 0)
+                                arrowsArea.rightArrow.scale = 1.4
                             }
                             else {
                                 items.audioEffects.play(Activity.audioURL + "win.wav")
@@ -184,6 +189,45 @@ ActivityBase {
             else {
                 mainArea.mainDuckY += moveY
             }
+
+            resetArrowScale()
+
+            var diffX = mainArea.mainDuckX - previousDuckX
+            var diffY = mainArea.mainDuckY - previousDuckY
+
+            if(!diffX) {
+                if(diffY < 0) arrowsArea.upArrow.scale = 1.4
+                else arrowsArea.downArrow.scale = 1.4
+                return
+            }
+
+            if(!diffY) {
+                if(diffX < 0) arrowsArea.leftArrow.scale = 1.4
+                else arrowsArea.rightArrow.scale = 1.4
+                return
+            }
+
+            if(Math.abs(diffX) > Math.abs(diffY)) {
+                if(diffX < 0) arrowsArea.leftArrow.scale = 1.4
+                else arrowsArea.rightArrow.scale = 1.4
+
+                if(diffY < 0) arrowsArea.upArrow.scale = 1.2
+                else arrowsArea.downArrow.scale = 1.2
+            }
+            else if(Math.abs(diffX) < Math.abs(diffY)) {
+                if(diffX < 0) arrowsArea.leftArrow.scale = 1.2
+                else arrowsArea.rightArrow.scale = 1.2
+
+                if(diffY < 0) arrowsArea.upArrow.scale = 1.4
+                else arrowsArea.downArrow.scale = 1.4
+            }
+            else {
+                if(diffX < 0) arrowsArea.leftArrow.scale = 1.2
+                else arrowsArea.rightArrow.scale = 1.2
+
+                if(diffY < 0) arrowsArea.upArrow.scale = 1.2
+                else arrowsArea.downArrow.scale = 1.2
+            }
         }
 
         // Area for displaying the 4 arrows.
@@ -214,7 +258,7 @@ ActivityBase {
                 id: upArrow
                 source: Activity.arrowImageURL
                 sourceSize.width: 0.2 * arrowsArea.width
-                sourceSize.height: 0.25* arrowsArea.height
+                sourceSize.height: 0.25 * arrowsArea.height
                 anchors.top: arrowsArea.top
                 anchors.topMargin: 0.05 * arrowsArea.height
                 anchors.horizontalCenter: arrowsArea.horizontalCenter
@@ -339,6 +383,13 @@ ActivityBase {
         function resetDuckPosition() {
             mainArea.mainDuckX = mainArea.width / 2
             mainArea.mainDuckY = mainArea.height / 2
+        }
+
+        function resetArrowScale() {
+            arrowsArea.upArrow.scale = 1
+            arrowsArea.downArrow.scale = 1
+            arrowsArea.leftArrow.scale = 1
+            arrowsArea.rightArrow.scale = 1
         }
 
         DialogHelp {
