@@ -7,8 +7,6 @@
 .pragma library
 .import QtQuick 2.9 as Quick
 
-var currentLevel = 0
-var numberOfLevel = 4
 var items
 var url = "qrc:/gcompris/src/activities/oware/resource/";
 
@@ -17,7 +15,6 @@ var turn
 
 function start(items_) {
     items = items_
-    currentLevel = 0
     initLevel()
 }
 
@@ -25,10 +22,9 @@ function stop() {
 }
 
 function initLevel() {
-    items.bar.level = currentLevel + 1
     items.board.init()
     items.player1score.beginTurn();
-    items.hand1count = items.hand2count = 0
+    items.hand1.seeds = items.hand2.seeds = 0
     turn = 1
 }
 
@@ -37,11 +33,11 @@ function processMove(player, index) {
         return
 
     if(player === 1) {
-        items.hand1count = items.pitListModel1.get(index).count
+        items.hand1.seeds = items.pitListModel1.get(index).count
         items.pitListModel1.get(index).count = 0
     }
     else {
-        items.hand2count = items.pitListModel2.get(index).count
+        items.hand2.seeds = items.pitListModel2.get(index).count
         items.pitListModel2.get(index).count = 0
     }
 
@@ -84,7 +80,7 @@ function redistribute(beginIndex) {
         index: beginIndex
     }
 
-    while(items.hand1count || items.hand2count) {
+    while(items.hand1.seeds || items.hand2.seeds) {
         nextAntiClockwise(posObject)
 
         // skip if back to original pit
@@ -119,22 +115,8 @@ function redistribute(beginIndex) {
 
         // reduce count in hand
         if(turn === 1)
-            items.hand1count--
+            items.hand1.seeds--
         else
-            items.hand2count--
+            items.hand2.seeds--
     }
-}
-
-function nextLevel() {
-    if(numberOfLevel <= ++currentLevel) {
-        currentLevel = 0
-    }
-    initLevel();
-}
-
-function previousLevel() {
-    if(--currentLevel < 0) {
-        currentLevel = numberOfLevel - 1
-    }
-    initLevel();
 }

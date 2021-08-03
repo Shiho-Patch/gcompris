@@ -17,8 +17,10 @@ import "oware.js" as Activity
 Item {
     id: pit
     property int player
+    property bool responsive: true
+    property bool label: true
 
-    height: circle.height + text.height
+    height: circle.height + ((label) ? text.height : 0)
     
     Component.onCompleted: {
         for(var i = 0; i < 9; ++i)
@@ -83,8 +85,10 @@ Item {
 
     GCText {
         id: text
+        opacity: label ? 1 : 0.5
         anchors {
-            top: circle.bottom
+            top: label ? circle.bottom : undefined
+            verticalCenter: label ? undefined : circle.verticalCenter
             horizontalCenter: circle.horizontalCenter
         }
         color: "#373737"
@@ -95,6 +99,7 @@ Item {
 
     MouseArea {
         anchors.fill: parent
+        enabled: responsive
         onClicked: {
             Activity.processMove(player, index)
         }

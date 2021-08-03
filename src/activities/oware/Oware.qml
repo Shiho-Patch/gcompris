@@ -38,69 +38,111 @@ ActivityBase {
             property alias player2score: player2score
             property alias pitListModel1: pitListModel1
             property alias pitListModel2: pitListModel2
-            property int hand1count
-            property int hand2count
+            property alias hand1: hand1
+            property alias hand2: hand2
         }
 
         onStart: { Activity.start(items) }
         onStop: { Activity.stop() }
 
         Item {
-            id: layoutArea
+            id: topPanel
             anchors {
                 top: parent.top
                 left: parent.left
                 right: parent.right
-                bottom: bar.top
             }
+            height: Math.min(parent.height / 6, parent.width / 6)
 
-            ListModel {
-                id: pitListModel1
-            }
-
-            ListModel {
-                id: pitListModel2
-            }
-
-            Board {
-                id: board
-                anchors {
-                    horizontalCenter: layoutArea.horizontalCenter
-                    verticalCenter: layoutArea.verticalCenter
-                }
-                width: Math.min(layoutArea.width / 7, layoutArea.height / 5) * 6
-            }
-            
             ScoreItem {
                 id: player1score
                 player: 1
-                height: Math.min(layoutArea.height/7, Math.min(layoutArea.width/7, bar.height * 1.05))
+                height: topPanel.height / 1.5
                 width: height*11/8
                 anchors {
-                    top: layoutArea.top
+                    top: topPanel.top
                     topMargin: 5
-                    left: layoutArea.left
+                    left: topPanel.left
                     leftMargin: 5
                 }
                 playerImageSource: Activity.url + "player_1.svg"
                 backgroundImageSource: Activity.url + "score_1.svg"
             }
+            
+            Pit {
+                id: hand1
+                responsive: false
+                label: false
+                seeds: 0
+                width: topPanel.height - 2 * anchors.topMargin
+                anchors {
+                    top: topPanel.top
+                    topMargin: 10
+                    left: player1score.right
+                    leftMargin: 10 + 0.4 * player1score.width
+                }
+            }
 
             ScoreItem {
                 id: player2score
                 player: 2
-                height: Math.min(layoutArea.height/7, Math.min(layoutArea.width/7, bar.height * 1.05))
+                height: topPanel.height / 1.5
                 width: height*11/8
                 anchors {
-                    top: layoutArea.top
+                    top: topPanel.top
                     topMargin: 5
-                    right: layoutArea.right
+                    right: topPanel.right
                     rightMargin: 5
                 }
                 playerImageSource: Activity.url + "player_2.svg"
                 backgroundImageSource: Activity.url + "score_2.svg"
                 playerScaleOriginX: player2score.width
             }
+
+            Pit {
+                id: hand2
+                responsive: false
+                label: false
+                seeds: 0
+                width: topPanel.height - 2 * anchors.topMargin
+                anchors {
+                    top: topPanel.top
+                    topMargin: 10
+                    right: player2score.left
+                    rightMargin: 10 + 0.4 * player2score.width
+                }
+            }
+        }
+
+        Item {
+            id: layoutArea
+            anchors {
+                top: topPanel.bottom
+                left: parent.left
+                right: parent.right
+                bottom: bar.top
+            }
+        }
+
+        ListModel {
+            id: pitListModel1
+        }
+
+        ListModel {
+            id: pitListModel2
+        }
+
+        Board {
+            id: board
+            anchors {
+                horizontalCenter: layoutArea.horizontalCenter
+                verticalCenter: layoutArea.verticalCenter
+            }
+            width: Math.min(layoutArea.width / 7, layoutArea.height / 5) * 6
+        }
+
+        SequentialAnimation {
+            id: distributeAnimation
         }
 
         DialogHelp {
@@ -110,18 +152,16 @@ ActivityBase {
 
         Bar {
             id: bar
-            content: BarEnumContent { value: help | home | level }
+            content: BarEnumContent { value: help | home }
             onHelpClicked: {
                 displayDialog(dialogHelp)
             }
-            onPreviousLevelClicked: Activity.previousLevel()
-            onNextLevelClicked: Activity.nextLevel()
             onHomeClicked: activity.home()
         }
 
         Bonus {
             id: bonus
-            Component.onCompleted: win.connect(Activity.nextLevel)
+            Component.onCompleted: win.connect(() => {})
         }
     }
 
