@@ -25,6 +25,12 @@ ActivityBase {
         signal start
         signal stop
 
+        readonly property real defaultScale: 1
+        readonly property real mediumScale: 1.2
+        readonly property real largeScale: 1.4
+
+        property bool isArrowPress: false
+
         Component.onCompleted: {
             activity.start.connect(start)
             activity.stop.connect(stop)
@@ -61,6 +67,25 @@ ActivityBase {
                 source: Activity.duckColorURL + "blue_duck.svg"
                 sourceSize.width: 0.12 * parent.width
                 sourceSize.height: 0.13 * parent.height
+
+                SequentialAnimation {
+                    running: true
+                    loops: Animation.Infinite
+                    NumberAnimation {
+                        target: mainDuck
+                        property: "rotation"
+                        from: -10; to: 10
+                        duration: 400 + Math.floor(Math.random() * 400)
+                        easing.type: Easing.InOutQuad
+                    }
+                    NumberAnimation {
+                        target: mainDuck
+                        property: "rotation"
+                        from: 10; to: -10
+                        duration: 400 + Math.floor(Math.random() * 400)
+                        easing.type: Easing.InOutQuad
+                    }
+                }
             }
 
             MouseArea {
@@ -77,15 +102,13 @@ ActivityBase {
                     var moveX = mouseX - startX
                     var moveY = mouseY - startY
 
+                    background.isArrowPress = false
                     background.movingMainDuck(moveX,moveY)
 
                     startX = mouseX
                     startY = mouseY
                 }
             }
-
-            Behavior on x { PropertyAnimation { duration: 500 } }
-            Behavior on y { PropertyAnimation { duration: 500 } }
         }
 
         MultiPointTouchArea {
@@ -108,6 +131,8 @@ ActivityBase {
                     var touch = touchPoints[i]
                     var moveX = touch.x - previousX
                     var moveY = touch.y - previousY
+
+                    background.isArrowPress = false
                     background.movingMainDuck(moveX,moveY)
 
                     previousX = touch.x
@@ -127,22 +152,22 @@ ActivityBase {
                         var arrowsBlock = arrowsArea.childAt(arrowsPoint.x, arrowsPoint.y)
 
                         if(arrowsBlock) {
-                            background.resetArrowScale()
+                            background.isArrowPress = true
                             if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.upArrow)) {
                                 background.movingMainDuck(0, -mainArea.downDirectionLimit)
-                                arrowsArea.upArrow.scale = 1.4
+                                arrowsArea.upArrow.scale = largeScale
                             }
                             else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.downArrow)) {
                                 background.movingMainDuck(0, mainArea.downDirectionLimit)
-                                arrowsArea.downArrow.scale = 1.4
+                                arrowsArea.downArrow.scale = largeScale
                             }
                             else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.leftArrow)) {
                                 background.movingMainDuck(-mainArea.rightDirectionLimit, 0)
-                                arrowsArea.leftArrow.scale = 1.4
+                                arrowsArea.leftArrow.scale = largeScale
                             }
                             else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.rightArrow)) {
                                 background.movingMainDuck(mainArea.rightDirectionLimit, 0)
-                                arrowsArea.rightArrow.scale = 1.4
+                                arrowsArea.rightArrow.scale = largeScale
                             }
                             else {
                                 items.audioEffects.play(Activity.audioURL + "win.wav")
@@ -191,42 +216,50 @@ ActivityBase {
             }
 
             resetArrowScale()
+            if(!isArrowPress) indicateArrowScale(previousDuckX, previousDuckY)
+        }
 
+        function indicateArrowScale(previousDuckX, previousDuckY) {
             var diffX = mainArea.mainDuckX - previousDuckX
             var diffY = mainArea.mainDuckY - previousDuckY
 
-            if(!diffX) {
-                if(diffY < 0) arrowsArea.upArrow.scale = 1.4
-                else arrowsArea.downArrow.scale = 1.4
+            if(diffX === 0 && diffY === 0) return;
+
+            // In case main duck moves in the y-direction only.
+            if(diffX === 0) {
+                if(diffY < 0) arrowsArea.upArrow.scale = largeScale
+                else arrowsArea.downArrow.scale = largeScale
                 return
             }
 
-            if(!diffY) {
-                if(diffX < 0) arrowsArea.leftArrow.scale = 1.4
-                else arrowsArea.rightArrow.scale = 1.4
+            // In case main duck moves in the x-direction only.
+            if(diffY === 0) {
+                if(diffX < 0) arrowsArea.leftArrow.scale = largeScale
+                else arrowsArea.rightArrow.scale = largeScale
                 return
             }
 
+            // In case main duck moves in both x and y directions.
             if(Math.abs(diffX) > Math.abs(diffY)) {
-                if(diffX < 0) arrowsArea.leftArrow.scale = 1.4
-                else arrowsArea.rightArrow.scale = 1.4
+                if(diffX < 0) arrowsArea.leftArrow.scale = largeScale
+                else arrowsArea.rightArrow.scale = largeScale
 
-                if(diffY < 0) arrowsArea.upArrow.scale = 1.2
-                else arrowsArea.downArrow.scale = 1.2
+                if(diffY < 0) arrowsArea.upArrow.scale = mediumScale
+                else arrowsArea.downArrow.scale = mediumScale
             }
             else if(Math.abs(diffX) < Math.abs(diffY)) {
-                if(diffX < 0) arrowsArea.leftArrow.scale = 1.2
-                else arrowsArea.rightArrow.scale = 1.2
+                if(diffX < 0) arrowsArea.leftArrow.scale = mediumScale
+                else arrowsArea.rightArrow.scale = mediumScale
 
-                if(diffY < 0) arrowsArea.upArrow.scale = 1.4
-                else arrowsArea.downArrow.scale = 1.4
+                if(diffY < 0) arrowsArea.upArrow.scale = largeScale
+                else arrowsArea.downArrow.scale = largeScale
             }
             else {
-                if(diffX < 0) arrowsArea.leftArrow.scale = 1.2
-                else arrowsArea.rightArrow.scale = 1.2
+                if(diffX < 0) arrowsArea.leftArrow.scale = mediumScale
+                else arrowsArea.rightArrow.scale = mediumScale
 
-                if(diffY < 0) arrowsArea.upArrow.scale = 1.2
-                else arrowsArea.downArrow.scale = 1.2
+                if(diffY < 0) arrowsArea.upArrow.scale = mediumScale
+                else arrowsArea.downArrow.scale = mediumScale
             }
         }
 
@@ -239,6 +272,7 @@ ActivityBase {
             anchors.topMargin: parent.height * 0.01
             anchors.right: parent.right
 
+            // To avoid having circle indicator when pressing in arrows area.
             Rectangle {
                 anchors.fill: parent
                 color: "transparent"
@@ -263,6 +297,8 @@ ActivityBase {
                 anchors.topMargin: 0.05 * arrowsArea.height
                 anchors.horizontalCenter: arrowsArea.horizontalCenter
                 rotation: -90
+
+                Behavior on scale { NumberAnimation { duration: 300 } }
             }
 
             Image {
@@ -273,6 +309,8 @@ ActivityBase {
                 anchors.left: upArrow.right
                 anchors.top: upArrow.bottom
                 rotation: 0
+
+                Behavior on scale { NumberAnimation { duration: 300 } }
             }
 
             Image {
@@ -284,6 +322,8 @@ ActivityBase {
                 anchors.topMargin: rightArrow.height
                 anchors.left: upArrow.left
                 rotation: 90
+
+                Behavior on scale { NumberAnimation { duration: 300 } }
             }
 
             Image {
@@ -294,6 +334,8 @@ ActivityBase {
                 anchors.right: upArrow.left
                 anchors.top: upArrow.bottom
                 rotation: 180
+
+                Behavior on scale { NumberAnimation { duration: 300 } }
             }
         }
 
@@ -329,27 +371,25 @@ ActivityBase {
                     sourceSize.width: duckRepeater.width
                     sourceSize.height: duckRepeater.height * 0.15
 
+                    ParticleSystemStarLoader {
+                        id: particles
+                        clip: false
+                    }
+
                     SequentialAnimation {
-                        id: anim
                         running: duckRepeater !== -1 && Activity.duckImages[duckRepeater.currentIndex] === image
-                        loops: 5
+                        loops: 1
                         NumberAnimation {
                             target: duckImage
                             property: "rotation"
-                            from: -10; to: 10
-                            duration: 400 + Math.floor(Math.random() * 400)
-                            easing.type: Easing.InOutQuad
-                        }
-                        NumberAnimation {
-                            target: duckImage
-                            property: "rotation"
-                            from: 10; to: -10
-                            duration: 400 + Math.floor(Math.random() * 400)
+                            from: 0; to: 360
+                            duration: 600
                             easing.type: Easing.InOutQuad
                         }
                         onRunningChanged: {
                             if(running) {
                                 Activity.playSound(model.index)
+                                particles.burst(40)
                             }
                             else {
                                 rotation = 0;
@@ -386,10 +426,10 @@ ActivityBase {
         }
 
         function resetArrowScale() {
-            arrowsArea.upArrow.scale = 1
-            arrowsArea.downArrow.scale = 1
-            arrowsArea.leftArrow.scale = 1
-            arrowsArea.rightArrow.scale = 1
+            arrowsArea.upArrow.scale = defaultScale
+            arrowsArea.downArrow.scale = defaultScale
+            arrowsArea.leftArrow.scale = defaultScale
+            arrowsArea.rightArrow.scale = defaultScale
         }
 
         DialogHelp {
