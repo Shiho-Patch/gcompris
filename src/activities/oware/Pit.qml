@@ -48,6 +48,10 @@ Item {
             })
     }
 
+    function getSeedSize() {
+        return 0.6 * gridView.cellWidth
+    }
+
     Rectangle {
         id: circle
         color: '#c4c4c4'

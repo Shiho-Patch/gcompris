@@ -13,6 +13,9 @@ var url = "qrc:/gcompris/src/activities/oware/resource/";
 // 1 -> player1, 2 ->player2
 var turn
 
+// properties: player, index
+var lastPos, basePos
+
 function start(items_) {
     items = items_
     initLevel()
@@ -28,21 +31,29 @@ function initLevel() {
     turn = 1
 }
 
-function processMove(player, index) {
-    if(turn !== player)
+function processMove(player, ind) {
+    if(turn !== player || items.isDistributionAnimationPlaying)
         return
 
     if(player === 1) {
-        items.hand1.seeds = items.pitListModel1.get(index).count
-        items.pitListModel1.get(index).count = 0
+        items.hand1.seeds = items.board.pitRepeater1.itemAt(ind).seeds
+        items.board.pitRepeater1.itemAt(ind).seeds = 0
     }
     else {
-        items.hand2.seeds = items.pitListModel2.get(index).count
-        items.pitListModel2.get(index).count = 0
+        items.hand2.seeds = items.board.pitRepeater2.itemAt(ind).seeds
+        items.board.pitRepeater2.itemAt(ind).seeds = 0
     }
 
-    redistribute(index)
-    switchTurn()
+    lastPos = {
+        player: turn,
+        index: ind
+    }
+    basePos = {
+        player: turn,
+        index: ind
+    }
+
+    redistribute()
 }
 
 function switchTurn() {
@@ -58,65 +69,45 @@ function switchTurn() {
     }
 }
 
-function nextAntiClockwise(posObject) {
-    // posObject.player, posObject.index
-    if(posObject.player === 1) {
-        if(posObject.index === 0)
-            posObject.player++
+function nextAntiClockwise(lastPos) {
+    // lastPos.player, lastPos.index
+    if(lastPos.player === 1) {
+        if(lastPos.index === 0)
+            lastPos.player++
         else
-            posObject.index--
+            lastPos.index--
     }
     else {
-        if(posObject.index === items.pitListModel1.count - 1)
-            posObject.player--
+        if(lastPos.index === 5)
+            lastPos.player--
         else
-            posObject.index++
+            lastPos.index++
     }
 }
 
-function redistribute(beginIndex) {
-    var posObject = {
-        player: turn,
-        index: beginIndex
+function getGlobalPos(component) {
+    if(!component || component.id === 'background')
+        return [0, 0]
+    
+    var pos = getGlobalPos(component.parent)
+    return [pos[0] + component.x, pos[1] + component.y]
+}
+
+function redistribute() {
+    if(!items.hand1.seeds && !items.hand2.seeds) {
+        items.isDistributionAnimationPlaying = false
+        switchTurn()
+        return
     }
+    nextAntiClockwise(lastPos)
 
-    while(items.hand1.seeds || items.hand2.seeds) {
-        nextAntiClockwise(posObject)
+    // skip if back to original pit
+    if(lastPos.player === basePos.player && lastPos.index === basePos.index)
+        nextAntiClockwise(lastPos)
 
-        // skip if back to original pit
-        if(posObject.player === turn && posObject.index === beginIndex)
-            continue
+    // incremement count of seeds in corresponding pit
+    var fromPit = (items.hand1.seeds ? items.hand1 : items.hand2)
+    var toPit = (lastPos.player == 1 ? items.board.pitRepeater1.itemAt(lastPos.index) : items.board.pitRepeater2.itemAt(lastPos.index))
 
-        // incremement count of seeds in corresponding pit
-        if(posObject.player === 1) {
-            items.pitListModel1.get(posObject.index).count++
-
-            var count = items.pitListModel1.get(posObject.index).count
-            if(posObject.player !== turn && (count === 2 || count === 3)) {
-                if(turn === 1)
-                    items.player1score.playerScore += count
-                else
-                    items.player2score.playerScore += count
-                items.pitListModel1.get(posObject.index).count = 0
-            }
-        }
-        else {
-            items.pitListModel2.get(posObject.index).count++
-
-            var count = items.pitListModel2.get(posObject.index).count
-            if(posObject.player !== turn && (count === 2 || count === 3)) {
-                if(turn === 1)
-                    items.player1score.playerScore += count
-                else
-                    items.player2score.playerScore += count
-                items.pitListModel2.get(posObject.index).count = 0
-            }
-        }
-
-        // reduce count in hand
-        if(turn === 1)
-            items.hand1.seeds--
-        else
-            items.hand2.seeds--
-    }
+    items.animationSeed.startAnimation(fromPit, toPit)
 }
