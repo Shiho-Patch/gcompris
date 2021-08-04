@@ -19,6 +19,7 @@ Item {
     property int player
     property bool responsive: true
     property bool label: true
+    property ListModel pitListModel
 
     height: circle.height + ((label) ? text.height : 0)
     
@@ -46,6 +47,10 @@ Item {
             representationListModel.set(i, { 
                 display: representation.charAt(i) == '1' 
             })
+    }
+
+    function getSeedSize() {
+        return 0.6 * gridView.cellWidth
     }
 
     Rectangle {

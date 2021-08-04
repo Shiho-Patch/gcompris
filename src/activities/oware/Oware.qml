@@ -36,10 +36,10 @@ ActivityBase {
             property alias board: board
             property alias player1score: player1score
             property alias player2score: player2score
-            property alias pitListModel1: pitListModel1
-            property alias pitListModel2: pitListModel2
             property alias hand1: hand1
             property alias hand2: hand2
+            property alias animationSeed: animationSeed
+            property bool isDistributionAnimationPlaying: false
         }
 
         onStart: { Activity.start(items) }
@@ -124,14 +124,6 @@ ActivityBase {
             }
         }
 
-        ListModel {
-            id: pitListModel1
-        }
-
-        ListModel {
-            id: pitListModel2
-        }
-
         Board {
             id: board
             anchors {
@@ -141,8 +133,64 @@ ActivityBase {
             width: Math.min(layoutArea.width / 7, layoutArea.height / 5) * 6
         }
 
-        SequentialAnimation {
-            id: distributeAnimation
+        Rectangle {
+            id: animationSeed
+            visible: false
+            height: width
+            radius: width / 2
+            color: 'black'
+            property Pit fromPit
+            property Pit toPit
+
+            signal startAnimation(Pit from, Pit to)
+
+            onStartAnimation: {
+                items.isDistributionAnimationPlaying = true
+                fromPit = from
+                toPit = to
+
+                var fromPos = Activity.getGlobalPos(fromPit)
+                x = fromPos[0] + fromPit.width / 2
+                y = fromPos[1] + fromPit.width / 2
+
+                var toPos = Activity.getGlobalPos(toPit)
+                xAnim.to = toPos[0] + toPit.width / 2
+                yAnim.to = toPos[1] + toPit.width / 2
+
+                width = fromPit.getSeedSize()
+                sizeAnim.to = toPit.getSeedSize()
+
+                visible = true
+                fromPit.seeds = fromPit.seeds - 1
+                parallelAnimation.running = true
+            }
+
+            ParallelAnimation {
+                id: parallelAnimation
+                NumberAnimation {
+                    id: xAnim
+                    target: animationSeed
+                    properties: "x"
+                    duration: 1000
+                }
+                NumberAnimation {
+                    id: yAnim
+                    target: animationSeed
+                    properties: "y"
+                    duration: 1000
+                }
+                PropertyAnimation {
+                    id: sizeAnim
+                    target: animationSeed
+                    property: "width"
+                }
+
+                onStopped: {
+                    animationSeed.visible = false
+                    animationSeed.toPit.seeds = animationSeed.toPit.seeds + 1
+                    Activity.redistribute()
+                }
+            }
         }
 
         DialogHelp {
