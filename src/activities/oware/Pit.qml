@@ -19,6 +19,7 @@ Item {
     property int player
     property bool responsive: true
     property bool label: true
+    property bool highlight: false
 
     height: circle.height + ((label) ? text.height : 0)
     
@@ -54,7 +55,7 @@ Item {
 
     Rectangle {
         id: circle
-        color: '#c4c4c4'
+        color: (highlight ? 'yellow' : '#c4c4c4')
         width: parent.width
         height: width
         radius: width / 2
@@ -79,6 +80,7 @@ Item {
                     height: width
                     color: 'black'
                     visible: display
+                    opacity: label ? 1 : 0.3
                     radius: width / 2
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.verticalCenter: parent.verticalCenter
@@ -89,7 +91,6 @@ Item {
 
     GCText {
         id: text
-        opacity: label ? 1 : 0.5
         anchors {
             top: label ? circle.bottom : undefined
             verticalCenter: label ? undefined : circle.verticalCenter

@@ -39,6 +39,7 @@ ActivityBase {
             property alias hand1: hand1
             property alias hand2: hand2
             property alias animationSeed: animationSeed
+            property alias teleportAnimation: teleportAnimation
             property bool isDistributionAnimationPlaying: false
         }
 
@@ -141,27 +142,28 @@ ActivityBase {
             color: 'black'
             property Pit fromPit
             property Pit toPit
+            property int animationDurationMillis: 750
 
             signal startAnimation(Pit from, Pit to)
 
             onStartAnimation: {
                 items.isDistributionAnimationPlaying = true
-                fromPit = from
-                toPit = to
+                animationSeed.fromPit = from
+                animationSeed.toPit = to
 
-                var fromPos = Activity.getGlobalPos(fromPit)
-                x = fromPos[0] + fromPit.width / 2
-                y = fromPos[1] + fromPit.width / 2
+                var fromPos = Activity.getGlobalPos(animationSeed.fromPit)
+                x = fromPos[0] + animationSeed.fromPit.width / 2
+                y = fromPos[1] + animationSeed.fromPit.width / 2
 
-                var toPos = Activity.getGlobalPos(toPit)
-                xAnim.to = toPos[0] + toPit.width / 2
-                yAnim.to = toPos[1] + toPit.width / 2
+                var toPos = Activity.getGlobalPos(animationSeed.toPit)
+                xAnim.to = toPos[0] + animationSeed.toPit.width / 2
+                yAnim.to = toPos[1] + animationSeed.toPit.width / 2
 
-                width = fromPit.getSeedSize()
-                sizeAnim.to = toPit.getSeedSize()
+                width = animationSeed.fromPit.getSeedSize()
+                sizeAnim.to = animationSeed.toPit.getSeedSize()
 
                 visible = true
-                fromPit.seeds = fromPit.seeds - 1
+                animationSeed.fromPit.seeds = animationSeed.fromPit.seeds - 1
                 parallelAnimation.running = true
             }
 
@@ -171,24 +173,91 @@ ActivityBase {
                     id: xAnim
                     target: animationSeed
                     property: "x"
-                    duration: 1000
+                    duration: animationSeed.animationDurationMillis
                 }
                 NumberAnimation {
                     id: yAnim
                     target: animationSeed
                     property: "y"
-                    duration: 1000
+                    duration: animationSeed.animationDurationMillis
                 }
                 PropertyAnimation {
                     id: sizeAnim
                     target: animationSeed
                     property: "width"
-                    duration: 1000
+                    duration: animationSeed.animationDurationMillis
                 }
 
                 onStopped: {
                     animationSeed.visible = false
                     animationSeed.toPit.seeds = animationSeed.toPit.seeds + 1
+                    Activity.checkCapture(animationSeed.toPit)
+                    Activity.redistribute()
+                }
+            }
+        }
+        
+        Item {
+            id: teleportAnimation
+            property Pit fromPit
+            property Pit toPit
+            property int noOfSeeds
+            property int animationDurationMillis: 750
+
+            signal start(Pit from, Pit to)
+            onStart: {
+                teleportAnimation.fromPit = from
+                teleportAnimation.toPit = to
+                noOfSeeds = teleportAnimation.fromPit.seeds
+                teleportSequenceAnimation.running = true
+            }
+
+            SequentialAnimation {
+                id: teleportSequenceAnimation
+                PropertyAnimation {
+                    id: fromHighlightOnAnim
+                    target: teleportAnimation.fromPit
+                    property: "highlight"
+                    to: true
+                }
+                PauseAnimation { duration: teleportAnimation.animationDurationMillis }
+                PropertyAnimation {
+                    id: toHighlightOnAnim
+                    target: teleportAnimation.toPit
+                    property: "highlight"
+                    to: true
+                }
+                PauseAnimation { duration: teleportAnimation.animationDurationMillis }
+                PropertyAnimation {
+                    id: fromReduceAnim
+                    target: teleportAnimation.fromPit
+                    property: "seeds"
+                    to: 0
+                }
+                PropertyAnimation {
+                    id: toIncreaseAnim
+                    target: teleportAnimation.toPit
+                    property: "seeds"
+                    to: teleportAnimation.noOfSeeds
+                }
+                PauseAnimation { duration: teleportAnimation.animationDurationMillis }
+                ParallelAnimation {
+                    PropertyAnimation {
+                        id: fromHighlightOffAnim
+                        target: teleportAnimation.fromPit
+                        property: "highlight"
+                        to: false
+                    }
+                    PropertyAnimation {
+                        id: toHighlightOffAnim
+                        target: teleportAnimation.toPit
+                        property: "highlight"
+                        to: false
+                    }
+                }
+                PauseAnimation { duration: teleportAnimation.animationDurationMillis }
+                
+                onStopped: {
                     Activity.redistribute()
                 }
             }
