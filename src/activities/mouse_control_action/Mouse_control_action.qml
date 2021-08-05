@@ -8,6 +8,7 @@ import GCompris 1.0
 
 import "../../core"
 import "mouse_control_action.js" as Activity
+import "qrc:/gcompris/src/core/core.js" as Core
 
 ActivityBase {
     id: activity
@@ -29,7 +30,12 @@ ActivityBase {
         readonly property real mediumScale: 1.2
         readonly property real largeScale: 1.4
 
-        property bool isArrowPress: false
+        property bool leftArrowPressed: false
+        property bool rightArrowPressed: false
+        property bool upArrowPressed: false
+        property bool downArrowPressed: false
+
+        property bool timerRunning: false
 
         Component.onCompleted: {
             activity.start.connect(start)
@@ -52,9 +58,9 @@ ActivityBase {
 
         Item {
             id: mainArea
-            width: background.width - duckColumn.width - arrowsArea.width
-            height: background.height - bar.height
-            anchors.left: duckColumn.right
+            width: background.width - duckGrid.width - arrowsArea.width
+            height: background.height - bar.height * 1.1
+            anchors.left: duckGrid.right
 
             readonly property double rightDirectionLimit: mainArea.width - mainDuck.width * 1.3
             readonly property double downDirectionLimit: mainArea.height - mainDuck.height
@@ -65,8 +71,8 @@ ActivityBase {
             Image {
                 id: mainDuck
                 source: Activity.duckColorURL + "blue_duck.svg"
-                sourceSize.width: 0.12 * parent.width
-                sourceSize.height: 0.13 * parent.height
+                sourceSize.width: 70 * ApplicationInfo.ratio
+                sourceSize.height: 70 * ApplicationInfo.ratio
 
                 SequentialAnimation {
                     running: true
@@ -102,7 +108,6 @@ ActivityBase {
                     var moveX = mouseX - startX
                     var moveY = mouseY - startY
 
-                    background.isArrowPress = false
                     background.movingMainDuck(moveX,moveY)
 
                     startX = mouseX
@@ -123,6 +128,32 @@ ActivityBase {
                     var touch = touchPoints[i]
                     previousX = touch.startX
                     previousY = touch.startY
+
+                    var arrowsPoint = parent.mapToItem(arrowsArea, touch.x, touch.y)
+                    var arrowsBlock = arrowsArea.childAt(arrowsPoint.x, arrowsPoint.y)
+
+                    if(arrowsBlock) {
+                        if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.upArrow)) {
+                            pressArrowTimer.limitX = 0
+                            pressArrowTimer.limitY = -mainArea.downDirectionLimit
+                        }
+                        else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.downArrow)) {
+                            pressArrowTimer.limitX = 0
+                            pressArrowTimer.limitY = mainArea.downDirectionLimit
+                        }
+                        else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.leftArrow)) {
+                            pressArrowTimer.limitX = -mainArea.rightDirectionLimit
+                            pressArrowTimer.limitY = 0
+                        }
+                        else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.rightArrow)) {
+                            pressArrowTimer.limitX = mainArea.rightDirectionLimit
+                            pressArrowTimer.limitY = 0
+                        }
+                        else {
+                            items.audioEffects.play(Activity.audioURL + "win.wav")
+                        }
+                        pressArrowTimer.restart()
+                    }
                 }
             }
 
@@ -132,7 +163,6 @@ ActivityBase {
                     var moveX = touch.x - previousX
                     var moveY = touch.y - previousY
 
-                    background.isArrowPress = false
                     background.movingMainDuck(moveX,moveY)
 
                     previousX = touch.x
@@ -145,39 +175,19 @@ ActivityBase {
                     var touch = touchPoints[i]
 
                     if(touch.x === touch.startX && touch.y === touch.startY) {
-                        var ducksPoint = parent.mapToItem(duckColumn, touch.x, touch.y)
-                        var ducksBlock = duckColumn.childAt(ducksPoint.x, ducksPoint.y)
+                        var ducksPoint = parent.mapToItem(duckGrid, touch.x, touch.y)
+                        var ducksBlock = duckGrid.childAt(ducksPoint.x, ducksPoint.y)
 
                         var arrowsPoint = parent.mapToItem(arrowsArea, touch.x, touch.y)
                         var arrowsBlock = arrowsArea.childAt(arrowsPoint.x, arrowsPoint.y)
 
                         if(arrowsBlock) {
-                            background.isArrowPress = true
-                            if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.upArrow)) {
-                                background.movingMainDuck(0, -mainArea.downDirectionLimit)
-                                arrowsArea.upArrow.scale = largeScale
-                            }
-                            else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.downArrow)) {
-                                background.movingMainDuck(0, mainArea.downDirectionLimit)
-                                arrowsArea.downArrow.scale = largeScale
-                            }
-                            else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.leftArrow)) {
-                                background.movingMainDuck(-mainArea.rightDirectionLimit, 0)
-                                arrowsArea.leftArrow.scale = largeScale
-                            }
-                            else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.rightArrow)) {
-                                background.movingMainDuck(mainArea.rightDirectionLimit, 0)
-                                arrowsArea.rightArrow.scale = largeScale
-                            }
-                            else {
-                                items.audioEffects.play(Activity.audioURL + "win.wav")
-                            }
+                            background.resetArrowScale()
+                            pressArrowTimer.stop()
                         }
                         else if(ducksBlock) {
-                            var startDuckColumn = duckColumn.y
-                            var duckHeight = duckColumn.height * 0.15 + duckColumn.spacing
-                            var currentDuck = Math.floor(Math.abs(touch.y - startDuckColumn) / duckHeight)
-                            ducksBlock.identifyCurrentDuck(currentDuck)
+                            duckGrid.clickedX = touch.x
+                            duckGrid.clickedY = touch.y
                         }
                         else {
                             pressCircle.x = touch.x - pressCircle.width / 2
@@ -185,7 +195,50 @@ ActivityBase {
                             pressCircle.visible = true
                         }
                     }
+                    else {
+                        background.resetArrowScale()
+                    }
                 }
+            }
+        }
+
+        Timer {
+            id: pressArrowTimer
+
+            repeat: true
+            property real limitX: 0
+            property real  limitY: 0
+
+            triggeredOnStart: true
+            onTriggered: limitX == 0 ? (limitY < 0 ? movingMainDuckToUp() : movingMainDuckToDown()) :
+                                       (limitX < 0 ? movingMainDuckToLeft() : movingMainDuckToRight())
+        }
+
+        function movingMainDuckToUp() {
+            arrowsArea.upArrow.scale = background.largeScale
+            if(mainArea.mainDuckY - 100 >= 0) {
+                mainArea.mainDuckY -= 100;
+            }
+        }
+
+        function movingMainDuckToDown() {
+            arrowsArea.downArrow.scale = background.largeScale
+            if(mainArea.mainDuckY + 100 <= mainArea.downDirectionLimit) {
+                mainArea.mainDuckY += 100;
+            }
+        }
+
+        function movingMainDuckToLeft() {
+            arrowsArea.leftArrow.scale = background.largeScale
+            if(mainArea.mainDuckX - 100 >= 0) {
+                mainArea.mainDuckX -= 100;
+            }
+        }
+
+        function movingMainDuckToRight() {
+            arrowsArea.rightArrow.scale = background.largeScale
+            if(mainArea.mainDuckX + 100 <= mainArea.rightDirectionLimit) {
+                mainArea.mainDuckX += 100;
             }
         }
 
@@ -216,7 +269,7 @@ ActivityBase {
             }
 
             resetArrowScale()
-            if(!isArrowPress) indicateArrowScale(previousDuckX, previousDuckY)
+            indicateArrowScale(previousDuckX, previousDuckY)
         }
 
         function indicateArrowScale(previousDuckX, previousDuckY) {
@@ -298,7 +351,7 @@ ActivityBase {
                 anchors.horizontalCenter: arrowsArea.horizontalCenter
                 rotation: -90
 
-                Behavior on scale { NumberAnimation { duration: 300 } }
+                Behavior on scale { NumberAnimation { duration: 200 } }
             }
 
             Image {
@@ -310,7 +363,7 @@ ActivityBase {
                 anchors.top: upArrow.bottom
                 rotation: 0
 
-                Behavior on scale { NumberAnimation { duration: 300 } }
+                Behavior on scale { NumberAnimation { duration: 200 } }
             }
 
             Image {
@@ -323,7 +376,7 @@ ActivityBase {
                 anchors.left: upArrow.left
                 rotation: 90
 
-                Behavior on scale { NumberAnimation { duration: 300 } }
+                Behavior on scale { NumberAnimation { duration: 200 } }
             }
 
             Image {
@@ -343,61 +396,71 @@ ActivityBase {
             id: duckModel
         }
 
-        Column {
-            id: duckColumn
-            width: parent.width * 0.1
-            height: parent.height - bar.height
-            anchors.left: parent.left
-            anchors.leftMargin: 0.05 * parent.height
+        GridView {
+            id: duckGrid
+            model: duckModel
             anchors.top: parent.top
-            anchors.topMargin: 0.07 * parent.height
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 0.05 * parent.height
+            anchors.bottom: bar.top
+            anchors.left: parent.left
+            anchors.margins: 5
+            width: mainDuck.width
+            flow: GridView.FlowTopToBottom
+            interactive: false
+            cellWidth: duckGrid.width
+            cellHeight: duckGrid.height * 0.25
 
-            Repeater {
-                id: duckRepeater
-                model: duckModel
-                anchors.fill: parent
+            property int clickedX: 0
+            property int clickedY: 0
 
-                property int currentIndex: -1
+            property bool isRunning: false
 
-                function identifyCurrentDuck(index) {
-                    duckRepeater.currentIndex = index
+            delegate: Image {
+                id: duckImage
+                source: Activity.duckColorURL + model.image + ".svg"
+                sourceSize.width: duckGrid.cellWidth
+                sourceSize.height: duckGrid.cellHeight * 0.8
+
+                function contains() {
+                    return (duckGrid.clickedX > duckImage.x && duckGrid.clickedX < duckImage.x + duckImage.width &&
+                            duckGrid.clickedY > duckImage.y && duckGrid.clickedY < duckImage.y + duckImage.height)
                 }
 
-                Image {
-                    id: duckImage
-                    source: Activity.duckColorURL + image + ".svg"
-                    sourceSize.width: duckRepeater.width
-                    sourceSize.height: duckRepeater.height * 0.15
+                ParticleSystemStarLoader {
+                    id: particles
+                    clip: false
+                }
 
-                    ParticleSystemStarLoader {
-                        id: particles
-                        clip: false
+                SequentialAnimation {
+                    running: contains()
+                    loops: 1
+                    NumberAnimation {
+                        target: duckImage
+                        property: "rotation"
+                        from: 0; to: 360
+                        duration: 600
+                        easing.type: Easing.InOutQuad
                     }
-
-                    SequentialAnimation {
-                        running: duckRepeater !== -1 && Activity.duckImages[duckRepeater.currentIndex] === image
-                        loops: 1
-                        NumberAnimation {
-                            target: duckImage
-                            property: "rotation"
-                            from: 0; to: 360
-                            duration: 600
-                            easing.type: Easing.InOutQuad
+                    onRunningChanged: {
+                        if(running) {
+                            Activity.playSound(model.index)
+                            particles.burst(40)
                         }
-                        onRunningChanged: {
-                            if(running) {
-                                Activity.playSound(model.index)
-                                particles.burst(40)
-                            }
-                            else {
-                                rotation = 0;
-                            }
+                        else {
+                            rotation = 0;
                         }
                     }
                 }
             }
+
+            add: Transition {
+                NumberAnimation {
+                    properties: "x"
+                    from: -width
+                    to: 0
+                    duration: 500
+                }
+            }
+
         }
 
         Rectangle {
