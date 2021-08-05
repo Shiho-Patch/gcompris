@@ -32,8 +32,43 @@ function initLevel() {
     turn = 1
 }
 
+function countSeedsInRow(pitRepeater) {
+    var count = 0
+    for(var i = 0; i < 6; ++i)
+        pitRepeater.itemAt(i).seeds
+    return count
+}
+
+function isValidMove(pit) {
+    if(pit.seeds === 0)
+        return false
+    var opponentSeeds = 0
+    var seedsTransferrable = 0
+
+    if(pit.player === 1) {
+        opponentSeeds = countSeedsInRow(items.board.pitRepeater2)
+        for(var i = 0; i < 6; ++i)
+            seedsTransferrable += Math.max(items.board.pitRepeater1.itemAt(i).seeds - i, 0)
+    }
+    else {
+        opponentSeeds = countSeedsInRow(items.board.pitRepeater1)
+        for(var i = 0; i < 6; ++i)
+            seedsTransferrable += Math.max(items.board.pitRepeater2.itemAt(i).seeds - (5 - i), 0)
+    }
+
+    if(opponentSeeds > 0)
+        return true
+
+    return seedsTransferrable > 0
+}
+
 function processMove(player, ind) {
     if(turn !== player || items.isDistributionAnimationPlaying)
+        return
+
+    if((turn === 1 && !isValidMove(items.board.pitRepeater1.itemAt(ind))) || 
+        (turn === 2 && !isValidMove(items.board.pitRepeater2.itemAt(ind)))
+    )
         return
 
     lastPos = {
@@ -53,18 +88,54 @@ function processMove(player, ind) {
     }
 }
 
+function checkWin() {
+    if(items.player1score.playerScore >= 25)
+        items.bonus.good("smiley")
+    else if(items.player2score.playerScore >= 25)
+        items.bonus.good("tux")
+    else if(items.player1score.playerScore === 24 && items.player2score.playerScore === 24)
+        items.bonus.good("lion")
+}
+
+function captureAll() {
+    for(var i = 0; i < 6; ++i) {
+        if(turn === 1) {
+            items.player1score.playerScore += items.board.pitRepeater1.itemAt(i).seeds
+            items.board.pitRepeater1.itemAt(i).seeds = 0
+        }
+        else {
+            items.player2score.playerScore += items.board.pitRepeater2.itemAt(i).seeds
+            items.board.pitRepeater2.itemAt(i).seeds = 0
+        }
+    }
+    checkWin()
+}
+
 function switchTurn() {
+    checkWin()
     if(turn === 1) {
         turn = 2
         items.player1score.endTurn()
         items.player2score.beginTurn()
         items.hand2.highlight = true
+
+        var valid = false
+        for(var i = 0; i < 6; ++i)
+            valid = valid | isValidMove(items.board.pitRepeater2.itemAt(i))
+        if(!valid)
+            captureAll()
     }
     else {
         turn = 1
         items.player2score.endTurn()
         items.player1score.beginTurn()
         items.hand1.highlight = true
+
+        var valid = false
+        for(var i = 0; i < 6; ++i)
+            valid = valid | isValidMove(items.board.pitRepeater1.itemAt(i))
+        if(!valid)
+            captureAll()
     }
 }
 
