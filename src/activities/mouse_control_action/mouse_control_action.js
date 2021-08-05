@@ -9,7 +9,7 @@
 
 var items;
 var duckImages = ["red_duck", "purple_duck", "orange_duck", "grey_duck"];
-var duckSounds = ["bleep", "brick", "flip", "crash"];
+var duckSounds = ["bleep", "brick", "flip", "completetask"];
 
 var audioURL = "qrc:/gcompris/src/core/resource/sounds/";
 var arrowImageURL = "qrc:/gcompris/src/activities/mouse_control_action/resource/arrow.svg";
