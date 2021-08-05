@@ -30,12 +30,7 @@ ActivityBase {
         readonly property real mediumScale: 1.2
         readonly property real largeScale: 1.4
 
-        property bool leftArrowPressed: false
-        property bool rightArrowPressed: false
-        property bool upArrowPressed: false
-        property bool downArrowPressed: false
-
-        property bool timerRunning: false
+        property bool isArrowPressed: false
 
         Component.onCompleted: {
             activity.start.connect(start)
@@ -59,7 +54,7 @@ ActivityBase {
         Item {
             id: mainArea
             width: background.width - duckGrid.width - arrowsArea.width
-            height: background.height - bar.height * 1.1
+            height: background.height - bar.height * 1.05
             anchors.left: duckGrid.right
 
             readonly property double rightDirectionLimit: mainArea.width - mainDuck.width * 1.3
@@ -133,32 +128,37 @@ ActivityBase {
                     var arrowsBlock = arrowsArea.childAt(arrowsPoint.x, arrowsPoint.y)
 
                     if(arrowsBlock) {
+                        background.isArrowPressed = true
                         if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.upArrow)) {
-                            pressArrowTimer.limitX = 0
-                            pressArrowTimer.limitY = -mainArea.downDirectionLimit
+                            pressArrowTimer.limit = 0
+                            pressArrowTimer.isVertical = true
+                            pressArrowTimer.restart()
                         }
                         else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.downArrow)) {
-                            pressArrowTimer.limitX = 0
-                            pressArrowTimer.limitY = mainArea.downDirectionLimit
+                            pressArrowTimer.limit = mainArea.downDirectionLimit
+                            pressArrowTimer.isVertical = true
+                            pressArrowTimer.restart()
                         }
                         else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.leftArrow)) {
-                            pressArrowTimer.limitX = -mainArea.rightDirectionLimit
-                            pressArrowTimer.limitY = 0
+                            pressArrowTimer.limit = 0
+                            pressArrowTimer.isVertical = false
+                            pressArrowTimer.restart()
                         }
                         else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.rightArrow)) {
-                            pressArrowTimer.limitX = mainArea.rightDirectionLimit
-                            pressArrowTimer.limitY = 0
+                            pressArrowTimer.limit = mainArea.rightDirectionLimit
+                            pressArrowTimer.isVertical = false
+                            pressArrowTimer.restart()
                         }
                         else {
                             items.audioEffects.play(Activity.audioURL + "win.wav")
                         }
-                        pressArrowTimer.restart()
                     }
                 }
             }
 
             onTouchUpdated: {
                 for(var i in touchPoints) {
+                    if(background.isArrowPressed) return;
                     var touch = touchPoints[i]
                     var moveX = touch.x - previousX
                     var moveY = touch.y - previousY
@@ -183,13 +183,14 @@ ActivityBase {
 
                         if(arrowsBlock) {
                             background.resetArrowScale()
+                            background.isArrowPressed = false
                             pressArrowTimer.stop()
                         }
                         else if(ducksBlock) {
                             duckGrid.clickedX = touch.x
                             duckGrid.clickedY = touch.y
                         }
-                        else {
+                        else if(!ducksPoint){
                             pressCircle.x = touch.x - pressCircle.width / 2
                             pressCircle.y = touch.y - pressCircle.height / 2
                             pressCircle.visible = true
@@ -205,40 +206,45 @@ ActivityBase {
         Timer {
             id: pressArrowTimer
 
+            property real limit
+            property bool isVertical
+
             repeat: true
-            property real limitX: 0
-            property real  limitY: 0
-
             triggeredOnStart: true
-            onTriggered: limitX == 0 ? (limitY < 0 ? movingMainDuckToUp() : movingMainDuckToDown()) :
-                                       (limitX < 0 ? movingMainDuckToLeft() : movingMainDuckToRight())
+            onTriggered: isVertical ? movingDuckVertically() : movingDuckHorizontally()
         }
 
-        function movingMainDuckToUp() {
-            arrowsArea.upArrow.scale = background.largeScale
-            if(mainArea.mainDuckY - 100 >= 0) {
-                mainArea.mainDuckY -= 100;
+        function movingDuckHorizontally() {
+            // Move duck in the left direction.
+            if(pressArrowTimer.limit == 0) {
+                arrowsArea.leftArrow.scale = background.largeScale
+                if(mainArea.mainDuckX - 50 >= pressArrowTimer.limit) {
+                    mainArea.mainDuckX -= 50;
+                }
+            }
+            // Move duck in the right direction.
+            else {
+                arrowsArea.rightArrow.scale = background.largeScale
+                if(mainArea.mainDuckX + 50 <= pressArrowTimer.limit) {
+                    mainArea.mainDuckX += 50;
+                }
             }
         }
 
-        function movingMainDuckToDown() {
-            arrowsArea.downArrow.scale = background.largeScale
-            if(mainArea.mainDuckY + 100 <= mainArea.downDirectionLimit) {
-                mainArea.mainDuckY += 100;
+        function movingDuckVertically() {
+            // Move duck upwards.
+            if(pressArrowTimer.limit == 0) {
+                arrowsArea.upArrow.scale = background.largeScale
+                if(mainArea.mainDuckY - 50 >= pressArrowTimer.limit) {
+                    mainArea.mainDuckY -= 50;
+                }
             }
-        }
-
-        function movingMainDuckToLeft() {
-            arrowsArea.leftArrow.scale = background.largeScale
-            if(mainArea.mainDuckX - 100 >= 0) {
-                mainArea.mainDuckX -= 100;
-            }
-        }
-
-        function movingMainDuckToRight() {
-            arrowsArea.rightArrow.scale = background.largeScale
-            if(mainArea.mainDuckX + 100 <= mainArea.rightDirectionLimit) {
-                mainArea.mainDuckX += 100;
+            // Move duck downwards.
+            else {
+                arrowsArea.downArrow.scale = background.largeScale
+                if(mainArea.mainDuckY + 50 <= pressArrowTimer.limit) {
+                    mainArea.mainDuckY += 50;
+                }
             }
         }
 
@@ -421,6 +427,10 @@ ActivityBase {
                 sourceSize.height: duckGrid.cellHeight * 0.8
 
                 function contains() {
+                    console.log(duckGrid.clickedX)
+                    console.log(duckGrid.clickedY)
+                    console.log((duckGrid.clickedX > duckImage.x && duckGrid.clickedX < duckImage.x + duckImage.width &&
+                                 duckGrid.clickedY > duckImage.y && duckGrid.clickedY < duckImage.y + duckImage.height))
                     return (duckGrid.clickedX > duckImage.x && duckGrid.clickedX < duckImage.x + duckImage.width &&
                             duckGrid.clickedY > duckImage.y && duckGrid.clickedY < duckImage.y + duckImage.height)
                 }
@@ -443,7 +453,7 @@ ActivityBase {
                     onRunningChanged: {
                         if(running) {
                             Activity.playSound(model.index)
-                            particles.burst(40)
+                            particles.burst(20)
                         }
                         else {
                             rotation = 0;
@@ -460,7 +470,6 @@ ActivityBase {
                     duration: 500
                 }
             }
-
         }
 
         Rectangle {
