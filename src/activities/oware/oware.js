@@ -27,6 +27,7 @@ function stop() {
 function initLevel() {
     items.board.init()
     items.player1score.beginTurn();
+    items.hand1.highlight = true
     items.hand1.seeds = items.hand2.seeds = 0
     turn = 1
 }
@@ -34,15 +35,6 @@ function initLevel() {
 function processMove(player, ind) {
     if(turn !== player || items.isDistributionAnimationPlaying)
         return
-
-    if(player === 1) {
-        items.hand1.seeds = items.board.pitRepeater1.itemAt(ind).seeds
-        items.board.pitRepeater1.itemAt(ind).seeds = 0
-    }
-    else {
-        items.hand2.seeds = items.board.pitRepeater2.itemAt(ind).seeds
-        items.board.pitRepeater2.itemAt(ind).seeds = 0
-    }
 
     lastPos = {
         player: turn,
@@ -53,7 +45,12 @@ function processMove(player, ind) {
         index: ind
     }
 
-    redistribute()
+    if(player === 1) {
+        items.teleportAnimation.start(items.board.pitRepeater1.itemAt(ind), items.hand1)
+    }
+    else {
+        items.teleportAnimation.start(items.board.pitRepeater2.itemAt(ind), items.hand2)
+    }
 }
 
 function switchTurn() {
@@ -61,11 +58,13 @@ function switchTurn() {
         turn = 2
         items.player1score.endTurn()
         items.player2score.beginTurn()
+        items.hand2.highlight = true
     }
     else {
         turn = 1
         items.player2score.endTurn()
         items.player1score.beginTurn()
+        items.hand1.highlight = true
     }
 }
 
@@ -91,6 +90,17 @@ function getGlobalPos(component) {
     
     var pos = getGlobalPos(component.parent)
     return [pos[0] + component.x, pos[1] + component.y]
+}
+
+function checkCapture(pit) {
+    if((pit.seeds !== 2 && pit.seeds !== 3) || pit.player === turn)
+        return
+    
+    if(turn === 1)
+        items.player1score.playerScore += pit.seeds
+    else
+        items.player2score.playerScore += pit.seeds
+    pit.seeds = 0
 }
 
 function redistribute() {
