@@ -92,7 +92,7 @@ ActivityBase {
             MouseArea {
                 id: mouseMovement
                 anchors.fill: parent
-                enabled: true
+                enabled: false
                 hoverEnabled: true
 
                 property real startX: 0
@@ -103,14 +103,15 @@ ActivityBase {
                     startY = mouseY
                 }
 
-                onPositionChanged: {
-                    // Comparing the current mouse position with the previous mouse position
+                onMouseXChanged: {
                     var moveX = mouseX - startX
-                    var moveY = mouseY - startY
-
-                    background.movingMainDuck(moveX,moveY)
-
+                    background.movingDuckHorizontally(moveX)
                     startX = mouseX
+                }
+
+                onMouseYChanged: {
+                    var moveY = mouseY - startY
+                    background.movingDuckVertically(moveY)
                     startY = mouseY
                 }
             }
@@ -135,24 +136,19 @@ ActivityBase {
                     if(arrowsBlock) {
                         background.isArrowPressed = true
                         if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.upArrow)) {
-                            pressArrowTimer.limit = 0
-                            pressArrowTimer.isVertical = true
-                            pressArrowTimer.restart()
+                            pressArrowTimer.upPressed = true
+                            pressArrowTimer.start()
                         }
                         else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.downArrow)) {
-                            pressArrowTimer.limit = mainArea.downDirectionLimit
-                            pressArrowTimer.isVertical = true
-                            pressArrowTimer.restart()
+                            pressArrowTimer.downPressed = true
+                            pressArrowTimer.start()
                         }
                         else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.leftArrow)) {
-                            pressArrowTimer.limit = 0
-                            pressArrowTimer.isVertical = false
-                            pressArrowTimer.restart()
+                            pressArrowTimer.start()
                         }
                         else if(arrowsArea.contains(arrowsPoint.x, arrowsPoint.y, arrowsArea.rightArrow)) {
-                            pressArrowTimer.limit = mainArea.rightDirectionLimit
-                            pressArrowTimer.isVertical = false
-                            pressArrowTimer.restart()
+                            pressArrowTimer.rightPressed = true
+                            pressArrowTimer.start()
                         }
                         else {
                             items.audioEffects.play(Activity.audioURL + "win.wav")
@@ -169,7 +165,8 @@ ActivityBase {
                     var moveX = touch.x - previousX
                     var moveY = touch.y - previousY
 
-                    background.movingMainDuck(moveX,moveY)
+                    background.movingDuckHorizontally(moveX)
+                    background.movingDuckVertically(moveY)
 
                     previousX = touch.x
                     previousY = touch.y
@@ -197,9 +194,9 @@ ActivityBase {
                         }
                     }
 
-                    background.resetArrowScale()
                     background.isArrowPressed = false
-                    pressArrowTimer.stop()
+                    background.resetArrowScale()
+                    pressArrowTimer.stopTimer()
                 }
             }
         }
@@ -207,51 +204,27 @@ ActivityBase {
         Timer {
             id: pressArrowTimer
 
-            property real limit
-            property bool isVertical
+            property bool upPressed: false
+            property bool downPressed: false
+            property bool rightPressed: false
+
+            function stopTimer() {
+                upPressed = false
+                downPressed = false
+                rightPressed = false
+                stop()
+            }
 
             repeat: true
             triggeredOnStart: true
-            onTriggered: isVertical ? movingDuckVertically() : movingDuckHorizontally()
+            onTriggered: upPressed ? arrowsArea.upArrow.movingDuckUp() :
+                                     downPressed ? arrowsArea.downArrow.movingDuckDown() :
+                                                   rightPressed ? arrowsArea.rightArrow.movingDuckToRight() :
+                                                                  arrowsArea.leftArrow.movingDuckToLeft()
         }
 
-        function movingDuckHorizontally() {
-            // Move duck in the left direction.
-            if(pressArrowTimer.limit == 0) {
-                arrowsArea.leftArrow.scale = background.largeScale
-                if(mainArea.mainDuckX - 5 >= pressArrowTimer.limit) {
-                    mainArea.mainDuckX -= 5;
-                }
-            }
-            // Move duck in the right direction.
-            else {
-                arrowsArea.rightArrow.scale = background.largeScale
-                if(mainArea.mainDuckX + 5 <= pressArrowTimer.limit) {
-                    mainArea.mainDuckX += 5;
-                }
-            }
-        }
-
-        function movingDuckVertically() {
-            // Move duck upwards.
-            if(pressArrowTimer.limit == 0) {
-                arrowsArea.upArrow.scale = background.largeScale
-                if(mainArea.mainDuckY - 5 >= pressArrowTimer.limit) {
-                    mainArea.mainDuckY -= 5;
-                }
-            }
-            // Move duck downwards.
-            else {
-                arrowsArea.downArrow.scale = background.largeScale
-                if(mainArea.mainDuckY + 5 <= pressArrowTimer.limit) {
-                    mainArea.mainDuckY += 5;
-                }
-            }
-        }
-
-        function movingMainDuck(moveX, moveY) {
+        function movingDuckHorizontally(moveX) {
             var previousDuckX = mainArea.mainDuckX
-            var previousDuckY = mainArea.mainDuckY
 
             // Duck Motion in x-direction.
             if(previousDuckX + moveX >= mainArea.rightDirectionLimit) {
@@ -263,6 +236,10 @@ ActivityBase {
             else {
                 mainArea.mainDuckX += moveX
             }
+        }
+
+        function movingDuckVertically(moveY) {
+            var previousDuckY = mainArea.mainDuckY
 
             // Duck Motion in y-direction.
             if(previousDuckY + moveY >= mainArea.downDirectionLimit) {
@@ -274,9 +251,6 @@ ActivityBase {
             else {
                 mainArea.mainDuckY += moveY
             }
-
-            resetArrowScale()
-            indicateArrowScale(previousDuckX, previousDuckY)
         }
 
         function indicateArrowScale(previousDuckX, previousDuckY) {
@@ -361,6 +335,13 @@ ActivityBase {
                 anchors.horizontalCenter: arrowsArea.horizontalCenter
                 rotation: -90
 
+                function movingDuckUp() {
+                    upArrow.scale = background.largeScale
+                    if(mainArea.mainDuckY - 10 >= 0) {
+                        mainArea.mainDuckY -= 10;
+                    }
+                }
+
                 Behavior on scale { NumberAnimation { duration: 200 } }
             }
 
@@ -372,6 +353,13 @@ ActivityBase {
                 anchors.left: upArrow.right
                 anchors.top: upArrow.bottom
                 rotation: 0
+
+                function movingDuckToRight() {
+                    rightArrow.scale = background.largeScale
+                    if(mainArea.mainDuckX + 10 <= mainArea.rightDirectionLimit) {
+                        mainArea.mainDuckX += 10;
+                    }
+                }
 
                 Behavior on scale { NumberAnimation { duration: 200 } }
             }
@@ -386,6 +374,13 @@ ActivityBase {
                 anchors.left: upArrow.left
                 rotation: 90
 
+                function movingDuckDown() {
+                    downArrow.scale = background.largeScale
+                    if(mainArea.mainDuckY + 10 <= mainArea.downDirectionLimit) {
+                        mainArea.mainDuckY += 10;
+                    }
+                }
+
                 Behavior on scale { NumberAnimation { duration: 200 } }
             }
 
@@ -397,6 +392,13 @@ ActivityBase {
                 anchors.right: upArrow.left
                 anchors.top: upArrow.bottom
                 rotation: 180
+
+                function movingDuckToLeft() {
+                    leftArrow.scale = background.largeScale
+                    if(mainArea.mainDuckX - 10 >= 0) {
+                        mainArea.mainDuckX -= 10;
+                    }
+                }
 
                 Behavior on scale { NumberAnimation { duration: 300 } }
             }
