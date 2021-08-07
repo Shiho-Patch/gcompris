@@ -253,53 +253,6 @@ ActivityBase {
             }
         }
 
-        function indicateArrowScale(previousDuckX, previousDuckY) {
-            var diffX = mainArea.mainDuckX - previousDuckX
-            var diffY = mainArea.mainDuckY - previousDuckY
-
-            if(diffX === 0 && diffY === 0) {
-                resetArrowScale()
-                return
-            }
-
-            // In case main duck moves in the y-direction only.
-            if(diffX === 0) {
-                if(diffY < 0) arrowsArea.upArrow.scale = largeScale
-                else arrowsArea.downArrow.scale = largeScale
-                return
-            }
-
-            // In case main duck moves in the x-direction only.
-            if(diffY === 0) {
-                if(diffX < 0) arrowsArea.leftArrow.scale = largeScale
-                else arrowsArea.rightArrow.scale = largeScale
-                return
-            }
-
-            // In case main duck moves in both x and y directions.
-            if(Math.abs(diffX) > Math.abs(diffY)) {
-                if(diffX < 0) arrowsArea.leftArrow.scale = largeScale
-                else arrowsArea.rightArrow.scale = largeScale
-
-                if(diffY < 0) arrowsArea.upArrow.scale = mediumScale
-                else arrowsArea.downArrow.scale = mediumScale
-            }
-            else if(Math.abs(diffX) < Math.abs(diffY)) {
-                if(diffX < 0) arrowsArea.leftArrow.scale = mediumScale
-                else arrowsArea.rightArrow.scale = mediumScale
-
-                if(diffY < 0) arrowsArea.upArrow.scale = largeScale
-                else arrowsArea.downArrow.scale = largeScale
-            }
-            else {
-                if(diffX < 0) arrowsArea.leftArrow.scale = mediumScale
-                else arrowsArea.rightArrow.scale = mediumScale
-
-                if(diffY < 0) arrowsArea.upArrow.scale = mediumScale
-                else arrowsArea.downArrow.scale = mediumScale
-            }
-        }
-
         // Area for displaying the 4 arrows.
         Item {
             id: arrowsArea

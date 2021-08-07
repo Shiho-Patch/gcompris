@@ -27,7 +27,6 @@ function initLevel() {
     for(var i = 0; i < duckImages.length; i++) {
         items.duckModel.append({"image" : duckImages[i], "sound": duckSounds[i]});
     }
-    console.log(items.duckModel.count);
 }
 
 function playSound(index) {
