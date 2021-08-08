@@ -63,6 +63,9 @@ ActivityBase {
             property alias mainDuckX: mainDuck.x
             property alias mainDuckY: mainDuck.y
 
+            property real previousDuckX
+            property real previousDuckY
+
             Image {
                 id: mainDuck
                 source: Activity.duckColorURL + "blue_duck.svg"
@@ -92,7 +95,7 @@ ActivityBase {
             MouseArea {
                 id: mouseMovement
                 anchors.fill: parent
-                enabled: false
+                enabled: true
                 hoverEnabled: true
 
                 property real startX: 0
@@ -103,15 +106,18 @@ ActivityBase {
                     startY = mouseY
                 }
 
-                onMouseXChanged: {
-                    var moveX = mouseX - startX
-                    background.movingDuckHorizontally(moveX)
-                    startX = mouseX
-                }
+                onPositionChanged: {
+                    resetArrowTimer.restart()
 
-                onMouseYChanged: {
+                    // Comparing the current mouse position with the previous mouse position
+                    var moveX = mouseX - startX
                     var moveY = mouseY - startY
+
+                    background.movingDuckHorizontally(moveX)
                     background.movingDuckVertically(moveY)
+                    background.indicateArrowScale()
+
+                    startX = mouseX
                     startY = mouseY
                 }
             }
@@ -167,6 +173,7 @@ ActivityBase {
 
                     background.movingDuckHorizontally(moveX)
                     background.movingDuckVertically(moveY)
+                    background.indicateArrowScale()
 
                     previousX = touch.x
                     previousY = touch.y
@@ -202,6 +209,12 @@ ActivityBase {
         }
 
         Timer {
+            id: resetArrowTimer
+            interval: 200
+            onTriggered: background.resetArrowScale()
+        }
+
+        Timer {
             id: pressArrowTimer
 
             property bool upPressed: false
@@ -224,13 +237,13 @@ ActivityBase {
         }
 
         function movingDuckHorizontally(moveX) {
-            var previousDuckX = mainArea.mainDuckX
+            mainArea.previousDuckX = mainArea.mainDuckX
 
             // Duck Motion in x-direction.
-            if(previousDuckX + moveX >= mainArea.rightDirectionLimit) {
+            if(mainArea.previousDuckX + moveX >= mainArea.rightDirectionLimit) {
                 mainArea.mainDuckX = mainArea.rightDirectionLimit
             }
-            else if(previousDuckX + moveX <= 0) {
+            else if(mainArea.previousDuckX + moveX <= 0) {
                 mainArea.mainDuckX = 0
             }
             else {
@@ -239,17 +252,60 @@ ActivityBase {
         }
 
         function movingDuckVertically(moveY) {
-            var previousDuckY = mainArea.mainDuckY
+            mainArea.previousDuckY = mainArea.mainDuckY
 
             // Duck Motion in y-direction.
-            if(previousDuckY + moveY >= mainArea.downDirectionLimit) {
+            if(mainArea.previousDuckY + moveY >= mainArea.downDirectionLimit) {
                 mainArea.mainDuckY = mainArea.downDirectionLimit
             }
-            else if(previousDuckY + moveY <= 0) {
+            else if(mainArea.previousDuckY + moveY <= 0) {
                 mainArea.mainDuckY = 0
             }
             else {
                 mainArea.mainDuckY += moveY
+            }
+        }
+
+        function indicateArrowScale() {
+            resetArrowScale()
+            var diffX = mainArea.mainDuckX - mainArea.previousDuckX
+            var diffY = mainArea.mainDuckY - mainArea.previousDuckY
+
+            // In case main duck moves in the y-direction only.
+            if(diffX === 0) {
+                if(diffY < 0) arrowsArea.upArrow.scale = largeScale
+                else arrowsArea.downArrow.scale = largeScale
+                return
+            }
+
+            // In case main duck moves in the x-direction only.
+            if(diffY === 0) {
+                if(diffX < 0) arrowsArea.leftArrow.scale = largeScale
+                else arrowsArea.rightArrow.scale = largeScale
+                return
+            }
+
+            // In case main duck moves in both x and y directions.
+            if(Math.abs(diffX) > Math.abs(diffY)) {
+                if(diffX < 0) arrowsArea.leftArrow.scale = largeScale
+                else arrowsArea.rightArrow.scale = largeScale
+
+                if(diffY < 0) arrowsArea.upArrow.scale = mediumScale
+                else arrowsArea.downArrow.scale = mediumScale
+            }
+            else if(Math.abs(diffX) < Math.abs(diffY)) {
+                if(diffX < 0) arrowsArea.leftArrow.scale = mediumScale
+                else arrowsArea.rightArrow.scale = mediumScale
+
+                if(diffY < 0) arrowsArea.upArrow.scale = largeScale
+                else arrowsArea.downArrow.scale = largeScale
+            }
+            else {
+                if(diffX < 0) arrowsArea.leftArrow.scale = mediumScale
+                else arrowsArea.rightArrow.scale = mediumScale
+
+                if(diffY < 0) arrowsArea.upArrow.scale = mediumScale
+                else arrowsArea.downArrow.scale = mediumScale
             }
         }
 
