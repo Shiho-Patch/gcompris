@@ -30,6 +30,8 @@ ActivityBase {
         readonly property real mediumScale: 1.2
         readonly property real largeScale: 1.4
 
+        readonly property int toleranceLimit: 5
+
         property bool isArrowPressed: false
 
         Component.onCompleted: {
@@ -95,7 +97,6 @@ ActivityBase {
             MouseArea {
                 id: mouseMovement
                 anchors.fill: parent
-                enabled: true
                 hoverEnabled: true
 
                 property real startX: 0
@@ -164,9 +165,8 @@ ActivityBase {
             }
 
             onTouchUpdated: {
+                if(background.isArrowPressed) return;
                 for(var i in touchPoints) {
-                    if(background.isArrowPressed) return;
-
                     var touch = touchPoints[i]
                     var moveX = touch.x - previousX
                     var moveY = touch.y - previousY
@@ -184,7 +184,13 @@ ActivityBase {
                 for(var i in touchPoints) {
                     var touch = touchPoints[i]
 
-                    if(touch.x === touch.startX && touch.y === touch.startY) {
+                    var maxToleranceX = touch.startX + background.toleranceLimit
+                    var minToleranceX = touch.startX - background.toleranceLimit
+
+                    var maxToleranceY = touch.startY + background.toleranceLimit
+                    var minToleranceY = touch.startY - background.toleranceLimit
+
+                    if(touch.x <= maxToleranceX && touch.x >= minToleranceX && touch.y <= maxToleranceY && touch.y >= minToleranceY) {
                         var ducksPoint = parent.mapToItem(duckGrid, touch.x, touch.y)
                         var ducksBlock = duckGrid.itemAt(ducksPoint.x, ducksPoint.y)
 
