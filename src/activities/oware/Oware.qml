@@ -74,6 +74,7 @@ ActivityBase {
                 id: hand1
                 responsive: false
                 label: false
+                player: 1
                 seeds: 0
                 width: topPanel.height - 2 * anchors.topMargin
                 anchors {
@@ -104,6 +105,7 @@ ActivityBase {
                 id: hand2
                 responsive: false
                 label: false
+                player: 2
                 seeds: 0
                 width: topPanel.height - 2 * anchors.topMargin
                 anchors {
@@ -263,16 +265,20 @@ ActivityBase {
 
         Bar {
             id: bar
-            content: BarEnumContent { value: help | home }
+            content: BarEnumContent { value: help | home | reload }
             onHelpClicked: {
                 displayDialog(dialogHelp)
             }
             onHomeClicked: activity.home()
+            onReloadClicked: {
+                if(items.isDistributionAnimationPlaying)
+                    return
+                Activity.initLevel()
+            }
         }
 
         Bonus {
             id: bonus
-            Component.onCompleted: win.connect(() => {})
         }
     }
 

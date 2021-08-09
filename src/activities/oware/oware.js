@@ -26,15 +26,17 @@ function stop() {
 
 function initLevel() {
     items.board.init()
-    items.player1score.beginTurn();
+    items.player1score.beginTurn()
+    items.player2score.endTurn()
     items.hand1.highlight = true
+    items.hand2.highlight = false
     items.hand1.seeds = items.hand2.seeds = 0
     turn = 1
 }
 
 function countSeedsInRow(pitRepeater) {
     var count = 0
-    for(var i = 0; i < 6; ++i)
+    for(var i = 0; i < items.board.numberOfPitsInOneRow; ++i)
         pitRepeater.itemAt(i).seeds
     return count
 }
@@ -47,12 +49,12 @@ function isValidMove(pit) {
 
     if(pit.player === 1) {
         opponentSeeds = countSeedsInRow(items.board.pitRepeater2)
-        for(var i = 0; i < 6; ++i)
+        for(var i = 0; i < items.board.numberOfPitsInOneRow; ++i)
             seedsTransferrable += Math.max(items.board.pitRepeater1.itemAt(i).seeds - i, 0)
     }
     else {
         opponentSeeds = countSeedsInRow(items.board.pitRepeater1)
-        for(var i = 0; i < 6; ++i)
+        for(var i = 0; i < items.board.numberOfPitsInOneRow; ++i)
             seedsTransferrable += Math.max(items.board.pitRepeater2.itemAt(i).seeds - (5 - i), 0)
     }
 
@@ -98,15 +100,11 @@ function checkWin() {
 }
 
 function captureAll() {
-    for(var i = 0; i < 6; ++i) {
-        if(turn === 1) {
-            items.player1score.playerScore += items.board.pitRepeater1.itemAt(i).seeds
-            items.board.pitRepeater1.itemAt(i).seeds = 0
-        }
-        else {
-            items.player2score.playerScore += items.board.pitRepeater2.itemAt(i).seeds
-            items.board.pitRepeater2.itemAt(i).seeds = 0
-        }
+    for(var i = 0; i < items.board.numberOfPitsInOneRow; ++i) {
+        items.player1score.playerScore += items.board.pitRepeater1.itemAt(i).seeds
+        items.board.pitRepeater1.itemAt(i).seeds = 0
+        items.player2score.playerScore += items.board.pitRepeater2.itemAt(i).seeds
+        items.board.pitRepeater2.itemAt(i).seeds = 0
     }
     checkWin()
 }
@@ -120,7 +118,7 @@ function switchTurn() {
         items.hand2.highlight = true
 
         var valid = false
-        for(var i = 0; i < 6; ++i)
+        for(var i = 0; i < items.board.numberOfPitsInOneRow; ++i)
             valid = valid | isValidMove(items.board.pitRepeater2.itemAt(i))
         if(!valid)
             captureAll()
@@ -132,7 +130,7 @@ function switchTurn() {
         items.hand1.highlight = true
 
         var valid = false
-        for(var i = 0; i < 6; ++i)
+        for(var i = 0; i < items.board.numberOfPitsInOneRow; ++i)
             valid = valid | isValidMove(items.board.pitRepeater1.itemAt(i))
         if(!valid)
             captureAll()

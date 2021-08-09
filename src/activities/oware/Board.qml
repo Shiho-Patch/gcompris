@@ -24,10 +24,12 @@ Rectangle {
     property double pitWidth: (width - 7 * margin) / 6
     property alias pitRepeater1: pitRepeater1
     property alias pitRepeater2: pitRepeater2
+    
+    readonly property int numberOfPitsInOneRow: 6
 
     signal init
     onInit: {
-        for(var i = 0; i < 6; ++i) {
+        for(var i = 0; i < numberOfPitsInOneRow; ++i) {
             pitRepeater1.itemAt(i).seeds = 4
             pitRepeater2.itemAt(i).seeds = 4
         }
@@ -44,7 +46,7 @@ Rectangle {
         spacing: margin
         Repeater {
             id: pitRepeater1
-            model: 6
+            model: numberOfPitsInOneRow
             delegate: Pit {
                 player: 1
                 width: pitWidth
@@ -63,7 +65,7 @@ Rectangle {
         spacing: margin
         Repeater {
             id: pitRepeater2
-            model: 6
+            model: numberOfPitsInOneRow
             delegate: Pit {
                 player: 2
                 width: pitWidth

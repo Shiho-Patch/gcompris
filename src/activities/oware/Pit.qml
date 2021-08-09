@@ -51,14 +51,18 @@ Item {
 
     function getSeedSize() {
         return 0.6 * gridView.cellWidth
-    }
-
+    }        
+    
     Rectangle {
         id: circle
         color: (highlight ? 'yellow' : '#c4c4c4')
         width: parent.width
         height: width
         radius: width / 2
+        border {
+            color: (player === 1 ? '#23B582' : player === 2 ? '#37539A' : undefined)
+            width: 0.05 * width
+        }
 
         GridView {
             id: gridView
