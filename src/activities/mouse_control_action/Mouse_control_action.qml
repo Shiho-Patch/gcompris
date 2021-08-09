@@ -45,6 +45,7 @@ ActivityBase {
             property Item main: activity.main
             property GCSfx audioEffects: activity.audioEffects
             property alias duckModel: duckModel
+            property bool hasBeenDragged: false
         }
 
         onStart: {
@@ -64,7 +65,6 @@ ActivityBase {
 
             property alias mainDuckX: mainDuck.x
             property alias mainDuckY: mainDuck.y
-
             property real previousDuckX
             property real previousDuckY
 
@@ -103,11 +103,16 @@ ActivityBase {
                 property real startY: 0
 
                 onEntered: {
-                    startX = mouseX
-                    startY = mouseY
+                    setStartPosition()
                 }
 
                 onPositionChanged: {
+                    if(items.hasBeenDragged) {
+                        setStartPosition()
+                        items.hasBeenDragged = false
+                        return;
+                    }
+
                     resetArrowTimer.restart()
 
                     // Comparing the current mouse position with the previous mouse position
@@ -118,6 +123,10 @@ ActivityBase {
                     background.movingDuckVertically(moveY)
                     background.indicateArrowScale()
 
+                    setStartPosition()
+                }
+
+                function setStartPosition() {
                     startX = mouseX
                     startY = mouseY
                 }
@@ -136,6 +145,8 @@ ActivityBase {
                     var touch = touchPoints[i]
                     previousX = touch.startX
                     previousY = touch.startY
+
+                    items.hasBeenDragged = true
 
                     var arrowsPoint = parent.mapToItem(arrowsArea, touch.x, touch.y)
                     var arrowsBlock = arrowsArea.childAt(arrowsPoint.x, arrowsPoint.y)
