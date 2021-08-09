@@ -228,6 +228,7 @@ ActivityBase {
                 stop()
             }
 
+            interval: 10
             repeat: true
             triggeredOnStart: true
             onTriggered: upPressed ? arrowsArea.upArrow.movingDuckUp() :
@@ -270,6 +271,8 @@ ActivityBase {
             resetArrowScale()
             var diffX = mainArea.mainDuckX - mainArea.previousDuckX
             var diffY = mainArea.mainDuckY - mainArea.previousDuckY
+
+            if(diffX === 0 && diffY === 0) return;
 
             // In case main duck moves in the y-direction only.
             if(diffX === 0) {
@@ -346,8 +349,8 @@ ActivityBase {
 
                 function movingDuckUp() {
                     upArrow.scale = background.largeScale
-                    if(mainArea.mainDuckY - 10 >= 0) {
-                        mainArea.mainDuckY -= 10;
+                    if(mainArea.mainDuckY - 1 >= 0) {
+                        mainArea.mainDuckY -= 1;
                     }
                 }
 
@@ -365,8 +368,8 @@ ActivityBase {
 
                 function movingDuckToRight() {
                     rightArrow.scale = background.largeScale
-                    if(mainArea.mainDuckX + 10 <= mainArea.rightDirectionLimit) {
-                        mainArea.mainDuckX += 10;
+                    if(mainArea.mainDuckX + 1 <= mainArea.rightDirectionLimit) {
+                        mainArea.mainDuckX += 1;
                     }
                 }
 
@@ -385,8 +388,8 @@ ActivityBase {
 
                 function movingDuckDown() {
                     downArrow.scale = background.largeScale
-                    if(mainArea.mainDuckY + 10 <= mainArea.downDirectionLimit) {
-                        mainArea.mainDuckY += 10;
+                    if(mainArea.mainDuckY + 1 <= mainArea.downDirectionLimit) {
+                        mainArea.mainDuckY += 1;
                     }
                 }
 
@@ -404,12 +407,12 @@ ActivityBase {
 
                 function movingDuckToLeft() {
                     leftArrow.scale = background.largeScale
-                    if(mainArea.mainDuckX - 10 >= 0) {
-                        mainArea.mainDuckX -= 10;
+                    if(mainArea.mainDuckX - 1 >= 0) {
+                        mainArea.mainDuckX -= 1;
                     }
                 }
 
-                Behavior on scale { NumberAnimation { duration: 300 } }
+                Behavior on scale { NumberAnimation { duration: 200 } }
             }
         }
 
@@ -428,16 +431,16 @@ ActivityBase {
             flow: GridView.FlowTopToBottom
             interactive: false
             cellWidth: duckGrid.width
-            cellHeight: duckGrid.height * 0.25
+            cellHeight: mainDuck.height * 1.1
 
             delegate: Image {
                 id: duckImage
                 source: Activity.duckColorURL + model.image + ".svg"
                 sourceSize.width: duckGrid.cellWidth
-                sourceSize.height: duckGrid.cellHeight * 0.8
+                sourceSize.height: mainDuck.height
 
                 function restartAnimation() {
-                    duckAnim.start();
+                    duckAnim.start()
                 }
 
                 ParticleSystemStarLoader {
