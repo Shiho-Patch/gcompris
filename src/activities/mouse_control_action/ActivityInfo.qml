@@ -11,17 +11,17 @@ ActivityInfo {
   icon: "mouse_control_action/mouse_control_action.svg"
   author: "Mariam Fahmy &lt;mariamfahmy66@gmail.com&gt;"
   //: Activity title
-  title: "Mouse_control_action activity"
+  title: qsTr("Move the mouse or touch the screen.")
   //: Help title
-  description: ""
-  //intro: "put here in comment the text for the intro voice"
+  description: qsTr("Move the mouse or touch the screen to move the blue duck.")
+  //intro: "Move the mouse or touch the screen to move the blue duck, or click on one of the 4 ducks to produce sounds."
   //: Help goal
-  goal: ""
+  goal: qsTr("Providing audio-visual feedback when using the mouse to help in discovering its usage for a young kid.")
   //: Help prerequisite
-  prerequisite: ""
+  prerequisite: qsTr("Mouse-manipulation.")
   //: Help manual
   manual: ""
   credit: ""
-  section: "fun"
+  section: "computer mouse"
   createdInVersion: 2000
 }
