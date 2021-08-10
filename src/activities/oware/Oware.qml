@@ -11,6 +11,8 @@ import "oware.js" as Activity
 ActivityBase {
     id: activity
 
+    property bool twoPlayers: false
+
     onStart: focus = true
     onStop: {}
 
@@ -40,10 +42,11 @@ ActivityBase {
             property alias hand2: hand2
             property alias animationSeed: animationSeed
             property alias teleportAnimation: teleportAnimation
+            property alias delayAnimation: delayAnimation
             property bool isDistributionAnimationPlaying: false
         }
 
-        onStart: { Activity.start(items) }
+        onStart: { Activity.start(items, twoPlayers) }
         onStop: { Activity.stop() }
 
         Item {
@@ -254,6 +257,28 @@ ActivityBase {
 
                 onStopped: {
                     Activity.redistribute()
+                }
+            }
+        }
+        
+        Item {
+            id: delayAnimation
+            property int player
+            property int index
+
+            signal start(var player_, var index_)
+            onStart: {
+                player = player_
+                index = index_
+                pauseAnimation.running = true
+            }
+            
+            PauseAnimation {
+                id: pauseAnimation
+                duration: 750
+
+                onStopped: {
+                    Activity.processMove(delayAnimation.player, delayAnimation.index)
                 }
             }
         }
