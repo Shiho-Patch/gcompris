@@ -10,14 +10,18 @@
 var items
 var url = "qrc:/gcompris/src/activities/oware/resource/";
 
+// true if two players mode enabled
+var twoPlayers
+
 // 1 -> player1, 2 ->player2
 var turn
 
 // properties: player, index
 var lastPos, basePos
 
-function start(items_) {
+function start(items_, twoPlayers_) {
     items = items_
+    twoPlayers = twoPlayers_
     initLevel()
 }
 
@@ -32,6 +36,11 @@ function initLevel() {
     items.hand2.highlight = false
     items.hand1.seeds = items.hand2.seeds = 0
     turn = 1
+    
+    if(!twoPlayers) {
+        for(var i = 0; i < items.board.numberOfPitsInOneRow; ++i)
+            items.board.pitRepeater2.itemAt(i).responsive = false
+    }
 }
 
 function countSeedsInRow(pitRepeater) {
@@ -113,10 +122,16 @@ function switchTurn() {
     checkWin()
     if(turn === 1) {
         turn = 2
+
         items.player1score.endTurn()
         items.player2score.beginTurn()
         items.hand2.highlight = true
 
+        if(!twoPlayers) {
+            playRandomMove()
+            return
+        }
+        
         var valid = false
         for(var i = 0; i < items.board.numberOfPitsInOneRow; ++i)
             valid = valid | isValidMove(items.board.pitRepeater2.itemAt(i))
@@ -189,4 +204,19 @@ function redistribute() {
     var toPit = (lastPos.player == 1 ? items.board.pitRepeater1.itemAt(lastPos.index) : items.board.pitRepeater2.itemAt(lastPos.index))
 
     items.animationSeed.startAnimation(fromPit, toPit)
+}
+
+function playRandomMove() {
+    var validMoves = []
+    for(var i = 0; i < items.board.numberOfPitsInOneRow; ++i) {
+        if(isValidMove(items.board.pitRepeater2.itemAt(i)))
+            validMoves.push([turn, i])
+    }
+    if(validMoves.length === 0) {
+        captureAll()
+        return
+    }
+    var randomIndex = Math.floor(Math.random() * validMoves.length)
+
+    items.delayAnimation.start(validMoves[randomIndex][0], validMoves[randomIndex][1])
 }
