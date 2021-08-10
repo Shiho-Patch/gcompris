@@ -133,6 +133,7 @@ ordering_chronology
 ordering_numbers
 ordering_sentences
 oware
+oware_2players
 paintings
 penalty
 photo_hunter
