@@ -168,6 +168,22 @@ function nextAntiClockwise(lastPos) {
     }
 }
 
+function nextClockwise(lastPos) {
+    // lastPos.player, lastPos.index
+    if(lastPos.player === 1) {
+        if(lastPos.index === 5)
+            lastPos.player++
+        else
+            lastPos.index++
+    }
+    else {
+        if(lastPos.index === 0)
+            lastPos.player--
+        else
+            lastPos.index--
+    }
+}
+
 function getGlobalPos(component) {
     if(!component || component.id === 'background')
         return [0, 0]
@@ -176,23 +192,33 @@ function getGlobalPos(component) {
     return [pos[0] + component.x, pos[1] + component.y]
 }
 
-function checkCapture(pit) {
-    if((pit.seeds !== 2 && pit.seeds !== 3) || pit.player === turn)
+function checkCapture() {
+    var pit = (lastPos.player === 1 ? items.board.pitRepeater1.itemAt(lastPos.index) : items.board.pitRepeater2.itemAt(lastPos.index))
+
+    // end if back to original pit
+    if((pit.seeds !== 2 && pit.seeds !== 3) || pit.player === turn) {
+        // base case, end recursion
+        items.isDistributionAnimationPlaying = false
+        switchTurn()
         return
-    
+    }
+
     if(turn === 1)
         items.player1score.playerScore += pit.seeds
     else
         items.player2score.playerScore += pit.seeds
     pit.seeds = 0
+
+    nextClockwise(lastPos)
+    checkCapture()
 }
 
 function redistribute() {
     if(!items.hand1.seeds && !items.hand2.seeds) {
-        items.isDistributionAnimationPlaying = false
-        switchTurn()
+        checkCapture()
         return
     }
+
     nextAntiClockwise(lastPos)
 
     // skip if back to original pit

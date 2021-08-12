@@ -196,7 +196,6 @@ ActivityBase {
                 onStopped: {
                     animationSeed.visible = false
                     animationSeed.toPit.seeds = animationSeed.toPit.seeds + 1
-                    Activity.checkCapture(animationSeed.toPit)
                     Activity.redistribute()
                 }
             }
