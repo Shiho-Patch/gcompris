@@ -20,6 +20,7 @@ Item {
     property bool responsive: true
     property bool label: true
     property bool highlight: false
+    property string highlightColor: 'yellow'
 
     height: circle.height + ((label) ? text.height : 0)
     
@@ -55,7 +56,7 @@ Item {
     
     Rectangle {
         id: circle
-        color: (highlight ? 'yellow' : '#c4c4c4')
+        color: (highlight ? highlightColor : '#c4c4c4')
         width: parent.width
         height: width
         radius: width / 2

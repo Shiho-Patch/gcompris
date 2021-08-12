@@ -43,6 +43,7 @@ ActivityBase {
             property alias animationSeed: animationSeed
             property alias teleportAnimation: teleportAnimation
             property alias delayAnimation: delayAnimation
+            property alias captureAnimation: captureAnimation
             property bool isDistributionAnimationPlaying: false
         }
 
@@ -278,6 +279,66 @@ ActivityBase {
 
                 onStopped: {
                     Activity.processMove(delayAnimation.player, delayAnimation.index)
+                }
+            }
+        }
+
+        Item {
+            id: captureAnimation
+            property Pit fromPit
+            property ScoreItem score
+            property int finalScore
+            property string originalHighlightColor
+
+            signal start(Pit fromPit_, ScoreItem score_)
+            onStart: {
+                fromPit = fromPit_
+                score = score_
+                finalScore = fromPit_.seeds + score_.playerScore
+                originalHighlightColor = fromPit_.highlightColor
+                captureSequentialAnimation.running = true
+            }
+
+            SequentialAnimation {
+                id: captureSequentialAnimation
+                PropertyAnimation {
+                    target: captureAnimation.fromPit
+                    property: "highlightColor"
+                    to: 'orange'
+                    duration: 0
+                }
+                PropertyAnimation {
+                    target: captureAnimation.fromPit
+                    property: "highlight"
+                    to: true
+                    duration: 0
+                }
+                PauseAnimation { duration: 500 }
+                PropertyAnimation {
+                    target: captureAnimation.fromPit
+                    property: "seeds"
+                    to: 0
+                }
+                PropertyAnimation {
+                    target: captureAnimation.score
+                    property: "playerScore"
+                    to: captureAnimation.finalScore
+                }
+                PropertyAnimation {
+                    target: captureAnimation.fromPit
+                    property: "highlightColor"
+                    to: captureAnimation.originalHighlightColor
+                    duration: 0
+                }
+                PropertyAnimation {
+                    target: captureAnimation.fromPit
+                    property: "highlight"
+                    to: false
+                    duration: 0
+                }
+                PauseAnimation { duration: 500 }
+                onStopped: {
+                    Activity.checkCapture()
                 }
             }
         }

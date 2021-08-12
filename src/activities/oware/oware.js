@@ -204,13 +204,12 @@ function checkCapture() {
     }
 
     if(turn === 1)
-        items.player1score.playerScore += pit.seeds
+        items.captureAnimation.start(pit, items.player1score)
     else
-        items.player2score.playerScore += pit.seeds
+        items.captureAnimation.start(pit, items.player2score)
     pit.seeds = 0
 
     nextClockwise(lastPos)
-    checkCapture()
 }
 
 function redistribute() {
