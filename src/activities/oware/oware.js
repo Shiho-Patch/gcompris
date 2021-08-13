@@ -207,7 +207,6 @@ function checkCapture() {
         items.captureAnimation.start(pit, items.player1score)
     else
         items.captureAnimation.start(pit, items.player2score)
-    pit.seeds = 0
 
     nextClockwise(lastPos)
 }

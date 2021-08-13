@@ -305,13 +305,11 @@ ActivityBase {
                     target: captureAnimation.fromPit
                     property: "highlightColor"
                     to: 'orange'
-                    duration: 0
                 }
                 PropertyAnimation {
                     target: captureAnimation.fromPit
                     property: "highlight"
                     to: true
-                    duration: 0
                 }
                 PauseAnimation { duration: 500 }
                 PropertyAnimation {
@@ -328,13 +326,11 @@ ActivityBase {
                     target: captureAnimation.fromPit
                     property: "highlightColor"
                     to: captureAnimation.originalHighlightColor
-                    duration: 0
                 }
                 PropertyAnimation {
                     target: captureAnimation.fromPit
                     property: "highlight"
                     to: false
-                    duration: 0
                 }
                 PauseAnimation { duration: 500 }
                 onStopped: {
