@@ -11,7 +11,7 @@ ActivityInfo {
   icon: "mouse_control_action/mouse_control_action.svg"
   author: "Mariam Fahmy &lt;mariamfahmy66@gmail.com&gt;"
   //: Activity title
-  title: qsTr("Move the mouse or touch the screen.")
+  title: qsTr("Move the mouse or touch the screen")
   //: Help title
   description: qsTr("Move the mouse or touch the screen to move the blue duck.")
   //intro: "Move the mouse or touch the screen to move the blue duck, or click on one of the 4 ducks to produce sounds."
@@ -20,8 +20,11 @@ ActivityInfo {
   //: Help prerequisite
   prerequisite: qsTr("Mouse-manipulation.")
   //: Help manual
-  manual: ""
+  manual: qsTr("The screen has 3 sections: ") + ("<br><br>") +
+          qsTr("the leftmost column contains 4 ducks, clicking on one of them produce duck's sound and animation.") + ("<br><br>") +
+          qsTr("the main area contains blue duck, moving the mouse cursor makes the blue duck moves.") + ("<br><br>") +
+          qsTr("the arrow area, clicking on one of them will make the blue duck moves in the corresponding direction.")
   credit: ""
   section: "computer mouse"
-  createdInVersion: 2000
+  createdInVersion: 10100
 }
