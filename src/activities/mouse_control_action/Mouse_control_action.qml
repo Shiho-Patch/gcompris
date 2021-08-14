@@ -140,11 +140,17 @@ ActivityBase {
             property real previousX
             property real previousY
 
+            property real startX
+            property real startY
+
             onPressed: {
                 for(var i in touchPoints) {
                     var touch = touchPoints[i]
-                    previousX = touch.startX
-                    previousY = touch.startY
+                    previousX = touch.x
+                    previousY = touch.y
+
+                    startX = touch.x
+                    startY = touch.y
 
                     items.hasBeenDragged = true
 
@@ -195,11 +201,11 @@ ActivityBase {
                 for(var i in touchPoints) {
                     var touch = touchPoints[i]
 
-                    var maxToleranceX = touch.startX + background.toleranceLimit
-                    var minToleranceX = touch.startX - background.toleranceLimit
+                    var maxToleranceX = startX + background.toleranceLimit
+                    var minToleranceX = startX - background.toleranceLimit
 
-                    var maxToleranceY = touch.startY + background.toleranceLimit
-                    var minToleranceY = touch.startY - background.toleranceLimit
+                    var maxToleranceY = startY + background.toleranceLimit
+                    var minToleranceY = startY - background.toleranceLimit
 
                     if(touch.x <= maxToleranceX && touch.x >= minToleranceX && touch.y <= maxToleranceY && touch.y >= minToleranceY) {
                         var ducksPoint = parent.mapToItem(duckGrid, touch.x, touch.y)
