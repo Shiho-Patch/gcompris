@@ -119,8 +119,8 @@ ActivityBase {
                     var moveX = mouseX - startX
                     var moveY = mouseY - startY
 
-                    background.movingDuckHorizontally(moveX)
-                    background.movingDuckVertically(moveY)
+                    background.moveDuckHorizontally(moveX)
+                    background.moveDuckVertically(moveY)
                     background.indicateArrowScale()
 
                     setStartPosition()
@@ -188,8 +188,8 @@ ActivityBase {
                     var moveX = touch.x - previousX
                     var moveY = touch.y - previousY
 
-                    background.movingDuckHorizontally(moveX)
-                    background.movingDuckVertically(moveY)
+                    background.moveDuckHorizontally(moveX)
+                    background.moveDuckVertically(moveY)
                     background.indicateArrowScale()
 
                     previousX = touch.x
@@ -254,13 +254,13 @@ ActivityBase {
             interval: 10
             repeat: true
             triggeredOnStart: true
-            onTriggered: upPressed ? arrowsArea.upArrow.movingDuckUp() :
-                                     downPressed ? arrowsArea.downArrow.movingDuckDown() :
-                                                   rightPressed ? arrowsArea.rightArrow.movingDuckToRight() :
-                                                                  arrowsArea.leftArrow.movingDuckToLeft()
+            onTriggered: upPressed ? arrowsArea.upArrow.moveDuckUp() :
+                                     downPressed ? arrowsArea.downArrow.moveDuckDown() :
+                                                   rightPressed ? arrowsArea.rightArrow.moveDuckToRight() :
+                                                                  arrowsArea.leftArrow.moveDuckToLeft()
         }
 
-        function movingDuckHorizontally(moveX) {
+        function moveDuckHorizontally(moveX) {
             mainArea.previousDuckX = mainArea.mainDuckX
 
             // Duck Motion in x-direction.
@@ -275,7 +275,7 @@ ActivityBase {
             }
         }
 
-        function movingDuckVertically(moveY) {
+        function moveDuckVertically(moveY) {
             mainArea.previousDuckY = mainArea.mainDuckY
 
             // Duck Motion in y-direction.
@@ -355,9 +355,9 @@ ActivityBase {
             property alias downArrow: downArrow
             property alias rightArrow: rightArrow
 
-            function contains(x, y, dest) {
-                return (x > dest.x && x < dest.x + dest.width &&
-                        y > dest.y && y < dest.y + dest.height)
+            function contains(x, y, item) {
+                return (x > item.x && x < item.x + item.width &&
+                        y > item.y && y < item.y + item.height)
             }
 
             Image {
@@ -370,7 +370,7 @@ ActivityBase {
                 anchors.horizontalCenter: arrowsArea.horizontalCenter
                 rotation: -90
 
-                function movingDuckUp() {
+                function moveDuckUp() {
                     upArrow.scale = background.largeScale
                     if(mainArea.mainDuckY - 1 >= 0) {
                         mainArea.mainDuckY -= 1;
@@ -389,7 +389,7 @@ ActivityBase {
                 anchors.top: upArrow.bottom
                 rotation: 0
 
-                function movingDuckToRight() {
+                function moveDuckToRight() {
                     rightArrow.scale = background.largeScale
                     if(mainArea.mainDuckX + 1 <= mainArea.rightDirectionLimit) {
                         mainArea.mainDuckX += 1;
@@ -409,7 +409,7 @@ ActivityBase {
                 anchors.left: upArrow.left
                 rotation: 90
 
-                function movingDuckDown() {
+                function moveDuckDown() {
                     downArrow.scale = background.largeScale
                     if(mainArea.mainDuckY + 1 <= mainArea.downDirectionLimit) {
                         mainArea.mainDuckY += 1;
@@ -428,7 +428,7 @@ ActivityBase {
                 anchors.top: upArrow.bottom
                 rotation: 180
 
-                function movingDuckToLeft() {
+                function moveDuckToLeft() {
                     leftArrow.scale = background.largeScale
                     if(mainArea.mainDuckX - 1 >= 0) {
                         mainArea.mainDuckX -= 1;

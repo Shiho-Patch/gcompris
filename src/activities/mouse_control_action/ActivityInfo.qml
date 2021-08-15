@@ -20,10 +20,10 @@ ActivityInfo {
   //: Help prerequisite
   prerequisite: qsTr("Mouse-manipulation.")
   //: Help manual
-  manual: qsTr("The screen has 3 sections: ") + ("<br><br>") +
+  manual: qsTr("The screen has 3 sections:") + ("<br><br>") +
           qsTr("the leftmost column contains 4 ducks, clicking on one of them produce duck's sound and animation.") + ("<br><br>") +
-          qsTr("the main area contains blue duck, moving the mouse cursor makes the blue duck moves.") + ("<br><br>") +
-          qsTr("the arrow area, clicking on one of them will make the blue duck moves in the corresponding direction.")
+          qsTr("the main area contains a blue duck, moving the mouse cursor makes the blue duck moves.") + ("<br><br>") +
+          qsTr("the arrows area, clicking on one of them will make the blue duck moves in the corresponding direction.")
   credit: ""
   section: "computer mouse"
   createdInVersion: 10100
