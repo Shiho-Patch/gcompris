@@ -30,6 +30,8 @@ function stop() {
 
 function initLevel() {
     items.board.init()
+    items.player1score.playerScore = 0
+    items.player2score.playerScore = 0
     items.player1score.beginTurn()
     items.player2score.endTurn()
     items.hand1.highlight = true
@@ -91,6 +93,7 @@ function processMove(player, ind) {
         index: ind
     }
 
+    items.isDistributionAnimationPlaying = true
     if(player === 1) {
         items.teleportAnimation.start(items.board.pitRepeater1.itemAt(ind), items.hand1)
     }
@@ -198,8 +201,8 @@ function checkCapture() {
     // end if back to original pit
     if((pit.seeds !== 2 && pit.seeds !== 3) || pit.player === turn) {
         // base case, end recursion
-        items.isDistributionAnimationPlaying = false
         switchTurn()
+        items.isDistributionAnimationPlaying = false
         return
     }
 
