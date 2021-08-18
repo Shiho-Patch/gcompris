@@ -23,7 +23,7 @@ Item {
     property string highlightColor: 'yellow'
 
     height: circle.height + ((label) ? text.height : 0)
-    
+
     Component.onCompleted: {
         for(var i = 0; i < 9; ++i)
             representationListModel.append({ display: false })
@@ -32,13 +32,13 @@ Item {
 
     // the number of seeds to be displayed in the pit
     property int seeds: 0
-    
+
     onSeedsChanged: updateListModel()
 
     ListModel {
         id: representationListModel
     }
-    
+
     function updateListModel () {
         var representation = ['000000000', '000010000', '100000001',
                         '000111000', '101000101', '101010101',
@@ -53,7 +53,7 @@ Item {
     function getSeedSize() {
         return 0.6 * gridView.cellWidth
     }        
-    
+
     Rectangle {
         id: circle
         color: (highlight ? highlightColor : '#c4c4c4')

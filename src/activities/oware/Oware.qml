@@ -70,10 +70,10 @@ ActivityBase {
                     left: topPanel.left
                     leftMargin: 5
                 }
-                playerImageSource: Activity.url + "player_1.svg"
-                backgroundImageSource: Activity.url + "score_1.svg"
+                playerImageSource: "qrc:/gcompris/src/activities/bargame/resource/player_1.svg"
+                backgroundImageSource: "qrc:/gcompris/src/activities/bargame/resource/score_1.svg"
             }
-            
+
             Pit {
                 id: hand1
                 responsive: false
@@ -100,8 +100,8 @@ ActivityBase {
                     right: topPanel.right
                     rightMargin: 5
                 }
-                playerImageSource: Activity.url + "player_2.svg"
-                backgroundImageSource: Activity.url + "score_2.svg"
+                playerImageSource: "qrc:/gcompris/src/activities/bargame/resource/player_2.svg"
+                backgroundImageSource: "qrc:/gcompris/src/activities/bargame/resource/score_2.svg"
                 playerScaleOriginX: player2score.width
             }
 
@@ -151,6 +151,7 @@ ActivityBase {
             property int animationDurationMillis: 750
 
             signal startAnimation(Pit from, Pit to)
+            signal stop
 
             onStartAnimation: {
                 items.isDistributionAnimationPlaying = true
@@ -175,6 +176,7 @@ ActivityBase {
 
             ParallelAnimation {
                 id: parallelAnimation
+                alwaysRunToEnd: true
                 NumberAnimation {
                     id: xAnim
                     target: animationSeed
@@ -208,8 +210,10 @@ ActivityBase {
             property Pit toPit
             property int noOfSeeds
             property int animationDurationMillis: 750
+            property bool onStoppedDisabled: false
 
             signal start(Pit from, Pit to)
+
             onStart: {
                 teleportAnimation.fromPit = from
                 teleportAnimation.toPit = to
@@ -265,14 +269,16 @@ ActivityBase {
             id: delayAnimation
             property int player
             property int index
+            property bool onStoppedDisabled: false
 
             signal start(var player_, var index_)
+
             onStart: {
                 player = player_
                 index = index_
                 pauseAnimation.running = true
             }
-            
+
             PauseAnimation {
                 id: pauseAnimation
                 duration: 750
@@ -289,8 +295,10 @@ ActivityBase {
             property ScoreItem score
             property int finalScore
             property string originalHighlightColor
+            property bool onStoppedDisabled: false
 
             signal start(Pit fromPit_, ScoreItem score_)
+
             onStart: {
                 fromPit = fromPit_
                 score = score_
@@ -352,8 +360,6 @@ ActivityBase {
             }
             onHomeClicked: activity.home()
             onReloadClicked: {
-                if(items.isDistributionAnimationPlaying)
-                    return
                 Activity.initLevel()
             }
         }

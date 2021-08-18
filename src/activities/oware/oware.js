@@ -37,6 +37,7 @@ function initLevel() {
     items.hand1.highlight = true
     items.hand2.highlight = false
     items.hand1.seeds = items.hand2.seeds = 0
+    items.isDistributionAnimationPlaying = false
     turn = 1
     
     if(!twoPlayers) {
