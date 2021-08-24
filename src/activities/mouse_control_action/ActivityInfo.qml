@@ -13,17 +13,18 @@ ActivityInfo {
   //: Activity title
   title: qsTr("Move the mouse or touch the screen")
   //: Help title
-  description: qsTr("Move the mouse or touch the screen to move the blue duck.")
-  //intro: "Move the mouse or touch the screen to move the blue duck, or click on one of the 4 ducks to produce sounds."
+  description: qsTr("Move the mouse or touch the screen and observe the result.")
+  //intro: "Move the mouse or touch the screen and observe the result."
   //: Help goal
   goal: qsTr("Providing audio-visual feedback when using the mouse to help in discovering its usage for a young kid.")
   //: Help prerequisite
   prerequisite: qsTr("Mouse-manipulation.")
   //: Help manual
   manual: qsTr("The screen has 3 sections:") + ("<br><br>") +
-          qsTr("the leftmost column contains 4 ducks, clicking on one of them produce duck's sound and animation.") + ("<br><br>") +
-          qsTr("the main area contains a blue duck, moving the mouse cursor makes the blue duck moves.") + ("<br><br>") +
-          qsTr("the arrows area, clicking on one of them will make the blue duck moves in the corresponding direction.")
+          qsTr("the leftmost column contains 4 ducks, clicking on one of them produces a sound and an animation.") + ("<br><br>") +
+          qsTr("the central area contains a blue duck, moving the mouse cursor or doing a drag gesture on a touchscreen makes the blue duck move.") + ("<br><br>") +
+          qsTr("the arrows area, clicking on one of them makes the blue duck move in the corresponding direction.") + ("<br><br>") +
+          qsTr("Doing a simple click in the central area shows a marker at the click position.")
   credit: ""
   section: "computer mouse"
   createdInVersion: 10100
