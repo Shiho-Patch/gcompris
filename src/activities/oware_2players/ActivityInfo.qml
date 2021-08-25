@@ -11,10 +11,10 @@ ActivityInfo {
   icon: "oware_2players/oware_2players.svg"
   author: "Harsh Kumar &lt;hadron43@yahoo.com&gt;"
   //: Activity title
-  title: qsTr("Play oware against friend")
+  title: qsTr("Play oware with a friend")
   //: Help title
-  description: ""
-  //intro: "Capture atleast 25 seeds to win the game"
+  description: qsTr("Play the Oware strategy game with a friend.")
+  //intro: "Capture at least 25 seeds to win the game"
   //: Help goal
   goal: qsTr("The object of the game is to capture more seeds than one's opponent. Since the game has only 48 seeds, capturing 25 is sufficient to accomplish this. Since there are an even number of seeds, it is possible for the game to end in a draw, where each player has captured 24. The game is over when one player has captured 25 or more seeds, or both players have taken 24 seeds each (draw). If both players agree that the game has been reduced to an endless cycle, each player captures the seeds on their side of the board.")
   //: Help prerequisite
