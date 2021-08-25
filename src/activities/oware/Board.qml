@@ -1,4 +1,4 @@
-    /* GCompris - Board.qml
+/* GCompris - Board.qml
  *
  * SPDX-FileCopyrightText: 2021 Harsh Kumar <hadron43@yahoo.com>
  *
