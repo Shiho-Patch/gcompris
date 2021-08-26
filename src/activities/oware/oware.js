@@ -62,18 +62,17 @@ function countSeedsInRow(pitRepeater) {
 function isValidMove(pit) {
     if(pit.seeds === 0)
         return false
-    var opponentSeeds = 0
-    var seedsTransferrable = 0
 
+    var opponentSeeds
+    var seedsTransferrable
+    console.log(pit.index)
     if(pit.player === 1) {
         opponentSeeds = countSeedsInRow(items.board.pitRepeater2)
-        for(var i = 0; i < items.board.numberOfPitsInOneRow; ++i)
-            seedsTransferrable += Math.max(items.board.pitRepeater1.itemAt(i).seeds - i, 0)
+        seedsTransferrable = Math.max(pit.seeds - pit.index, 0)
     }
     else {
         opponentSeeds = countSeedsInRow(items.board.pitRepeater1)
-        for(var i = 0; i < items.board.numberOfPitsInOneRow; ++i)
-            seedsTransferrable += Math.max(items.board.pitRepeater2.itemAt(i).seeds - (5 - i), 0)
+        seedsTransferrable = Math.max(pit.seeds - (5 - pit.index), 0)
     }
 
     if(opponentSeeds > 0)

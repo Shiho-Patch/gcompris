@@ -17,6 +17,7 @@ import "oware.js" as Activity
 Item {
     id: pit
     property int player
+    property int index
     property bool responsive: true
     property bool label: true
     property bool highlight: false
