@@ -21,7 +21,7 @@ Rectangle {
     opacity: 0.85
 
     property double margin: 15 * ApplicationInfo.ratio
-    property double pitWidth: (width - 7 * margin) / 6
+    property double pitWidth: (width - 7 * margin) / numberOfPitsInOneRow
     property alias pitRepeater1: pitRepeater1
     property alias pitRepeater2: pitRepeater2
     

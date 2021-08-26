@@ -55,7 +55,7 @@ function initLevel() {
 function countSeedsInRow(pitRepeater) {
     var count = 0
     for(var i = 0; i < items.board.numberOfPitsInOneRow; ++i)
-        pitRepeater.itemAt(i).seeds
+        count += pitRepeater.itemAt(i).seeds
     return count
 }
 
