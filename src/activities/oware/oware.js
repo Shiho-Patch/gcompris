@@ -13,8 +13,14 @@ var url = "qrc:/gcompris/src/activities/oware/resource/";
 // true if two players mode enabled
 var twoPlayers
 
-// 1 -> player1, 2 ->player2
+// Player.PLAYER1, Player.PLAYER2
 var turn
+
+// Enum for player
+var Player = {
+    PLAYER1: 1,
+    PLAYER2: 2
+}
 
 // properties: player, index
 var lastPos, basePos
@@ -38,7 +44,7 @@ function initLevel() {
     items.hand2.highlight = false
     items.hand1.seeds = items.hand2.seeds = 0
     items.isDistributionAnimationPlaying = false
-    turn = 1
+    turn = Player.PLAYER1
     
     if(!twoPlayers) {
         for(var i = 0; i < items.board.numberOfPitsInOneRow; ++i)
@@ -80,8 +86,8 @@ function processMove(player, ind) {
     if(turn !== player || items.isDistributionAnimationPlaying)
         return
 
-    if((turn === 1 && !isValidMove(items.board.pitRepeater1.itemAt(ind))) || 
-        (turn === 2 && !isValidMove(items.board.pitRepeater2.itemAt(ind)))
+    if((turn === Player.PLAYER1 && !isValidMove(items.board.pitRepeater1.itemAt(ind))) || 
+        (turn === Player.PLAYER2 && !isValidMove(items.board.pitRepeater2.itemAt(ind)))
     )
         return
 
@@ -95,7 +101,7 @@ function processMove(player, ind) {
     }
 
     items.isDistributionAnimationPlaying = true
-    if(player === 1) {
+    if(player === Player.PLAYER1) {
         items.teleportAnimation.start(items.board.pitRepeater1.itemAt(ind), items.hand1)
     }
     else {
@@ -124,8 +130,8 @@ function captureAll() {
 
 function switchTurn() {
     checkWin()
-    if(turn === 1) {
-        turn = 2
+    if(turn === Player.PLAYER1) {
+        turn = Player.PLAYER2
 
         items.player1score.endTurn()
         items.player2score.beginTurn()
@@ -143,7 +149,7 @@ function switchTurn() {
             captureAll()
     }
     else {
-        turn = 1
+        turn = Player.PLAYER1
         items.player2score.endTurn()
         items.player1score.beginTurn()
         items.hand1.highlight = true
@@ -207,7 +213,7 @@ function checkCapture() {
         return
     }
 
-    if(turn === 1)
+    if(turn === Player.PLAYER1)
         items.captureAnimation.start(pit, items.player1score)
     else
         items.captureAnimation.start(pit, items.player2score)
