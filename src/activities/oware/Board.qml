@@ -30,8 +30,8 @@ Rectangle {
     signal init
     onInit: {
         for(var i = 0; i < numberOfPitsInOneRow; ++i) {
-            pitRepeater1.itemAt(i).seeds = 5
-            pitRepeater2.itemAt(i).seeds = 0
+            pitRepeater1.itemAt(i).seeds = 4
+            pitRepeater2.itemAt(i).seeds = 4
             pitRepeater1.itemAt(i).index = pitRepeater2.itemAt(i).index = i
         }
     }

@@ -44,6 +44,7 @@ ActivityBase {
             property alias teleportAnimation: teleportAnimation
             property alias delayAnimation: delayAnimation
             property alias captureAnimation: captureAnimation
+            property alias invalidMoveAnimation: invalidMoveAnimation
             property bool isDistributionAnimationPlaying: false
         }
 
@@ -343,6 +344,33 @@ ActivityBase {
                 PauseAnimation { duration: 500 }
                 onStopped: {
                     Activity.checkCapture()
+                }
+            }
+        }
+
+        Item {
+            id: invalidMoveAnimation
+            property Pit targetPit
+            property string originalHighlightColor
+
+            signal start(Pit _targetPit)
+
+            onStart: {
+                items.isDistributionAnimationPlaying = true
+                targetPit = _targetPit
+                originalHighlightColor = targetPit.highlightColor
+                targetPit.highlightColor = 'red'
+                targetPit.highlight = true
+                invalidMovePauseAnimation.running = true
+            }
+
+            PauseAnimation {
+                id: invalidMovePauseAnimation
+                duration: 750
+                onStopped: {
+                    invalidMoveAnimation.targetPit.highlightColor = invalidMoveAnimation.originalHighlightColor
+                    invalidMoveAnimation.targetPit.highlight = false
+                    items.isDistributionAnimationPlaying = false
                 }
             }
         }

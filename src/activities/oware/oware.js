@@ -65,7 +65,7 @@ function isValidMove(pit) {
 
     var opponentSeeds
     var seedsTransferrable
-    console.log(pit.index)
+
     if(pit.player === 1) {
         opponentSeeds = countSeedsInRow(items.board.pitRepeater2)
         seedsTransferrable = Math.max(pit.seeds - pit.index, 0)
@@ -85,10 +85,13 @@ function processMove(player, ind) {
     if(turn !== player || items.isDistributionAnimationPlaying)
         return
 
-    if((turn === Player.PLAYER1 && !isValidMove(items.board.pitRepeater1.itemAt(ind))) || 
-        (turn === Player.PLAYER2 && !isValidMove(items.board.pitRepeater2.itemAt(ind)))
-    )
+    var pit = (turn === Player.PLAYER1) ? items.board.pitRepeater1.itemAt(ind) :
+        items.board.pitRepeater2.itemAt(ind)
+
+    if(!isValidMove(pit)) {
+        items.invalidMoveAnimation.start(pit)
         return
+    }
 
     lastPos = {
         player: turn,
@@ -100,12 +103,7 @@ function processMove(player, ind) {
     }
 
     items.isDistributionAnimationPlaying = true
-    if(player === Player.PLAYER1) {
-        items.teleportAnimation.start(items.board.pitRepeater1.itemAt(ind), items.hand1)
-    }
-    else {
-        items.teleportAnimation.start(items.board.pitRepeater2.itemAt(ind), items.hand2)
-    }
+    items.teleportAnimation.start(pit, items.hand1)
 }
 
 function checkWin() {
