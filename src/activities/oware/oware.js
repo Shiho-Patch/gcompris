@@ -199,8 +199,48 @@ function getGlobalPos(component) {
     return [pos[0] + component.x, pos[1] + component.y]
 }
 
+function getPit(player, index) {
+    return (player === Player.PLAYER1 ? items.board.pitRepeater1.itemAt(index) : items.board.pitRepeater2.itemAt(index))
+}
+
+function isCaptureAllowed() {
+    if(lastPos.player === turn)
+        return false
+    var pos = {
+        player: lastPos.player,
+        index: lastPos.index
+    }
+    var pit = getPit(pos.player, pos.index)
+    var remaining = 0
+
+    while((pit.seeds === 2 || pit.seeds === 3) && pit.player !== turn) {
+        nextClockwise(pos);
+        pit = getPit(pos.player, pos.index)
+    }
+
+    while(pit.player !== turn) {
+        remaining += pit.seeds
+        nextClockwise(pos);
+        pit = getPit(pos.player, pos.index)
+    }
+
+    pos = {
+        player: lastPos.player,
+        index: lastPos.index
+    }
+    nextAntiClockwise(pos)
+    pit = getPit(pos.player, pos.index)
+
+    while(pit.player !== turn) {
+        remaining += pit.seeds
+        nextAntiClockwise(pos);
+        pit = getPit(pos.player, pos.index)
+    }
+    return remaining > 0;
+}
+
 function checkCapture() {
-    var pit = (lastPos.player === 1 ? items.board.pitRepeater1.itemAt(lastPos.index) : items.board.pitRepeater2.itemAt(lastPos.index))
+    var pit = getPit(lastPos.player, lastPos.index)
 
     // end if back to original pit
     if((pit.seeds !== 2 && pit.seeds !== 3) || pit.player === turn) {
@@ -220,7 +260,14 @@ function checkCapture() {
 
 function redistribute() {
     if(!items.hand1.seeds && !items.hand2.seeds) {
-        checkCapture()
+        if(isCaptureAllowed())
+            checkCapture()
+        else {
+            // base case, end recursion
+            // this base is otherwise handled by checkCapture function
+            switchTurn()
+            items.isDistributionAnimationPlaying = false
+        }
         return
     }
 
