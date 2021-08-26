@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 import QtQuick 2.9
+import GCompris 1.0
 
 import "../../core"
 import "oware.js" as Activity
@@ -45,6 +46,7 @@ ActivityBase {
             property alias delayAnimation: delayAnimation
             property alias captureAnimation: captureAnimation
             property alias invalidMoveAnimation: invalidMoveAnimation
+            property alias instructionArea: instructionArea
             property bool isDistributionAnimationPlaying: false
         }
 
@@ -90,20 +92,43 @@ ActivityBase {
                 }
             }
 
-            ScoreItem {
-                id: player2score
-                player: 2
-                height: topPanel.height / 1.5
-                width: height*11/8
+            Rectangle {
+                id: instructionArea
+
+                visible: false
+                color: "#373737"
+                height: instruction.contentHeight * 1.1
                 anchors {
-                    top: topPanel.top
-                    topMargin: 5
-                    right: topPanel.right
-                    rightMargin: 5
+                    left: hand1.right
+                    right: hand2.left
+                    leftMargin: 20 * ApplicationInfo.ratio
+                    rightMargin: 20 * ApplicationInfo.ratio
+                    verticalCenter: parent.verticalCenter
                 }
-                playerImageSource: "qrc:/gcompris/src/activities/bargame/resource/player_2.svg"
-                backgroundImageSource: "qrc:/gcompris/src/activities/bargame/resource/score_2.svg"
-                playerScaleOriginX: player2score.width
+
+                signal start(string message)
+                onStart: {
+                    instruction.text = message
+                    instructionArea.visible = true
+                    instructionPauseAnimation.running = true
+                }
+                PauseAnimation {
+                    id: instructionPauseAnimation
+                    duration: 1000
+                    onStopped: {
+                        instructionArea.visible = false
+                    }
+                }
+
+                GCText {
+                    id: instruction
+                    wrapMode: TextEdit.WordWrap
+                    fontSize: tinySize
+                    horizontalAlignment: Text.Center
+                    width: parent.width * 0.9
+                    color: 'white'
+                    anchors.centerIn: instructionArea
+                }
             }
 
             Pit {
@@ -119,6 +144,22 @@ ActivityBase {
                     right: player2score.left
                     rightMargin: 10 + 0.4 * player2score.width
                 }
+            }
+
+            ScoreItem {
+                id: player2score
+                player: 2
+                height: topPanel.height / 1.5
+                width: height*11/8
+                anchors {
+                    top: topPanel.top
+                    topMargin: 5
+                    right: topPanel.right
+                    rightMargin: 5
+                }
+                playerImageSource: "qrc:/gcompris/src/activities/bargame/resource/player_2.svg"
+                backgroundImageSource: "qrc:/gcompris/src/activities/bargame/resource/score_2.svg"
+                playerScaleOriginX: player2score.width
             }
         }
 

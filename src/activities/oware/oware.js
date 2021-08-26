@@ -90,6 +90,7 @@ function processMove(player, ind) {
 
     if(!isValidMove(pit)) {
         items.invalidMoveAnimation.start(pit)
+        items.instructionArea.start('Invalid Move!')
         return
     }
 
@@ -103,7 +104,7 @@ function processMove(player, ind) {
     }
 
     items.isDistributionAnimationPlaying = true
-    items.teleportAnimation.start(pit, items.hand1)
+    items.teleportAnimation.start(pit, (turn === Player.PLAYER1 ? items.hand1 : items.hand2))
 }
 
 function checkWin() {
