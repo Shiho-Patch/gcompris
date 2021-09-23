@@ -100,7 +100,7 @@ function isValidMove(pit) {
 }
 
 function processMove(player, ind) {
-    if(turn !== player || items.isDistributionAnimationPlaying)
+    if(turn !== player || items.isDistributionAnimationPlaying || items.gameOver)
         return
 
     var pit = (turn === Player.PLAYER1) ? items.board.pitRepeater1.itemAt(ind) :
