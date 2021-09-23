@@ -48,6 +48,7 @@ ActivityBase {
             property alias invalidMoveAnimation: invalidMoveAnimation
             property alias instructionArea: instructionArea
             property bool isDistributionAnimationPlaying: false
+            property bool forceStop: false
         }
 
         onStart: { Activity.start(items, twoPlayers) }
@@ -241,6 +242,8 @@ ActivityBase {
                 onStopped: {
                     animationSeed.visible = false
                     animationSeed.toPit.seeds = animationSeed.toPit.seeds + 1
+                    if(items.forceStop)
+                        return
                     Activity.redistribute()
                 }
             }
@@ -252,7 +255,6 @@ ActivityBase {
             property Pit toPit
             property int noOfSeeds
             property int animationDurationMillis: 750
-            property bool onStoppedDisabled: false
 
             signal start(Pit from, Pit to)
 
@@ -302,6 +304,8 @@ ActivityBase {
                 PauseAnimation { duration: teleportAnimation.animationDurationMillis }
 
                 onStopped: {
+                    if(items.forceStop)
+                        return
                     Activity.redistribute()
                 }
             }
@@ -311,7 +315,6 @@ ActivityBase {
             id: delayAnimation
             property int player
             property int index
-            property bool onStoppedDisabled: false
 
             signal start(var player_, var index_)
 
@@ -326,6 +329,8 @@ ActivityBase {
                 duration: 750
 
                 onStopped: {
+                    if(items.forceStop)
+                        return
                     Activity.processMove(delayAnimation.player, delayAnimation.index)
                 }
             }
@@ -337,7 +342,6 @@ ActivityBase {
             property ScoreItem score
             property int finalScore
             property string originalHighlightColor
-            property bool onStoppedDisabled: false
 
             signal start(Pit fromPit_, ScoreItem score_)
 
@@ -384,6 +388,8 @@ ActivityBase {
                 }
                 PauseAnimation { duration: 500 }
                 onStopped: {
+                    if(items.forceStop)
+                        return
                     Activity.checkCapture()
                 }
             }
@@ -429,6 +435,13 @@ ActivityBase {
             }
             onHomeClicked: activity.home()
             onReloadClicked: {
+                items.forceStop = true
+                invalidMovePauseAnimation.complete()
+                parallelAnimation.complete()
+                teleportSequenceAnimation.complete()
+                pauseAnimation.complete()
+                captureSequentialAnimation.complete()
+                items.forceStop = false
                 Activity.initLevel()
             }
         }
