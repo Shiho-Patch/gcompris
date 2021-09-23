@@ -49,6 +49,8 @@ ActivityBase {
             property alias instructionArea: instructionArea
             property bool isDistributionAnimationPlaying: false
             property bool forceStop: false
+            property bool gameOver: false
+            property int playerWithFirstMove: Player.PLAYER2
         }
 
         onStart: { Activity.start(items, twoPlayers) }
@@ -242,13 +244,13 @@ ActivityBase {
                 onStopped: {
                     animationSeed.visible = false
                     animationSeed.toPit.seeds = animationSeed.toPit.seeds + 1
-                    if(items.forceStop)
+                    if(items.forceStop  || items.gameOver)
                         return
                     Activity.redistribute()
                 }
             }
         }
-        
+
         Item {
             id: teleportAnimation
             property Pit fromPit
@@ -304,13 +306,13 @@ ActivityBase {
                 PauseAnimation { duration: teleportAnimation.animationDurationMillis }
 
                 onStopped: {
-                    if(items.forceStop)
+                    if(items.forceStop  || items.gameOver)
                         return
                     Activity.redistribute()
                 }
             }
         }
-        
+
         Item {
             id: delayAnimation
             property int player
@@ -329,7 +331,7 @@ ActivityBase {
                 duration: 750
 
                 onStopped: {
-                    if(items.forceStop)
+                    if(items.forceStop || items.gameOver)
                         return
                     Activity.processMove(delayAnimation.player, delayAnimation.index)
                 }
@@ -388,7 +390,7 @@ ActivityBase {
                 }
                 PauseAnimation { duration: 500 }
                 onStopped: {
-                    if(items.forceStop)
+                    if(items.forceStop || items.gameOver)
                         return
                     Activity.checkCapture()
                 }
