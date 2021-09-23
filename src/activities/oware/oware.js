@@ -36,7 +36,7 @@ function stop() {
 
 function initLevel() {
     items.board.init()
-    items.player1score.playerScore = 0
+     items.player1score.playerScore = 0
     items.player2score.playerScore = 0
     items.hand1.seeds = items.hand2.seeds = 0
     items.isDistributionAnimationPlaying = false
@@ -128,15 +128,24 @@ function processMove(player, ind) {
 function checkWin() {
     if(items.player1score.playerScore >= 25) {
         items.gameOver = true
+        // to counter extra score by win() method
+        items.player1score.playerScore--
+        items.player1score.win()
         items.bonus.good("smiley")
+        return true
     }
     else if(items.player2score.playerScore >= 25) {
         items.gameOver = true
+        // to counter extra score by win() method
+        items.player2score.playerScore--
+        items.player2score.win()
         items.bonus.good("tux")
+        return true
     }
     else if(items.player1score.playerScore === 24 && items.player2score.playerScore === 24) {
         items.gameOver = true
         items.bonus.good("lion")
+        return true
     }
 }
 
@@ -151,7 +160,8 @@ function captureAll() {
 }
 
 function switchTurn() {
-    checkWin()
+    if(checkWin())
+        return
     if(turn === Player.PLAYER1) {
         turn = Player.PLAYER2
 
