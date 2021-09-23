@@ -38,17 +38,35 @@ function initLevel() {
     items.board.init()
     items.player1score.playerScore = 0
     items.player2score.playerScore = 0
-    items.player1score.beginTurn()
-    items.player2score.endTurn()
-    items.hand1.highlight = true
-    items.hand2.highlight = false
     items.hand1.seeds = items.hand2.seeds = 0
     items.isDistributionAnimationPlaying = false
-    turn = Player.PLAYER1
-    
+
+    if (items.playerWithFirstMove === Player.PLAYER1) {
+        items.player2score.beginTurn()
+        items.player1score.endTurn()
+        items.hand1.highlight = false
+        items.hand2.highlight = true
+        items.playerWithFirstMove = Player.PLAYER2
+    }
+    else {
+        items.player1score.beginTurn()
+        items.player2score.endTurn()
+        items.hand1.highlight = true
+        items.hand2.highlight = false
+        items.playerWithFirstMove = Player.PLAYER1
+    }
+
+    turn = items.playerWithFirstMove
+    items.gameOver = false
+
     if(!twoPlayers) {
         for(var i = 0; i < items.board.numberOfPitsInOneRow; ++i)
             items.board.pitRepeater2.itemAt(i).responsive = false
+
+        if(turn === Player.PLAYER2) {
+            playRandomMove()
+            return
+        }
     }
 }
 
@@ -108,12 +126,18 @@ function processMove(player, ind) {
 }
 
 function checkWin() {
-    if(items.player1score.playerScore >= 25)
+    if(items.player1score.playerScore >= 25) {
+        items.gameOver = true
         items.bonus.good("smiley")
-    else if(items.player2score.playerScore >= 25)
+    }
+    else if(items.player2score.playerScore >= 25) {
+        items.gameOver = true
         items.bonus.good("tux")
-    else if(items.player1score.playerScore === 24 && items.player2score.playerScore === 24)
+    }
+    else if(items.player1score.playerScore === 24 && items.player2score.playerScore === 24) {
+        items.gameOver = true
         items.bonus.good("lion")
+    }
 }
 
 function captureAll() {
@@ -139,7 +163,7 @@ function switchTurn() {
             playRandomMove()
             return
         }
-        
+
         var valid = false
         for(var i = 0; i < items.board.numberOfPitsInOneRow; ++i)
             valid = valid | isValidMove(items.board.pitRepeater2.itemAt(i))
@@ -195,7 +219,7 @@ function nextClockwise(lastPos) {
 function getGlobalPos(component) {
     if(!component || component.id === 'background')
         return [0, 0]
-    
+
     var pos = getGlobalPos(component.parent)
     return [pos[0] + component.x, pos[1] + component.y]
 }

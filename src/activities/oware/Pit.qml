@@ -46,14 +46,14 @@ Item {
                         '101101101', '111010111', '111101111',
                         '111111111'] [Math.min(seeds, 9)]
         for(var i = 0; i < 9; ++i)
-            representationListModel.set(i, { 
-                display: representation.charAt(i) == '1' 
+            representationListModel.set(i, {
+                display: representation.charAt(i) == '1'
             })
     }
 
     function getSeedSize() {
         return 0.6 * gridView.cellWidth
-    }        
+    }
 
     Rectangle {
         id: circle

@@ -24,7 +24,7 @@ Rectangle {
     property double pitWidth: (width - 7 * margin) / numberOfPitsInOneRow
     property alias pitRepeater1: pitRepeater1
     property alias pitRepeater2: pitRepeater2
-    
+
     readonly property int numberOfPitsInOneRow: 6
 
     signal init
