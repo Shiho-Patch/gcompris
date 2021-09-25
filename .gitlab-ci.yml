@@ -1,0 +1,25 @@
+appimage-amd64:
+    image: appimagecrafters/appimage-builder
+    before_script:
+      # update appimage-builder (optional)
+      - apt-get update
+      - apt-get install -y git wget
+      - pip3 install --upgrade git+https://github.com/AppImageCrafters/appimage-builder.git
+
+      # app build requirements
+      - apt-get update
+      - apt-get install -y git cmake extra-cmake-modules qt5-default qtdeclarative5-dev libkf5doctools-dev qttools5-dev libqt5sensors5-dev libqt5xmlpatterns5-dev qtmultimedia5-dev libqt5svg5-dev libssl-dev subversion gettext
+    script:
+      - mkdir -p build; cd build
+      - cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+      - make getSvnTranslations
+      - cmake .. -DCMAKE_INSTALL_PREFIX=/usr
+      - make BuildTranslations
+      - make -j$(nproc)
+      - make install DESTDIR=AppDir
+      - export GCOMPRIS_VERSION="latest"
+      - appimage-builder --recipe ../platforms/appimage/amd64.yml --skip-test
+    artifacts:
+      paths:
+        - 'build/*.AppImage*'
+      expire_in: 1 week
