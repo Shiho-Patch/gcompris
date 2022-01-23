@@ -152,7 +152,9 @@ ExternalProject_Add(
   ./Configure --prefix=${CMAKE_CURRENT_BINARY_DIR} --openssldir=./ssl android-${CMAKE_ANDROID_ARCH} shared -D__ANDROID_API__=${CMAKE_ANDROID_API}
   BUILD_COMMAND
   ${CMAKE_COMMAND} -E env PATH=${ANDROID_NDK}/toolchains/llvm/prebuilt/linux-x86_64/bin:$ENV{PATH}
-  make SHLIB_VERSION_NUMBER= SHLIB_EXT=${suffix_libssl} build_libs
+  make SHLIB_VERSION_NUMBER= SHLIB_EXT=${suffix_libssl} build_libs &&
+  /usr/bin/llvm-strip --strip-all libcrypto${suffix_libssl}.so &&
+  /usr/bin/llvm-strip --strip-all libcrypto${suffix_libssl}.so
   INSTALL_COMMAND ""
   )
 add_custom_command(
