@@ -1,17 +1,20 @@
 {
  "description": "This file is to be read by androiddeployqt",
- "qt": "@_qt5Core_install_prefix@",
- "sdk": "@ANDROID_SDK_ROOT@",
- "ndk": "@ANDROID_NDK@",
- "sdkBuildToolsRevision": "@ANDROID_SDK_BUILD_TOOLS_REVISION@",
- "toolchain-prefix": "@ANDROID_TOOLCHAIN@",
- "tool-prefix": "@ANDROID_TOOLCHAIN@",
- "toolchain-version": "4.9",
- "ndk-host": "@_HOST@",
- "target-architecture": "@ANDROID_ABI@",
- "application-binary": "@CMAKE_LIBRARY_OUTPUT_DIRECTORY@/libGCompris.so",
+ "application-binary": "GCompris",
+  "architectures": {
+    @QT_ANDROID_ARCHITECTURES@
+  },
  "android-package-source-directory": "@PACKAGE_SOURCE_ANDROID@/",
  "android-package": "net.gcompris",
- "android-extra-plugins": "@CMAKE_BINARY_DIR@/lib/qml"
- @STDCPP_PATH@
+ "android-extra-plugins": "@CMAKE_BINARY_DIR@/lib/qml/Box2D.2.0",
+ "sdkBuildToolsRevision": "@ANDROID_SDK_BUILD_TOOLS_REVISION@",
+ "ndk": "@ANDROID_NDK@",
+ "ndk-host": "@_HOST@",
+ "qml-root-path": "@CMAKE_SOURCE_DIR@",
+ "qt": "@_qt5Core_install_prefix@",
+ "sdk": "@ANDROID_SDK_ROOT@",
+ @STDCPP_PATH@,
+ "tool-prefix": "llvm",
+ "toolchain-prefix": "llvm",
+ "useLLVM": true
 }

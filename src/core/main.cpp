@@ -300,6 +300,10 @@ int main(int argc, char *argv[])
                              .arg(QCoreApplication::applicationDirPath()));
 #endif
 
+#ifdef __ANDROID__ // && Qt >= 5.14.0
+    engine.addImportPath(QStringLiteral("assets:/"));
+#endif
+
     ApplicationInfo::getInstance()->setBox2DInstalled(engine);
 
     if (parser.isSet(exportActivitiesAsSQL)) {
