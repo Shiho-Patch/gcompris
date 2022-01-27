@@ -57,6 +57,7 @@ bool isSupportedLocale(const QString &locale)
     QQmlEngine engine;
     QQmlComponent component(&engine, QUrl("qrc:/gcompris/src/core/LanguageList.qml"));
     QObject *object = component.create();
+    qDebug() << component.errors();
     QVariant variant = object->property("languages");
     QJSValue languagesList = variant.value<QJSValue>();
     const int length = languagesList.property("length").toInt();
@@ -298,6 +299,10 @@ int main(int argc, char *argv[])
 #else
     engine.addImportPath(QStringLiteral("%1/../lib/qml")
                              .arg(QCoreApplication::applicationDirPath()));
+#endif
+
+#ifdef __ANDROID__ // && Qt >= 5.14.0
+    engine.addImportPath(QStringLiteral("assets:/"));
 #endif
 
     ApplicationInfo::getInstance()->setBox2DInstalled(engine);
