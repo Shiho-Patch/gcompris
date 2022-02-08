@@ -129,6 +129,8 @@ money_back
 money_back_cents
 money_cents
 morse_code
+montessori_numbers
+montessori_quantities
 mosaic
 nine_men_morris
 nine_men_morris_2players
@@ -137,6 +139,7 @@ number_sequence
 numbers-odd-even
 ordering_alphabets
 ordering_chronology
+ordering_letters
 ordering_numbers
 ordering_sentences
 oware

@@ -1,0 +1,90 @@
+/* GCompris - Dropboard.qml
+ *
+ * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
+ *
+ * Authors:
+ *   Bruno ANSELME <be.root@free.fr> (Qt Quick native)
+ *
+ *   This program is free software; you can redistribute it and/or modify
+ *   it under the terms of the GNU General Public License as published by
+ *   the Free Software Foundation; either version 3 of the License, or
+ *   (at your option) any later version.
+ *
+ *   This program is distributed in the hope that it will be useful,
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *   GNU General Public License for more details.
+ *
+ *   You should have received a copy of the GNU General Public License
+ *   along with this program; if not, see <https://www.gnu.org/licenses/>.
+ */
+import QtQuick 2.9
+import "../../core"
+import "quantities.js" as Activity
+
+Rectangle {
+    id: dropBoard
+    property alias tbar: tbar
+    property alias ttab: ttab
+    property alias tcub: tcub
+    anchors.horizontalCenter: parent.horizontalCenter
+    height: row1.height + row2.height
+    width: tcub.width + ttab.width + tbar.width + 20
+
+    radius: 10
+    color: "transparent"
+    Row {
+        id: row1
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: dropBoard.top
+        spacing: 10
+        GCText {
+            text: tcub.value * 100
+            width: tcub.width
+            height: 2 * mainArea.tokenSize
+            horizontalAlignment: Text.AlignHCenter
+            color: "red"
+            fontSize: tinySize
+        }
+
+        GCText {
+            text: ttab.value * 10
+            width: ttab.width
+            height: 2 * mainArea.tokenSize
+            horizontalAlignment: Text.AlignHCenter
+            color: "blue"
+            fontSize: tinySize
+        }
+
+        GCText {
+            text: tbar.value
+            width: tbar.width
+            height: 2 * mainArea.tokenSize
+            horizontalAlignment: Text.AlignHCenter
+            color: "green"
+            fontSize: tinySize
+        }
+    }
+    Row {
+        id: row2
+        property int value: 0
+        anchors.top: row1.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        spacing: 10
+        Tokencube {
+            id: tcub
+            anchors.bottom: row2.bottom
+        }
+        Tokentab {
+            id: ttab
+            anchors.bottom: row2.bottom
+            draggable: false
+        }
+        Tokenbar {
+            id: tbar
+            anchors.bottom: row2.bottom
+            draggable: false
+            width: 5 * mainArea.tokenSize
+        }
+    }
+}
