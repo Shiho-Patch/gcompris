@@ -62,30 +62,20 @@ ActivityBase {
             property alias dropBoard: dropBoard
             property alias tokenBoard: tokenBoard
             property alias locale: background.locale
-            property alias endtimer: endtimer
             property GCAudio audioVoices: activity.audioVoices
         }
 
         onStart: { Activity.start(items) }
         onStop:  { Activity.stop() }
 
-        Timer {
-            id: endtimer
-            interval: 1000
-            running: false
-            repeat: false
-            onTriggered: Activity.congratulations()
-            triggeredOnStart: false
-        }
-
-        GCText {
-            id: cgtitle
-            anchors.top: parent.top
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: qsTr("Montessori quantities")
-            fontSize: tinySize
-            visible: true
-        }
+//        GCText {
+//            id: cgtitle
+//            anchors.top: parent.top
+//            anchors.horizontalCenter: parent.horizontalCenter
+//            text: "Montessori quantities"
+//            fontSize: tinySize
+//            visible: true
+//        }
 
         GCText {
             id: txtbase
@@ -101,13 +91,30 @@ ActivityBase {
             id: mainArea
             property int tokenSize: Math.min(mainArea.width / 30, mainArea.height / 30)
             property int mainbase: 10
-//            anchors.top: parent.top
-            anchors.top: cgtitle.bottom
+//            anchors.top: cgtitle.bottom
+            anchors.top: parent.top
             anchors.bottom: bar.top
             anchors.left: background.left
             anchors.right: background.right
             anchors.margins: 5
             color: "transparent"
+
+            // Remove element when dragging out from cub, tab and bar
+            DropArea {
+                id: backdrop
+                anchors.fill: parent
+                keys: [ "dropcub", "droptab", "dropbar" ]
+                onDropped: {
+                    if (drop.source.parent.parent === dropBoard.tcub)
+                        dropBoard.tcub.value--
+                    else if (drop.source.parent.parent === dropBoard.ttab)
+                        dropBoard.ttab.value--
+                    else if (drop.source.parent.parent === dropBoard.tbar)
+                        dropBoard.tbar.value--
+                    Activity.checkresult()
+                }
+            }
+
             Column {
                 anchors.top: parent.top
                 anchors.left: mainArea.left
@@ -142,14 +149,14 @@ ActivityBase {
             if (event.key === Qt.Key_PageDown) {
                 mainArea.mainbase--;
                 if (mainArea.mainbase < 2) { mainArea.mainbase = 2 }
-                txtbase.text = qsTr("Base") + " " + mainArea.mainbase
+                txtbase.text = "Base " + mainArea.mainbase
                 Activity.initLevel();
                 event.accepted = true;
             }
             if (event.key === Qt.Key_PageUp) {
                 mainArea.mainbase++;
                 if (mainArea.mainbase > 10) { mainArea.mainbase = 10 }
-                txtbase.text = qsTr("Base") + " " + mainArea.mainbase
+                txtbase.text = "Base " + mainArea.mainbase
                 Activity.initLevel();
                 event.accepted = true;
             }

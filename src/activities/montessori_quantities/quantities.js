@@ -34,9 +34,8 @@ var coloreven   = "#d4a418"
 var colorborder = "#b98a1c"
 var locale      = ""
 
-var tokenSize   = 26
-var goalInt     = 0                     // Goal, integer value
-var goalArray   = [ 0, 0, 0 ]           // Goal, string encoded in current base (hundreds, tens, units)
+var goalInt     = 0                     // Goal, integer value (base 10)
+var goalArray   = [ 0, 0, 0 ]           // Goal, encoded in current base (hundreds, tens, units)
 
 function start(items_) {
     items = items_
@@ -59,23 +58,18 @@ function newGoal() {
     items.goalBoard.card1.value = hundred
     items.goalBoard.card2.value = ten
     items.goalBoard.card3.value = unit
-//    console.log("Goalstr : " + goalEnbased)
 }
 
 function checkresult() {
-//    playLetter(proposal[index])
     if (    (goalArray[0] === items.dropBoard.tcub.value) &&
             (goalArray[1] === items.dropBoard.ttab.value) &&
             (goalArray[2] === items.dropBoard.tbar.value)
     ) {
-        items.endtimer.start()              // timer wait for message display and voice terminate before congratulations
+        congratulations()
     }
 }
 
 function congratulations() {
-//    items.audioVoices.append(GCompris.ApplicationInfo.getAudioFilePath("voices-$CA/"+locale+"/alphabet/"
-//                            + Core.getSoundFilenamForChar(enbased)))
-//    items.message.visible = false
     items.bonus.good(goods[Math.floor(Math.random() * goods.length)])   // random congratulation picture and next level
 }
 
@@ -85,7 +79,7 @@ function playLetter(letter) {
 }
 
 function initLevel() {
-//    items.audioVoices.clearQueue()
+    items.audioVoices.clearQueue()
     items.bar.level = currentLevel
     newGoal()
     items.dropBoard.tbar.value = 0
@@ -106,4 +100,3 @@ function previousLevel() {
     }
     initLevel();
 }
-

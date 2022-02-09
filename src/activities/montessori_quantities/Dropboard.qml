@@ -19,6 +19,8 @@
  *   along with this program; if not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick 2.9
+import GCompris 1.0
+
 import "../../core"
 import "quantities.js" as Activity
 
@@ -33,6 +35,7 @@ Rectangle {
 
     radius: 10
     color: "transparent"
+    // Header showing colored hundreds, tens and units
     Row {
         id: row1
         anchors.horizontalCenter: parent.horizontalCenter
@@ -65,26 +68,28 @@ Rectangle {
             fontSize: tinySize
         }
     }
+    // Droppable tokens areas (cub, tab and bar)
     Row {
         id: row2
         property int value: 0
         anchors.top: row1.bottom
         anchors.horizontalCenter: parent.horizontalCenter
+        layoutDirection: Qt.RightToLeft         // Right to left for z overlappeing
         spacing: 10
-        Tokencube {
-            id: tcub
+        Tokenbar {
+            id: tbar
             anchors.bottom: row2.bottom
+            draggable: false
+            width: 5 * mainArea.tokenSize
         }
         Tokentab {
             id: ttab
             anchors.bottom: row2.bottom
             draggable: false
         }
-        Tokenbar {
-            id: tbar
+        Tokencube {
+            id: tcub
             anchors.bottom: row2.bottom
-            draggable: false
-            width: 5 * mainArea.tokenSize
         }
     }
 }

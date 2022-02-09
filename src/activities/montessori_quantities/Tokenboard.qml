@@ -19,13 +19,16 @@
  *   along with this program; if not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick 2.9
+import GCompris 1.0
+
+import "../../core"
 import "quantities.js" as Activity
 
 Rectangle {
     id: tokenBoard
-    property real boardScale: 0.5
-    property string boardcolor: "#88888888"
+    property real boardScale: 0.75
 //    property string boardcolor: "transparent"
+    property string boardcolor: "#77777777"
     anchors.horizontalCenter: parent.horizontalCenter
     height: ttab.height + 20
     width: ttab.width + tbar.width + ttok.width + 20
@@ -41,16 +44,17 @@ Rectangle {
             id: ttab
             width:  1.45 * (mainArea.tokenSize * mainArea.mainbase)
             height: mainArea.tokenSize * mainArea.mainbase * boardScale
-            color: boardcolor
-            radius: 5
+            color: "transparent"
             Rectangle {
-                width:  mainArea.tokenSize * mainArea.mainbase * boardScale
+                width:  mainArea.tokenSize * (mainArea.mainbase + 2) * boardScale
                 height: mainArea.tokenSize * mainArea.mainbase * boardScale
-                color: "transparent"
+                color: boardcolor
+                radius: 5
                 anchors.horizontalCenter: parent.horizontalCenter
                 Tokentab {
                     value: mainArea.mainbase
                     droppable: false
+                    x: mainArea.tokenSize * boardScale
                     transform: Scale { xScale: boardScale; yScale: boardScale; }
                 }
             }
@@ -59,16 +63,17 @@ Rectangle {
             id: tbar
             width:  mainArea.tokenSize * mainArea.mainbase
             height: mainArea.tokenSize * mainArea.mainbase * boardScale
-            color: boardcolor
-            radius: 5
+            color: "transparent"
             Rectangle {
-                width:  mainArea.tokenSize * boardScale
+                width:  mainArea.tokenSize * boardScale * 3
                 height: mainArea.tokenSize * mainArea.mainbase * boardScale
-                color: "transparent"
+                color: boardcolor
+                radius: 5
                 anchors.horizontalCenter: parent.horizontalCenter
                 Tokenbar {
                     value: mainArea.mainbase
                     droppable: false
+                    x: mainArea.tokenSize * boardScale
                     transform: Scale { xScale: boardScale; yScale: boardScale; }
                 }
             }
@@ -77,15 +82,17 @@ Rectangle {
             id: ttok
             width:  5 * mainArea.tokenSize
             height: mainArea.tokenSize * mainArea.mainbase * boardScale
-            color: boardcolor
-            radius: 5
-            Rectangle {
-                width:  mainArea.tokenSize * boardScale
-                height: mainArea.tokenSize * mainArea.mainbase * boardScale
-                color: "transparent"
+            color: "transparent"
+            Rectangle {     // This token is not scaled down for easier drag and drop
+                width:  mainArea.tokenSize * 3
+                height: mainArea.tokenSize * 3
+                color: boardcolor
+                radius: 5
                 anchors.horizontalCenter: parent.horizontalCenter
                 Token {
-                    transform: Scale { xScale: boardScale; yScale: boardScale; }
+                    x: mainArea.tokenSize
+                    y: mainArea.tokenSize
+                    color: (items.dropBoard.tbar.value % 2) ? Activity.colorodd : Activity.coloreven
                 }
             }
         }

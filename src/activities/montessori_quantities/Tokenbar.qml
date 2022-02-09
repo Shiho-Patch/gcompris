@@ -19,19 +19,32 @@
  *   along with this program; if not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick 2.9
+import GCompris 1.0
+
+import "../../core"
 import "quantities.js" as Activity
 
 Rectangle {
     id: tokenbar
-    property bool draggable: true
-    property bool droppable: true
-    property int value: 1
+    property bool   draggable: true
+    property bool   droppable: true
+    property int    value: 1
+    property alias  barcolumn: barcolumn
     width:  mainArea.tokenSize
     height: mainArea.tokenSize * mainArea.mainbase
     anchors.margins: 0
     color: "#88888888"
     radius: 3
 
+    function addToBar() {
+        tokenbar.value++
+        if (tokenbar.value === mainArea.mainbase ) {    // if tokenbar is full add one to tokentab
+            tokenbar.value = 0                          // reset tokenbar
+            items.dropBoard.ttab.animState = "holdback" // Start animation. One tokenbar added to tokentab when finished
+        }
+    }
+
+    // Drop into tokenbar
     DropArea {
         id: dropbar
         anchors.fill: (droppable) ? parent : undefined
@@ -43,15 +56,17 @@ Rectangle {
             opacity: dropbar.containsDrag ? 1.0 : 0.
         }
         onDropped: {
-            console.log("Dropped in dropbar : "+dropbar.drag.source)
-            if (tokenbar.value < mainArea.mainbase) {
-                tokenbar.value++
+            if (drop.source.parent.parent === tokenbar) {       // Self adding forbidden
+                drop.accepted = false
+            } else if (tokenbar.value < mainArea.mainbase) {
+                addToBar()
             }
             Activity.checkresult()
         }
     }
 
     Column {
+        id: barcolumn
         spacing: 0
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
@@ -65,7 +80,20 @@ Rectangle {
         }
     }
 
-    // Draganddrop tokenbar
+    // Drag tokenbar
+    MouseArea {
+        id: dragArea
+        anchors.fill: (tokenbar.draggable) ? parent : undefined
+        drag.target: (tokenbar.draggable) ? parent : undefined
+        drag.axis: Drag.XAndYAxis
+        drag.smoothed: false
+        onReleased: parent.Drag.drop()
+        onClicked: {
+            items.dropBoard.ttab.addToTab()
+            Activity.checkresult()
+        }
+    }
+
     Drag.active: dragArea.drag.active
     Drag.keys: [ "droptab" ]
     Drag.hotSpot {
@@ -73,16 +101,6 @@ Rectangle {
         y: tokenbar.height / 2
     }
 
-    MouseArea {
-        id: dragArea
-        anchors.fill: (tokenbar.draggable) ? parent : undefined
-        drag.target: (tokenbar.draggable) ? parent : undefined
-        // Keep the dragged item at the same Y position.
-        drag.axis: Drag.XAndYAxis
-        // Disable smoothed so that the Item pixel from where we started the drag remains under the mouse cursor
-        drag.smoothed: false
-        onReleased: parent.Drag.drop()
-    }
     states: [
         State {
             name: 'dragged'

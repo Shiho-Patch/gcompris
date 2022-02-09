@@ -19,12 +19,15 @@
  *   along with this program; if not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick 2.9
+import GCompris 1.0
+
+import "../../core"
 import "quantities.js" as Activity
 
 Rectangle {
     id: token
-    property int idx: 1
-    property bool draggable: true
+    property int    idx: 1
+    property bool   draggable: true
     width: mainArea.tokenSize
     height: mainArea.tokenSize
     radius: mainArea.tokenSize / 6
@@ -32,7 +35,20 @@ Rectangle {
     border.color: Activity.colorborder
     border.width: 2
 
-    // Draganddrop token
+    // Drag token
+    MouseArea {
+        id: dragArea
+        anchors.fill: parent
+        drag.target: (token.draggable) ? parent : undefined
+        drag.axis: Drag.XAndYAxis
+        drag.smoothed: false
+        onReleased: parent.Drag.drop()
+        onClicked: {
+            items.dropBoard.tbar.addToBar()
+            Activity.checkresult()
+        }
+    }
+
     Drag.active: dragArea.drag.active
     Drag.keys: [ "dropbar" ]
     Drag.hotSpot {
@@ -40,16 +56,6 @@ Rectangle {
         y: token.height / 2
     }
 
-    MouseArea {
-        id: dragArea
-        anchors.fill: parent
-        drag.target: (token.draggable) ? parent : undefined
-        // Keep the dragged item at the same Y position.
-        drag.axis: Drag.XAndYAxis
-        // Disable smoothed so that the Item pixel from where we started the drag remains under the mouse cursor
-        drag.smoothed: false
-        onReleased: parent.Drag.drop()
-    }
     states: [
         State {
             name: 'dragged'
