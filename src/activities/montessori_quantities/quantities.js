@@ -46,8 +46,7 @@ function start(items_) {
     initLevel()
 }
 
-function stop() {
-}
+function stop() { }
 
 function newGoal() {
     goalInt = Math.floor(Math.random() * (items.mainbase * items.mainbase * items.mainbase))
@@ -65,17 +64,10 @@ function checkresult() {
             (goalArray[1] === items.dropBoard.ttab.value) &&
             (goalArray[2] === items.dropBoard.tbar.value)
     ) {
-        congratulations()
+        items.bonus.good(goods[Math.floor(Math.random() * goods.length)])   // random congratulation picture and next level
+    } else {
+        items.bonus.bad(goods[Math.floor(Math.random() * goods.length)])   // random picture
     }
-}
-
-function congratulations() {
-    items.bonus.good(goods[Math.floor(Math.random() * goods.length)])   // random congratulation picture and next level
-}
-
-function playLetter(letter) {
-    items.audioVoices.append(GCompris.ApplicationInfo.getAudioFilePath("voices-$CA/"+locale+"/alphabet/"
-                            + Core.getSoundFilenamForChar(letter)))
 }
 
 function initLevel() {

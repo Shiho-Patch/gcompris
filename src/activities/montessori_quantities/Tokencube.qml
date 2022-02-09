@@ -56,7 +56,6 @@ Rectangle {
             } else {
                 addToCub()
             }
-            Activity.checkresult()
         }
     }
 
@@ -109,7 +108,6 @@ Rectangle {
                 ScriptAction { script: {
                         addToCub()                          // Add one tokentab to tokencub
                         tabAnim.state = ""                      // Stop animation. tabAnim invisible again
-                        Activity.checkresult()
                     }
                 }
             }

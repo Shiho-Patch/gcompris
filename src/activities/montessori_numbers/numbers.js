@@ -63,12 +63,11 @@ function checkresult(index, value) {
     if (    ( items.tokenDisplay.tbar.value === items.resultBoard.getValue(0)) &&
             ( items.tokenDisplay.ttab.value === items.resultBoard.getValue(1)) &&
             ( items.tokenDisplay.tcub.value === items.resultBoard.getValue(2))) {
-        items.endtimer.start()              // timer wait for message display and voice terminate before congratulations
+        items.bonus.good(goods[Math.floor(Math.random() * goods.length)])   // random congratulation picture and next level
+    } else {
+        items.bonus.bad(goods[Math.floor(Math.random() * goods.length)])   // random picture
     }
-}
 
-function congratulations() {
-    items.bonus.good(goods[Math.floor(Math.random() * goods.length)])   // random congratulation picture and next level
 }
 
 function playLetter(letter) {

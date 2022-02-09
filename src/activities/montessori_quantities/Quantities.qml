@@ -111,7 +111,6 @@ ActivityBase {
                         dropBoard.ttab.value--
                     else if (drop.source.parent.parent === dropBoard.tbar)
                         dropBoard.tbar.value--
-                    Activity.checkresult()
                 }
             }
 
@@ -138,6 +137,18 @@ ActivityBase {
             onPreviousLevelClicked: Activity.previousLevel()
             onNextLevelClicked: Activity.nextLevel()
             onHomeClicked: activity.home()
+        }
+
+        BarButton {
+            id: okButton
+            source: "qrc:/gcompris/src/core/resource/bar_ok.svg"
+            width: 60 * ApplicationInfo.ratio
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            anchors.margins: 10
+            sourceSize.width: width
+            onClicked: Activity.checkresult()
+            mouseArea.enabled: !bonus.isPlaying
         }
 
         Bonus {

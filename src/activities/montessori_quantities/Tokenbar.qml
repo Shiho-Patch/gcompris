@@ -61,7 +61,6 @@ Rectangle {
             } else if (tokenbar.value < mainArea.mainbase) {
                 addToBar()
             }
-            Activity.checkresult()
         }
     }
 
@@ -90,7 +89,6 @@ Rectangle {
         onReleased: parent.Drag.drop()
         onClicked: {
             items.dropBoard.ttab.addToTab()
-            Activity.checkresult()
         }
     }
 

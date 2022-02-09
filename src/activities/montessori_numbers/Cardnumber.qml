@@ -94,7 +94,6 @@ Rectangle {
         onDropped: {
             cardnum.value   = drag.source.value
             Activity.playLetter(cardnum.value.toString())
-            Activity.checkresult()
         }
     }
 }

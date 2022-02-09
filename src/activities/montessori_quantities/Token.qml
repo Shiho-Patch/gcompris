@@ -45,7 +45,6 @@ Rectangle {
         onReleased: parent.Drag.drop()
         onClicked: {
             items.dropBoard.tbar.addToBar()
-            Activity.checkresult()
         }
     }
 

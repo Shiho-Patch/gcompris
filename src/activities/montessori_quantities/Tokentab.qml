@@ -62,7 +62,6 @@ Rectangle {
             } else if (tokentab.value < mainArea.mainbase) {
                 addToTab()
             }
-            Activity.checkresult()
         }
     }
 
@@ -115,7 +114,6 @@ Rectangle {
                             tokentab.value = 0
                             items.dropBoard.tcub.animState = "holdback" // Start animation. One tokentab added to tokencub when finished
                         }
-                        Activity.checkresult()
                     }
                 }
             }
@@ -132,7 +130,6 @@ Rectangle {
         onReleased: parent.Drag.drop()
         onClicked: {
             items.dropBoard.tcub.addToCub()
-            Activity.checkresult()
         }
     }
 
