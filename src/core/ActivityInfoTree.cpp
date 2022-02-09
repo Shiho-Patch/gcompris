@@ -17,6 +17,7 @@
 #include <QStandardPaths>
 #include <QCoreApplication>
 #include <QTextStream>
+#include <QCollator>
 
 ActivityInfoTree::ActivityInfoTree(QObject *parent) :
     QObject(parent),
@@ -333,7 +334,10 @@ QVariantList ActivityInfoTree::allCharacters()
     for (const QChar &letters: keyboardChars) {
         m_keyboardCharacters.push_back(letters);
     }
-    std::sort(m_keyboardCharacters.begin(), m_keyboardCharacters.end(), [](const QVariant &v1, const QVariant &v2) { return v1.toChar() < v2.toChar(); });
+    std::sort(m_keyboardCharacters.begin(), m_keyboardCharacters.end(), [](const QVariant &v1, const QVariant &v2) {
+      QCollator order;
+      return order.compare(v1.toChar(), v2.toChar()) < 0; 
+    });
 
     return m_keyboardCharacters;
 }
