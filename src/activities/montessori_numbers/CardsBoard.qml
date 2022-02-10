@@ -1,4 +1,4 @@
-/* GCompris - Resultboard.qml
+/* GCompris - CardsBoard.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -21,39 +21,24 @@
 import QtQuick 2.9
 
 import "../../core"
-import "numbers.js" as Activity
+import "montessori_numbers.js" as Activity
 
 Rectangle {
-    id: resultBoard
+    id: cardsBoard
     property int    value: 1
     width: childrenRect.width
     height: childrenRect.height
     anchors.horizontalCenter: parent.horizontalCenter
     color: "transparent"
 
-    function clearBoard() {                 // Reset all cards to -1 (no value)
-        for (var i=0; i<Activity.cardCount; i++) {
-            cardrepeat.itemAt(i).value = -1
-        }
-    }
-
-    function getValue(n) {
-        if ((n<0) || (n>Activity.cardCount-1))
-            return -1
-        else
-            return cardrepeat.itemAt(n).value
-    }
-
     Row {
         spacing: 10
-        layoutDirection: Qt.RightToLeft
         Repeater {
-            id: cardrepeat
-            model: Activity.cardCount
-            Cardnumber {
-                value: -1
-                color: Activity.colorodd
-                droppable: true
+            model: mainArea.mainbase
+            CardNumber {
+                value: index
+                color: Activity.coloreven
+                draggable: true
             }
         }
     }

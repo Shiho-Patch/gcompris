@@ -1,4 +1,4 @@
-/* GCompris - Goalboard.qml
+/* GCompris - ResultBoard.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -19,29 +19,42 @@
  *   along with this program; if not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick 2.9
-import GCompris 1.0
 
 import "../../core"
-import "quantities.js" as Activity
+import "montessori_numbers.js" as Activity
 
 Rectangle {
-    id: goalBoard
-    property alias card1: card1
-    property alias card2: card2
-    property alias card3: card3
+    id: resultBoard
+    property int    value: 1
+    width: childrenRect.width
+    height: childrenRect.height
     anchors.horizontalCenter: parent.horizontalCenter
-    height: 4 * mainArea.tokenSize
-    width: mainArea.width / 2
-    radius: 10
-    color: "#88888888"
+    color: "transparent"
 
-    // Display goal with 3 cards
+    function clearBoard() {                 // Reset all cards to -1 (no value)
+        for (var i=0; i<Activity.cardCount; i++) {
+            cardrepeat.itemAt(i).value = -1
+        }
+    }
+
+    function getValue(n) {
+        if ((n<0) || (n>Activity.cardCount-1))
+            return -1
+        else
+            return cardrepeat.itemAt(n).value
+    }
+
     Row {
         spacing: 10
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.verticalCenter: parent.verticalCenter
-        Cardnumber { id: card1; value: 0; txtcolor: "red" }
-        Cardnumber { id: card2; value: 2; txtcolor: "blue" }
-        Cardnumber { id: card3; value: 5; txtcolor: "green" }
+        layoutDirection: Qt.RightToLeft
+        Repeater {
+            id: cardrepeat
+            model: Activity.cardCount
+            CardNumber {
+                value: -1
+                color: Activity.colorodd
+                droppable: true
+            }
+        }
     }
 }

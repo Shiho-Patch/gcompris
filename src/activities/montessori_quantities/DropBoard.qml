@@ -1,4 +1,4 @@
-/* GCompris - Dropboard.qml
+/* GCompris - DropBoard.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -22,7 +22,7 @@ import QtQuick 2.9
 import GCompris 1.0
 
 import "../../core"
-import "quantities.js" as Activity
+import "montessori_quantities.js" as Activity
 
 Rectangle {
     id: dropBoard
@@ -76,18 +76,18 @@ Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
         layoutDirection: Qt.RightToLeft         // Right to left for z overlappeing
         spacing: 10
-        Tokenbar {
+        TokenBarQuantities {
             id: tbar
             anchors.bottom: row2.bottom
             draggable: false
             width: 5 * mainArea.tokenSize
         }
-        Tokentab {
+        TokenTabQuantities {
             id: ttab
             anchors.bottom: row2.bottom
             draggable: false
         }
-        Tokencube {
+        TokenCubeQuantities {
             id: tcub
             anchors.bottom: row2.bottom
         }

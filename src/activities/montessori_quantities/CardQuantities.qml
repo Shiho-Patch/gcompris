@@ -1,4 +1,4 @@
-/* GCompris - Cardsboard.qml
+/* GCompris - CardQuantities.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -19,27 +19,25 @@
  *   along with this program; if not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick 2.9
+import GCompris 1.0
 
 import "../../core"
-import "numbers.js" as Activity
 
 Rectangle {
-    id: cardsBoard
-    property int    value: 1
-    width: childrenRect.width
-    height: childrenRect.height
-    anchors.horizontalCenter: parent.horizontalCenter
-    color: "transparent"
+    property int value: 0
+    property alias txtcolor: txt.color
+    property int nbdigit: 1
+    width: nbdigit *2 * mainArea.tokenSize
+    height: 3 * mainArea.tokenSize
+    color: "white"
+    border.color: "black"
+    border.width: 2
+    radius: 8
 
-    Row {
-        spacing: 10
-        Repeater {
-            model: mainArea.mainbase
-            Cardnumber {
-                value: index
-                color: Activity.coloreven
-                draggable: true
-            }
-        }
+    GCText {
+        id: txt
+        anchors.centerIn: parent
+        text: value
+        fontSize: mediumSize
     }
 }

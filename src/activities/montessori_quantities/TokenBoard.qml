@@ -22,7 +22,7 @@ import QtQuick 2.9
 import GCompris 1.0
 
 import "../../core"
-import "quantities.js" as Activity
+import "montessori_quantities.js" as Activity
 
 Rectangle {
     id: tokenBoard
@@ -51,7 +51,7 @@ Rectangle {
                 color: boardcolor
                 radius: 5
                 anchors.horizontalCenter: parent.horizontalCenter
-                Tokentab {
+                TokenTabQuantities {
                     value: mainArea.mainbase
                     droppable: false
                     x: mainArea.tokenSize * boardScale
@@ -70,7 +70,7 @@ Rectangle {
                 color: boardcolor
                 radius: 5
                 anchors.horizontalCenter: parent.horizontalCenter
-                Tokenbar {
+                TokenBarQuantities {
                     value: mainArea.mainbase
                     droppable: false
                     x: mainArea.tokenSize * boardScale
@@ -89,7 +89,7 @@ Rectangle {
                 color: boardcolor
                 radius: 5
                 anchors.horizontalCenter: parent.horizontalCenter
-                Token {
+                TokenQuantities {
                     x: mainArea.tokenSize
                     y: mainArea.tokenSize
                     color: (items.dropBoard.tbar.value % 2) ? Activity.colorodd : Activity.coloreven

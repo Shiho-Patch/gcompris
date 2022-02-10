@@ -21,7 +21,7 @@
 import GCompris 1.0
 
 ActivityInfo {
-    name: "montessori_quantities/Quantities.qml"
+    name: "montessori_quantities/MontessoriQuantities.qml"
     difficulty: 1
     icon: "montessori_quantities/be.root.svg"
     author: "Bruno ANSELME &lt;be.root@free.fr&gt;"

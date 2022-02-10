@@ -1,4 +1,4 @@
-/* GCompris - Token.qml
+/* GCompris - TokenQuantities.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -22,7 +22,7 @@ import QtQuick 2.9
 import GCompris 1.0
 
 import "../../core"
-import "quantities.js" as Activity
+import "montessori_quantities.js" as Activity
 
 Rectangle {
     id: token
@@ -49,7 +49,7 @@ Rectangle {
     }
 
     Drag.active: dragArea.drag.active
-    Drag.keys: [ "dropbar" ]
+    Drag.keys: [ "dropBar" ]
     Drag.hotSpot {
         x: token.width / 2
         y: token.height / 2

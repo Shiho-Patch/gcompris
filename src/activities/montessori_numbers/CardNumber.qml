@@ -1,4 +1,4 @@
-/* GCompris - Cardnumber.qml
+/* GCompris - CardNumber.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -21,7 +21,7 @@
 import QtQuick 2.9
 
 import "../../core"
-import "numbers.js" as Activity
+import "montessori_numbers.js" as Activity
 
 Rectangle {
     id: cardnum

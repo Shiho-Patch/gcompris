@@ -1,4 +1,4 @@
-/* GCompris - Tokendisplay.qml
+/* GCompris - TokenDisplayNumbers.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -21,7 +21,7 @@
 import QtQuick 2.9
 
 import "../../core"
-import "numbers.js" as Activity
+import "montessori_numbers.js" as Activity
 
 Rectangle {
     id: tokenDisplay
@@ -41,18 +41,18 @@ Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
         layoutDirection: Qt.RightToLeft
         spacing: 10
-        Tokenbar {
+        TokenBarNumbers {
             id: tbar
             anchors.bottom: row1.bottom
             draggable: false
             width: 5 * mainArea.tokenSize
         }
-        Tokentab {
+        TokenTabNumbers {
             id: ttab
             anchors.bottom: row1.bottom
             draggable: false
         }
-        Tokencube {
+        TokenCubeNumbers {
             id: tcub
             anchors.bottom: row1.bottom
         }

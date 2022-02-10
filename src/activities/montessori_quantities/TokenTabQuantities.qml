@@ -1,4 +1,4 @@
-/* GCompris - Tokentab.qml
+/* GCompris - TokenTabQuantities.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -22,14 +22,14 @@ import QtQuick 2.9
 import GCompris 1.0
 
 import "../../core"
-import "quantities.js" as Activity
+import "montessori_quantities.js" as Activity
 
 Rectangle {
-    id: tokentab
+    id: tokenTab
     property bool   draggable: true
     property bool   droppable: true
     property int    value: 1
-    property alias  tabrow: tabrow
+    property alias  tabRow: tabRow
     property alias  animState:  barAnim.state
     width:  mainArea.tokenSize * mainArea.mainbase
     height: mainArea.tokenSize * mainArea.mainbase
@@ -38,54 +38,54 @@ Rectangle {
     radius: 3
 
     function addToTab() {
-        tokentab.value++
-        if (tokentab.value === mainArea.mainbase ) {    // if tokenbar is full add one to tokentab
-            tokentab.value = 0                          // reset tokentab
+        tokenTab.value++
+        if (tokenTab.value === mainArea.mainbase ) {    // if tokenbar is full add one to tokentab
+            tokenTab.value = 0                          // reset tokentab
             items.dropBoard.tcub.animState = "holdback"  // Start animation. One added to tokencube when finished
         }
     }
 
     // Drop into tokentab
     DropArea {
-        id: droptab
+        id: dropTab
         anchors.fill: (droppable) ? parent : undefined
         keys: [ "droptab" ]
         Rectangle {
-            id: droptabIndicator
+            id: dropTabIndicator
             anchors.fill: parent
             color: Activity.colorodd
-            opacity: droptab.containsDrag ? 1.0 : 0.
+            opacity: dropTab.containsDrag ? 1.0 : 0.
         }
         onDropped: {
-            if (drop.source.parent.parent === tokentab) {       // Self adding forbidden
+            if (drop.source.parent.parent === tokenTab) {       // Self adding forbidden
                 drop.accepted = false
-            } else if (tokentab.value < mainArea.mainbase) {
+            } else if (tokenTab.value < mainArea.mainbase) {
                 addToTab()
             }
         }
     }
 
     Row {
-        id: tabrow
+        id: tabRow
         spacing: 0
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         Repeater {
-            model: tokentab.value
-            Tokenbar {
+            model: tokenTab.value
+            TokenBarQuantities {
                 value: mainArea.mainbase
                 color: "transparent"
-                draggable: !tokentab.draggable
+                draggable: !tokenTab.draggable
                 droppable: false
             }
         }
     }
 
     // Invisible tokenbar. Used for animation when tokenbar is full
-    Tokenbar {
+    TokenBarQuantities {
         id: barAnim
         value: mainArea.mainbase
-        x: tokentab.width + items.dropBoard.tbar.barcolumn.x
+        x: tokenTab.width + items.dropBoard.tbar.barColumn.x
         visible: false
         draggable: false
         droppable: false
@@ -96,7 +96,7 @@ Rectangle {
                 PropertyChanges { target: transit; enabled: false}
                 PropertyChanges {
                     target: barAnim
-                    x: tokentab.value * mainArea.tokenSize      // Move barAnim to this position
+                    x: tokenTab.value * mainArea.tokenSize      // Move barAnim to this position
                     visible: true
                 }
             }
@@ -110,8 +110,8 @@ Rectangle {
                 ScriptAction { script: {
                         addToTab()                              // Add tokenbar to tokentab
                         barAnim.state = ""                      // Stop animation. barAnim invisible again
-                        if (tokentab.value == mainArea.mainbase) {
-                            tokentab.value = 0
+                        if (tokenTab.value == mainArea.mainbase) {
+                            tokenTab.value = 0
                             items.dropBoard.tcub.animState = "holdback" // Start animation. One tokentab added to tokencub when finished
                         }
                     }
@@ -123,8 +123,8 @@ Rectangle {
     // Drag tokentab
     MouseArea {
         id: dragArea
-        anchors.fill: (tokentab.draggable) ? parent : undefined
-        drag.target: (tokentab.draggable) ? parent : undefined
+        anchors.fill: (tokenTab.draggable) ? parent : undefined
+        drag.target: (tokenTab.draggable) ? parent : undefined
         drag.axis: Drag.XAndYAxis
         drag.smoothed: false
         onReleased: parent.Drag.drop()
@@ -136,15 +136,15 @@ Rectangle {
     Drag.active: dragArea.drag.active
     Drag.keys: [ "dropcub" ]
     Drag.hotSpot {
-        x: tokentab.width / 2
-        y: tokentab.height / 2
+        x: tokenTab.width / 2
+        y: tokenTab.height / 2
     }
 
     states: [
         State {
             name: 'dragged'
-            when: tokentab.Drag.active
-            PropertyChanges { target: tokentab; x: x; y: y }
+            when: tokenTab.Drag.active
+            PropertyChanges { target: tokenTab; x: x; y: y }
         }
     ]
 }

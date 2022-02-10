@@ -1,4 +1,4 @@
-/* GCompris - Tokencube.qml
+/* GCompris - TokenCubeNumbers.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -19,7 +19,7 @@
  *   along with this program; if not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick 2.9
-import "numbers.js" as Activity
+import "montessori_numbers.js" as Activity
 
 Rectangle {
     id: tokencube
@@ -38,7 +38,7 @@ Rectangle {
         Repeater {
             id: cube
             model: tokencube.value
-            Tokentab {
+            TokenTabNumbers {
                 value: mainArea.mainbase
                 droppable: false
                 y: -(mainArea.tokenSize / 2) * index

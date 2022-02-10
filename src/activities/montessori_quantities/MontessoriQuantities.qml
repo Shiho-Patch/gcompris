@@ -1,4 +1,4 @@
-/* GCompris - Numbers.qml
+/* GCompris - Quantities.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -22,7 +22,7 @@ import QtQuick 2.9
 import GCompris 1.0
 
 import "../../core"
-import "numbers.js" as Activity
+import "montessori_quantities.js" as Activity
 import "qrc:/gcompris/src/core/core.js" as Core
 
 ActivityBase {
@@ -33,7 +33,7 @@ ActivityBase {
 
     pageComponent: Image {
         id: background
-        source: "qrc:/gcompris/src/activities/mosaic/resource/" + "background.svg"
+        source: "qrc:/gcompris/src/activities/align4-2players/resource/" + "background.svg"
         sourceSize.width: width
         sourceSize.height: height
         fillMode: Image.PreserveAspectCrop
@@ -49,77 +49,79 @@ ActivityBase {
             activity.stop.connect(stop)
         }
 
-        onWidthChanged:  Activity.refreshLevel()
-        onHeightChanged: Activity.refreshLevel()
-
         // Add here the QML items you need to access in javascript
         QtObject {
             id: items
-            property Item   activityPage: activity
-            property alias  background: background
-            property alias  bar: bar
-            property alias  bonus: bonus
-            property alias  tokenSize: mainArea.tokenSize
-            property alias  mainbase: mainArea.mainbase
-            property alias  tokenDisplay: tokenDisplay
-            property alias  resultBoard: resultBoard
-            property alias  cardsBoard: cardsBoard
-            property alias  locale: background.locale
-            property alias  endtimer: endtimer
+            property Item  activityPage: activity
+            property alias background: background
+            property alias bar: bar
+            property alias bonus: bonus
+            property alias tokenSize: mainArea.tokenSize
+            property alias mainbase: mainArea.mainbase
+            property alias goalBoard: goalBoard
+            property alias dropBoard: dropBoard
+            property alias tokenBoard: tokenBoard
+            property alias locale: background.locale
             property GCAudio audioVoices: activity.audioVoices
         }
 
         onStart: { Activity.start(items) }
-        onStop: { Activity.stop() }
+        onStop:  { Activity.stop() }
 
-        Timer {
-            id: endtimer
-            interval: 1000
-            running: false
-            repeat: false
-            onTriggered: Activity.congratulations()
-            triggeredOnStart: false
-        }
-
-        GCText {
-            id: cgtitle
-            anchors.top: parent.top
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: qsTr("Montessori numbers")
-            fontSize: smallSize
-            visible: true
-        }
+//        GCText {
+//            id: cgtitle
+//            anchors.top: parent.top
+//            anchors.horizontalCenter: parent.horizontalCenter
+//            text: "Montessori quantities"
+//            fontSize: tinySize
+//            visible: true
+//        }
 
         GCText {
             id: txtbase
             anchors.top: parent.top
             anchors.right: parent.right
             anchors.margins: 5
-            text: "Base " + items.mainbase
+            text: "Base " + mainArea.mainbase
             fontSize: tinySize
             visible: true
         }
 
         Rectangle {
             id: mainArea
-            property int tokenSize: Math.min(background.width / 40, background.height / 30)
+            property int tokenSize: Math.min(mainArea.width / 30, mainArea.height / 30)
             property int mainbase: 10
-            anchors.top: cgtitle.bottom
-//            anchors.top: parent.top
+//            anchors.top: cgtitle.bottom
+            anchors.top: parent.top
             anchors.bottom: bar.top
             anchors.left: background.left
             anchors.right: background.right
             anchors.margins: 5
-            anchors.topMargin: 2 * tokenSize
             color: "transparent"
+
+            // Remove element when dragging out from cub, tab and bar
+            DropArea {
+                id: backdrop
+                anchors.fill: parent
+                keys: [ "dropcub", "droptab", "dropBar" ]
+                onDropped: {
+                    if (drop.source.parent.parent === dropBoard.tcub)
+                        dropBoard.tcub.value--
+                    else if (drop.source.parent.parent === dropBoard.ttab)
+                        dropBoard.ttab.value--
+                    else if (drop.source.parent.parent === dropBoard.tbar)
+                        dropBoard.tbar.value--
+                }
+            }
+
             Column {
                 anchors.top: parent.top
                 anchors.left: mainArea.left
                 anchors.right: mainArea.right
-                spacing: 10
-                Tokendisplay    { id: tokenDisplay }
-                Resultboard     { id: resultBoard  }
-                Cardsboard      { id: cardsBoard   }
+                spacing: 5
+                GoalBoard   { id: goalBoard }
+                DropBoard   { id: dropBoard }
+                TokenBoard  { id: tokenBoard }
             }
         }
 
@@ -156,16 +158,16 @@ ActivityBase {
 
         Keys.onPressed: {
             if (event.key === Qt.Key_PageDown) {
-                items.mainbase--;
-                if (items.mainbase < 2) { items.mainbase = 2 }
-                txtbase.text =qsTr("Base") + " " + items.mainbase
+                mainArea.mainbase--;
+                if (mainArea.mainbase < 2) { mainArea.mainbase = 2 }
+                txtbase.text = "Base " + mainArea.mainbase
                 Activity.initLevel();
                 event.accepted = true;
             }
             if (event.key === Qt.Key_PageUp) {
-                items.mainbase++;
-                if (items.mainbase > 10) { items.mainbase = 10 }
-                txtbase.text = qsTr("Base") + " " + items.mainbase
+                mainArea.mainbase++;
+                if (mainArea.mainbase > 10) { mainArea.mainbase = 10 }
+                txtbase.text = "Base " + mainArea.mainbase
                 Activity.initLevel();
                 event.accepted = true;
             }

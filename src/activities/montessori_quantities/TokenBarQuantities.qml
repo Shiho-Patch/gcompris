@@ -1,4 +1,4 @@
-/* GCompris - Tokenbar.qml
+/* GCompris - TokenBarQuantities.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -22,14 +22,14 @@ import QtQuick 2.9
 import GCompris 1.0
 
 import "../../core"
-import "quantities.js" as Activity
+import "montessori_quantities.js" as Activity
 
 Rectangle {
-    id: tokenbar
+    id: tokenBar
     property bool   draggable: true
     property bool   droppable: true
     property int    value: 1
-    property alias  barcolumn: barcolumn
+    property alias  barColumn: barColumn
     width:  mainArea.tokenSize
     height: mainArea.tokenSize * mainArea.mainbase
     anchors.margins: 0
@@ -37,44 +37,44 @@ Rectangle {
     radius: 3
 
     function addToBar() {
-        tokenbar.value++
-        if (tokenbar.value === mainArea.mainbase ) {    // if tokenbar is full add one to tokentab
-            tokenbar.value = 0                          // reset tokenbar
-            items.dropBoard.ttab.animState = "holdback" // Start animation. One tokenbar added to tokentab when finished
+        tokenBar.value++
+        if (tokenBar.value === mainArea.mainbase ) {    // if tokenBar is full add one to tokenTab
+            tokenBar.value = 0                          // reset tokenBar
+            items.dropBoard.ttab.animState = "holdback" // Start animation. One tokenBar added to tokenTab when finished
         }
     }
 
     // Drop into tokenbar
     DropArea {
-        id: dropbar
+        id: dropBar
         anchors.fill: (droppable) ? parent : undefined
-        keys: [ "dropbar" ]
+        keys: [ "dropBar" ]
         Rectangle {
-            id: dropbarIndicator
+            id: dropBarIndicator
             anchors.fill: parent
             color: Activity.colorodd
-            opacity: dropbar.containsDrag ? 1.0 : 0.
+            opacity: dropBar.containsDrag ? 1.0 : 0.
         }
         onDropped: {
-            if (drop.source.parent.parent === tokenbar) {       // Self adding forbidden
+            if (drop.source.parent.parent === tokenBar) {       // Self adding forbidden
                 drop.accepted = false
-            } else if (tokenbar.value < mainArea.mainbase) {
+            } else if (tokenBar.value < mainArea.mainbase) {
                 addToBar()
             }
         }
     }
 
     Column {
-        id: barcolumn
+        id: barColumn
         spacing: 0
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
         Repeater {
-            model: tokenbar.value
-            Token {
+            model: tokenBar.value
+            TokenQuantities {
                 idx: index
-                color: ((tokenbar.value - index) % 2) ? Activity.coloreven : Activity.colorodd
-                draggable: !tokenbar.draggable
+                color: ((tokenBar.value - index) % 2) ? Activity.coloreven : Activity.colorodd
+                draggable: !tokenBar.draggable
             }
         }
     }
@@ -82,8 +82,8 @@ Rectangle {
     // Drag tokenbar
     MouseArea {
         id: dragArea
-        anchors.fill: (tokenbar.draggable) ? parent : undefined
-        drag.target: (tokenbar.draggable) ? parent : undefined
+        anchors.fill: (tokenBar.draggable) ? parent : undefined
+        drag.target: (tokenBar.draggable) ? parent : undefined
         drag.axis: Drag.XAndYAxis
         drag.smoothed: false
         onReleased: parent.Drag.drop()
@@ -95,15 +95,15 @@ Rectangle {
     Drag.active: dragArea.drag.active
     Drag.keys: [ "droptab" ]
     Drag.hotSpot {
-        x: tokenbar.width / 2
-        y: tokenbar.height / 2
+        x: tokenBar.width / 2
+        y: tokenBar.height / 2
     }
 
     states: [
         State {
             name: 'dragged'
-            when: tokenbar.Drag.active
-            PropertyChanges { target: tokenbar; x: x; y: y }
+            when: tokenBar.Drag.active
+            PropertyChanges { target: tokenBar; x: x; y: y }
         }
     ]
 }

@@ -1,4 +1,4 @@
-/* GCompris - numbers.js
+/* GCompris - montessori_numbers.js
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *

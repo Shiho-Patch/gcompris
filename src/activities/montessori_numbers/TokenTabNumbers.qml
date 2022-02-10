@@ -1,4 +1,4 @@
-/* GCompris - Tokenbar.qml
+/* GCompris - TokenTabNumbers.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -19,64 +19,64 @@
  *   along with this program; if not, see <https://www.gnu.org/licenses/>.
  */
 import QtQuick 2.9
-import "numbers.js" as Activity
+import "montessori_numbers.js" as Activity
 
 Rectangle {
-    id: tokenbar
+    id: tokentab
     property bool   draggable: true
     property bool   droppable: true
     property int    value: 1
-    property alias  barcolumn: barcolumn
-    width:  mainArea.tokenSize
+    property alias  tabrow: tabrow
+    width:  mainArea.tokenSize * mainArea.mainbase
     height: mainArea.tokenSize * mainArea.mainbase
     anchors.margins: 0
     color: "#88888888"
     radius: 3
 
-    Column {            // A Tokenbar is a column ok Tokens
-        id: barcolumn
+    Row {               // A Tokentab is a row of Tokenbars
+        id: tabrow
         spacing: 0
         anchors.bottom: parent.bottom
-        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.left: parent.left
         Repeater {
-            model: tokenbar.value
-            Token {
-                idx: index
-                color: ((tokenbar.value - index) % 2) ? Activity.coloreven : Activity.colorodd
-                draggable: !tokenbar.draggable
+            model: tokentab.value
+            TokenBarNumbers {
+                value: mainArea.mainbase
+                color: "transparent"
+                draggable: !tokentab.draggable
+                droppable: false
             }
         }
     }
 
-    // Drag tokenbar
+    // Drag tokentab
+    Drag.active: dragArea.drag.active
+    Drag.keys: [ "dropcub" ]
+    Drag.hotSpot {
+        x: tokentab.width / 2
+        y: tokentab.height / 2
+    }
+
     MouseArea {
         id: dragArea
-        anchors.fill: (tokenbar.draggable) ? parent : undefined
-        drag.target: (tokenbar.draggable) ? parent : undefined
+        anchors.fill: (tokentab.draggable) ? parent : undefined
+        drag.target: (tokentab.draggable) ? parent : undefined
         drag.axis: Drag.XAndYAxis
         drag.smoothed: false
         onReleased: parent.Drag.drop()
     }
-
-    Drag.active: dragArea.drag.active
-    Drag.keys: [ "droptab" ]
-    Drag.hotSpot {
-        x: tokenbar.width / 2
-        y: tokenbar.height / 2
-    }
-
     states: [
         State {
             name: 'dragged'
-            when: tokenbar.Drag.active
-            PropertyChanges { target: tokenbar; x: x; y: y; z: 100 }
+            when: tokentab.Drag.active
+            PropertyChanges { target: tokentab; x: x; y: y }
         }
     ]
 
-    // Drop into tokenbar
+    // Drop into tokentab
     DropArea {
-        id: dropbar
+        id: droptab
         anchors.fill: (droppable) ? parent : undefined      // Active if droppable
-        keys: [ "dropbar" ]
+        keys: [ "droptab" ]
     }
 }

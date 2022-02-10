@@ -1,4 +1,4 @@
-/* GCompris - Cardnumber.qml
+/* GCompris - GoalBoard.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -22,23 +22,26 @@ import QtQuick 2.9
 import GCompris 1.0
 
 import "../../core"
+import "montessori_quantities.js" as Activity
 
 Rectangle {
-    id: cardnum
-    property int value: 0
-    property alias txtcolor: txt.color
-    property int nbdigit: 1
-    width: nbdigit *2 * mainArea.tokenSize
-    height: 3 * mainArea.tokenSize
-    color: "white"
-    border.color: "black"
-    border.width: 2
-    radius: 8
+    id: goalBoard
+    property alias card1: card1
+    property alias card2: card2
+    property alias card3: card3
+    anchors.horizontalCenter: parent.horizontalCenter
+    height: 4 * mainArea.tokenSize
+    width: mainArea.width / 2
+    radius: 10
+    color: "#88888888"
 
-    GCText {
-        id: txt
-        anchors.centerIn: parent
-        text: value
-        fontSize: mediumSize
+    // Display goal with 3 cards
+    Row {
+        spacing: 10
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.verticalCenter: parent.verticalCenter
+        CardQuantities { id: card1; value: 0; txtcolor: "red" }
+        CardQuantities { id: card2; value: 2; txtcolor: "blue" }
+        CardQuantities { id: card3; value: 5; txtcolor: "green" }
     }
 }

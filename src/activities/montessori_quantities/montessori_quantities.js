@@ -1,4 +1,4 @@
-/* GCompris - quantities.js
+/* GCompris - montessori_quantities.js
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *

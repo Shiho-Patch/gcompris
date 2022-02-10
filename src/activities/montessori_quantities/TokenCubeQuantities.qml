@@ -1,4 +1,4 @@
-/* GCompris - Tokencube.qml
+/* GCompris - TokenCubeQuantities.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -22,10 +22,10 @@ import QtQuick 2.9
 import GCompris 1.0
 
 import "../../core"
-import "quantities.js" as Activity
+import "montessori_quantities.js" as Activity
 
 Rectangle {
-    id: tokencube
+    id: tokenCube
     property int    value: mainArea.mainbase
     property bool   droppable: true
     property alias  animState:  tabAnim.state
@@ -35,23 +35,23 @@ Rectangle {
     radius: 3
 
     function addToCub() {
-        if (tokencube.value < mainArea.mainbase)
-            tokencube.value++
+        if (tokenCube.value < mainArea.mainbase)
+            tokenCube.value++
     }
 
     // Drop into tokencub
     DropArea {
-        id: dropcub
+        id: dropCub
         anchors.fill: (droppable) ? parent : undefined
         keys: [ "dropcub" ]
         Rectangle {
-            id: dropcubIndicator
+            id: dropCubIndicator
             anchors.fill: parent
             color: Activity.colorodd
-            opacity: dropcub.containsDrag ? 1.0 : 0.
+            opacity: dropCub.containsDrag ? 1.0 : 0.
         }
         onDropped: {
-            if (drop.source.parent.parent === tokencube) {          // Self adding forbidden
+            if (drop.source.parent.parent === tokenCube) {          // Self adding forbidden
                 drop.accepted = false
             } else {
                 addToCub()
@@ -60,14 +60,14 @@ Rectangle {
     }
 
     Row {
-        id: cubrow
+        id: cubRow
         spacing: (mainArea.tokenSize / 2) - (mainArea.tokenSize * mainArea.mainbase)    // Negative spacing to overlap
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         Repeater {
             id: cube
-            model: tokencube.value
-            Tokentab {
+            model: tokenCube.value
+            TokenTabQuantities {
                 value: mainArea.mainbase
                 droppable: false
                 y: -(mainArea.tokenSize / 2) * index
@@ -76,12 +76,12 @@ Rectangle {
         }
     }
 
-    // Invisible tokentab. Used for animation when tokentab is full
-    Tokentab {
+    // Invisible tokenTab. Used for animation when tokenTab is full
+    TokenTabQuantities {
         id: tabAnim
         value: mainArea.mainbase
-        x: tokencube.width + items.dropBoard.ttab.tabrow.x
-        y: tokencube.height - items.dropBoard.ttab.height
+        x: tokenCube.width + items.dropBoard.ttab.tabRow.x
+        y: tokenCube.height - items.dropBoard.ttab.height
         z: 100
         visible: false
         draggable: false
@@ -94,7 +94,7 @@ Rectangle {
                 PropertyChanges {
                     target: tabAnim
                     x: (mainArea.tokenSize / 2) * (cube.count)
-                    y:  (tokencube.height - items.dropBoard.ttab.height) - ((mainArea.tokenSize / 2) * (cube.count))
+                    y:  (tokenCube.height - items.dropBoard.ttab.height) - ((mainArea.tokenSize / 2) * (cube.count))
                     visible: true
                 }
             }
@@ -106,7 +106,7 @@ Rectangle {
             SequentialAnimation {
                 NumberAnimation { properties: "x,y"; easing.type: Easing.InOutQuad; duration: 1000 }
                 ScriptAction { script: {
-                        addToCub()                          // Add one tokentab to tokencub
+                        addToCub()                          // Add one tokenTab to tokencub
                         tabAnim.state = ""                      // Stop animation. tabAnim invisible again
                     }
                 }
