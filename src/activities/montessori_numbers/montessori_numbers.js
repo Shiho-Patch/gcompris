@@ -23,7 +23,7 @@
 .import GCompris 1.0 as GCompris //for ApplicationInfo
 .import "qrc:/gcompris/src/core/core.js" as Core
 
-var url             = "qrc:/gcompris/src/activities/montessori_numbers/"
+var url             = "qrc:/gcompris/src/activities/montessori_numbers/resource/"
 var currentLevel    = 0
 var numberOfLevel   = 1
 var items

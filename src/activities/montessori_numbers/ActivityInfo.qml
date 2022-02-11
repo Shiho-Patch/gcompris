@@ -36,9 +36,10 @@ ActivityInfo {
     prerequisite: ""
     //: Help manual
     manual:   qsTr("Find the number of tokens.") + ("<br>") +
-              qsTr("<b>Keyboard controls:</b>") + ("<ul><li>") +
+              qsTr("<b>Keyboard controls:</b>") + ("<br>") +
               qsTr("Page up and Page down change base between 10 and 2") + ("</li></ul>")
     credit: ""
     section: "math numeration"
     createdInVersion: 10000
+    levels: "1,2,3"
 }
