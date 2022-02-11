@@ -25,7 +25,7 @@
 
 var url             = "qrc:/gcompris/src/activities/montessori_numbers/resource/"
 var currentLevel    = 0
-var numberOfLevel   = 1
+var numberOfLevel
 var items
 
 var goods       = [ "flower", "lion", "tux", "smiley", "gnu", "star", "sun", "panda"]
@@ -44,13 +44,14 @@ function start(items_) {
     GCompris.DownloadManager.updateResource(GCompris.DownloadManager.getVoicesResourceForLocale(locale));
     currentLevel = 0
     initLevel()
+    numberOfLevel = items.levels.length
 }
 
 function stop() {
 }
 
 function newGoal() {
-    goal = Math.floor(Math.random() * (items.mainbase * items.mainbase * items.mainbase))
+    goal = Math.floor(Math.random() * Math.pow(items.mainbase,items.levels[currentLevel].digits))
     var unit    = goal % items.mainbase
     var ten     = ((goal - unit) / items.mainbase) % items.mainbase
     var hundred = ((goal - (items.mainbase * ten) - unit) / (items.mainbase * items.mainbase)) % items.mainbase
@@ -60,9 +61,14 @@ function newGoal() {
 }
 
 function checkresult(index, value) {
-    if (    ( items.tokenDisplay.tbar.value === items.resultBoard.getValue(0)) &&
-            ( items.tokenDisplay.ttab.value === items.resultBoard.getValue(1)) &&
-            ( items.tokenDisplay.tcub.value === items.resultBoard.getValue(2))) {
+    var ok = ( items.tokenDisplay.tbar.value === items.resultBoard.getValue(0))
+    if (items.levels[currentLevel].digits > 1) {
+        ok &= ( items.tokenDisplay.ttab.value === items.resultBoard.getValue(1))
+    }
+    if (items.levels[currentLevel].digits > 2) {
+        ok &= ( items.tokenDisplay.tcub.value === items.resultBoard.getValue(2))
+    }
+    if (ok) {
         items.bonus.good(goods[Math.floor(Math.random() * goods.length)])   // random congratulation picture and next level
     } else {
         items.bonus.bad(goods[Math.floor(Math.random() * goods.length)])   // random picture
@@ -82,6 +88,9 @@ function initLevel() {
     items.audioVoices.clearQueue()
     items.bar.level = currentLevel + 1
     items.resultBoard.clearBoard()
+    items.mainbase = items.levels[currentLevel].base
+    items.tokenDisplay.digits = items.levels[currentLevel].digits
+    items.resultBoard.digits = items.levels[currentLevel].digits
     newGoal()
 //    console.log("Goal : " + goal)
 }

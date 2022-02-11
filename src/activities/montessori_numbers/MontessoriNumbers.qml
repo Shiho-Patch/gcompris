@@ -67,6 +67,7 @@ ActivityBase {
             property alias  cardsBoard: cardsBoard
             property alias  locale: background.locale
             property alias  endtimer: endtimer
+            property var    levels: activity.datasetLoader.data
             property GCAudio audioVoices: activity.audioVoices
         }
 

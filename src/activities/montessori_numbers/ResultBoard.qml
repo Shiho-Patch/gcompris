@@ -25,6 +25,7 @@ import "montessori_numbers.js" as Activity
 
 Rectangle {
     id: resultBoard
+    property int digits: 3
     property int    value: 1
     width: childrenRect.width
     height: childrenRect.height
@@ -54,6 +55,7 @@ Rectangle {
                 value: -1
                 color: Activity.colorodd
                 droppable: true
+                visible: (index < digits)
             }
         }
     }

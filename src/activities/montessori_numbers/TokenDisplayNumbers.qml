@@ -25,6 +25,7 @@ import "montessori_numbers.js" as Activity
 
 Rectangle {
     id: tokenDisplay
+    property int digits: 3
     property alias tbar: tbar
     property alias ttab: ttab
     property alias tcub: tcub
@@ -51,10 +52,12 @@ Rectangle {
             id: ttab
             anchors.bottom: row1.bottom
             draggable: false
+            visible: (digits > 1)
         }
         TokenCubeNumbers {
             id: tcub
             anchors.bottom: row1.bottom
+            visible: (digits > 2)
         }
     }
 }
