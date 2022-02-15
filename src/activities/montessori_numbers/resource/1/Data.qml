@@ -10,7 +10,7 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("Level 1 - Base 10.")
+    objective: qsTr("1 digit - Base 10")
     difficulty: 1
 
     data: [
@@ -20,11 +20,19 @@ Data {
         },
         {
             "base": 10,
-            "digits": 2
+            "digits": 1
         },
         {
             "base": 10,
-            "digits": 3
+            "digits": 1
+        },
+        {
+            "base": 10,
+            "digits": 1
+        },
+        {
+            "base": 10,
+            "digits": 1
         }
     ]
 }

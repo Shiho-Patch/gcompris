@@ -25,7 +25,7 @@ Rectangle {
     id: tokenbar
     property bool   draggable: true
     property bool   droppable: true
-    property int    value: 1
+    property int    value:  1
     property alias  barcolumn: barcolumn
     width:  mainArea.tokenSize
     height: mainArea.tokenSize * mainArea.mainbase
@@ -42,7 +42,7 @@ Rectangle {
             model: tokenbar.value
             TokenNumbers {
                 idx: index
-                color: ((tokenbar.value - index) % 2) ? Activity.coloreven : Activity.colorodd
+                color: ((tokenbar.value - index) % 2) ? Activity.colorEven : Activity.colorOdd
                 draggable: !tokenbar.draggable
             }
         }
@@ -74,9 +74,9 @@ Rectangle {
     ]
 
     // Drop into tokenbar
-    DropArea {
-        id: dropbar
-        anchors.fill: (droppable) ? parent : undefined      // Active if droppable
-        keys: [ "dropbar" ]
-    }
+//    DropArea {
+//        id: dropbar
+//        anchors.fill: (droppable) ? parent : undefined      // Active if droppable
+//        keys: [ "dropbar" ]
+//    }
 }

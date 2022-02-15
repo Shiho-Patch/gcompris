@@ -24,14 +24,13 @@ import "../../core"
 import "montessori_numbers.js" as Activity
 
 Rectangle {
-    id: cardnum
+    id: cardNum
     property int    value: -1
-    property bool   draggable: false
     property bool   droppable: false
-    property int    nbdigit: 1
-    width: nbdigit * 2 * mainArea.tokenSize
+    property int    nbDigit: 1
+    width: nbDigit * 2 * mainArea.tokenSize
     height: 3 * mainArea.tokenSize
-    color: "white"
+    color: (dragArea.containsMouse && (Activity.items.selectedItem !== -1)) ? Activity.colorHover : Activity.colorOdd
     border.color: "black"
     border.width: mainArea.tokenSize / 10
     radius: 8
@@ -44,56 +43,15 @@ Rectangle {
         fontSize: mediumSize
     }
 
-    // Drag cardnum
     MouseArea {
         id: dragArea
-        anchors.fill: (cardnum.draggable) ? parent : undefined
-        drag.target: parent
-        drag.axis: Drag.XAndYAxis
-        drag.smoothed: false
-        onReleased: parent.Drag.drop()
-    }
-
-    Drag.active: dragArea.drag.active
-    Drag.keys: [ "dropcard" ]
-    Drag.hotSpot {
-        x: cardnum.width / 2
-        y: cardnum.height / 2
-    }
-
-    states: [
-        State {
-            name: 'dragged'
-            when: cardnum.Drag.active
-            PropertyChanges { target: cardnum; x: x; y: y; z: 100 }
-        }
-    ]
-
-    // Drop into cardnum
-    DropArea {
-        id: dropcard
-        anchors.fill: (cardnum.droppable) ? parent : undefined
-        keys: [ "dropcard" ]
-        Rectangle {
-            id: dropCardIndicator
-            anchors.fill: parent
-            color: "transparent"
-            border.color: "black"
-            border.width: mainArea.tokenSize / 10
-            radius: 8
-            states: [
-                State {
-                    when: dropcard.containsDrag
-                    PropertyChanges {
-                        target: dropCardIndicator
-                        color: "grey"
-                    }
-                }
-            ]
-        }
-        onDropped: {
-            cardnum.value   = drag.source.value
-            Activity.playLetter(cardnum.value.toString())
+        anchors.fill: (cardNum.droppable) ? parent : undefined
+        hoverEnabled: true
+        onClicked: {
+            if (Activity.items.selectedItem !== -1) {
+                cardNum.value = Activity.items.selectedItem
+                Activity.items.audioVoices.play("qrc:/gcompris/src/core/resource/sounds/scroll.wav")
+            }
         }
     }
 }

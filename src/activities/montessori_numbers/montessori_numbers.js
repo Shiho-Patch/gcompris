@@ -28,10 +28,10 @@ var currentLevel    = 0
 var numberOfLevel
 var items
 
-var goods       = [ "flower", "lion", "tux", "smiley", "gnu", "star", "sun", "panda"]
-var colorodd    = "#f0d578"
-var coloreven   = "#d4a418"
-var colorborder = "#b98a1c"
+var colorOdd    = "#f0d578"
+var colorEven   = "#d4a418"
+var colorBorder = "#855d00"
+var colorHover = "#dcc36f"
 
 var cardCount   = 3                     // Between 1 and 3
 var goal        = 0                     // Goal, integer value
@@ -50,8 +50,11 @@ function start(items_) {
 function stop() {
 }
 
+function getRandomInt(max) {
+  return Math.floor(Math.random() * max);
+}
 function newGoal() {
-    goal = Math.floor(Math.random() * Math.pow(items.mainbase,items.levels[currentLevel].digits))
+    goal = getRandomInt(Math.pow(items.mainbase,items.levels[currentLevel].digits)-1)
     var unit    = goal % items.mainbase
     var ten     = ((goal - unit) / items.mainbase) % items.mainbase
     var hundred = ((goal - (items.mainbase * ten) - unit) / (items.mainbase * items.mainbase)) % items.mainbase
@@ -69,9 +72,9 @@ function checkresult(index, value) {
         ok &= ( items.tokenDisplay.tcub.value === items.resultBoard.getValue(2))
     }
     if (ok) {
-        items.bonus.good(goods[Math.floor(Math.random() * goods.length)])   // random congratulation picture and next level
+        items.bonus.good("sun")
     } else {
-        items.bonus.bad(goods[Math.floor(Math.random() * goods.length)])   // random picture
+        items.bonus.bad("sun")
     }
 
 }
@@ -91,6 +94,7 @@ function initLevel() {
     items.mainbase = items.levels[currentLevel].base
     items.tokenDisplay.digits = items.levels[currentLevel].digits
     items.resultBoard.digits = items.levels[currentLevel].digits
+    items.selectedItem = -1
     newGoal()
 //    console.log("Goal : " + goal)
 }

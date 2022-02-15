@@ -21,25 +21,25 @@
 import GCompris 1.0
 
 ActivityInfo {
-    name: "montessori_numbers/MontessoriNumbers.qml"
-    difficulty: 1
-    icon: "montessori_numbers/be.root.svg"
-    author: "Bruno ANSELME &lt;be.root@free.fr&gt;"
-    //: Activity title
-    title: "Montessori numbers"
-    //: Help title
-    description: qsTr("Montessori numbers activity.")
-    //intro: "put here in comment the text for the intro voice"
-    //: Help goal
-    goal: ""
-    //: Help prerequisite
-    prerequisite: ""
-    //: Help manual
-    manual:   qsTr("Find the number of tokens.") + ("<br>") +
-              qsTr("<b>Keyboard controls:</b>") + ("<br>") +
-              qsTr("Page up and Page down change base between 10 and 2") + ("</li></ul>")
-    credit: ""
-    section: "math numeration"
-    createdInVersion: 10000
-    levels: "1,2,3"
+	name: "montessori_numbers/MontessoriNumbers.qml"
+	difficulty: 1
+	icon: "montessori_numbers/be.root.svg"
+	author: "Bruno ANSELME &lt;be.root@free.fr&gt;"
+	//: Activity title
+	title: "Montessori numbers"
+	//: Help title
+	description: qsTr("Montessori numbers activity.")
+	//intro: "put here in comment the text for the intro voice"
+	//: Help goal
+	goal: ""
+	//: Help prerequisite
+	prerequisite: ""
+	//: Help manual
+	manual:   qsTr("Find the number of tokens.") + ("<br>")
+//              qsTr("<b>Keyboard controls:</b>") + ("<br>") +
+//              qsTr("Page up and Page down change base between 10 and 2") + ("<br>")
+	credit: ""
+	section: "math numeration"
+	createdInVersion: 10000
+	levels: "1,2,3,4,5"
 }

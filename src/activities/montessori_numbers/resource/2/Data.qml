@@ -10,21 +10,29 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("Level 2 - Base 5.")
-    difficulty: 2
+    objective: qsTr("2 digits - Base 10")
+    difficulty: 1
 
     data: [
         {
-            "base": 5,
-            "digits": 1
-        },
-        {
-            "base": 5,
+            "base": 10,
             "digits": 2
         },
         {
-            "base": 5,
-            "digits": 3
+            "base": 10,
+            "digits": 2
+        },
+        {
+            "base": 10,
+            "digits": 2
+        },
+        {
+            "base": 10,
+            "digits": 2
+        },
+        {
+            "base": 10,
+            "digits": 2
         }
     ]
 }
