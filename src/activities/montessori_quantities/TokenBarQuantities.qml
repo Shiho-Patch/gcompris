@@ -28,12 +28,14 @@ Rectangle {
     id: tokenBar
     property bool   draggable: true
     property bool   droppable: true
+    property bool   shakeable: false
+    property alias  shaking: anim.running
     property int    value: 1
     property alias  barColumn: barColumn
     width:  mainArea.tokenSize
     height: mainArea.tokenSize * mainArea.mainbase
     anchors.margins: 0
-    color: "#88888888"
+    color: "transparent"
     radius: 3
 
     function addToBar() {
@@ -52,7 +54,7 @@ Rectangle {
         Rectangle {
             id: dropBarIndicator
             anchors.fill: parent
-            color: Activity.colorOdd
+            color: Activity.colorHover
             opacity: dropBar.containsDrag ? 1.0 : 0.
         }
         onDropped: {
@@ -88,7 +90,8 @@ Rectangle {
         drag.smoothed: false
         onReleased: parent.Drag.drop()
         onClicked: {
-            items.dropBoard.ttab.addToTab()
+            if (shakeable)
+                shaking = !shaking
         }
     }
 
@@ -106,4 +109,10 @@ Rectangle {
             PropertyChanges { target: tokenBar; x: x; y: y }
         }
     ]
+
+    SwingAnimation {
+        id: anim
+        target: barColumn
+        amplitude: 5
+    }
 }

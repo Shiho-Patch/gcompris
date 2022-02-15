@@ -47,7 +47,7 @@ Rectangle {
         Rectangle {
             id: dropCubIndicator
             anchors.fill: parent
-            color: Activity.colorOdd
+            color: Activity.colorHover
             opacity: dropCub.containsDrag ? 1.0 : 0.
         }
         onDropped: {

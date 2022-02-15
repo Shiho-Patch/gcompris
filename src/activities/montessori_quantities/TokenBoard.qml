@@ -56,6 +56,7 @@ Rectangle {
                     droppable: false
                     x: mainArea.tokenSize * boardScale
                     transform: Scale { xScale: boardScale; yScale: boardScale; }
+                    shakeable: true
                 }
             }
         }
@@ -75,6 +76,7 @@ Rectangle {
                     droppable: false
                     x: mainArea.tokenSize * boardScale
                     transform: Scale { xScale: boardScale; yScale: boardScale; }
+                    shakeable: true
                 }
             }
         }
@@ -93,6 +95,7 @@ Rectangle {
                     x: mainArea.tokenSize
                     y: mainArea.tokenSize
                     color: (items.dropBoard.tbar.value % 2) ? Activity.colorOdd : Activity.colorEven
+                    shakeable: true
                 }
             }
         }

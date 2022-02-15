@@ -81,11 +81,13 @@ Rectangle {
             anchors.bottom: row2.bottom
             draggable: false
             width: 5 * mainArea.tokenSize
+            color: "#88888888"
         }
         TokenTabQuantities {
             id: ttab
             anchors.bottom: row2.bottom
             draggable: false
+            color: "#88888888"
         }
         TokenCubeQuantities {
             id: tcub

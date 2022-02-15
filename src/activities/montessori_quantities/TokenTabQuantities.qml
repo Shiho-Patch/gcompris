@@ -28,13 +28,15 @@ Rectangle {
     id: tokenTab
     property bool   draggable: true
     property bool   droppable: true
+    property bool   shakeable: false
+    property alias  shaking: anim.running
     property int    value: 1
     property alias  tabRow: tabRow
     property alias  animState:  barAnim.state
     width:  mainArea.tokenSize * mainArea.mainbase
     height: mainArea.tokenSize * mainArea.mainbase
     anchors.margins: 0
-    color: "#88888888"
+    color: "transparent"
     radius: 3
 
     function addToTab() {
@@ -53,7 +55,7 @@ Rectangle {
         Rectangle {
             id: dropTabIndicator
             anchors.fill: parent
-            color: Activity.colorOdd
+            color: Activity.colorHover
             opacity: dropTab.containsDrag ? 1.0 : 0.
         }
         onDropped: {
@@ -129,7 +131,8 @@ Rectangle {
         drag.smoothed: false
         onReleased: parent.Drag.drop()
         onClicked: {
-            items.dropBoard.tcub.addToCub()
+            if (shakeable)
+                shaking = !shaking
         }
     }
 
@@ -147,4 +150,10 @@ Rectangle {
             PropertyChanges { target: tokenTab; x: x; y: y }
         }
     ]
+
+    SwingAnimation {
+        id: anim
+        target: tabRow
+        amplitude: 3
+    }
 }

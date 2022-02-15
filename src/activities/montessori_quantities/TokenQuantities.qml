@@ -28,6 +28,8 @@ Rectangle {
     id: token
     property int    idx: 1
     property bool   draggable: true
+    property bool   shakeable: false
+    property alias  shaking: anim.running
     width: mainArea.tokenSize
     height: mainArea.tokenSize
     radius: mainArea.tokenSize / 6
@@ -44,7 +46,8 @@ Rectangle {
         drag.smoothed: false
         onReleased: parent.Drag.drop()
         onClicked: {
-            items.dropBoard.tbar.addToBar()
+            if (shakeable)
+                shaking = !shaking
         }
     }
 
@@ -62,4 +65,9 @@ Rectangle {
             PropertyChanges { target: token; x: x; y: y }
         }
     ]
+
+    SwingAnimation {
+        id: anim
+        target: token
+    }
 }
