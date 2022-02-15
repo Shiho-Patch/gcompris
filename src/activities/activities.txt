@@ -139,7 +139,6 @@ number_sequence
 numbers-odd-even
 ordering_alphabets
 ordering_chronology
-ordering_letters
 ordering_numbers
 ordering_sentences
 oware
