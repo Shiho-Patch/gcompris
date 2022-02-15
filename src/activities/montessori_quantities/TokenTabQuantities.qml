@@ -53,7 +53,7 @@ Rectangle {
         Rectangle {
             id: dropTabIndicator
             anchors.fill: parent
-            color: Activity.colorodd
+            color: Activity.colorOdd
             opacity: dropTab.containsDrag ? 1.0 : 0.
         }
         onDropped: {

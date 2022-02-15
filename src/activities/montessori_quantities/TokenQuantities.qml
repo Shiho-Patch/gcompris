@@ -31,8 +31,8 @@ Rectangle {
     width: mainArea.tokenSize
     height: mainArea.tokenSize
     radius: mainArea.tokenSize / 6
-    color: ((mainArea.mainbase - idx) % 2) ? Activity.coloreven : Activity.colorodd
-    border.color: Activity.colorborder
+    color: ((mainArea.mainbase - idx) % 2) ? Activity.colorEven : Activity.colorOdd
+    border.color: Activity.colorBorder
     border.width: 2
 
     // Drag token

@@ -28,10 +28,10 @@ var currentLevel    = 0
 var numberOfLevel   = 10
 var items
 
-var goods       = [ "flower", "lion", "tux", "smiley", "gnu", "star", "sun", "panda"]
-var colorodd    = "#f0d578"
-var coloreven   = "#d4a418"
-var colorborder = "#b98a1c"
+var colorOdd    = "#f0d578"
+var colorEven   = "#d4a418"
+var colorBorder = "#855d00"
+var colorHover  = "#dcc36f"
 var locale      = ""
 
 var goalInt     = 0                     // Goal, integer value (base 10)
@@ -59,14 +59,14 @@ function newGoal() {
     items.goalBoard.card3.value = unit
 }
 
-function checkresult() {
+function checkResult() {
     if (    (goalArray[0] === items.dropBoard.tcub.value) &&
             (goalArray[1] === items.dropBoard.ttab.value) &&
             (goalArray[2] === items.dropBoard.tbar.value)
     ) {
-        items.bonus.good(goods[Math.floor(Math.random() * goods.length)])   // random congratulation picture and next level
+        items.bonus.good("smiley")
     } else {
-        items.bonus.bad(goods[Math.floor(Math.random() * goods.length)])   // random picture
+        items.bonus.bad("smiley")
     }
 }
 

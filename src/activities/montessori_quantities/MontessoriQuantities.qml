@@ -45,6 +45,7 @@ ActivityBase {
         property string locale: "system"
 
         Component.onCompleted: {
+            dialogActivityConfig.initialize()
             activity.start.connect(start)
             activity.stop.connect(stop)
         }
@@ -62,6 +63,7 @@ ActivityBase {
             property alias dropBoard: dropBoard
             property alias tokenBoard: tokenBoard
             property alias locale: background.locale
+            property var   levels: activity.datasetLoader.data
             property GCAudio audioVoices: activity.audioVoices
         }
 
@@ -78,7 +80,7 @@ ActivityBase {
 //        }
 
         GCText {
-            id: txtbase
+            id: txtBase
             anchors.top: parent.top
             anchors.right: parent.right
             anchors.margins: 5
@@ -101,7 +103,7 @@ ActivityBase {
 
             // Remove element when dragging out from cub, tab and bar
             DropArea {
-                id: backdrop
+                id: backDrop
                 anchors.fill: parent
                 keys: [ "dropcub", "droptab", "dropBar" ]
                 onDropped: {
@@ -125,6 +127,25 @@ ActivityBase {
             }
         }
 
+        DialogChooseLevel {
+            id: dialogActivityConfig
+            currentActivity: activity.activityInfo
+
+            onSaveData: {
+                levelFolder = dialogActivityConfig.chosenLevels
+                currentActivity.currentLevels = dialogActivityConfig.chosenLevels
+                ApplicationSettings.setCurrentLevels(currentActivity.name, dialogActivityConfig.chosenLevels)
+                // restart activity on saving
+                background.start()
+            }
+            onClose: {
+                home()
+            }
+            onStartActivity: {
+                background.start()
+            }
+        }
+
         DialogHelp {
             id: dialogHelp
             onClose: home()
@@ -132,8 +153,9 @@ ActivityBase {
 
         Bar {
             id: bar
-            content: BarEnumContent { value: help | home | level }
+            content: BarEnumContent { value: help | home | level | activityConfig }
             onHelpClicked: displayDialog(dialogHelp)
+            onActivityConfigClicked: displayDialog(dialogActivityConfig)
             onPreviousLevelClicked: Activity.previousLevel()
             onNextLevelClicked: Activity.nextLevel()
             onHomeClicked: activity.home()
@@ -147,7 +169,7 @@ ActivityBase {
             anchors.bottom: parent.bottom
             anchors.margins: 10
             sourceSize.width: width
-            onClicked: Activity.checkresult()
+            onClicked: Activity.checkResult()
             mouseArea.enabled: !bonus.isPlaying
         }
 
@@ -160,14 +182,14 @@ ActivityBase {
             if (event.key === Qt.Key_PageDown) {
                 mainArea.mainbase--;
                 if (mainArea.mainbase < 2) { mainArea.mainbase = 2 }
-                txtbase.text = "Base " + mainArea.mainbase
+                txtBase.text = "Base " + mainArea.mainbase
                 Activity.initLevel();
                 event.accepted = true;
             }
             if (event.key === Qt.Key_PageUp) {
                 mainArea.mainbase++;
                 if (mainArea.mainbase > 10) { mainArea.mainbase = 10 }
-                txtbase.text = "Base " + mainArea.mainbase
+                txtBase.text = "Base " + mainArea.mainbase
                 Activity.initLevel();
                 event.accepted = true;
             }

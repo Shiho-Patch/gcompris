@@ -52,7 +52,7 @@ Rectangle {
         Rectangle {
             id: dropBarIndicator
             anchors.fill: parent
-            color: Activity.colorodd
+            color: Activity.colorOdd
             opacity: dropBar.containsDrag ? 1.0 : 0.
         }
         onDropped: {
@@ -73,7 +73,7 @@ Rectangle {
             model: tokenBar.value
             TokenQuantities {
                 idx: index
-                color: ((tokenBar.value - index) % 2) ? Activity.coloreven : Activity.colorodd
+                color: ((tokenBar.value - index) % 2) ? Activity.colorEven : Activity.colorOdd
                 draggable: !tokenBar.draggable
             }
         }

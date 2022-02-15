@@ -92,7 +92,7 @@ Rectangle {
                 TokenQuantities {
                     x: mainArea.tokenSize
                     y: mainArea.tokenSize
-                    color: (items.dropBoard.tbar.value % 2) ? Activity.colorodd : Activity.coloreven
+                    color: (items.dropBoard.tbar.value % 2) ? Activity.colorOdd : Activity.colorEven
                 }
             }
         }
