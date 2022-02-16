@@ -33,7 +33,7 @@ Rectangle {
     height: 4 * mainArea.tokenSize
     width: mainArea.width / 2
     radius: 10
-    color: "#88888888"
+    color: Activity.boardColor
 
     // Display goal with 3 cards
     Row {

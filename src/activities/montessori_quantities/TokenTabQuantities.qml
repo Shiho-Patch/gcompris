@@ -41,31 +41,31 @@ Rectangle {
 
     function addToTab() {
         tokenTab.value++
-        if (tokenTab.value === mainArea.mainbase ) {    // if tokenbar is full add one to tokentab
-            tokenTab.value = 0                          // reset tokentab
-            items.dropBoard.tcub.animState = "holdback"  // Start animation. One added to tokencube when finished
+        if (tokenTab.value >= mainArea.mainbase ) {		// if tokenbar is full add one to tokentab
+            tokenTab.value = 0								// reset tokentab
+            items.dropBoard.tcub.animState = "holdback"		// Start animation. One tokentab added to tokencube when finished
         }
     }
 
     // Drop into tokentab
-    DropArea {
-        id: dropTab
-        anchors.fill: (droppable) ? parent : undefined
-        keys: [ "droptab" ]
-        Rectangle {
-            id: dropTabIndicator
-            anchors.fill: parent
-            color: Activity.colorHover
-            opacity: dropTab.containsDrag ? 1.0 : 0.
-        }
-        onDropped: {
-            if (drop.source.parent.parent === tokenTab) {       // Self adding forbidden
-                drop.accepted = false
-            } else if (tokenTab.value < mainArea.mainbase) {
-                addToTab()
-            }
-        }
-    }
+//    DropArea {
+//        id: dropTab
+//        anchors.fill: (droppable) ? parent : undefined
+//        keys: [ "droptab" ]
+//        Rectangle {
+//            id: dropTabIndicator
+//            anchors.fill: parent
+//            color: Activity.colorHover
+//            opacity: dropTab.containsDrag ? 0.7 : 0.
+//        }
+//        onDropped: {
+//            if (drop.source.parent.parent === tokenTab) {       // Self adding forbidden
+//                drop.accepted = false
+//            } else if (tokenTab.value < mainArea.mainbase) {
+//                addToTab()
+//            }
+//        }
+//    }
 
     Row {
         id: tabRow
@@ -122,7 +122,7 @@ Rectangle {
         }
     }
 
-    // Drag tokentab
+    // Drag or clic in tokentab
     MouseArea {
         id: dragArea
         anchors.fill: (tokenTab.draggable) ? parent : undefined
@@ -132,7 +132,7 @@ Rectangle {
         onReleased: parent.Drag.drop()
         onClicked: {
             if (shakeable)
-                shaking = !shaking
+                items.tokenBoard.switchDigit(3)
         }
     }
 

@@ -40,31 +40,31 @@ Rectangle {
 
     function addToBar() {
         tokenBar.value++
-        if (tokenBar.value === mainArea.mainbase ) {    // if tokenBar is full add one to tokenTab
+        if (tokenBar.value >= mainArea.mainbase ) {    // if tokenBar is full add one to tokenTab
             tokenBar.value = 0                          // reset tokenBar
             items.dropBoard.ttab.animState = "holdback" // Start animation. One tokenBar added to tokenTab when finished
         }
     }
 
     // Drop into tokenbar
-    DropArea {
-        id: dropBar
-        anchors.fill: (droppable) ? parent : undefined
-        keys: [ "dropBar" ]
-        Rectangle {
-            id: dropBarIndicator
-            anchors.fill: parent
-            color: Activity.colorHover
-            opacity: dropBar.containsDrag ? 1.0 : 0.
-        }
-        onDropped: {
-            if (drop.source.parent.parent === tokenBar) {       // Self adding forbidden
-                drop.accepted = false
-            } else if (tokenBar.value < mainArea.mainbase) {
-                addToBar()
-            }
-        }
-    }
+//    DropArea {
+//        id: dropBar
+//        anchors.fill: (droppable) ? parent : undefined
+//        keys: [ "dropBar" ]
+//        Rectangle {
+//            id: dropBarIndicator
+//            anchors.fill: parent
+//            color: Activity.colorHover
+//            opacity: dropBar.containsDrag ? 0.7 : 0.
+//        }
+//        onDropped: {
+//            if (drop.source.parent.parent === tokenBar) {       // Self adding forbidden
+//                drop.accepted = false
+//            } else if (tokenBar.value < mainArea.mainbase) {
+//                addToBar()
+//            }
+//        }
+//    }
 
     Column {
         id: barColumn
@@ -81,7 +81,7 @@ Rectangle {
         }
     }
 
-    // Drag tokenbar
+    // Drag or clic in tokenbar
     MouseArea {
         id: dragArea
         anchors.fill: (tokenBar.draggable) ? parent : undefined
@@ -91,7 +91,7 @@ Rectangle {
         onReleased: parent.Drag.drop()
         onClicked: {
             if (shakeable)
-                shaking = !shaking
+                items.tokenBoard.switchDigit(2)
         }
     }
 

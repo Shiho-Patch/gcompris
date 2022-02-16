@@ -81,17 +81,78 @@ Rectangle {
             anchors.bottom: row2.bottom
             draggable: false
             width: 5 * mainArea.tokenSize
-            color: "#88888888"
+            color: ((items.selectedDigit === 1) && (barArea.containsMouse)) ? Activity.colorHover : Activity.boardColor
+            MouseArea {
+                id: barArea
+                anchors.fill: parent
+                hoverEnabled: true
+                onClicked: {
+                    if (items.selectedDigit === 1)
+                        tbar.addToBar()
+                }
+            }
+            Image {
+                width: 32
+                height: 32
+                anchors.right: parent.right
+                anchors.top: parent.top
+                source: "qrc:/gcompris/src/activities/montessori_quantities/resource/erase.svg"
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: if (tbar.value > 0) tbar.value--
+                }
+            }
         }
         TokenTabQuantities {
             id: ttab
             anchors.bottom: row2.bottom
             draggable: false
-            color: "#88888888"
+            color: ((items.selectedDigit === 2) && (tabArea.containsMouse)) ? Activity.colorHover : Activity.boardColor
+            MouseArea {
+                id: tabArea
+                anchors.fill: parent
+                hoverEnabled: true
+                onClicked: {
+                    if (items.selectedDigit === 2)
+                        ttab.addToTab()
+                }
+            }
+            Image {
+                width: 32
+                height: 32
+                anchors.right: parent.right
+                anchors.top: parent.top
+                source: "qrc:/gcompris/src/activities/montessori_quantities/resource/erase.svg"
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: if (ttab.value > 0) ttab.value--
+                }
+            }
         }
         TokenCubeQuantities {
             id: tcub
             anchors.bottom: row2.bottom
+            color: ((items.selectedDigit === 3) && (cubeArea.containsMouse)) ? Activity.colorHover : Activity.boardColor
+            MouseArea {
+                id: cubeArea
+                anchors.fill: parent
+                hoverEnabled: true
+                onClicked: {
+                    if (items.selectedDigit === 3)
+                        tcub.addToCub()
+                }
+            }
+            Image {
+                width: 32
+                height: 32
+                anchors.right: parent.right
+                anchors.top: parent.top
+                source: "qrc:/gcompris/src/activities/montessori_quantities/resource/erase.svg"
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: if (tcub.value > 0) tcub.value--
+                }
+            }
         }
     }
 }

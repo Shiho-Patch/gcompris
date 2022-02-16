@@ -29,6 +29,7 @@ Rectangle {
     property int    idx: 1
     property bool   draggable: true
     property bool   shakeable: false
+    property bool   clickable: false
     property alias  shaking: anim.running
     width: mainArea.tokenSize
     height: mainArea.tokenSize
@@ -37,7 +38,7 @@ Rectangle {
     border.color: Activity.colorBorder
     border.width: 2
 
-    // Drag token
+    // Drag or clic in token
     MouseArea {
         id: dragArea
         anchors.fill: parent
@@ -47,7 +48,7 @@ Rectangle {
         onReleased: parent.Drag.drop()
         onClicked: {
             if (shakeable)
-                shaking = !shaking
+                items.tokenBoard.switchDigit(1)
         }
     }
 

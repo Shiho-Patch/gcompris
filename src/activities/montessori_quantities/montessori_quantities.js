@@ -31,7 +31,9 @@ var items
 var colorOdd    = "#f0d578"
 var colorEven   = "#d4a418"
 var colorBorder = "#855d00"
-var colorHover  = "#dcc36f"
+//var colorHover  = "#dcc36f"
+var colorHover  = "#bca34f"
+var boardColor  = "#88888888"
 var locale      = ""
 
 var goalInt     = 0                     // Goal, integer value (base 10)
@@ -73,6 +75,7 @@ function checkResult() {
 function initLevel() {
     items.audioVoices.clearQueue()
     items.bar.level = currentLevel
+    items.tokenBoard.switchDigit(-1)
     newGoal()
     items.dropBoard.tbar.value = 0
     items.dropBoard.ttab.value = 0

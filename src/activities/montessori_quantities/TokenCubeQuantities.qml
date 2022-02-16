@@ -31,7 +31,7 @@ Rectangle {
     property alias  animState:  tabAnim.state
     width:  1.45 * (mainArea.tokenSize * mainArea.mainbase)
     height: 1.45 * (mainArea.tokenSize * mainArea.mainbase)
-    color: "#88888888"
+    color: Activity.boardColor
     radius: 3
 
     function addToCub() {
@@ -40,24 +40,24 @@ Rectangle {
     }
 
     // Drop into tokencub
-    DropArea {
-        id: dropCub
-        anchors.fill: (droppable) ? parent : undefined
-        keys: [ "dropcub" ]
-        Rectangle {
-            id: dropCubIndicator
-            anchors.fill: parent
-            color: Activity.colorHover
-            opacity: dropCub.containsDrag ? 1.0 : 0.
-        }
-        onDropped: {
-            if (drop.source.parent.parent === tokenCube) {          // Self adding forbidden
-                drop.accepted = false
-            } else {
-                addToCub()
-            }
-        }
-    }
+//    DropArea {
+//        id: dropCub
+//        anchors.fill: (droppable) ? parent : undefined
+//        keys: [ "dropcub" ]
+//        Rectangle {
+//            id: dropCubIndicator
+//            anchors.fill: parent
+//            color: Activity.colorHover
+//            opacity: dropCub.containsDrag ? 0.7 : 0.
+//        }
+//        onDropped: {
+//            if (drop.source.parent.parent === tokenCube) {          // Self adding forbidden
+//                drop.accepted = false
+//            } else {
+//                addToCub()
+//            }
+//        }
+//    }
 
     Row {
         id: cubRow
@@ -106,7 +106,7 @@ Rectangle {
             SequentialAnimation {
                 NumberAnimation { properties: "x,y"; easing.type: Easing.InOutQuad; duration: 1000 }
                 ScriptAction { script: {
-                        addToCub()                          // Add one tokenTab to tokencub
+                        addToCub()								// Add one tokenTab to tokencub
                         tabAnim.state = ""                      // Stop animation. tabAnim invisible again
                     }
                 }
