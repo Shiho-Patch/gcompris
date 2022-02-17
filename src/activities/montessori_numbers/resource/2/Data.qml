@@ -10,28 +10,48 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("2 digits - Base 10")
-    difficulty: 1
+    objective: qsTr("from 0 to 19")
+    difficulty: 2
 
     data: [
         {
-            "base": 10,
+            "rangeMin": 0,
+            "rangeMax": 19,
             "digits": 2
         },
         {
-            "base": 10,
+            "rangeMin": 0,
+            "rangeMax": 19,
             "digits": 2
         },
         {
-            "base": 10,
+            "rangeMin": 0,
+            "rangeMax": 19,
             "digits": 2
         },
         {
-            "base": 10,
+            "rangeMin": 0,
+            "rangeMax": 19,
             "digits": 2
         },
         {
-            "base": 10,
+            "rangeMin": 0,
+            "rangeMax": 19,
+            "digits": 2
+        },
+        {
+            "rangeMin": 0,
+            "rangeMax": 19,
+            "digits": 2
+        },
+        {
+            "rangeMin": 0,
+            "rangeMax": 19,
+            "digits": 2
+        },
+        {
+            "rangeMin": 0,
+            "rangeMax": 19,
             "digits": 2
         }
     ]

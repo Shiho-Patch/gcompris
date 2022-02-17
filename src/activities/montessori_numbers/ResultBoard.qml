@@ -24,39 +24,38 @@ import "../../core"
 import "montessori_numbers.js" as Activity
 
 Rectangle {
-	id: resultBoard
-	property int digits: 3
-	property int    value: 1
-	width: childrenRect.width
-	height: childrenRect.height
-	anchors.horizontalCenter: parent.horizontalCenter
-	color: "transparent"
+    id: resultBoard
+    property int digits: 3
+    property int    value: 1
+    width: childrenRect.width
+    height: childrenRect.height
+    anchors.horizontalCenter: parent.horizontalCenter
+    color: "transparent"
 
-	function clearBoard() {                 // Reset all cards to -1 (no value)
-		for (var i=0; i<Activity.cardCount; i++) {
-			cardrepeat.itemAt(i).value = -1
-		}
-	}
+    function clearBoard() {                 // Reset all cards to -1 (no value)
+        for (var i=0; i<Activity.cardCount; i++) {
+            cardrepeat.itemAt(i).value = -1
+        }
+    }
 
-	function getValue(n) {
-		if ((n<0) || (n>Activity.cardCount-1))
-			return -1
-		else
-			return cardrepeat.itemAt(n).value
-	}
+    function getValue(n) {
+        if ((n<0) || (n>Activity.cardCount-1))
+            return -1
+        else
+            return cardrepeat.itemAt(n).value
+    }
 
-	Row {
-		spacing: 10
-		layoutDirection: Qt.RightToLeft
-		Repeater {
-			id: cardrepeat
-			model: Activity.cardCount
-			CardNumber {
-				value: -1
-//                color: Activity.colorOdd
-				droppable: true
-				visible: (index < digits)
-			}
-		}
-	}
+    Row {
+        spacing: 10
+        layoutDirection: Qt.RightToLeft
+        Repeater {
+            id: cardrepeat
+            model: Activity.cardCount
+            CardNumber {
+                value: -1
+                droppable: true
+                visible: (index < digits)
+            }
+        }
+    }
 }

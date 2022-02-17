@@ -27,8 +27,8 @@ Rectangle {
     property bool   droppable: true
     property int    value: 1
     property alias  tabrow: tabrow
-    width:  mainArea.tokenSize * mainArea.mainbase
-    height: mainArea.tokenSize * mainArea.mainbase
+    width:  mainArea.tokenSize * mainArea.mainBase
+    height: mainArea.tokenSize * mainArea.mainBase
     anchors.margins: 0
     color: "#88888888"
     radius: 3
@@ -41,7 +41,7 @@ Rectangle {
         Repeater {
             model: tokentab.value
             TokenBarNumbers {
-                value: mainArea.mainbase
+                value: mainArea.mainBase
                 color: "transparent"
                 draggable: !tokentab.draggable
                 droppable: false

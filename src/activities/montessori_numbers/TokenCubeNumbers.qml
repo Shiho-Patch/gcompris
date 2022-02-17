@@ -23,23 +23,23 @@ import "montessori_numbers.js" as Activity
 
 Rectangle {
     id: tokencube
-    property int    value: mainArea.mainbase
+    property int    value: mainArea.mainBase
     property bool   droppable: true
-    width:  1.45 * (mainArea.tokenSize * mainArea.mainbase)
-    height: 1.45 * (mainArea.tokenSize * mainArea.mainbase)
+    width:  1.45 * (mainArea.tokenSize * mainArea.mainBase)
+    height: 1.45 * (mainArea.tokenSize * mainArea.mainBase)
     color: "#88888888"
     radius: 3
 
     Row {               // A Tokencube is an overlapping row of Tokentabs
         id: cubrow
-        spacing: (mainArea.tokenSize / 2) - (mainArea.tokenSize * mainArea.mainbase)    // Negative spacing to overlap
+        spacing: (mainArea.tokenSize / 2) - (mainArea.tokenSize * mainArea.mainBase)    // Negative spacing to overlap
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         Repeater {
             id: cube
             model: tokencube.value
             TokenTabNumbers {
-                value: mainArea.mainbase
+                value: mainArea.mainBase
                 droppable: false
                 y: -(mainArea.tokenSize / 2) * index
                 color: "transparent"

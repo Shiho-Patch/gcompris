@@ -28,7 +28,7 @@ Rectangle {
     property int    value:  1
     property alias  barcolumn: barcolumn
     width:  mainArea.tokenSize
-    height: mainArea.tokenSize * mainArea.mainbase
+    height: mainArea.tokenSize * mainArea.mainBase
     anchors.margins: 0
     color: "#88888888"
     radius: 3

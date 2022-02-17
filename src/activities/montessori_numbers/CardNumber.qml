@@ -49,7 +49,7 @@ Rectangle {
         hoverEnabled: true
         onClicked: {
             if (Activity.items.selectedItem !== -1) {
-                cardNum.value = Activity.items.selectedItem
+                cardNum.value = (Activity.items.nbDigits === 1) ? (Activity.items.selectedItem + 1) : Activity.items.selectedItem
                 Activity.items.audioVoices.play("qrc:/gcompris/src/core/resource/sounds/scroll.wav")
             }
         }

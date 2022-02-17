@@ -50,17 +50,23 @@ function start(items_) {
 function stop() {
 }
 
-function getRandomInt(max) {
-  return Math.floor(Math.random() * max);
+function getRangeInt(min, max) {
+    return min + Math.floor(Math.random() * (max - min));
 }
 function newGoal() {
-    goal = getRandomInt(Math.pow(items.mainbase,items.levels[currentLevel].digits)-1)
-    var unit    = goal % items.mainbase
-    var ten     = ((goal - unit) / items.mainbase) % items.mainbase
-    var hundred = ((goal - (items.mainbase * ten) - unit) / (items.mainbase * items.mainbase)) % items.mainbase
+    goal = getRangeInt(items.rangeMin, items.rangeMax + 1)
+    var unit = 0
+    if (items.nbDigits === 1) {       // Special case for first level, range 1 to 10
+        unit = goal
+    } else {
+        unit = goal % items.mainBase
+    }
+    var ten     = ((goal - unit) / items.mainBase) % items.mainBase
+    var hundred = ((goal - (items.mainBase * ten) - unit) / (items.mainBase * items.mainBase)) % items.mainBase
     items.tokenDisplay.tbar.value = unit
     items.tokenDisplay.ttab.value = ten
     items.tokenDisplay.tcub.value = hundred
+//    items.cggoal.text = goal      // for debugging purpose
 }
 
 function checkresult(index, value) {
@@ -91,10 +97,13 @@ function initLevel() {
     items.audioVoices.clearQueue()
     items.bar.level = currentLevel + 1
     items.resultBoard.clearBoard()
-    items.mainbase = items.levels[currentLevel].base
-    items.tokenDisplay.digits = items.levels[currentLevel].digits
-    items.resultBoard.digits = items.levels[currentLevel].digits
+//    items.mainBase = items.levels[currentLevel].base
+    items.nbDigits = items.levels[currentLevel].digits
+    items.tokenDisplay.digits = items.nbDigits
+    items.resultBoard.digits = items.nbDigits
     items.selectedItem = -1
+    items.rangeMin = items.levels[currentLevel].rangeMin
+    items.rangeMax = items.levels[currentLevel].rangeMax
     newGoal()
 //    console.log("Goal : " + goal)
 }

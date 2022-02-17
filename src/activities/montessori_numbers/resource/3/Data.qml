@@ -1,6 +1,6 @@
  /* GCompris - Data.qml
  *
- * SPDX-FileCopyrightText: 2020 Deepak Kumar <deepakdk2431@gmail.com>
+ * SPDX-FileCopyrightText: 3020 Deepak Kumar <deepakdk2431@gmail.com>
  *
  * Authors:
  *   Deepak Kumar <deepakdk2431@gmail.com>
@@ -10,29 +10,49 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("3 digits - Base 10")
+    objective: qsTr("from 0 to 99")
     difficulty: 3
 
     data: [
         {
-            "base": 10,
-            "digits": 3
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2
         },
         {
-            "base": 10,
-            "digits": 3
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2
         },
         {
-            "base": 10,
-            "digits": 3
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2
         },
         {
-            "base": 10,
-            "digits": 3
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2
         },
         {
-            "base": 10,
-            "digits": 3
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2
+        },
+        {
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2
+        },
+        {
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2
+        },
+        {
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2
         }
     ]
 }
