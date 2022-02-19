@@ -27,7 +27,6 @@ import "montessori_quantities.js" as Activity
 Rectangle {
     id: tokenCube
     property int    value: mainArea.mainbase
-    property bool   droppable: true
     property alias  animState:  tabAnim.state
     width:  1.45 * (mainArea.tokenSize * mainArea.mainbase)
     height: 1.45 * (mainArea.tokenSize * mainArea.mainbase)
@@ -39,26 +38,6 @@ Rectangle {
             tokenCube.value++
     }
 
-    // Drop into tokencub
-//    DropArea {
-//        id: dropCub
-//        anchors.fill: (droppable) ? parent : undefined
-//        keys: [ "dropcub" ]
-//        Rectangle {
-//            id: dropCubIndicator
-//            anchors.fill: parent
-//            color: Activity.colorHover
-//            opacity: dropCub.containsDrag ? 0.7 : 0.
-//        }
-//        onDropped: {
-//            if (drop.source.parent.parent === tokenCube) {          // Self adding forbidden
-//                drop.accepted = false
-//            } else {
-//                addToCub()
-//            }
-//        }
-//    }
-
     Row {
         id: cubRow
         spacing: (mainArea.tokenSize / 2) - (mainArea.tokenSize * mainArea.mainbase)    // Negative spacing to overlap
@@ -69,7 +48,6 @@ Rectangle {
             model: tokenCube.value
             TokenTabQuantities {
                 value: mainArea.mainbase
-                droppable: false
                 y: -(mainArea.tokenSize / 2) * index
                 color: "transparent"
             }
@@ -85,12 +63,10 @@ Rectangle {
         z: 100
         visible: false
         draggable: false
-        droppable: false
         anchors.fill: undefined
         states: [
             State {                 // On state changed, animation starts
                 name: "holdback"
-                PropertyChanges { target: transit; enabled: false}
                 PropertyChanges {
                     target: tabAnim
                     x: (mainArea.tokenSize / 2) * (cube.count)
@@ -102,11 +78,14 @@ Rectangle {
         // Animation sequence for holdback
         transitions: Transition {
             id: transit
-            reversible: true
+            from: ""
+            to: "holdback"
+            reversible: false
             SequentialAnimation {
                 NumberAnimation { properties: "x,y"; easing.type: Easing.InOutQuad; duration: 1000 }
                 ScriptAction { script: {
-                        addToCub()								// Add one tokenTab to tokencub
+//                        addToCub()								// Add one tokenTab to tokencub
+                        tokenCube.value++
                         tabAnim.state = ""                      // Stop animation. tabAnim invisible again
                     }
                 }

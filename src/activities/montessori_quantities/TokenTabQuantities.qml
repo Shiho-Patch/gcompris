@@ -27,7 +27,6 @@ import "montessori_quantities.js" as Activity
 Rectangle {
     id: tokenTab
     property bool   draggable: true
-    property bool   droppable: true
     property bool   shakeable: false
     property alias  shaking: anim.running
     property int    value: 1
@@ -40,32 +39,13 @@ Rectangle {
     radius: 3
 
     function addToTab() {
-        tokenTab.value++
-        if (tokenTab.value >= mainArea.mainbase ) {		// if tokenbar is full add one to tokentab
+        if (tokenTab.value >= mainArea.mainbase - 1 ) {		// if tokenbar is full add one to tokentab
             tokenTab.value = 0								// reset tokentab
             items.dropBoard.tcub.animState = "holdback"		// Start animation. One tokentab added to tokencube when finished
+        } else {
+            tokenTab.value++
         }
     }
-
-    // Drop into tokentab
-//    DropArea {
-//        id: dropTab
-//        anchors.fill: (droppable) ? parent : undefined
-//        keys: [ "droptab" ]
-//        Rectangle {
-//            id: dropTabIndicator
-//            anchors.fill: parent
-//            color: Activity.colorHover
-//            opacity: dropTab.containsDrag ? 0.7 : 0.
-//        }
-//        onDropped: {
-//            if (drop.source.parent.parent === tokenTab) {       // Self adding forbidden
-//                drop.accepted = false
-//            } else if (tokenTab.value < mainArea.mainbase) {
-//                addToTab()
-//            }
-//        }
-//    }
 
     Row {
         id: tabRow
@@ -78,7 +58,6 @@ Rectangle {
                 value: mainArea.mainbase
                 color: "transparent"
                 draggable: !tokenTab.draggable
-                droppable: false
             }
         }
     }
@@ -90,12 +69,10 @@ Rectangle {
         x: tokenTab.width + items.dropBoard.tbar.barColumn.x
         visible: false
         draggable: false
-        droppable: false
         anchors.fill: undefined
         states: [
-            State {                 // On state changed, animation starts
+            State {
                 name: "holdback"
-                PropertyChanges { target: transit; enabled: false}
                 PropertyChanges {
                     target: barAnim
                     x: tokenTab.value * mainArea.tokenSize      // Move barAnim to this position
@@ -106,13 +83,15 @@ Rectangle {
         // Animation sequence for holdback
         transitions: Transition {
             id: transit
-            reversible: true
+            from: ""
+            to: "holdback"
+            reversible: false
             SequentialAnimation {
                 SmoothedAnimation { properties: "x,y"; duration: 1000 }
                 ScriptAction { script: {
-                        addToTab()                              // Add tokenbar to tokentab
+                        tokenTab.value++
                         barAnim.state = ""                      // Stop animation. barAnim invisible again
-                        if (tokenTab.value == mainArea.mainbase) {
+                        if (tokenTab.value === mainArea.mainbase) {
                             tokenTab.value = 0
                             items.dropBoard.tcub.animState = "holdback" // Start animation. One tokentab added to tokencub when finished
                         }

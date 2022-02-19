@@ -27,7 +27,6 @@ import "montessori_quantities.js" as Activity
 Rectangle {
     id: tokenBar
     property bool   draggable: true
-    property bool   droppable: true
     property bool   shakeable: false
     property alias  shaking: anim.running
     property int    value: 1
@@ -39,32 +38,13 @@ Rectangle {
     radius: 3
 
     function addToBar() {
-        tokenBar.value++
-        if (tokenBar.value >= mainArea.mainbase ) {    // if tokenBar is full add one to tokenTab
-            tokenBar.value = 0                          // reset tokenBar
-            items.dropBoard.ttab.animState = "holdback" // Start animation. One tokenBar added to tokenTab when finished
+        if (tokenBar.value >= mainArea.mainbase - 1 ) {     // if tokenBar is full add one to tokenTab
+            tokenBar.value = 0                              // reset tokenBar
+            items.dropBoard.ttab.animState = "holdback"     // Start animation. One tokenBar added to tokenTab when finished
+        } else {
+            tokenBar.value++
         }
     }
-
-    // Drop into tokenbar
-//    DropArea {
-//        id: dropBar
-//        anchors.fill: (droppable) ? parent : undefined
-//        keys: [ "dropBar" ]
-//        Rectangle {
-//            id: dropBarIndicator
-//            anchors.fill: parent
-//            color: Activity.colorHover
-//            opacity: dropBar.containsDrag ? 0.7 : 0.
-//        }
-//        onDropped: {
-//            if (drop.source.parent.parent === tokenBar) {       // Self adding forbidden
-//                drop.accepted = false
-//            } else if (tokenBar.value < mainArea.mainbase) {
-//                addToBar()
-//            }
-//        }
-//    }
 
     Column {
         id: barColumn
