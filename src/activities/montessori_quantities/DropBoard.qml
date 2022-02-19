@@ -87,8 +87,8 @@ Rectangle {
                 anchors.fill: parent
                 hoverEnabled: true
                 onClicked: {
-                    if (items.selectedDigit === 1)
-                        tbar.addToBar()
+                    if ((items.selectedDigit === 1) && (tbar.animState === ""))
+                        tbar.animState = "addone"
                 }
             }
             Image {
@@ -97,6 +97,7 @@ Rectangle {
                 anchors.right: parent.right
                 anchors.top: parent.top
                 source: "qrc:/gcompris/src/activities/montessori_quantities/resource/erase.svg"
+                visible: (items.selectedDigit === 1)
                 MouseArea {
                     anchors.fill: parent
                     onClicked: if (tbar.value > 0) tbar.value--
@@ -113,8 +114,8 @@ Rectangle {
                 anchors.fill: parent
                 hoverEnabled: true
                 onClicked: {
-                    if (items.selectedDigit === 2)
-                        ttab.addToTab()
+                    if ((items.selectedDigit === 2) && (ttab.animState === ""))
+                        ttab.animState = "addone"
                 }
             }
             Image {
@@ -123,6 +124,7 @@ Rectangle {
                 anchors.right: parent.right
                 anchors.top: parent.top
                 source: "qrc:/gcompris/src/activities/montessori_quantities/resource/erase.svg"
+                visible: (items.selectedDigit === 2)
                 MouseArea {
                     anchors.fill: parent
                     onClicked: if (ttab.value > 0) ttab.value--
@@ -138,8 +140,8 @@ Rectangle {
                 anchors.fill: parent
                 hoverEnabled: true
                 onClicked: {
-                    if (items.selectedDigit === 3)
-                        tcub.addToCub()
+                    if ((items.selectedDigit === 3) && (tcub.animState === "") && (items.dropBoard.tcub.value < mainArea.mainbase))
+                        tcub.animState = "addone"
                 }
             }
             Image {
@@ -148,6 +150,7 @@ Rectangle {
                 anchors.right: parent.right
                 anchors.top: parent.top
                 source: "qrc:/gcompris/src/activities/montessori_quantities/resource/erase.svg"
+                visible: (items.selectedDigit === 3)
                 MouseArea {
                     anchors.fill: parent
                     onClicked: if (tcub.value > 0) tcub.value--

@@ -31,20 +31,12 @@ Rectangle {
     property alias  shaking: anim.running
     property int    value: 1
     property alias  barColumn: barColumn
+    property alias  animState:  tokAnim.state
     width:  mainArea.tokenSize
     height: mainArea.tokenSize * mainArea.mainbase
     anchors.margins: 0
     color: "transparent"
     radius: 3
-
-    function addToBar() {
-        if (tokenBar.value >= mainArea.mainbase - 1 ) {     // if tokenBar is full add one to tokenTab
-            tokenBar.value = 0                              // reset tokenBar
-            items.dropBoard.ttab.animState = "holdback"     // Start animation. One tokenBar added to tokenTab when finished
-        } else {
-            tokenBar.value++
-        }
-    }
 
     Column {
         id: barColumn
@@ -61,7 +53,76 @@ Rectangle {
         }
     }
 
-    // Drag or clic in tokenbar
+    // Invisible token. Used for animation
+    TokenQuantities {
+        id: tokAnim
+        x: 2 * mainArea.tokenSize
+        y: tokenBar.height + 5 + items.tokenBoard.ttok.theTok.y
+        color: items.tokenBoard.ttok.theTok.color
+        visible: false
+        opacity: 0.0
+        draggable: false
+        anchors.fill: undefined
+
+        states: [
+            State {
+                name: "holdback"
+                PropertyChanges {
+                    target: tokAnim
+                    y: tokenBar.height - ((tokenBar.value + 1) * mainArea.tokenSize)      // Move tokAnim to this position
+                    opacity: 1.0
+                    visible: true
+                }
+            },
+            State {
+                name: "addone"
+                PropertyChanges {
+                    target: tokAnim
+                    x: tokenBar.mapFromItem(items.tokenBoard.ttok.theTok, 0, 0).x - (2 * mainArea.tokenSize)
+                    y: tokenBar.height - ((tokenBar.value + 1) * mainArea.tokenSize)
+                    scale: items.tokenBoard.boardScale
+                    opacity: 0.8
+                    visible: true
+                }
+            }
+        ]
+
+        // Animation sequence for holdback
+        transitions: [
+            Transition {
+                to: "holdback"
+                reversible: false
+                SequentialAnimation {
+                    alwaysRunToEnd: true
+                    NumberAnimation { properties: "x,y,opacity,scale"; duration: 200 }
+                    ScriptAction {
+                        script: {
+                            tokenBar.value++
+                            tokAnim.state = ""                      // Stop animation. barAnim invisible again
+                            if (tokenBar.value === mainArea.mainbase) {
+                                tokenBar.value = 0
+                                items.dropBoard.ttab.animState = "holdback" // Start animation. One tokentab added to tokencub when finished
+                            }
+                        }
+                    }
+                }
+            },
+            Transition {
+                to: "addone"
+                reversible: false
+                SequentialAnimation {
+                    alwaysRunToEnd: true
+                    SmoothedAnimation { properties: "x,y,opacity,scale"; duration: 300 }    // Mysterious line...
+                    ScriptAction { script: {
+                            tokAnim.state = "holdback"                      // Stop animation. barAnim invisible again
+                        }
+                    }
+                }
+            }
+        ]
+    }
+
+        // Drag or clic in tokenbar
     MouseArea {
         id: dragArea
         anchors.fill: (tokenBar.draggable) ? parent : undefined

@@ -26,6 +26,9 @@ import "montessori_quantities.js" as Activity
 
 Rectangle {
     id: tokenBoard
+    property alias ttok: ttok
+    property alias tbar: tbar
+    property alias ttab: ttab
     property real boardScale: 0.75
     property string boardColor: "transparent"
 //	property string boardColor: "#77777777"
@@ -50,6 +53,7 @@ Rectangle {
         spacing: 10
         Rectangle {
             id: ttab
+            property alias theTab: theTab
             width:  1.45 * (mainArea.tokenSize * mainArea.mainbase)
             height: mainArea.tokenSize * mainArea.mainbase * boardScale
             color: "transparent"
@@ -70,6 +74,7 @@ Rectangle {
         }
         Rectangle {
             id: tbar
+            property alias theBar: theBar
             width:  mainArea.tokenSize * mainArea.mainbase
             height: mainArea.tokenSize * mainArea.mainbase * boardScale
             color: "transparent"
@@ -90,6 +95,7 @@ Rectangle {
         }
         Rectangle {
             id: ttok
+            property alias theTok: theTok
             width:  5 * mainArea.tokenSize
             height: mainArea.tokenSize * mainArea.mainbase * boardScale
             color: "transparent"

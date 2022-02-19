@@ -33,11 +33,6 @@ Rectangle {
     color: Activity.boardColor
     radius: 3
 
-    function addToCub() {
-        if (tokenCube.value < mainArea.mainbase)
-            tokenCube.value++
-    }
-
     Row {
         id: cubRow
         spacing: (mainArea.tokenSize / 2) - (mainArea.tokenSize * mainArea.mainbase)    // Negative spacing to overlap
@@ -60,12 +55,12 @@ Rectangle {
         value: mainArea.mainbase
         x: tokenCube.width + items.dropBoard.ttab.tabRow.x
         y: tokenCube.height - items.dropBoard.ttab.height
-        z: 100
         visible: false
         draggable: false
         anchors.fill: undefined
+
         states: [
-            State {                 // On state changed, animation starts
+            State {
                 name: "holdback"
                 PropertyChanges {
                     target: tabAnim
@@ -73,23 +68,49 @@ Rectangle {
                     y:  (tokenCube.height - items.dropBoard.ttab.height) - ((mainArea.tokenSize / 2) * (cube.count))
                     visible: true
                 }
+            },
+            State {
+                name: "addone"
+                PropertyChanges {
+                    target: tabAnim
+                    x: tokenCube.mapFromItem(items.tokenBoard.ttab.theTab.tabRow, 0, 0).x
+                    y: tokenCube.mapFromItem(items.tokenBoard.ttab.theTab.tabRow, 0, 0).y
+                    scale: items.tokenBoard.boardScale
+                    opacity: 0.2
+                    visible: true
+                }
             }
         ]
+
         // Animation sequence for holdback
-        transitions: Transition {
-            id: transit
-            from: ""
-            to: "holdback"
-            reversible: false
-            SequentialAnimation {
-                NumberAnimation { properties: "x,y"; easing.type: Easing.InOutQuad; duration: 1000 }
-                ScriptAction { script: {
-//                        addToCub()								// Add one tokenTab to tokencub
-                        tokenCube.value++
-                        tabAnim.state = ""                      // Stop animation. tabAnim invisible again
+        transitions: [
+            Transition {
+                to: "holdback"
+                reversible: false
+                SequentialAnimation {
+                    NumberAnimation { properties: "x,y,opacity,scale"; duration: 500 }
+                    ScriptAction {
+                        script: {
+                            if (tokenCube.value < mainArea.mainbase)
+                                tokenCube.value++
+                            tabAnim.state = ""                      // Stop animation. barAnim invisible again
+                        }
+                    }
+                }
+            },
+            Transition {
+                to: "addone"
+                reversible: false
+                SequentialAnimation {
+                    SmoothedAnimation { properties: "x,y,opacity,scale"; duration: 0 }
+                    ScriptAction {
+                        script: {
+                            tabAnim.state = "holdback"                      // Stop animation. barAnim invisible again
+                        }
                     }
                 }
             }
-        }
+        ]
     }
+
 }
