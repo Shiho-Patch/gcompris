@@ -60,9 +60,8 @@ ActivityBase {
             property alias  background: background
             property alias  bar: bar
             property alias  bonus: bonus
-            property alias  tokenSize: mainArea.tokenSize
             property alias  mainBase: mainArea.mainBase
-            property alias  tokenDisplay: tokenDisplay
+            property alias  displayTokens: displayTokens
             property alias  resultBoard: resultBoard
             property alias  cardsBoard: cardsBoard
             property alias  locale: background.locale
@@ -88,14 +87,14 @@ ActivityBase {
             triggeredOnStart: false
         }
 
-        GCText {
-            id: cgtitle
-            anchors.top: parent.top
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: qsTr("Montessori numbers")
-            fontSize: smallSize
-            visible: true
-        }
+//        GCText {
+//            id: cgtitle
+//            anchors.top: parent.top
+//            anchors.horizontalCenter: parent.horizontalCenter
+//            text: qsTr("Montessori numbers")
+//            fontSize: smallSize
+//            visible: true
+//        }
 
 //        GCText {        // for debugging purpose
 //            id: cggoal
@@ -108,24 +107,23 @@ ActivityBase {
 
         Rectangle {
             id: mainArea
-            property int tokenSize: Math.min(background.width / 40, background.height / 30)
+            property int tokenSize: Math.min(background.width / 30, background.height / 30)
             property int mainBase: 10
-            anchors.top: cgtitle.bottom
-//            anchors.top: parent.top
+//            anchors.top: cgtitle.bottom
+            anchors.top: parent.top
             anchors.bottom: bar.top
-            anchors.left: background.left
-            anchors.right: background.right
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: displayTokens.width
             anchors.margins: 5
             anchors.topMargin: 2 * tokenSize
             color: "transparent"
             Column {
                 anchors.top: parent.top
-                anchors.left: mainArea.left
-                anchors.right: mainArea.right
+                anchors.horizontalCenter: parent.horizontalCenter
                 spacing: 10
-                TokenDisplayNumbers     { id: tokenDisplay }
-                ResultBoard             { id: resultBoard  }
-                CardsBoard              { id: cardsBoard   }
+                DisplayTokens       { id: displayTokens }
+                ResultBoard         { id: resultBoard  }
+                CardsBoard          { id: cardsBoard   }
             }
         }
 
@@ -166,10 +164,9 @@ ActivityBase {
         BarButton {
             id: okButton
             source: "qrc:/gcompris/src/core/resource/bar_ok.svg"
-            width: 60 * ApplicationInfo.ratio
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            anchors.margins: 10
+            width: 50 * ApplicationInfo.ratio
+            anchors.top: mainArea.top
+            anchors.right: mainArea.right
             sourceSize.width: width
             onClicked: Activity.checkresult()
             mouseArea.enabled: !bonus.isPlaying

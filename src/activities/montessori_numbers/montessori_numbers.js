@@ -63,19 +63,19 @@ function newGoal() {
     }
     var ten     = ((goal - unit) / items.mainBase) % items.mainBase
     var hundred = ((goal - (items.mainBase * ten) - unit) / (items.mainBase * items.mainBase)) % items.mainBase
-    items.tokenDisplay.tbar.value = unit
-    items.tokenDisplay.ttab.value = ten
-    items.tokenDisplay.tcub.value = hundred
+    items.displayTokens.tbar.value = unit
+    items.displayTokens.ttab.value = ten
+    items.displayTokens.tcub.value = hundred
 //    items.cggoal.text = goal      // for debugging purpose
 }
 
 function checkresult(index, value) {
-    var ok = ( items.tokenDisplay.tbar.value === items.resultBoard.getValue(0))
+    var ok = ( items.displayTokens.tbar.value === items.resultBoard.getValue(0))
     if (items.levels[currentLevel].digits > 1) {
-        ok &= ( items.tokenDisplay.ttab.value === items.resultBoard.getValue(1))
+        ok &= ( items.displayTokens.ttab.value === items.resultBoard.getValue(1))
     }
     if (items.levels[currentLevel].digits > 2) {
-        ok &= ( items.tokenDisplay.tcub.value === items.resultBoard.getValue(2))
+        ok &= ( items.displayTokens.tcub.value === items.resultBoard.getValue(2))
     }
     if (ok) {
         items.bonus.good("sun")
@@ -97,15 +97,13 @@ function initLevel() {
     items.audioVoices.clearQueue()
     items.bar.level = currentLevel + 1
     items.resultBoard.clearBoard()
-//    items.mainBase = items.levels[currentLevel].base
     items.nbDigits = items.levels[currentLevel].digits
-    items.tokenDisplay.digits = items.nbDigits
+    items.displayTokens.digits = items.nbDigits
     items.resultBoard.digits = items.nbDigits
     items.selectedItem = -1
     items.rangeMin = items.levels[currentLevel].rangeMin
     items.rangeMax = items.levels[currentLevel].rangeMax
     newGoal()
-//    console.log("Goal : " + goal)
 }
 
 function nextLevel() {

@@ -32,6 +32,12 @@ Rectangle {
     anchors.horizontalCenter: parent.horizontalCenter
     color: "transparent"
 
+    function swingAllCards() {
+        for (var i=0; i<Activity.cardCount; i++) {
+            cardrepeat.itemAt(i).state = "swinging"
+        }
+    }
+
     function clearBoard() {                 // Reset all cards to -1 (no value)
         for (var i=0; i<Activity.cardCount; i++) {
             cardrepeat.itemAt(i).value = -1
@@ -52,9 +58,22 @@ Rectangle {
             id: cardrepeat
             model: Activity.cardCount
             CardNumber {
+                id: card
                 value: -1
                 droppable: true
                 visible: (index < digits)
+                states: [
+                    State { name: "swinging" }
+                ]
+                transitions: Transition {
+                    from: ""
+                    to: "swinging"
+                    SequentialAnimation {
+                        alwaysRunToEnd: true
+                        SwingAnimation { target: card; loops: 1 }
+                        ScriptAction { script: { state = "" } }     // Stop animation
+                    }
+                }
             }
         }
     }

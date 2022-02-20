@@ -1,4 +1,4 @@
-/* GCompris - TokenQuantities.qml
+/* GCompris - SwingAnimation.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -22,7 +22,6 @@ import QtQuick 2.9
 import GCompris 1.0
 
 import "../../core"
-//import "montessori_quantities.js" as Activity
 
 SequentialAnimation {
     id: swing

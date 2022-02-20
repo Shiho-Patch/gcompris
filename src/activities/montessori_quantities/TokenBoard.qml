@@ -56,7 +56,7 @@ Rectangle {
             property alias theTab: theTab
             width:  1.45 * (mainArea.tokenSize * mainArea.mainbase)
             height: mainArea.tokenSize * mainArea.mainbase * boardScale
-            color: "transparent"
+//            color: "transparent"
             Rectangle {
                 width:  mainArea.tokenSize * (mainArea.mainbase + 2) * boardScale
                 height: mainArea.tokenSize * mainArea.mainbase * boardScale
@@ -77,7 +77,7 @@ Rectangle {
             property alias theBar: theBar
             width:  mainArea.tokenSize * mainArea.mainbase
             height: mainArea.tokenSize * mainArea.mainbase * boardScale
-            color: "transparent"
+//            color: "transparent"
             Rectangle {
                 width:  mainArea.tokenSize * boardScale * 3
                 height: mainArea.tokenSize * mainArea.mainbase * boardScale
@@ -98,7 +98,7 @@ Rectangle {
             property alias theTok: theTok
             width:  5 * mainArea.tokenSize
             height: mainArea.tokenSize * mainArea.mainbase * boardScale
-            color: "transparent"
+//            color: "transparent"
             Rectangle {     // This token is not scaled down for easier drag and drop
                 width:  mainArea.tokenSize * 3
                 height: mainArea.tokenSize * 3

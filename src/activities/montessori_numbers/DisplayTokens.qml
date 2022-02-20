@@ -1,4 +1,4 @@
-/* GCompris - TokenDisplayNumbers.qml
+/* GCompris - DisplayTokens.qml
  *
  * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
@@ -24,7 +24,7 @@ import "../../core"
 import "montessori_numbers.js" as Activity
 
 Rectangle {
-    id: tokenDisplay
+    id: displayTokens
     property int digits: 3
     property alias tbar: tbar
     property alias ttab: ttab
@@ -38,7 +38,7 @@ Rectangle {
     Row {
         id: row1
         property int value: 0
-        anchors.top: tokenDisplay.top
+        anchors.top: displayTokens.top
         anchors.horizontalCenter: parent.horizontalCenter
         layoutDirection: Qt.RightToLeft
         spacing: 10

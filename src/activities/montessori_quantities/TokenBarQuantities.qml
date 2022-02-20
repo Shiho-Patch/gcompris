@@ -92,7 +92,6 @@ Rectangle {
                 name: "remove"
                 PropertyChanges {
                     target: repeatTok.itemAt(tokenBar.value-1)
-//                    target: repeatTok.itemAt(0)
                     opacity: 0.0
                 }
             }

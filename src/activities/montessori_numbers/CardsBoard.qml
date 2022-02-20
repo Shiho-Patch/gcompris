@@ -23,7 +23,6 @@ import GCompris 1.0
 
 import "../../core"
 import "montessori_numbers.js" as Activity
-import "qrc:/gcompris/src/core/core.js" as Core
 
 Rectangle {
     id: cardsBoard
@@ -106,32 +105,9 @@ Rectangle {
                 }
             ]
 
-            SequentialAnimation {
-                id: anim
+            SwingAnimation {
                 running: selectorItem.iAmSelected
-                loops: Animation.Infinite
-                alwaysRunToEnd: true
-                NumberAnimation {
-                    target: card
-                    property: "rotation"
-                    from: 0; to: 10
-                    duration: 200
-                    easing.type: Easing.OutQuad
-                }
-                NumberAnimation {
-                    target: card
-                    property: "rotation"
-                    from: 10; to: -10
-                    duration: 400
-                    easing.type: Easing.InOutQuad
-                }
-                NumberAnimation {
-                    target: card
-                    property: "rotation"
-                    from: -10; to: 0
-                    duration: 200
-                    easing.type: Easing.InQuad
-                }
+                target: card
             }
 
             Behavior on scale { NumberAnimation { duration: 70 } }
@@ -139,13 +115,17 @@ Rectangle {
                 id: mouseArea
                 anchors.fill: card
                 hoverEnabled: true
-                onClicked: selector.selectCurrentCell(index)
+                onClicked: {
+                    items.resultBoard.swingAllCards()
+                    selector.selectCurrentCell(index)
+                }
             }
         }
 
         function selectCurrentCell(idx) {
             items.selectedItem = idx
             selector.currentIndex = idx
+            if (items.nbDigits === 1) idx++     // special case when one digit
             Activity.playLetter(idx.toString())
 
         }

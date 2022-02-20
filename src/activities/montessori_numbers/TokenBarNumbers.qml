@@ -72,11 +72,4 @@ Rectangle {
             PropertyChanges { target: tokenbar; x: x; y: y; z: 100 }
         }
     ]
-
-    // Drop into tokenbar
-//    DropArea {
-//        id: dropbar
-//        anchors.fill: (droppable) ? parent : undefined      // Active if droppable
-//        keys: [ "dropbar" ]
-//    }
 }
