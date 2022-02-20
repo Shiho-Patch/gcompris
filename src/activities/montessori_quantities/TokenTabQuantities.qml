@@ -44,6 +44,7 @@ Rectangle {
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         Repeater {
+            id: repeatBar
             model: tokenTab.value
             TokenBarQuantities {
                 value: mainArea.mainbase
@@ -80,6 +81,13 @@ Rectangle {
                     opacity: 0.2
                     visible: true
                 }
+            },
+            State {
+                name: "remove"
+                PropertyChanges {
+                    target: repeatBar.itemAt(repeatBar.count-1)
+                    opacity: 0.0
+                }
             }
         ]
         // Animation sequence for holdback
@@ -108,6 +116,19 @@ Rectangle {
                     SmoothedAnimation { properties: "x,y,opacity,scale"; duration: 0 }    // Mysterious line...
                     ScriptAction { script: {
                             barAnim.state = "holdback"                      // Stop animation. barAnim invisible again
+                        }
+                    }
+                }
+            },
+            Transition {
+                to: "remove"
+                reversible: false
+                SequentialAnimation {
+                    NumberAnimation { properties: "opacity"; duration: 500 }
+                    ScriptAction { script: {
+                            if (tokenTab.value > 0)
+                                tokenTab.value--
+                            barAnim.state = ""
                         }
                     }
                 }

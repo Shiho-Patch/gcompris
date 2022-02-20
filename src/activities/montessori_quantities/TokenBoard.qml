@@ -107,6 +107,7 @@ Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
                 TokenQuantities {
                     id: theTok
+                    idx: 0
                     x: mainArea.tokenSize
                     y: mainArea.tokenSize
                     color: (items.dropBoard.tbar.value % 2) ? Activity.colorOdd : Activity.colorEven

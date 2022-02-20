@@ -32,6 +32,7 @@ Rectangle {
     property int    value: 1
     property alias  barColumn: barColumn
     property alias  animState:  tokAnim.state
+    property bool   upsideDown: false
     width:  mainArea.tokenSize
     height: mainArea.tokenSize * mainArea.mainbase
     anchors.margins: 0
@@ -43,11 +44,13 @@ Rectangle {
         spacing: 0
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
+        rotation: (upsideDown) ? 180 : 0
         Repeater {
+            id: repeatTok
             model: tokenBar.value
             TokenQuantities {
                 idx: index
-                color: ((tokenBar.value - index) % 2) ? Activity.colorEven : Activity.colorOdd
+                color: ((index % 2 === 0) !== upsideDown) ? Activity.colorOdd : Activity.colorEven  // this evaluation is an XOR
                 draggable: !tokenBar.draggable
             }
         }
@@ -84,6 +87,14 @@ Rectangle {
                     opacity: 0.8
                     visible: true
                 }
+            },
+            State {
+                name: "remove"
+                PropertyChanges {
+                    target: repeatTok.itemAt(tokenBar.value-1)
+//                    target: repeatTok.itemAt(0)
+                    opacity: 0.0
+                }
             }
         ]
 
@@ -113,8 +124,23 @@ Rectangle {
                 SequentialAnimation {
                     alwaysRunToEnd: true
                     SmoothedAnimation { properties: "x,y,opacity,scale"; duration: 300 }    // Mysterious line...
-                    ScriptAction { script: {
+                    ScriptAction {
+                        script: {
                             tokAnim.state = "holdback"                      // Stop animation. barAnim invisible again
+                        }
+                    }
+                }
+            },
+            Transition {
+                to: "remove"
+                reversible: false
+                SequentialAnimation {
+                    NumberAnimation { properties: "opacity"; duration: 500 }
+                    ScriptAction {
+                        script: {
+                            if (tokenBar.value > 0)
+                                tokenBar.value--
+                            tokAnim.state = ""
                         }
                     }
                 }

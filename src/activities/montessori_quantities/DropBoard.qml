@@ -80,6 +80,7 @@ Rectangle {
             id: tbar
             anchors.bottom: row2.bottom
             draggable: false
+            upsideDown: true
             width: 5 * mainArea.tokenSize
             color: ((items.selectedDigit === 1) && (barArea.containsMouse)) ? Activity.colorHover : Activity.boardColor
             MouseArea {
@@ -100,7 +101,8 @@ Rectangle {
                 visible: (items.selectedDigit === 1)
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: if (tbar.value > 0) tbar.value--
+//                    onClicked: if (tbar.value > 0) tbar.value--
+                    onClicked: if (tbar.value > 0) tbar.animState = "remove"
                 }
             }
         }
@@ -127,7 +129,8 @@ Rectangle {
                 visible: (items.selectedDigit === 2)
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: if (ttab.value > 0) ttab.value--
+//                    onClicked: if (ttab.value > 0) ttab.value--
+                    onClicked: if (ttab.value > 0) ttab.animState = "remove"
                 }
             }
         }

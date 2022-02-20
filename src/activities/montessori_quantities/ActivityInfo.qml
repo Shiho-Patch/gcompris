@@ -35,9 +35,10 @@ ActivityInfo {
     //: Help prerequisite
     prerequisite: ""
     //: Help manual
-    manual:   qsTr("Put the right number of tokens.") + ("<br>") +
-              qsTr("<b>Keyboard controls:</b>") + ("<ul><li>") +
-              qsTr("Page up and Page down change base between 10 and 2") + ("</li></ul>")
+    manual:   qsTr("Find the right number of tokens.") + ("<br>") +
+              ("<ul><li>") +
+              qsTr("Click on a token or a group of tokens and place them in the boxes above to get the number displayed.") +
+              ("</li></ul>")
     credit: ""
     section: "math numeration"
     createdInVersion: 10000

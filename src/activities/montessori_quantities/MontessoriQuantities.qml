@@ -80,16 +80,6 @@ ActivityBase {
 //            visible: true
 //        }
 
-        GCText {
-            id: txtBase
-            anchors.top: parent.top
-            anchors.right: parent.right
-            anchors.margins: 5
-            text: "Base " + mainArea.mainbase
-            fontSize: tinySize
-            visible: true
-        }
-
         Rectangle {
             id: mainArea
             property int tokenSize: Math.min(mainArea.width / 30, mainArea.height / 30)
@@ -103,19 +93,19 @@ ActivityBase {
             color: "transparent"
 
             // Remove element when dragging out from cub, tab and bar
-            DropArea {
-                id: backDrop
-                anchors.fill: parent
-                keys: [ "dropcub", "droptab", "dropBar" ]
-                onDropped: {
-                    if (drop.source.parent.parent === dropBoard.tcub)
-                        dropBoard.tcub.value--
-                    else if (drop.source.parent.parent === dropBoard.ttab)
-                        dropBoard.ttab.value--
-                    else if (drop.source.parent.parent === dropBoard.tbar)
-                        dropBoard.tbar.value--
-                }
-            }
+//            DropArea {
+//                id: backDrop
+//                anchors.fill: parent
+//                keys: [ "dropcub", "droptab", "dropBar" ]
+//                onDropped: {
+//                    if (drop.source.parent.parent === dropBoard.tcub)
+//                        dropBoard.tcub.value--
+//                    else if (drop.source.parent.parent === dropBoard.ttab)
+//                        dropBoard.ttab.value--
+//                    else if (drop.source.parent.parent === dropBoard.tbar)
+//                        dropBoard.tbar.value--
+//                }
+//            }
 
             Column {
                 anchors.top: parent.top
@@ -183,14 +173,12 @@ ActivityBase {
             if (event.key === Qt.Key_PageDown) {
                 mainArea.mainbase--;
                 if (mainArea.mainbase < 2) { mainArea.mainbase = 2 }
-                txtBase.text = "Base " + mainArea.mainbase
                 Activity.initLevel();
                 event.accepted = true;
             }
             if (event.key === Qt.Key_PageUp) {
                 mainArea.mainbase++;
                 if (mainArea.mainbase > 10) { mainArea.mainbase = 10 }
-                txtBase.text = "Base " + mainArea.mainbase
                 Activity.initLevel();
                 event.accepted = true;
             }

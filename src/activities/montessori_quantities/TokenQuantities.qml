@@ -34,9 +34,18 @@ Rectangle {
     width: mainArea.tokenSize
     height: mainArea.tokenSize
     radius: mainArea.tokenSize / 6
-    color: ((mainArea.mainbase - idx) % 2) ? Activity.colorEven : Activity.colorOdd
+    color: (id % 2) ? Activity.colorOdd : Activity.colorEven
     border.color: Activity.colorBorder
     border.width: 2
+
+//    GCText {    // display token index for debug
+//        anchors.fill: parent
+//        anchors.centerIn: parent.Center
+//        text: idx
+//        fontSize: tinySize / 2
+//        horizontalAlignment: Text.AlignHCenter
+//    }
+
 
     // Drag or clic in token
     MouseArea {
