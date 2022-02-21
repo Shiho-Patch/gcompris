@@ -30,19 +30,12 @@ Rectangle {
     property alias tbar: tbar
     property alias ttab: ttab
     property real boardScale: 0.75
-    property string boardColor: "transparent"
-//	property string boardColor: "#77777777"
+//    property string boardColor: "transparent"
+    property string boardColor: "#77777777"
     anchors.horizontalCenter: parent.horizontalCenter
     height: ttab.height + 20
     width: ttab.width + tbar.width + ttok.width + 20
     color: "transparent"
-
-    function switchDigit(digit) {
-        theTok.shaking = (digit === 1)
-        theBar.shaking = (digit === 2)
-        theTab.shaking = (digit === 3)
-        items.selectedDigit = digit
-    }
 
     Row {
         property int value: 0
@@ -56,9 +49,9 @@ Rectangle {
             property alias theTab: theTab
             width:  1.45 * (mainArea.tokenSize * mainArea.mainbase)
             height: mainArea.tokenSize * mainArea.mainbase * boardScale
-//            color: "transparent"
+            color: "transparent"
             Rectangle {
-                width:  mainArea.tokenSize * (mainArea.mainbase + 2) * boardScale
+                width:  mainArea.tokenSize * (mainArea.mainbase + 4) * boardScale
                 height: mainArea.tokenSize * mainArea.mainbase * boardScale
                 color: boardColor
                 radius: 5
@@ -66,9 +59,18 @@ Rectangle {
                 TokenTabQuantities {
                     id: theTab
                     value: mainArea.mainbase
-                    x: mainArea.tokenSize * boardScale
-                    transform: Scale { xScale: boardScale; yScale: boardScale; }
+                    x: mainArea.tokenSize * boardScale * 2
+                    scale: boardScale
+                    anchors.centerIn: parent
+                    draggable: false
                     shakeable: true
+                    shaking: tabArea.containsMouse
+                }
+                MouseArea {
+                    id: tabArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onClicked: items.dropBoard.tcub.animState = "addone"
                 }
             }
         }
@@ -77,9 +79,9 @@ Rectangle {
             property alias theBar: theBar
             width:  mainArea.tokenSize * mainArea.mainbase
             height: mainArea.tokenSize * mainArea.mainbase * boardScale
-//            color: "transparent"
+            color: "transparent"
             Rectangle {
-                width:  mainArea.tokenSize * boardScale * 3
+                width:  mainArea.tokenSize * boardScale * 5
                 height: mainArea.tokenSize * mainArea.mainbase * boardScale
                 color: boardColor
                 radius: 5
@@ -87,9 +89,18 @@ Rectangle {
                 TokenBarQuantities {
                     id: theBar
                     value: mainArea.mainbase
-                    x: mainArea.tokenSize * boardScale
-                    transform: Scale { xScale: boardScale; yScale: boardScale; }
+                    x: mainArea.tokenSize * boardScale *2
+                    scale: boardScale
+                    anchors.centerIn: parent
+                    draggable: false
                     shakeable: true
+                    shaking: barArea.containsMouse
+                }
+                MouseArea {
+                    id: barArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onClicked: items.dropBoard.ttab.animState = "addone"
                 }
             }
         }
@@ -98,8 +109,8 @@ Rectangle {
             property alias theTok: theTok
             width:  5 * mainArea.tokenSize
             height: mainArea.tokenSize * mainArea.mainbase * boardScale
-//            color: "transparent"
-            Rectangle {     // This token is not scaled down for easier drag and drop
+            color: "transparent"
+            Rectangle {     // This token is not scaled down for easier selection
                 width:  mainArea.tokenSize * 3
                 height: mainArea.tokenSize * 3
                 color: boardColor
@@ -111,7 +122,15 @@ Rectangle {
                     x: mainArea.tokenSize
                     y: mainArea.tokenSize
                     color: (items.dropBoard.tbar.value % 2) ? Activity.colorOdd : Activity.colorEven
+                    draggable: false
                     shakeable: true
+                    shaking: tokArea.containsMouse
+                }
+                MouseArea {
+                    id: tokArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onClicked: items.dropBoard.tbar.animState = "addone"
                 }
             }
         }

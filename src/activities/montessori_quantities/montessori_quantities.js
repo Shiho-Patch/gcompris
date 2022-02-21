@@ -76,7 +76,6 @@ function checkResult() {
 function initLevel() {
     items.audioVoices.clearQueue()
     items.bar.level = currentLevel
-    items.tokenBoard.switchDigit(-1)
     newGoal()
     items.dropBoard.tbar.value = 0
     items.dropBoard.ttab.value = 0

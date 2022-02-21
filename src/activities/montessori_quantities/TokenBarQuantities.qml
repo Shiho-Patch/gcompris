@@ -39,6 +39,15 @@ Rectangle {
     color: "transparent"
     radius: 3
 
+    function stopAnim() {
+        tokenBar.value++
+        tokAnim.state = ""
+        if (tokenBar.value === mainArea.mainbase) {
+            tokenBar.value = 0
+            items.dropBoard.ttab.animState = "holdback"
+        }
+    }
+
     Column {
         id: barColumn
         spacing: 0
@@ -72,7 +81,7 @@ Rectangle {
                 name: "holdback"
                 PropertyChanges {
                     target: tokAnim
-                    y: tokenBar.height - ((tokenBar.value + 1) * mainArea.tokenSize)      // Move tokAnim to this position
+                    y: tokenBar.height - ((tokenBar.value + 1) * mainArea.tokenSize)      // Transition will end here
                     opacity: 1.0
                     visible: true
                 }
@@ -81,10 +90,10 @@ Rectangle {
                 name: "addone"
                 PropertyChanges {
                     target: tokAnim
-                    x: tokenBar.mapFromItem(items.tokenBoard.ttok.theTok, 0, 0).x - (2 * mainArea.tokenSize)
-                    y: tokenBar.height - ((tokenBar.value + 1) * mainArea.tokenSize)
-                    scale: items.tokenBoard.boardScale
-                    opacity: 0.8
+                    x: 2 * mainArea.tokenSize
+                    y: tokenBar.height - ((tokenBar.value + 1) * mainArea.tokenSize)      // Transition will end here
+                    rotation: 0
+                    opacity: 1.0
                     visible: true
                 }
             },
@@ -102,38 +111,46 @@ Rectangle {
             Transition {
                 to: "holdback"
                 reversible: false
+                // Set properties before animation starts
+                ScriptAction {
+                    script: {
+                        tokAnim.x = 2 * mainArea.tokenSize
+                        tokAnim.y = tokenBar.height + 5 + items.tokenBoard.ttok.theTok.y
+                        tokAnim.scale = items.tokenBoard.boardScale
+                        tokAnim.opacity = 0.8
+                        tokAnim.visible = true
+                    }
+                }
                 SequentialAnimation {
                     alwaysRunToEnd: true
-                    NumberAnimation { properties: "x,y,opacity,scale"; duration: 200 }
-                    ScriptAction {
-                        script: {
-                            tokenBar.value++
-                            tokAnim.state = ""                      // Stop animation. barAnim invisible again
-                            if (tokenBar.value === mainArea.mainbase) {
-                                tokenBar.value = 0
-                                items.dropBoard.ttab.animState = "holdback" // Start animation. One tokentab added to tokencub when finished
-                            }
-                        }
-                    }
+                    NumberAnimation { properties: "x,y,opacity,scale"; duration: 500 }
+                    ScriptAction { script: { stopAnim() } }
                 }
             },
             Transition {
                 to: "addone"
                 reversible: false
+                // Set properties before animation starts
+                ScriptAction {
+                    script: {
+                        tokAnim.x = tokenBar.mapFromItem(items.tokenBoard.ttok.theTok, 0, 0).x
+                        tokAnim.y = tokenBar.mapFromItem(items.tokenBoard.ttok.theTok, 0, 0).y
+                        tokAnim.rotation = items.tokenBoard.ttok.theTok.rotation
+                        tokAnim.opacity = 0.5
+                        tokAnim.visible = true
+                    }
+                }
                 SequentialAnimation {
                     alwaysRunToEnd: true
-                    SmoothedAnimation { properties: "x,y,opacity,scale"; duration: 300 }    // Mysterious line...
-                    ScriptAction {
-                        script: {
-                            tokAnim.state = "holdback"                      // Stop animation. barAnim invisible again
-                        }
-                    }
+                    NumberAnimation { properties: "x,y,opacity,rotation"; duration: 200 }
+                    ScriptAction { script: { stopAnim() } }
                 }
             },
             Transition {
                 to: "remove"
                 reversible: false
                 SequentialAnimation {
+                    alwaysRunToEnd: true
                     NumberAnimation { properties: "opacity"; duration: 500 }
                     ScriptAction {
                         script: {
@@ -147,7 +164,7 @@ Rectangle {
         ]
     }
 
-        // Drag or clic in tokenbar
+    // Drag or clic in tokenbar
     MouseArea {
         id: dragArea
         anchors.fill: (tokenBar.draggable) ? parent : undefined
@@ -155,10 +172,6 @@ Rectangle {
         drag.axis: Drag.XAndYAxis
         drag.smoothed: false
         onReleased: parent.Drag.drop()
-        onClicked: {
-            if (shakeable)
-                items.tokenBoard.switchDigit(2)
-        }
     }
 
     Drag.active: dragArea.drag.active

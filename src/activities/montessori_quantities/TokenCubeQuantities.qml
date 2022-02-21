@@ -25,7 +25,7 @@ import "../../core"
 import "montessori_quantities.js" as Activity
 
 Rectangle {
-    id: tokenCube
+    id: tokenCub
     property int    value: mainArea.mainbase
     property alias  animState:  tabAnim.state
     width:  1.45 * (mainArea.tokenSize * mainArea.mainbase)
@@ -33,14 +33,23 @@ Rectangle {
     color: Activity.boardColor
     radius: 3
 
+    function stopAnim() {
+        tokenCub.value++
+        tabAnim.state = ""
+        if (tokenCub.value === mainArea.mainbase) {
+            tokenCub.value = 0
+            // Set behavior here when overflow
+        }
+    }
+
     Row {
         id: cubRow
         spacing: (mainArea.tokenSize / 2) - (mainArea.tokenSize * mainArea.mainbase)    // Negative spacing to overlap
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         Repeater {
-            id: cube
-            model: tokenCube.value
+            id: repeatTab
+            model: tokenCub.value
             TokenTabQuantities {
                 value: mainArea.mainbase
                 y: -(mainArea.tokenSize / 2) * index
@@ -53,8 +62,8 @@ Rectangle {
     TokenTabQuantities {
         id: tabAnim
         value: mainArea.mainbase
-        x: tokenCube.width + items.dropBoard.ttab.tabRow.x
-        y: tokenCube.height - items.dropBoard.ttab.height
+        x: tokenCub.width + items.dropBoard.ttab.tabRow.x
+        y: tokenCub.height - items.dropBoard.ttab.height
         visible: false
         draggable: false
         anchors.fill: undefined
@@ -64,8 +73,9 @@ Rectangle {
                 name: "holdback"
                 PropertyChanges {
                     target: tabAnim
-                    x: (mainArea.tokenSize / 2) * (cube.count)
-                    y:  (tokenCube.height - items.dropBoard.ttab.height) - ((mainArea.tokenSize / 2) * (cube.count))
+                    x: repeatTab.count * mainArea.tokenSize / 2
+//                    y: (tokenCub.height - items.dropBoard.ttab.height) - (repeatTab.count * mainArea.tokenSize / 2) - 1
+                    y: (tokenCub.height - items.dropBoard.ttab.height) - tabAnim.x -1
                     visible: true
                 }
             },
@@ -73,11 +83,20 @@ Rectangle {
                 name: "addone"
                 PropertyChanges {
                     target: tabAnim
-                    x: tokenCube.mapFromItem(items.tokenBoard.ttab.theTab.tabRow, 0, 0).x
-                    y: tokenCube.mapFromItem(items.tokenBoard.ttab.theTab.tabRow, 0, 0).y
-                    scale: items.tokenBoard.boardScale
-                    opacity: 0.2
+                    x: repeatTab.count * mainArea.tokenSize / 2
+//                    y: (tokenCub.height - items.dropBoard.ttab.height) - (repeatTab.count * mainArea.tokenSize / 2) - 1
+                    y: (tokenCub.height - items.dropBoard.ttab.height) - tabAnim.x -1
+                    scale: 1.0
+                    rotation: 0
+                    opacity: 1.0
                     visible: true
+                }
+            },
+            State {
+                name: "remove"
+                PropertyChanges {
+                    target: repeatTab.itemAt(tokenCub.value-1)
+                    opacity: 0.0
                 }
             }
         ]
@@ -87,25 +106,48 @@ Rectangle {
             Transition {
                 to: "holdback"
                 reversible: false
-                SequentialAnimation {
-                    NumberAnimation { properties: "x,y,opacity,scale"; duration: 500 }
-                    ScriptAction {
-                        script: {
-                            if (tokenCube.value < mainArea.mainbase)
-                                tokenCube.value++
-                            tabAnim.state = ""                      // Stop animation. barAnim invisible again
-                        }
+                // Set properties before animation starts
+                ScriptAction {
+                    script: {
+                        tabAnim.x = tokenCub.mapFromItem(items.dropBoard.ttab, 0, 0).x
+                        tabAnim.y = tokenCub.mapFromItem(items.dropBoard.ttab, 0, 0).y
                     }
+                }
+                SequentialAnimation {
+                    alwaysRunToEnd: true
+                    NumberAnimation { properties: "x,y,opacity,scale,rotation"; duration: 500 }
+                    ScriptAction { script: { stopAnim() } }
                 }
             },
             Transition {
                 to: "addone"
                 reversible: false
+                // Set properties before animation starts
+                ScriptAction {
+                    script: {
+                        tabAnim.x = tokenCub.mapFromItem(items.tokenBoard.ttab, (items.tokenBoard.ttab.width - (mainArea.mainbase * mainArea.tokenSize))/2, 0).x
+                        tabAnim.y = tokenCub.mapFromItem(items.tokenBoard.ttab, 0, items.tokenBoard.ttab.theTab.y).y
+                        tabAnim.scale = items.tokenBoard.boardScale
+                        tabAnim.rotation = items.tokenBoard.ttab.theTab.tabRow.rotation
+                        tabAnim.opacity = 0.5
+                    }
+                }
                 SequentialAnimation {
-                    SmoothedAnimation { properties: "x,y,opacity,scale"; duration: 0 }
+                    alwaysRunToEnd: true
+                    NumberAnimation { properties: "x,y,opacity,scale,rotation"; duration: 500 }
+                    ScriptAction { script: { stopAnim() } }
+                }
+            },
+            Transition {
+                to: "remove"
+                reversible: false
+                SequentialAnimation {
+                    NumberAnimation { properties: "opacity"; duration: 500 }
                     ScriptAction {
                         script: {
-                            tabAnim.state = "holdback"                      // Stop animation. barAnim invisible again
+                            if (tokenCub.value > 0)
+                                tokenCub.value--
+                            tabAnim.state = ""
                         }
                     }
                 }

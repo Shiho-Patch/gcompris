@@ -64,7 +64,6 @@ ActivityBase {
             property alias tokenBoard: tokenBoard
             property alias locale: background.locale
             property var   levels: activity.datasetLoader.data
-            property int   selectedDigit
             property GCAudio audioVoices: activity.audioVoices
         }
 

@@ -82,15 +82,11 @@ Rectangle {
             draggable: false
             upsideDown: true
             width: 5 * mainArea.tokenSize
-            color: ((items.selectedDigit === 1) && (barArea.containsMouse)) ? Activity.colorHover : Activity.boardColor
+            color: (barArea.containsMouse) ? Activity.colorHover : Activity.boardColor
             MouseArea {
                 id: barArea
                 anchors.fill: parent
                 hoverEnabled: true
-                onClicked: {
-                    if ((items.selectedDigit === 1) && (tbar.animState === ""))
-                        tbar.animState = "addone"
-                }
             }
             Image {
                 width: 32
@@ -98,10 +94,9 @@ Rectangle {
                 anchors.right: parent.right
                 anchors.top: parent.top
                 source: "qrc:/gcompris/src/activities/montessori_quantities/resource/erase.svg"
-                visible: (items.selectedDigit === 1)
+                visible: (barArea.containsMouse && (tbar.value > 0))
                 MouseArea {
                     anchors.fill: parent
-//                    onClicked: if (tbar.value > 0) tbar.value--
                     onClicked: if (tbar.value > 0) tbar.animState = "remove"
                 }
             }
@@ -110,15 +105,11 @@ Rectangle {
             id: ttab
             anchors.bottom: row2.bottom
             draggable: false
-            color: ((items.selectedDigit === 2) && (tabArea.containsMouse)) ? Activity.colorHover : Activity.boardColor
+            color: (tabArea.containsMouse) ? Activity.colorHover : Activity.boardColor
             MouseArea {
                 id: tabArea
                 anchors.fill: parent
                 hoverEnabled: true
-                onClicked: {
-                    if ((items.selectedDigit === 2) && (ttab.animState === ""))
-                        ttab.animState = "addone"
-                }
             }
             Image {
                 width: 32
@@ -126,10 +117,9 @@ Rectangle {
                 anchors.right: parent.right
                 anchors.top: parent.top
                 source: "qrc:/gcompris/src/activities/montessori_quantities/resource/erase.svg"
-                visible: (items.selectedDigit === 2)
+                visible: (tabArea.containsMouse && (ttab.value > 0))
                 MouseArea {
                     anchors.fill: parent
-//                    onClicked: if (ttab.value > 0) ttab.value--
                     onClicked: if (ttab.value > 0) ttab.animState = "remove"
                 }
             }
@@ -137,15 +127,11 @@ Rectangle {
         TokenCubeQuantities {
             id: tcub
             anchors.bottom: row2.bottom
-            color: ((items.selectedDigit === 3) && (cubeArea.containsMouse)) ? Activity.colorHover : Activity.boardColor
+            color: (cubArea.containsMouse) ? Activity.colorHover : Activity.boardColor
             MouseArea {
-                id: cubeArea
+                id: cubArea
                 anchors.fill: parent
                 hoverEnabled: true
-                onClicked: {
-                    if ((items.selectedDigit === 3) && (tcub.animState === "") && (items.dropBoard.tcub.value < mainArea.mainbase))
-                        tcub.animState = "addone"
-                }
             }
             Image {
                 width: 32
@@ -153,10 +139,11 @@ Rectangle {
                 anchors.right: parent.right
                 anchors.top: parent.top
                 source: "qrc:/gcompris/src/activities/montessori_quantities/resource/erase.svg"
-                visible: (items.selectedDigit === 3)
+                visible: (cubArea.containsMouse && (tcub.value > 0))
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: if (tcub.value > 0) tcub.value--
+//                    onClicked: if (tcub.value > 0) tcub.value--
+                    onClicked: if (tcub.value > 0) tcub.animState = "remove"
                 }
             }
         }

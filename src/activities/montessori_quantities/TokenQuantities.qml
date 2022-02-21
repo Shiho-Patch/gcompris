@@ -29,7 +29,6 @@ Rectangle {
     property int    idx: 1
     property bool   draggable: true
     property bool   shakeable: false
-    property bool   clickable: false
     property alias  shaking: anim.running
     width: mainArea.tokenSize
     height: mainArea.tokenSize
@@ -55,10 +54,6 @@ Rectangle {
         drag.axis: Drag.XAndYAxis
         drag.smoothed: false
         onReleased: parent.Drag.drop()
-        onClicked: {
-            if (shakeable)
-                items.tokenBoard.switchDigit(1)
-        }
     }
 
     Drag.active: dragArea.drag.active
@@ -79,5 +74,6 @@ Rectangle {
     SwingAnimation {
         id: anim
         target: token
+        amplitude: 15
     }
 }
