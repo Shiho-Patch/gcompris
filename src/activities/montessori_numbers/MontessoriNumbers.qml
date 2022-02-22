@@ -5,25 +5,13 @@
  * Authors:
  *   Bruno ANSELME <be.root@free.fr> (Qt Quick native)
  *
- *   This program is free software; you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation; either version 3 of the License, or
- *   (at your option) any later version.
- *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
- *
- *   You should have received a copy of the GNU General Public License
- *   along with this program; if not, see <https://www.gnu.org/licenses/>.
+ *   SPDX-License-Identifier: GPL-3.0-or-later
  */
 import QtQuick 2.9
 import GCompris 1.0
 
 import "../../core"
 import "montessori_numbers.js" as Activity
-import "qrc:/gcompris/src/core/core.js" as Core
 
 ActivityBase {
     id: activity
@@ -56,45 +44,26 @@ ActivityBase {
         // Add here the QML items you need to access in javascript
         QtObject {
             id: items
-            property Item   activityPage: activity
-            property alias  background: background
-            property alias  bar: bar
-            property alias  bonus: bonus
-            property alias  mainBase: mainArea.mainBase
-            property alias  displayTokens: displayTokens
-            property alias  resultBoard: resultBoard
-            property alias  cardsBoard: cardsBoard
-            property alias  locale: background.locale
-            property alias  endtimer: endtimer
+            property Item activityPage: activity
+            property alias background: background
+            property alias bar: bar
+            property alias bonus: bonus
+            property alias mainBase: mainArea.mainBase
+            property alias displayTokens: displayTokens
+            property alias resultBoard: resultBoard
+            property alias cardsBoard: cardsBoard
+            property alias locale: background.locale
 //            property alias  cggoal: cggoal        // for debugging purpose
-            property var    levels: activity.datasetLoader.data
-            property int    nbDigits
-            property int    selectedItem
-            property int    rangeMin
-            property int    rangeMax
+            property var levels: activity.datasetLoader.data
+            property int nbDigits
+            property int selectedItem
+            property int rangeMin
+            property int rangeMax
             property GCAudio audioVoices: activity.audioVoices
         }
 
         onStart: { Activity.start(items) }
         onStop: { Activity.stop() }
-
-        Timer {
-            id: endtimer
-            interval: 1000
-            running: false
-            repeat: false
-            onTriggered: Activity.congratulations()
-            triggeredOnStart: false
-        }
-
-//        GCText {
-//            id: cgtitle
-//            anchors.top: parent.top
-//            anchors.horizontalCenter: parent.horizontalCenter
-//            text: qsTr("Montessori numbers")
-//            fontSize: smallSize
-//            visible: true
-//        }
 
 //        GCText {        // for debugging purpose
 //            id: cggoal
@@ -153,7 +122,7 @@ ActivityBase {
 
         Bar {
             id: bar
-            content: BarEnumContent { value: help | home | level | activityConfig}
+            content: BarEnumContent { value: help | home | level | activityConfig }
             onHelpClicked: displayDialog(dialogHelp)
             onActivityConfigClicked: displayDialog(dialogActivityConfig)
             onPreviousLevelClicked: Activity.previousLevel()
@@ -168,7 +137,7 @@ ActivityBase {
             anchors.top: mainArea.top
             anchors.right: mainArea.right
             sourceSize.width: width
-            onClicked: Activity.checkresult()
+            onClicked: Activity.checkResult()
             mouseArea.enabled: !bonus.isPlaying
         }
 

@@ -5,25 +5,13 @@
  * Authors:
  *   Bruno ANSELME <be.root@free.fr> (Qt Quick native)
  *
- *   This program is free software; you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation; either version 3 of the License, or
- *   (at your option) any later version.
- *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
- *
- *   You should have received a copy of the GNU General Public License
- *   along with this program; if not, see <https://www.gnu.org/licenses/>.
+ *   SPDX-License-Identifier: GPL-3.0-or-later
  */
 import QtQuick 2.9
 import GCompris 1.0
 
 import "../../core"
 import "montessori_quantities.js" as Activity
-import "qrc:/gcompris/src/core/core.js" as Core
 
 ActivityBase {
     id: activity
@@ -58,7 +46,7 @@ ActivityBase {
             property alias bar: bar
             property alias bonus: bonus
             property alias tokenSize: mainArea.tokenSize
-            property alias mainbase: mainArea.mainbase
+            property alias mainBase: mainArea.mainBase
             property alias goalBoard: goalBoard
             property alias dropBoard: dropBoard
             property alias tokenBoard: tokenBoard
@@ -70,20 +58,10 @@ ActivityBase {
         onStart: { Activity.start(items) }
         onStop:  { Activity.stop() }
 
-//        GCText {
-//            id: cgtitle
-//            anchors.top: parent.top
-//            anchors.horizontalCenter: parent.horizontalCenter
-//            text: "Montessori quantities"
-//            fontSize: tinySize
-//            visible: true
-//        }
-
         Rectangle {
             id: mainArea
             property int tokenSize: Math.min(mainArea.width / 30, mainArea.height / 30)
-            property int mainbase: 10
-//            anchors.top: cgtitle.bottom
+            property int mainBase: 10
             anchors.top: parent.top
             anchors.bottom: bar.top
             anchors.left: background.left
@@ -170,14 +148,14 @@ ActivityBase {
 
         Keys.onPressed: {
             if (event.key === Qt.Key_PageDown) {
-                mainArea.mainbase--;
-                if (mainArea.mainbase < 2) { mainArea.mainbase = 2 }
+                mainArea.mainBase--;
+                if (mainArea.mainBase < 2) { mainArea.mainBase = 2 }
                 Activity.initLevel();
                 event.accepted = true;
             }
             if (event.key === Qt.Key_PageUp) {
-                mainArea.mainbase++;
-                if (mainArea.mainbase > 10) { mainArea.mainbase = 10 }
+                mainArea.mainBase++;
+                if (mainArea.mainBase > 10) { mainArea.mainBase = 10 }
                 Activity.initLevel();
                 event.accepted = true;
             }

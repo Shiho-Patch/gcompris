@@ -5,18 +5,7 @@
  * Authors:
  *   Bruno ANSELME <be.root@free.fr> (Qt Quick native)
  *
- *   This program is free software; you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation; either version 3 of the License, or
- *   (at your option) any later version.
- *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
- *
- *   You should have received a copy of the GNU General Public License
- *   along with this program; if not, see <https://www.gnu.org/licenses/>.
+ *   SPDX-License-Identifier: GPL-3.0-or-later
  */
 import QtQuick 2.9
 
@@ -26,12 +15,12 @@ import "montessori_numbers.js" as Activity
 Rectangle {
     id: displayTokens
     property int digits: 3
-    property alias tbar: tbar
-    property alias ttab: ttab
-    property alias tcub: tcub
+    property alias tokBar: tokBar
+    property alias tokTab: tokTab
+    property alias tokCub: tokCub
     anchors.horizontalCenter: parent.horizontalCenter
     height: row1.height
-    width: tcub.width + ttab.width + tbar.width + 20
+    width: tokCub.width + tokTab.width + tokBar.width + 20
 
     radius: 10
     color: "transparent"
@@ -43,19 +32,19 @@ Rectangle {
         layoutDirection: Qt.RightToLeft
         spacing: 10
         TokenBarNumbers {
-            id: tbar
+            id: tokBar
             anchors.bottom: row1.bottom
             draggable: false
             width: 5 * mainArea.tokenSize
         }
         TokenTabNumbers {
-            id: ttab
+            id: tokTab
             anchors.bottom: row1.bottom
             draggable: false
             visible: (digits > 1)
         }
         TokenCubeNumbers {
-            id: tcub
+            id: tokCub
             anchors.bottom: row1.bottom
             visible: (digits > 2)
         }

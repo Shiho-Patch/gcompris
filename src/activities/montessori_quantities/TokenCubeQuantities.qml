@@ -5,18 +5,7 @@
  * Authors:
  *   Bruno ANSELME <be.root@free.fr> (Qt Quick native)
  *
- *   This program is free software; you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation; either version 3 of the License, or
- *   (at your option) any later version.
- *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
- *
- *   You should have received a copy of the GNU General Public License
- *   along with this program; if not, see <https://www.gnu.org/licenses/>.
+ *   SPDX-License-Identifier: GPL-3.0-or-later
  */
 import QtQuick 2.9
 import GCompris 1.0
@@ -26,17 +15,17 @@ import "montessori_quantities.js" as Activity
 
 Rectangle {
     id: tokenCub
-    property int    value: mainArea.mainbase
+    property int    value: mainArea.mainBase
     property alias  animState:  tabAnim.state
-    width:  1.45 * (mainArea.tokenSize * mainArea.mainbase)
-    height: 1.45 * (mainArea.tokenSize * mainArea.mainbase)
+    width:  1.45 * (mainArea.tokenSize * mainArea.mainBase)
+    height: 1.45 * (mainArea.tokenSize * mainArea.mainBase)
     color: Activity.boardColor
     radius: 3
 
     function stopAnim() {
         tokenCub.value++
         tabAnim.state = ""
-        if (tokenCub.value === mainArea.mainbase) {
+        if (tokenCub.value === mainArea.mainBase) {
             tokenCub.value = 0
             // Set behavior here when overflow
         }
@@ -44,14 +33,14 @@ Rectangle {
 
     Row {
         id: cubRow
-        spacing: (mainArea.tokenSize / 2) - (mainArea.tokenSize * mainArea.mainbase)    // Negative spacing to overlap
+        spacing: (mainArea.tokenSize / 2) - (mainArea.tokenSize * mainArea.mainBase)    // Negative spacing to overlap
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         Repeater {
             id: repeatTab
             model: tokenCub.value
             TokenTabQuantities {
-                value: mainArea.mainbase
+                value: mainArea.mainBase
                 y: -(mainArea.tokenSize / 2) * index
                 color: "transparent"
             }
@@ -61,7 +50,7 @@ Rectangle {
     // Invisible tokenTab. Used for animation when tokenTab is full
     TokenTabQuantities {
         id: tabAnim
-        value: mainArea.mainbase
+        value: mainArea.mainBase
         x: tokenCub.width + items.dropBoard.ttab.tabRow.x
         y: tokenCub.height - items.dropBoard.ttab.height
         visible: false
@@ -80,7 +69,7 @@ Rectangle {
                 }
             },
             State {
-                name: "addone"
+                name: "addOne"
                 PropertyChanges {
                     target: tabAnim
                     x: repeatTab.count * mainArea.tokenSize / 2
@@ -120,12 +109,12 @@ Rectangle {
                 }
             },
             Transition {
-                to: "addone"
+                to: "addOne"
                 reversible: false
                 // Set properties before animation starts
                 ScriptAction {
                     script: {
-                        tabAnim.x = tokenCub.mapFromItem(items.tokenBoard.ttab, (items.tokenBoard.ttab.width - (mainArea.mainbase * mainArea.tokenSize))/2, 0).x
+                        tabAnim.x = tokenCub.mapFromItem(items.tokenBoard.ttab, (items.tokenBoard.ttab.width - (mainArea.mainBase * mainArea.tokenSize))/2, 0).x
                         tabAnim.y = tokenCub.mapFromItem(items.tokenBoard.ttab, 0, items.tokenBoard.ttab.theTab.y).y
                         tabAnim.scale = items.tokenBoard.boardScale
                         tabAnim.rotation = items.tokenBoard.ttab.theTab.tabRow.rotation

@@ -1,16 +1,16 @@
- /* GCompris - Data.qml
+/* GCompris - Data.qml
  *
- * SPDX-FileCopyrightText: 3020 Deepak Kumar <deepakdk2431@gmail.com>
+ * SPDX-FileCopyrightText: 2022 Bruno Anselme <be.root@free.fr>
  *
  * Authors:
- *   Deepak Kumar <deepakdk2431@gmail.com>
+ *   Bruno Anselme <be.root@free.fr>
  *
  *   SPDX-License-Identifier: GPL-3.0-or-later
- */
+*/
 import GCompris 1.0
 
 Data {
-    objective: qsTr("from 0 to 99")
+    objective: qsTr("From 0 to 99.")
     difficulty: 3
 
     data: [

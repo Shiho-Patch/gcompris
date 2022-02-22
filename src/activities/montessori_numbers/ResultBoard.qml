@@ -26,36 +26,36 @@ import "montessori_numbers.js" as Activity
 Rectangle {
     id: resultBoard
     property int digits: 3
-    property int    value: 1
+    property int value: 1
     width: childrenRect.width
     height: childrenRect.height
     anchors.horizontalCenter: parent.horizontalCenter
     color: "transparent"
 
     function swingAllCards() {
-        for (var i=0; i<Activity.cardCount; i++) {
-            cardrepeat.itemAt(i).state = "swinging"
+        for (var i = 0; i < Activity.cardCount; i++) {
+            cardRepeat.itemAt(i).state = "swinging"
         }
     }
 
     function clearBoard() {                 // Reset all cards to -1 (no value)
-        for (var i=0; i<Activity.cardCount; i++) {
-            cardrepeat.itemAt(i).value = -1
+        for (var i = 0; i < Activity.cardCount; i++) {
+            cardRepeat.itemAt(i).value = -1
         }
     }
 
     function getValue(n) {
-        if ((n<0) || (n>Activity.cardCount-1))
+        if ((n < 0) || (n > Activity.cardCount-1))
             return -1
         else
-            return cardrepeat.itemAt(n).value
+            return cardRepeat.itemAt(n).value
     }
 
     Row {
         spacing: 10
         layoutDirection: Qt.RightToLeft
         Repeater {
-            id: cardrepeat
+            id: cardRepeat
             model: Activity.cardCount
             CardNumber {
                 id: card

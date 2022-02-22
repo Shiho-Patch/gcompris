@@ -3,20 +3,9 @@
  * Copyright (C) 2020 Bruno ANSELME <be.root@free.fr>
  *
  * Authors:
- *   Bruno ANSELME <be.root@free.fr> (Qt Quick native)
+ *   Bruno Anselme <be.root@free.fr>
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, see <https://www.gnu.org/licenses/>.
+ *   SPDX-License-Identifier: GPL-3.0-or-later
  */
 import GCompris 1.0
 
@@ -24,11 +13,11 @@ ActivityInfo {
     name: "montessori_numbers/MontessoriNumbers.qml"
     difficulty: 1
     icon: "montessori_numbers/be.root.svg"
-    author: "Bruno ANSELME &lt;be.root@free.fr&gt;"
+    author: qsTr("Bruno ANSELME &lt;be.root@free.fr&gt;")
     //: Activity title
     title: "Montessori numbers"
     //: Help title
-    description: qsTr("Montessori numbers activity.")
+    description: qsTr("Find the numbers of tokens displayed.")
     //intro: "put here in comment the text for the intro voice"
     //: Help goal
     goal: ""
@@ -36,10 +25,8 @@ ActivityInfo {
     prerequisite: ""
     //: Help manual
     manual:   qsTr("Find the number of tokens.") + ("<br>")
-//              qsTr("<b>Keyboard controls:</b>") + ("<br>") +
-//              qsTr("Page up and Page down change base between 10 and 2") + ("<br>")
     credit: ""
     section: "math numeration"
-    createdInVersion: 10000
+    createdInVersion: 30000
     levels: "1,2,3,4"
 }

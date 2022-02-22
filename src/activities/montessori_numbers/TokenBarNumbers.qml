@@ -5,24 +5,13 @@
  * Authors:
  *   Bruno ANSELME <be.root@free.fr> (Qt Quick native)
  *
- *   This program is free software; you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation; either version 3 of the License, or
- *   (at your option) any later version.
- *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
- *
- *   You should have received a copy of the GNU General Public License
- *   along with this program; if not, see <https://www.gnu.org/licenses/>.
+ *   SPDX-License-Identifier: GPL-3.0-or-later
  */
 import QtQuick 2.9
 import "montessori_numbers.js" as Activity
 
 Rectangle {
-    id: tokenbar
+    id: tokenBar
     property bool   draggable: true
     property bool   droppable: true
     property int    value:  1
@@ -39,20 +28,20 @@ Rectangle {
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
         Repeater {
-            model: tokenbar.value
+            model: tokenBar.value
             TokenNumbers {
                 idx: index
-                color: ((tokenbar.value - index) % 2) ? Activity.colorEven : Activity.colorOdd
-                draggable: !tokenbar.draggable
+                color: ((tokenBar.value - index) % 2) ? Activity.colorEven : Activity.colorOdd
+                draggable: !tokenBar.draggable
             }
         }
     }
 
-    // Drag tokenbar
+    // Drag tokenBar
     MouseArea {
         id: dragArea
-        anchors.fill: (tokenbar.draggable) ? parent : undefined
-        drag.target: (tokenbar.draggable) ? parent : undefined
+        anchors.fill: (tokenBar.draggable) ? parent : undefined
+        drag.target: (tokenBar.draggable) ? parent : undefined
         drag.axis: Drag.XAndYAxis
         drag.smoothed: false
         onReleased: parent.Drag.drop()
@@ -61,15 +50,20 @@ Rectangle {
     Drag.active: dragArea.drag.active
     Drag.keys: [ "droptab" ]
     Drag.hotSpot {
-        x: tokenbar.width / 2
-        y: tokenbar.height / 2
+        x: tokenBar.width / 2
+        y: tokenBar.height / 2
     }
 
     states: [
         State {
             name: 'dragged'
-            when: tokenbar.Drag.active
-            PropertyChanges { target: tokenbar; x: x; y: y; z: 100 }
+            when: tokenBar.Drag.active
+            PropertyChanges {
+                target: tokenBar;
+                x: x;
+                y: y;
+                z: 100
+            }
         }
     ]
 }

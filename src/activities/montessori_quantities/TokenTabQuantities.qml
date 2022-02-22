@@ -5,18 +5,7 @@
  * Authors:
  *   Bruno ANSELME <be.root@free.fr> (Qt Quick native)
  *
- *   This program is free software; you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation; either version 3 of the License, or
- *   (at your option) any later version.
- *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
- *
- *   You should have received a copy of the GNU General Public License
- *   along with this program; if not, see <https://www.gnu.org/licenses/>.
+ *   SPDX-License-Identifier: GPL-3.0-or-later
  */
 import QtQuick 2.9
 import GCompris 1.0
@@ -32,8 +21,8 @@ Rectangle {
     property int    value: 1
     property alias  tabRow: tabRow
     property alias  animState:  barAnim.state
-    width:  mainArea.tokenSize * mainArea.mainbase
-    height: mainArea.tokenSize * mainArea.mainbase
+    width:  mainArea.tokenSize * mainArea.mainBase
+    height: mainArea.tokenSize * mainArea.mainBase
     anchors.margins: 0
     color: "transparent"
     radius: 3
@@ -41,7 +30,7 @@ Rectangle {
     function stopAnim() {
         tokenTab.value++
         barAnim.state = ""
-        if (tokenTab.value === mainArea.mainbase) {
+        if (tokenTab.value === mainArea.mainBase) {
             tokenTab.value = 0
             items.dropBoard.tcub.animState = "holdback"
         }
@@ -56,7 +45,7 @@ Rectangle {
             id: repeatBar
             model: tokenTab.value
             TokenBarQuantities {
-                value: mainArea.mainbase
+                value: mainArea.mainBase
                 color: "transparent"
                 draggable: !tokenTab.draggable
             }
@@ -66,7 +55,7 @@ Rectangle {
     // Invisible tokenbar. Used for animation
     TokenBarQuantities {
         id: barAnim
-        value: mainArea.mainbase
+        value: mainArea.mainBase
         x: tokenTab.width + items.dropBoard.tbar.barColumn.x
         visible: false
         draggable: false
@@ -81,7 +70,7 @@ Rectangle {
                 }
             },
             State {
-                name: "addone"
+                name: "addOne"
                 PropertyChanges {
                     target: barAnim
                     x: tokenTab.value * mainArea.tokenSize      // Transition will end here
@@ -119,7 +108,7 @@ Rectangle {
                 }
             },
             Transition {
-                to: "addone"
+                to: "addOne"
                 reversible: false
                 // Set properties before animation starts
                 ScriptAction {

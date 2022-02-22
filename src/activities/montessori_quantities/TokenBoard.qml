@@ -5,18 +5,7 @@
  * Authors:
  *   Bruno ANSELME <be.root@free.fr> (Qt Quick native)
  *
- *   This program is free software; you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation; either version 3 of the License, or
- *   (at your option) any later version.
- *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
- *
- *   You should have received a copy of the GNU General Public License
- *   along with this program; if not, see <https://www.gnu.org/licenses/>.
+ *   SPDX-License-Identifier: GPL-3.0-or-later
  */
 import QtQuick 2.9
 import GCompris 1.0
@@ -30,7 +19,6 @@ Rectangle {
     property alias tbar: tbar
     property alias ttab: ttab
     property real boardScale: 0.75
-//    property string boardColor: "transparent"
     property string boardColor: "#77777777"
     anchors.horizontalCenter: parent.horizontalCenter
     height: ttab.height + 20
@@ -47,18 +35,18 @@ Rectangle {
         Rectangle {
             id: ttab
             property alias theTab: theTab
-            width:  1.45 * (mainArea.tokenSize * mainArea.mainbase)
-            height: mainArea.tokenSize * mainArea.mainbase * boardScale
+            width:  1.45 * (mainArea.tokenSize * mainArea.mainBase)
+            height: mainArea.tokenSize * mainArea.mainBase * boardScale
             color: "transparent"
             Rectangle {
-                width:  mainArea.tokenSize * (mainArea.mainbase + 4) * boardScale
-                height: mainArea.tokenSize * mainArea.mainbase * boardScale
+                width:  mainArea.tokenSize * (mainArea.mainBase + 4) * boardScale
+                height: mainArea.tokenSize * mainArea.mainBase * boardScale
                 color: boardColor
                 radius: 5
                 anchors.horizontalCenter: parent.horizontalCenter
                 TokenTabQuantities {
                     id: theTab
-                    value: mainArea.mainbase
+                    value: mainArea.mainBase
                     x: mainArea.tokenSize * boardScale * 2
                     scale: boardScale
                     anchors.centerIn: parent
@@ -70,26 +58,26 @@ Rectangle {
                     id: tabArea
                     anchors.fill: parent
                     hoverEnabled: true
-                    onClicked: items.dropBoard.tcub.animState = "addone"
+                    onClicked: items.dropBoard.tcub.animState = "addOne"
                 }
             }
         }
         Rectangle {
             id: tbar
             property alias theBar: theBar
-            width:  mainArea.tokenSize * mainArea.mainbase
-            height: mainArea.tokenSize * mainArea.mainbase * boardScale
+            width:  mainArea.tokenSize * mainArea.mainBase
+            height: mainArea.tokenSize * mainArea.mainBase * boardScale
             color: "transparent"
             Rectangle {
                 width:  mainArea.tokenSize * boardScale * 5
-                height: mainArea.tokenSize * mainArea.mainbase * boardScale
+                height: mainArea.tokenSize * mainArea.mainBase * boardScale
                 color: boardColor
                 radius: 5
                 anchors.horizontalCenter: parent.horizontalCenter
                 TokenBarQuantities {
                     id: theBar
-                    value: mainArea.mainbase
-                    x: mainArea.tokenSize * boardScale *2
+                    value: mainArea.mainBase
+                    x: mainArea.tokenSize * boardScale * 2
                     scale: boardScale
                     anchors.centerIn: parent
                     draggable: false
@@ -100,7 +88,7 @@ Rectangle {
                     id: barArea
                     anchors.fill: parent
                     hoverEnabled: true
-                    onClicked: items.dropBoard.ttab.animState = "addone"
+                    onClicked: items.dropBoard.ttab.animState = "addOne"
                 }
             }
         }
@@ -108,7 +96,7 @@ Rectangle {
             id: ttok
             property alias theTok: theTok
             width:  5 * mainArea.tokenSize
-            height: mainArea.tokenSize * mainArea.mainbase * boardScale
+            height: mainArea.tokenSize * mainArea.mainBase * boardScale
             color: "transparent"
             Rectangle {     // This token is not scaled down for easier selection
                 width:  mainArea.tokenSize * 3
@@ -130,7 +118,7 @@ Rectangle {
                     id: tokArea
                     anchors.fill: parent
                     hoverEnabled: true
-                    onClicked: items.dropBoard.tbar.animState = "addone"
+                    onClicked: items.dropBoard.tbar.animState = "addOne"
                 }
             }
         }

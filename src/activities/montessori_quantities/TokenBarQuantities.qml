@@ -5,18 +5,7 @@
  * Authors:
  *   Bruno ANSELME <be.root@free.fr> (Qt Quick native)
  *
- *   This program is free software; you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation; either version 3 of the License, or
- *   (at your option) any later version.
- *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
- *
- *   You should have received a copy of the GNU General Public License
- *   along with this program; if not, see <https://www.gnu.org/licenses/>.
+ *   SPDX-License-Identifier: GPL-3.0-or-later
  */
 import QtQuick 2.9
 import GCompris 1.0
@@ -34,7 +23,7 @@ Rectangle {
     property alias  animState:  tokAnim.state
     property bool   upsideDown: false
     width:  mainArea.tokenSize
-    height: mainArea.tokenSize * mainArea.mainbase
+    height: mainArea.tokenSize * mainArea.mainBase
     anchors.margins: 0
     color: "transparent"
     radius: 3
@@ -42,7 +31,7 @@ Rectangle {
     function stopAnim() {
         tokenBar.value++
         tokAnim.state = ""
-        if (tokenBar.value === mainArea.mainbase) {
+        if (tokenBar.value === mainArea.mainBase) {
             tokenBar.value = 0
             items.dropBoard.ttab.animState = "holdback"
         }
@@ -87,7 +76,7 @@ Rectangle {
                 }
             },
             State {
-                name: "addone"
+                name: "addOne"
                 PropertyChanges {
                     target: tokAnim
                     x: 2 * mainArea.tokenSize
@@ -128,7 +117,7 @@ Rectangle {
                 }
             },
             Transition {
-                to: "addone"
+                to: "addOne"
                 reversible: false
                 // Set properties before animation starts
                 ScriptAction {
@@ -164,7 +153,7 @@ Rectangle {
         ]
     }
 
-    // Drag or clic in tokenbar
+    // Drag or click in tokenbar
     MouseArea {
         id: dragArea
         anchors.fill: (tokenBar.draggable) ? parent : undefined

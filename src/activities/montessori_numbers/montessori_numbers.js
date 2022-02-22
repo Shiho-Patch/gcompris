@@ -5,18 +5,7 @@
  * Authors:
  *   Bruno ANSELME <be.root@free.fr> (Qt Quick native)
  *
- *   This program is free software; you can redistribute it and/or modify
- *   it under the terms of the GNU General Public License as published by
- *   the Free Software Foundation; either version 3 of the License, or
- *   (at your option) any later version.
- *
- *   This program is distributed in the hope that it will be useful,
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *   GNU General Public License for more details.
- *
- *   You should have received a copy of the GNU General Public License
- *   along with this program; if not, see <https://www.gnu.org/licenses/>.
+ *   SPDX-License-Identifier: GPL-3.0-or-later
  */
 .pragma library
 .import QtQuick 2.9 as Quick
@@ -63,19 +52,19 @@ function newGoal() {
     }
     var ten     = ((goal - unit) / items.mainBase) % items.mainBase
     var hundred = ((goal - (items.mainBase * ten) - unit) / (items.mainBase * items.mainBase)) % items.mainBase
-    items.displayTokens.tbar.value = unit
-    items.displayTokens.ttab.value = ten
-    items.displayTokens.tcub.value = hundred
+    items.displayTokens.tokBar.value = unit
+    items.displayTokens.tokTab.value = ten
+    items.displayTokens.tokCub.value = hundred
 //    items.cggoal.text = goal      // for debugging purpose
 }
 
-function checkresult(index, value) {
-    var ok = ( items.displayTokens.tbar.value === items.resultBoard.getValue(0))
+function checkResult(index, value) {
+    var ok = (items.displayTokens.tokBar.value === items.resultBoard.getValue(0))
     if (items.levels[currentLevel].digits > 1) {
-        ok &= ( items.displayTokens.ttab.value === items.resultBoard.getValue(1))
+        ok &= (items.displayTokens.tokTab.value === items.resultBoard.getValue(1))
     }
     if (items.levels[currentLevel].digits > 2) {
-        ok &= ( items.displayTokens.tcub.value === items.resultBoard.getValue(2))
+        ok &= (items.displayTokens.tokCub.value === items.resultBoard.getValue(2))
     }
     if (ok) {
         items.bonus.good("sun")
@@ -88,9 +77,6 @@ function checkresult(index, value) {
 function playLetter(letter) {
     items.audioVoices.append(GCompris.ApplicationInfo.getAudioFilePath("voices-$CA/"+locale+"/alphabet/"
                             + Core.getSoundFilenamForChar(letter)))
-}
-
-function refreshLevel() {
 }
 
 function initLevel() {
