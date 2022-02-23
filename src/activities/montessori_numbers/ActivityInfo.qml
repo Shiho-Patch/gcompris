@@ -13,7 +13,7 @@ ActivityInfo {
     name: "montessori_numbers/MontessoriNumbers.qml"
     difficulty: 1
     icon: "montessori_numbers/be.root.svg"
-    author: qsTr("Bruno ANSELME &lt;be.root@free.fr&gt;")
+    author: "Bruno ANSELME &lt;be.root@free.fr&gt;"
     //: Activity title
     title: "Montessori numbers"
     //: Help title

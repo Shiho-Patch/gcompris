@@ -15,42 +15,45 @@ import "montessori_quantities.js" as Activity
 
 Rectangle {
     id: dropBoard
-    property alias tbar: tbar
-    property alias ttab: ttab
-    property alias tcub: tcub
+    property int digits: 3
+    property alias tokBar: tokBar
+    property alias tokTab: tokTab
+    property alias tokCub: tokCub
     anchors.horizontalCenter: parent.horizontalCenter
-    height: row1.height + row2.height
-    width: tcub.width + ttab.width + tbar.width + 20
-
-    radius: 10
+    height: rowNumbers.height + rowTokens.height
+    width: tokCub.width + tokTab.width + tokBar.width + 20
     color: "transparent"
+
     // Header showing colored hundreds, tens and units
     Row {
-        id: row1
+        id: rowNumbers
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: dropBoard.top
         spacing: 10
+        visible: items.showNumbers
         GCText {
-            text: tcub.value * 100
-            width: tcub.width
+            text: tokCub.value * 100
+            width: tokCub.width
             height: 2 * mainArea.tokenSize
             horizontalAlignment: Text.AlignHCenter
             color: "red"
             fontSize: tinySize
+            visible: (digits > 2)
         }
 
         GCText {
-            text: ttab.value * 10
-            width: ttab.width
+            text: tokTab.value * 10
+            width: tokTab.width
             height: 2 * mainArea.tokenSize
             horizontalAlignment: Text.AlignHCenter
             color: "blue"
             fontSize: tinySize
+            visible: (digits > 1)
         }
 
         GCText {
-            text: tbar.value
-            width: tbar.width
+            text: tokBar.value
+            width: tokBar.width
             height: 2 * mainArea.tokenSize
             horizontalAlignment: Text.AlignHCenter
             color: "green"
@@ -59,15 +62,15 @@ Rectangle {
     }
     // Droppable tokens areas (cub, tab and bar)
     Row {
-        id: row2
+        id: rowTokens
         property int value: 0
-        anchors.top: row1.bottom
+        anchors.top: rowNumbers.bottom
         anchors.horizontalCenter: parent.horizontalCenter
-        layoutDirection: Qt.RightToLeft         // Right to left for z overlappeing
+        layoutDirection: Qt.RightToLeft         // Right to left for z overlapping
         spacing: 10
         TokenBarQuantities {
-            id: tbar
-            anchors.bottom: row2.bottom
+            id: tokBar
+            anchors.bottom: rowTokens.bottom
             draggable: false
             upsideDown: true
             width: 5 * mainArea.tokenSize
@@ -83,16 +86,17 @@ Rectangle {
                 anchors.right: parent.right
                 anchors.top: parent.top
                 source: "qrc:/gcompris/src/activities/montessori_quantities/resource/erase.svg"
-                visible: (barArea.containsMouse && (tbar.value > 0))
+                visible: (barArea.containsMouse && (tokBar.value > 0))
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: if (tbar.value > 0) tbar.animState = "remove"
+                    onClicked: if (tokBar.value > 0) tokBar.animState = "remove"
                 }
             }
         }
         TokenTabQuantities {
-            id: ttab
-            anchors.bottom: row2.bottom
+            id: tokTab
+            anchors.bottom: rowTokens.bottom
+            visible: (digits > 1)
             draggable: false
             color: (tabArea.containsMouse) ? Activity.colorHover : Activity.boardColor
             MouseArea {
@@ -106,16 +110,17 @@ Rectangle {
                 anchors.right: parent.right
                 anchors.top: parent.top
                 source: "qrc:/gcompris/src/activities/montessori_quantities/resource/erase.svg"
-                visible: (tabArea.containsMouse && (ttab.value > 0))
+                visible: (tabArea.containsMouse && (tokTab.value > 0))
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: if (ttab.value > 0) ttab.animState = "remove"
+                    onClicked: if (tokTab.value > 0) tokTab.animState = "remove"
                 }
             }
         }
         TokenCubeQuantities {
-            id: tcub
-            anchors.bottom: row2.bottom
+            id: tokCub
+            anchors.bottom: rowTokens.bottom
+            visible: (digits > 2)
             color: (cubArea.containsMouse) ? Activity.colorHover : Activity.boardColor
             MouseArea {
                 id: cubArea
@@ -128,11 +133,10 @@ Rectangle {
                 anchors.right: parent.right
                 anchors.top: parent.top
                 source: "qrc:/gcompris/src/activities/montessori_quantities/resource/erase.svg"
-                visible: (cubArea.containsMouse && (tcub.value > 0))
+                visible: (cubArea.containsMouse && (tokCub.value > 0))
                 MouseArea {
                     anchors.fill: parent
-//                    onClicked: if (tcub.value > 0) tcub.value--
-                    onClicked: if (tcub.value > 0) tcub.animState = "remove"
+                    onClicked: if (tokCub.value > 0) tokCub.animState = "remove"
                 }
             }
         }

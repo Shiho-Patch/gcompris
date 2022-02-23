@@ -35,17 +35,17 @@ Rectangle {
         interactive: false
         currentIndex: -1
 
-        highlightFollowsCurrentItem: true
-        highlight: Rectangle {
-            color: "red"
-            border.width: 3
-            border.color: "black"
-            opacity: 0.6
-            x: selector.currentItem.x;
-            visible: false
-            Behavior on x { SpringAnimation { spring: 2; damping: 0.2 } }
-            Behavior on y { SpringAnimation { spring: 2; damping: 0.2 } }
-        }
+//        highlightFollowsCurrentItem: true
+//        highlight: Rectangle {
+//            color: "red"
+//            border.width: 3
+//            border.color: "black"
+//            opacity: 0.6
+//            x: selector.currentItem.x;
+//            visible: false
+//            Behavior on x { SpringAnimation { spring: 2; damping: 0.2 } }
+//            Behavior on y { SpringAnimation { spring: 2; damping: 0.2 } }
+//        }
 
         delegate: Item {
             id: selectorItem

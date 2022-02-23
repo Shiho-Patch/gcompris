@@ -29,8 +29,8 @@ Rectangle {
         spacing: 10
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: parent.verticalCenter
-        CardQuantities { id: card1; value: 0; txtColor: "red" }
-        CardQuantities { id: card2; value: 2; txtColor: "blue" }
-        CardQuantities { id: card3; value: 5; txtColor: "green" }
+        CardQuantities { id: card1; txtColor: "red"; visible: items.nbDigits > 2 }              // hundreds
+        CardQuantities { id: card2; txtColor: "blue"; visible: items.nbDigits > 1 }             // tens
+        CardQuantities { id: card3; txtColor: "green" }                                         // units
     }
 }

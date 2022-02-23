@@ -32,7 +32,7 @@ function start(items_) {
     locale = GCompris.ApplicationInfo.getVoicesLocale(items.locale)
     GCompris.DownloadManager.updateResource(GCompris.DownloadManager.getVoicesResourceForLocale(locale));
     currentLevel = 0
-    initLevel()
+    nextLevel()
     numberOfLevel = items.levels.length
 }
 

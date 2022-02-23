@@ -28,11 +28,14 @@ Rectangle {
     radius: 3
 
     function stopAnim() {
-        tokenTab.value++
         barAnim.state = ""
+        if (tokenTab.value < mainArea.mainBase)
+            tokenTab.value++
         if (tokenTab.value === mainArea.mainBase) {
             tokenTab.value = 0
-            items.dropBoard.tcub.animState = "holdback"
+            if (items.nbDigits > 2) {   // if more than two digits, trigger holdback
+                items.dropBoard.tokCub.animState = "holdback"
+            }
         }
     }
 
@@ -56,7 +59,7 @@ Rectangle {
     TokenBarQuantities {
         id: barAnim
         value: mainArea.mainBase
-        x: tokenTab.width + items.dropBoard.tbar.barColumn.x
+        x: tokenTab.width + items.dropBoard.tokBar.barColumn.x
         visible: false
         draggable: false
         anchors.fill: undefined
@@ -97,13 +100,13 @@ Rectangle {
                 // Set properties before animation starts
                 ScriptAction {
                     script: {
-                        barAnim.x = tokenTab.mapFromItem(items.dropBoard.tbar, items.dropBoard.tbar.barColumn.x, 0).x
+                        barAnim.x = tokenTab.mapFromItem(items.dropBoard.tokBar, items.dropBoard.tokBar.barColumn.x, 0).x
                         barAnim.y = 0
                     }
                 }
                 SequentialAnimation {
                     alwaysRunToEnd: true
-                    NumberAnimation { properties: "x,y"; duration: 500 }
+                    NumberAnimation { properties: "x,y"; easing.type: Easing.OutCubic; duration: 500 }
                     ScriptAction { script: { stopAnim() } }
                 }
             },
@@ -113,16 +116,16 @@ Rectangle {
                 // Set properties before animation starts
                 ScriptAction {
                     script: {
-                        barAnim.x = tokenTab.mapFromItem(items.tokenBoard.tbar, (items.tokenBoard.tbar.width - mainArea.tokenSize)/2, 0).x
-                        barAnim.y = tokenTab.mapFromItem(items.tokenBoard.tbar, 0, items.tokenBoard.tbar.theBar.y).y
+                        barAnim.x = tokenTab.mapFromItem(items.tokenBoard.barPannel, (items.tokenBoard.barPannel.width - mainArea.tokenSize)/2, 0).x
+                        barAnim.y = tokenTab.mapFromItem(items.tokenBoard.barPannel, 0, items.tokenBoard.barPannel.theBar.y).y
                         barAnim.scale = items.tokenBoard.boardScale
-                        barAnim.rotation = items.tokenBoard.tbar.theBar.barColumn.rotation
+                        barAnim.rotation = items.tokenBoard.barPannel.theBar.barColumn.rotation
                         barAnim.opacity = 0.5
                     }
                 }
                 SequentialAnimation {
                     alwaysRunToEnd: true
-                    NumberAnimation { properties: "x,y,opacity,scale,rotation"; duration: 500 }
+                    NumberAnimation { properties: "x,y,opacity,scale,rotation"; easing.type: Easing.OutCubic; duration: 500 }
                     ScriptAction { script: { stopAnim() } }
                 }
             },

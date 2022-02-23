@@ -41,7 +41,7 @@ ActivityBase {
         // Add here the QML items you need to access in javascript
         QtObject {
             id: items
-            property Item  activityPage: activity
+            property Item activityPage: activity
             property alias background: background
             property alias bar: bar
             property alias bonus: bonus
@@ -51,7 +51,11 @@ ActivityBase {
             property alias dropBoard: dropBoard
             property alias tokenBoard: tokenBoard
             property alias locale: background.locale
-            property var   levels: activity.datasetLoader.data
+            property var levels: activity.datasetLoader.data
+            property int rangeMin
+            property int rangeMax
+            property int nbDigits
+            property bool showNumbers
             property GCAudio audioVoices: activity.audioVoices
         }
 
@@ -60,7 +64,7 @@ ActivityBase {
 
         Rectangle {
             id: mainArea
-            property int tokenSize: Math.min(mainArea.width / 30, mainArea.height / 30)
+            property real tokenSize: Math.min(mainArea.width / 30, mainArea.height / 30)
             property int mainBase: 10
             anchors.top: parent.top
             anchors.bottom: bar.top
@@ -75,12 +79,12 @@ ActivityBase {
 //                anchors.fill: parent
 //                keys: [ "dropcub", "droptab", "dropBar" ]
 //                onDropped: {
-//                    if (drop.source.parent.parent === dropBoard.tcub)
-//                        dropBoard.tcub.value--
-//                    else if (drop.source.parent.parent === dropBoard.ttab)
-//                        dropBoard.ttab.value--
-//                    else if (drop.source.parent.parent === dropBoard.tbar)
-//                        dropBoard.tbar.value--
+//                    if (drop.source.parent.parent === dropBoard.tokCub)
+//                        dropBoard.tokCub.value--
+//                    else if (drop.source.parent.parent === dropBoard.tokTab)
+//                        dropBoard.tokTab.value--
+//                    else if (drop.source.parent.parent === dropBoard.tokBar)
+//                        dropBoard.tokBar.value--
 //                }
 //            }
 

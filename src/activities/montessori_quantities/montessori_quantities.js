@@ -17,17 +17,17 @@ var currentLevel    = 0
 var numberOfLevel   = 10
 var items
 
-var colorOdd    = "#f0d578"
-var colorEven   = "#d4a418"
+var colorOdd = "#f0d578"
+var colorEven = "#d4a418"
 var colorBorder = "#855d00"
-//var colorHover  = "#dcc36f"
-//var colorHover  = "#bca34f"
-var colorHover  = "#55555555"
-var boardColor  = "#88888888"
-var locale      = ""
+//var colorHover = "#dcc36f"
+//var colorHover = "#bca34f"
+var colorHover = "#55555555"
+var boardColor = "#88888888"
+var locale = ""
 
-var goalInt     = 0                     // Goal, integer value (base 10)
-var goalArray   = [ 0, 0, 0 ]           // Goal, encoded in current base (hundreds, tens, units)
+var goal = 0                     // Goal, integer value (base 10)
+var goalArray = [ 0, 0, 0 ]           // Goal, encoded in current base (hundreds, tens, units)
 
 function start(items_) {
     items = items_
@@ -35,16 +35,26 @@ function start(items_) {
     locale = GCompris.ApplicationInfo.getVoicesLocale(items.locale)
     GCompris.DownloadManager.updateResource(GCompris.DownloadManager.getVoicesResourceForLocale(locale));
     currentLevel = 0
-    initLevel()
+    nextLevel()
+    numberOfLevel = items.levels.length
 }
 
 function stop() { }
 
+
+function getRangeInt(min, max) {
+    return min + Math.floor(Math.random() * (max - min));
+}
 function newGoal() {
-    goalInt = Math.floor(Math.random() * (items.mainBase * items.mainBase * items.mainBase))
-    var unit    = goalInt % items.mainBase
-    var ten     = ((goalInt - unit) / items.mainBase) % items.mainBase
-    var hundred = ((goalInt - (items.mainBase * ten) - unit) / (items.mainBase * items.mainBase)) % items.mainBase
+    goal = getRangeInt(items.rangeMin, items.rangeMax + 1)
+    var unit = 0
+    if (items.nbDigits === 1) {       // Special case for first level, range 1 to 10
+        unit = goal
+    } else {
+        unit = goal % items.mainBase
+    }
+    var ten     = ((goal - unit) / items.mainBase) % items.mainBase
+    var hundred = ((goal - (items.mainBase * ten) - unit) / (items.mainBase * items.mainBase)) % items.mainBase
     goalArray = [hundred, ten, unit]
     items.goalBoard.card1.value = hundred
     items.goalBoard.card2.value = ten
@@ -52,9 +62,9 @@ function newGoal() {
 }
 
 function checkResult() {
-    if (    (goalArray[0] === items.dropBoard.tcub.value) &&
-            (goalArray[1] === items.dropBoard.ttab.value) &&
-            (goalArray[2] === items.dropBoard.tbar.value)
+    if (    (goalArray[0] === items.dropBoard.tokCub.value) &&
+            (goalArray[1] === items.dropBoard.tokTab.value) &&
+            (goalArray[2] === items.dropBoard.tokBar.value)
     ) {
         items.bonus.good("smiley")
     } else {
@@ -64,23 +74,30 @@ function checkResult() {
 
 function initLevel() {
     items.audioVoices.clearQueue()
+    numberOfLevel = items.levels.length
     items.bar.level = currentLevel
+    items.nbDigits = items.levels[currentLevel].digits
+    items.dropBoard.digits = items.nbDigits
+    items.tokenBoard.digits = items.nbDigits
+    items.rangeMin = items.levels[currentLevel].rangeMin
+    items.rangeMax = items.levels[currentLevel].rangeMax
+    items.showNumbers = items.levels[currentLevel].showNumbers
     newGoal()
-    items.dropBoard.tbar.value = 0
-    items.dropBoard.ttab.value = 0
-    items.dropBoard.tcub.value = 0
+    items.dropBoard.tokBar.value = 0
+    items.dropBoard.tokTab.value = 0
+    items.dropBoard.tokCub.value = 0
 }
 
 function nextLevel() {
-    if(numberOfLevel < ++currentLevel) {
-        currentLevel = 1
+    if(numberOfLevel <= ++currentLevel ) {
+        currentLevel = 0
     }
     initLevel();
 }
 
 function previousLevel() {
-    if(--currentLevel < 1) {
-        currentLevel = numberOfLevel
+    if(--currentLevel < 0) {
+        currentLevel = numberOfLevel - 1
     }
     initLevel();
 }

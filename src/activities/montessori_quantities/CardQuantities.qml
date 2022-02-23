@@ -15,8 +15,7 @@ import "../../core"
 Rectangle {
     property int value: 0
     property alias txtColor: txt.color
-    property int nbDigit: 1
-    width: nbDigit *2 * mainArea.tokenSize
+    width: 3 * mainArea.tokenSize
     height: 3 * mainArea.tokenSize
     color: "white"
     border.color: "black"

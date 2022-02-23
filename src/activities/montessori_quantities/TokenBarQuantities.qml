@@ -29,11 +29,14 @@ Rectangle {
     radius: 3
 
     function stopAnim() {
-        tokenBar.value++
         tokAnim.state = ""
-        if (tokenBar.value === mainArea.mainBase) {
-            tokenBar.value = 0
-            items.dropBoard.ttab.animState = "holdback"
+        if (tokenBar.value < mainArea.mainBase)
+            tokenBar.value++
+        if (items.nbDigits > 1) {   // if more than one digit, trigger holback
+            if (tokenBar.value === mainArea.mainBase) {
+                tokenBar.value = 0
+                items.dropBoard.tokTab.animState = "holdback"
+            }
         }
     }
 
@@ -58,8 +61,8 @@ Rectangle {
     TokenQuantities {
         id: tokAnim
         x: 2 * mainArea.tokenSize
-        y: tokenBar.height + 5 + items.tokenBoard.ttok.theTok.y
-        color: items.tokenBoard.ttok.theTok.color
+        y: tokenBar.height + 5 + items.tokenBoard.tokPannel.theTok.y
+        color: items.tokenBoard.tokPannel.theTok.color
         visible: false
         opacity: 0.0
         draggable: false
@@ -104,7 +107,7 @@ Rectangle {
                 ScriptAction {
                     script: {
                         tokAnim.x = 2 * mainArea.tokenSize
-                        tokAnim.y = tokenBar.height + 5 + items.tokenBoard.ttok.theTok.y
+                        tokAnim.y = tokenBar.height + 5 + items.tokenBoard.tokPannel.theTok.y
                         tokAnim.scale = items.tokenBoard.boardScale
                         tokAnim.opacity = 0.8
                         tokAnim.visible = true
@@ -112,7 +115,7 @@ Rectangle {
                 }
                 SequentialAnimation {
                     alwaysRunToEnd: true
-                    NumberAnimation { properties: "x,y,opacity,scale"; duration: 500 }
+                    NumberAnimation { properties: "x,y,opacity,scale"; easing.type: Easing.OutCubic; duration: 500 }
                     ScriptAction { script: { stopAnim() } }
                 }
             },
@@ -122,16 +125,16 @@ Rectangle {
                 // Set properties before animation starts
                 ScriptAction {
                     script: {
-                        tokAnim.x = tokenBar.mapFromItem(items.tokenBoard.ttok.theTok, 0, 0).x
-                        tokAnim.y = tokenBar.mapFromItem(items.tokenBoard.ttok.theTok, 0, 0).y
-                        tokAnim.rotation = items.tokenBoard.ttok.theTok.rotation
+                        tokAnim.x = tokenBar.mapFromItem(items.tokenBoard.tokPannel.theTok, 0, 0).x
+                        tokAnim.y = tokenBar.mapFromItem(items.tokenBoard.tokPannel.theTok, 0, 0).y
+                        tokAnim.rotation = items.tokenBoard.tokPannel.theTok.rotation
                         tokAnim.opacity = 0.5
                         tokAnim.visible = true
                     }
                 }
                 SequentialAnimation {
                     alwaysRunToEnd: true
-                    NumberAnimation { properties: "x,y,opacity,rotation"; duration: 200 }
+                    NumberAnimation { properties: "x,y,opacity,rotation"; easing.type: Easing.OutCubic; duration: 200 }
                     ScriptAction { script: { stopAnim() } }
                 }
             },

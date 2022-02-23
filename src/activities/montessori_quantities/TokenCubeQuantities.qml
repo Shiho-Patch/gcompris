@@ -51,8 +51,8 @@ Rectangle {
     TokenTabQuantities {
         id: tabAnim
         value: mainArea.mainBase
-        x: tokenCub.width + items.dropBoard.ttab.tabRow.x
-        y: tokenCub.height - items.dropBoard.ttab.height
+        x: tokenCub.width + items.dropBoard.tokTab.tabRow.x + 10
+        y: tokenCub.height - items.dropBoard.tokTab.height
         visible: false
         draggable: false
         anchors.fill: undefined
@@ -63,8 +63,7 @@ Rectangle {
                 PropertyChanges {
                     target: tabAnim
                     x: repeatTab.count * mainArea.tokenSize / 2
-//                    y: (tokenCub.height - items.dropBoard.ttab.height) - (repeatTab.count * mainArea.tokenSize / 2) - 1
-                    y: (tokenCub.height - items.dropBoard.ttab.height) - tabAnim.x -1
+                    y: (tokenCub.height - items.dropBoard.tokTab.height) - (repeatTab.count * mainArea.tokenSize / 2)
                     visible: true
                 }
             },
@@ -73,8 +72,7 @@ Rectangle {
                 PropertyChanges {
                     target: tabAnim
                     x: repeatTab.count * mainArea.tokenSize / 2
-//                    y: (tokenCub.height - items.dropBoard.ttab.height) - (repeatTab.count * mainArea.tokenSize / 2) - 1
-                    y: (tokenCub.height - items.dropBoard.ttab.height) - tabAnim.x -1
+                    y: (tokenCub.height - items.dropBoard.tokTab.height) - (repeatTab.count * mainArea.tokenSize / 2)
                     scale: 1.0
                     rotation: 0
                     opacity: 1.0
@@ -98,13 +96,13 @@ Rectangle {
                 // Set properties before animation starts
                 ScriptAction {
                     script: {
-                        tabAnim.x = tokenCub.mapFromItem(items.dropBoard.ttab, 0, 0).x
-                        tabAnim.y = tokenCub.mapFromItem(items.dropBoard.ttab, 0, 0).y
+                        tabAnim.x = tokenCub.mapFromItem(items.dropBoard.tokTab, 0, 0).x
+                        tabAnim.y = tokenCub.mapFromItem(items.dropBoard.tokTab, 0, 0).y
                     }
                 }
                 SequentialAnimation {
                     alwaysRunToEnd: true
-                    NumberAnimation { properties: "x,y,opacity,scale,rotation"; duration: 500 }
+                    NumberAnimation { properties: "x,y,opacity,scale,rotation"; easing.type: Easing.OutCubic; duration: 500 }
                     ScriptAction { script: { stopAnim() } }
                 }
             },
@@ -114,16 +112,16 @@ Rectangle {
                 // Set properties before animation starts
                 ScriptAction {
                     script: {
-                        tabAnim.x = tokenCub.mapFromItem(items.tokenBoard.ttab, (items.tokenBoard.ttab.width - (mainArea.mainBase * mainArea.tokenSize))/2, 0).x
-                        tabAnim.y = tokenCub.mapFromItem(items.tokenBoard.ttab, 0, items.tokenBoard.ttab.theTab.y).y
+                        tabAnim.x = tokenCub.mapFromItem(items.tokenBoard.tabPannel, (items.tokenBoard.tabPannel.width - (mainArea.mainBase * mainArea.tokenSize))/2, 0).x
+                        tabAnim.y = tokenCub.mapFromItem(items.tokenBoard.tabPannel, 0, items.tokenBoard.tabPannel.theTab.y).y
                         tabAnim.scale = items.tokenBoard.boardScale
-                        tabAnim.rotation = items.tokenBoard.ttab.theTab.tabRow.rotation
+                        tabAnim.rotation = items.tokenBoard.tabPannel.theTab.tabRow.rotation
                         tabAnim.opacity = 0.5
                     }
                 }
                 SequentialAnimation {
                     alwaysRunToEnd: true
-                    NumberAnimation { properties: "x,y,opacity,scale,rotation"; duration: 500 }
+                    NumberAnimation { properties: "x,y,opacity,scale,rotation"; easing.type: Easing.OutCubic; duration: 500 }
                     ScriptAction { script: { stopAnim() } }
                 }
             },

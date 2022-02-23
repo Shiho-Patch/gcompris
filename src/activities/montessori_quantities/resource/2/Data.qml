@@ -6,33 +6,61 @@
  *   Bruno Anselme <be.root@free.fr>
  *
  *   SPDX-License-Identifier: GPL-3.0-or-later
- */
+*/
 import GCompris 1.0
 
 Data {
-    objective: qsTr("2 digits - Base 10")
-    difficulty: 1
+    objective: qsTr("From 0 to 99.")
+    difficulty: 2
 
     data: [
         {
-            "base": 10,
-            "digits": 2
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2,
+            "showNumbers": true
         },
         {
-            "base": 10,
-            "digits": 2
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2,
+            "showNumbers": true
         },
         {
-            "base": 10,
-            "digits": 2
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2,
+            "showNumbers": true
         },
         {
-            "base": 10,
-            "digits": 2
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2,
+            "showNumbers": true
         },
         {
-            "base": 10,
-            "digits": 2
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2,
+            "showNumbers": false
+        },
+        {
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2,
+            "showNumbers": false
+        },
+        {
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2,
+            "showNumbers": false
+        },
+        {
+            "rangeMin": 0,
+            "rangeMax": 99,
+            "digits": 2,
+            "showNumbers": false
         }
     ]
 }
