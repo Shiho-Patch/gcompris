@@ -15,8 +15,12 @@ import "montessori_quantities.js" as Activity
 
 Rectangle {
     id: tokenCub
-    property int    value: mainArea.mainBase
-    property alias  animState:  tabAnim.state
+    property int value: mainArea.mainBase
+    property alias animState:  tabAnim.state
+    property alias addOne: addOne
+    property alias holdback: holdback
+    property alias removeOne: removeOne
+    property int animDuration: 500
     width:  1.45 * (mainArea.tokenSize * mainArea.mainBase)
     height: 1.45 * (mainArea.tokenSize * mainArea.mainBase)
     color: Activity.boardColor
@@ -24,6 +28,7 @@ Rectangle {
 
     function stopAnim() {
         tokenCub.value++
+        tabAnim.visible = false
         tabAnim.state = ""
         if (tokenCub.value === mainArea.mainBase) {
             tokenCub.value = 0
@@ -57,89 +62,67 @@ Rectangle {
         draggable: false
         anchors.fill: undefined
 
-        states: [
-            State {
-                name: "holdback"
-                PropertyChanges {
-                    target: tabAnim
-                    x: repeatTab.count * mainArea.tokenSize / 2
-                    y: (tokenCub.height - items.dropBoard.tokTab.height) - (repeatTab.count * mainArea.tokenSize / 2)
-                    visible: true
-                }
-            },
-            State {
-                name: "addOne"
-                PropertyChanges {
-                    target: tabAnim
-                    x: repeatTab.count * mainArea.tokenSize / 2
-                    y: (tokenCub.height - items.dropBoard.tokTab.height) - (repeatTab.count * mainArea.tokenSize / 2)
-                    scale: 1.0
-                    rotation: 0
-                    opacity: 1.0
-                    visible: true
-                }
-            },
-            State {
-                name: "remove"
-                PropertyChanges {
-                    target: repeatTab.itemAt(tokenCub.value-1)
-                    opacity: 0.0
-                }
-            }
-        ]
-
-        // Animation sequence for holdback
-        transitions: [
-            Transition {
-                to: "holdback"
-                reversible: false
-                // Set properties before animation starts
-                ScriptAction {
-                    script: {
-                        tabAnim.x = tokenCub.mapFromItem(items.dropBoard.tokTab, 0, 0).x
-                        tabAnim.y = tokenCub.mapFromItem(items.dropBoard.tokTab, 0, 0).y
-                    }
-                }
-                SequentialAnimation {
-                    alwaysRunToEnd: true
-                    NumberAnimation { properties: "x,y,opacity,scale,rotation"; easing.type: Easing.OutCubic; duration: 500 }
-                    ScriptAction { script: { stopAnim() } }
-                }
-            },
-            Transition {
-                to: "addOne"
-                reversible: false
-                // Set properties before animation starts
-                ScriptAction {
-                    script: {
-                        tabAnim.x = tokenCub.mapFromItem(items.tokenBoard.tabPannel, (items.tokenBoard.tabPannel.width - (mainArea.mainBase * mainArea.tokenSize))/2, 0).x
-                        tabAnim.y = tokenCub.mapFromItem(items.tokenBoard.tabPannel, 0, items.tokenBoard.tabPannel.theTab.y).y
-                        tabAnim.scale = items.tokenBoard.boardScale
-                        tabAnim.rotation = items.tokenBoard.tabPannel.theTab.tabRow.rotation
-                        tabAnim.opacity = 0.5
-                    }
-                }
-                SequentialAnimation {
-                    alwaysRunToEnd: true
-                    NumberAnimation { properties: "x,y,opacity,scale,rotation"; easing.type: Easing.OutCubic; duration: 500 }
-                    ScriptAction { script: { stopAnim() } }
-                }
-            },
-            Transition {
-                to: "remove"
-                reversible: false
-                SequentialAnimation {
-                    NumberAnimation { properties: "opacity"; duration: 500 }
-                    ScriptAction {
-                        script: {
-                            if (tokenCub.value > 0)
-                                tokenCub.value--
-                            tabAnim.state = ""
-                        }
-                    }
-                }
-            }
-        ]
     }
 
+    SequentialAnimation {
+        id: addOne
+        alwaysRunToEnd: true
+        ScriptAction {  // Set tab position before animation starts. Works fine with a script
+            script: {
+                tabAnim.x = tokenCub.mapFromItem(items.tokenBoard.tabPannel, (items.tokenBoard.tabPannel.width - (mainArea.mainBase * mainArea.tokenSize))/2, 0).x
+                tabAnim.y = tokenCub.mapFromItem(items.tokenBoard.tabPannel, 0, items.tokenBoard.tabPannel.theTab.y).y
+                tabAnim.scale = items.tokenBoard.boardScale
+                tabAnim.rotation = items.tokenBoard.tabPannel.theTab.tabRow.rotation
+                tabAnim.opacity = 0.5
+                tabAnim.visible = true
+            }
+        }
+        // Set tab position before animation starts. This way, y property is wrong ?
+//        PropertyAction { target: tabAnim; property: "x"; value: tokenCub.mapFromItem(items.tokenBoard.tabPannel, (items.tokenBoard.tabPannel.width - (mainArea.mainBase * mainArea.tokenSize))/2, 0).x }
+//        PropertyAction { target: tabAnim; property: "y"; value: tokenCub.mapFromItem(items.tokenBoard.tabPannel, 0, items.tokenBoard.tabPannel.theTab.y).y }
+//        PropertyAction { target: tabAnim; property: "scale"; value: items.tokenBoard.boardScale }
+//        PropertyAction { target: tabAnim; property: "rotation"; value: items.tokenBoard.tabPannel.theTab.tabRow.rotation }
+//        PropertyAction { target: tabAnim; property: "opacity"; value: 0.5 }
+//        PropertyAction { target: tabAnim; property: "visible"; value: true }
+        ParallelAnimation {
+            NumberAnimation { target: tabAnim; property: "x"; to: repeatTab.count * mainArea.tokenSize / 2; easing.type: Easing.OutCubic; duration: animDuration }
+            NumberAnimation { target: tabAnim; property: "y"; to: (tokenCub.height - items.dropBoard.tokTab.height) - (repeatTab.count * mainArea.tokenSize / 2); easing.type: Easing.OutCubic; duration: animDuration }
+            NumberAnimation { target: tabAnim; property: "scale"; to: 1; easing.type: Easing.OutCubic; duration: animDuration }
+            NumberAnimation { target: tabAnim; property: "rotation"; to: 0; easing.type: Easing.OutCubic; duration: animDuration }
+            NumberAnimation { target: tabAnim; property: "opacity"; to: 1; easing.type: Easing.OutCubic; duration: animDuration }
+        }
+        ScriptAction { script: { stopAnim() } }
+    }
+
+    SequentialAnimation {
+        id: holdback
+        alwaysRunToEnd: true
+        ScriptAction {              // Set bar position before animation starts
+            script: {
+                tabAnim.x = tokenCub.mapFromItem(items.dropBoard.tokTab, 0, 0).x
+                tabAnim.y = tokenCub.mapFromItem(items.dropBoard.tokTab, 0, 0).y
+                tabAnim.visible = true
+            }
+        }
+        ParallelAnimation {
+            NumberAnimation { target: tabAnim; property: "x"; to: repeatTab.count * mainArea.tokenSize / 2; easing.type: Easing.OutCubic; duration: animDuration }
+            NumberAnimation { target: tabAnim; property: "y"; to: (tokenCub.height - items.dropBoard.tokTab.height) - (repeatTab.count * mainArea.tokenSize / 2); easing.type: Easing.OutCubic; duration: animDuration }
+            NumberAnimation { target: tabAnim; property: "scale"; to: 1; easing.type: Easing.OutCubic; duration: animDuration }
+            NumberAnimation { target: tabAnim; property: "rotation"; to: 0; easing.type: Easing.OutCubic; duration: animDuration }
+            NumberAnimation { target: tabAnim; property: "opacity"; to: 1; easing.type: Easing.OutCubic; duration: animDuration }
+        }
+        ScriptAction { script: { stopAnim() } }
+    }
+
+    SequentialAnimation {
+        id: removeOne
+        alwaysRunToEnd: true
+        NumberAnimation { target: repeatTab.itemAt(repeatTab.count-1); property: "opacity"; to: 0; easing.type: Easing.OutCubic; duration: animDuration }
+        ScriptAction {
+            script: {
+                if (tokenCub.value > 0)
+                    tokenCub.value--
+            }
+        }
+    }
 }

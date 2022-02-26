@@ -89,7 +89,7 @@ Rectangle {
                 visible: (barArea.containsMouse && (tokBar.value > 0))
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: if (tokBar.value > 0) tokBar.animState = "remove"
+                    onClicked: if (tokBar.value > 0) tokBar.removeOne.start()
                 }
             }
         }
@@ -113,7 +113,7 @@ Rectangle {
                 visible: (tabArea.containsMouse && (tokTab.value > 0))
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: if (tokTab.value > 0) tokTab.animState = "remove"
+                    onClicked: if (tokTab.value > 0) tokTab.removeOne.start()
                 }
             }
         }
@@ -136,7 +136,7 @@ Rectangle {
                 visible: (cubArea.containsMouse && (tokCub.value > 0))
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: if (tokCub.value > 0) tokCub.animState = "remove"
+                    onClicked: if (tokCub.value > 0) tokCub.removeOne.start()
                 }
             }
         }

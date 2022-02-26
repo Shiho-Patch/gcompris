@@ -39,7 +39,7 @@ Rectangle {
             width:  5 * mainArea.tokenSize
             height: mainArea.tokenSize * mainArea.mainBase * boardScale
             color: "transparent"
-            Rectangle {     // This token is not scaled down for easier selection
+            Rectangle {     // This token is not scaled down for easier visibility
                 width:  mainArea.tokenSize * 3
                 height: mainArea.tokenSize * 3
                 color: boardColor
@@ -61,7 +61,7 @@ Rectangle {
                     visible: theTok.visible
                     anchors.fill: parent
                     hoverEnabled: true
-                    onClicked: items.dropBoard.tokBar.animState = "addOne"
+                    onClicked: items.dropBoard.tokBar.addOne.start()
                 }
             }
         }
@@ -93,7 +93,7 @@ Rectangle {
                     enabled: (items.dropBoard.tokTab.value !== mainArea.mainBase)
                     anchors.fill: parent
                     hoverEnabled: true
-                    onClicked: items.dropBoard.tokTab.animState = "addOne"
+                    onClicked: items.dropBoard.tokTab.addOne.start()
                 }
             }
         }
@@ -125,7 +125,7 @@ Rectangle {
                     enabled: (items.dropBoard.tokCub.value !== mainArea.mainBase)
                     anchors.fill: parent
                     hoverEnabled: true
-                    onClicked: items.dropBoard.tokCub.animState = "addOne"
+                    onClicked: items.dropBoard.tokCub.addOne.start()
                 }
             }
         }

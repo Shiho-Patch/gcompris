@@ -15,13 +15,16 @@ import "montessori_quantities.js" as Activity
 
 Rectangle {
     id: tokenBar
-    property bool   draggable: true
-    property bool   shakeable: false
-    property alias  shaking: anim.running
-    property int    value: 1
-    property alias  barColumn: barColumn
-    property alias  animState:  tokAnim.state
-    property bool   upsideDown: false
+    property bool draggable: true
+    property bool shakeable: false
+    property alias shaking: anim.running
+    property alias addOne: addOne
+    property alias removeOne: removeOne
+    property int value: 1
+    property alias barColumn: barColumn
+    property alias animState:  tokAnim.state
+    property int animDuration: 500
+    property bool upsideDown: false
     width:  mainArea.tokenSize
     height: mainArea.tokenSize * mainArea.mainBase
     anchors.margins: 0
@@ -30,12 +33,14 @@ Rectangle {
 
     function stopAnim() {
         tokAnim.state = ""
+        tokAnim.visible = false
         if (tokenBar.value < mainArea.mainBase)
             tokenBar.value++
         if (items.nbDigits > 1) {   // if more than one digit, trigger holback
             if (tokenBar.value === mainArea.mainBase) {
                 tokenBar.value = 0
-                items.dropBoard.tokTab.animState = "holdback"
+//                items.dropBoard.tokTab.animState = "holdback"
+                items.dropBoard.tokTab.holdback.start()
             }
         }
     }
@@ -67,93 +72,34 @@ Rectangle {
         opacity: 0.0
         draggable: false
         anchors.fill: undefined
+    }
 
-        states: [
-            State {
-                name: "holdback"
-                PropertyChanges {
-                    target: tokAnim
-                    y: tokenBar.height - ((tokenBar.value + 1) * mainArea.tokenSize)      // Transition will end here
-                    opacity: 1.0
-                    visible: true
-                }
-            },
-            State {
-                name: "addOne"
-                PropertyChanges {
-                    target: tokAnim
-                    x: 2 * mainArea.tokenSize
-                    y: tokenBar.height - ((tokenBar.value + 1) * mainArea.tokenSize)      // Transition will end here
-                    rotation: 0
-                    opacity: 1.0
-                    visible: true
-                }
-            },
-            State {
-                name: "remove"
-                PropertyChanges {
-                    target: repeatTok.itemAt(tokenBar.value-1)
-                    opacity: 0.0
-                }
-            }
-        ]
+    SequentialAnimation {
+        id: addOne
+        alwaysRunToEnd: true
+        // Set bar position before animation starts.
+        PropertyAction { target: tokAnim; property: "x"; value: 2 * mainArea.tokenSize }
+        PropertyAction { target: tokAnim; property: "y"; value: tokenBar.height + 5 + items.tokenBoard.tokPannel.theTok.y }
+        PropertyAction { target: tokAnim; property: "opacity"; value: 0.5 }
+        PropertyAction { target: tokAnim; property: "visible"; value: true }
+        ParallelAnimation {
+            NumberAnimation { target: tokAnim; property: "x"; to: 2 * mainArea.tokenSize; easing.type: Easing.OutCubic; duration: animDuration }
+            NumberAnimation { target: tokAnim; property: "y"; to: tokenBar.height - ((tokenBar.value + 1) * mainArea.tokenSize); easing.type: Easing.OutCubic; duration: animDuration }
+            NumberAnimation { target: tokAnim; property: "opacity"; to: 1; easing.type: Easing.OutCubic; duration: animDuration }
+        }
+        ScriptAction { script: { stopAnim() } }
+    }
 
-        // Animation sequence for holdback
-        transitions: [
-            Transition {
-                to: "holdback"
-                reversible: false
-                // Set properties before animation starts
-                ScriptAction {
-                    script: {
-                        tokAnim.x = 2 * mainArea.tokenSize
-                        tokAnim.y = tokenBar.height + 5 + items.tokenBoard.tokPannel.theTok.y
-                        tokAnim.scale = items.tokenBoard.boardScale
-                        tokAnim.opacity = 0.8
-                        tokAnim.visible = true
-                    }
-                }
-                SequentialAnimation {
-                    alwaysRunToEnd: true
-                    NumberAnimation { properties: "x,y,opacity,scale"; easing.type: Easing.OutCubic; duration: 500 }
-                    ScriptAction { script: { stopAnim() } }
-                }
-            },
-            Transition {
-                to: "addOne"
-                reversible: false
-                // Set properties before animation starts
-                ScriptAction {
-                    script: {
-                        tokAnim.x = tokenBar.mapFromItem(items.tokenBoard.tokPannel.theTok, 0, 0).x
-                        tokAnim.y = tokenBar.mapFromItem(items.tokenBoard.tokPannel.theTok, 0, 0).y
-                        tokAnim.rotation = items.tokenBoard.tokPannel.theTok.rotation
-                        tokAnim.opacity = 0.5
-                        tokAnim.visible = true
-                    }
-                }
-                SequentialAnimation {
-                    alwaysRunToEnd: true
-                    NumberAnimation { properties: "x,y,opacity,rotation"; easing.type: Easing.OutCubic; duration: 200 }
-                    ScriptAction { script: { stopAnim() } }
-                }
-            },
-            Transition {
-                to: "remove"
-                reversible: false
-                SequentialAnimation {
-                    alwaysRunToEnd: true
-                    NumberAnimation { properties: "opacity"; duration: 500 }
-                    ScriptAction {
-                        script: {
-                            if (tokenBar.value > 0)
-                                tokenBar.value--
-                            tokAnim.state = ""
-                        }
-                    }
-                }
+    SequentialAnimation {
+        id: removeOne
+        alwaysRunToEnd: true
+        NumberAnimation { target: repeatTok.itemAt(repeatTok.count-1); property: "opacity"; to: 0; easing.type: Easing.OutCubic; duration: animDuration }
+        ScriptAction {
+            script: {
+                if (tokenBar.value > 0)
+                    tokenBar.value--
             }
-        ]
+        }
     }
 
     // Drag or click in tokenbar
