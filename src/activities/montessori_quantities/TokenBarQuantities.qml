@@ -18,11 +18,12 @@ Rectangle {
     property bool draggable: true
     property bool shakeable: false
     property alias shaking: anim.running
-    property alias addOne: addOne
-    property alias removeOne: removeOne
+    property alias addOneToken: addOneToken
+    property alias removeOneToken: removeOneToken
     property int value: 1
     property alias barColumn: barColumn
     property alias animState:  tokAnim.state
+    property alias showBar: showBar
     property int animDuration: 500
     property bool upsideDown: false
     width:  mainArea.tokenSize
@@ -31,7 +32,7 @@ Rectangle {
     color: "transparent"
     radius: 3
 
-    function stopAnim() {
+    function stopTokAnim() {
         tokAnim.state = ""
         tokAnim.visible = false
         if (tokenBar.value < mainArea.mainBase)
@@ -39,8 +40,7 @@ Rectangle {
         if (items.nbDigits > 1) {   // if more than one digit, trigger holback
             if (tokenBar.value === mainArea.mainBase) {
                 tokenBar.value = 0
-//                items.dropBoard.tokTab.animState = "holdback"
-                items.dropBoard.tokTab.holdback.start()
+                items.dropBoard.tokTab.holdbackBar.start()
             }
         }
     }
@@ -75,7 +75,7 @@ Rectangle {
     }
 
     SequentialAnimation {
-        id: addOne
+        id: addOneToken
         alwaysRunToEnd: true
         // Set bar position before animation starts.
         PropertyAction { target: tokAnim; property: "x"; value: 2 * mainArea.tokenSize }
@@ -87,11 +87,11 @@ Rectangle {
             NumberAnimation { target: tokAnim; property: "y"; to: tokenBar.height - ((tokenBar.value + 1) * mainArea.tokenSize); easing.type: Easing.OutCubic; duration: animDuration }
             NumberAnimation { target: tokAnim; property: "opacity"; to: 1; easing.type: Easing.OutCubic; duration: animDuration }
         }
-        ScriptAction { script: { stopAnim() } }
+        ScriptAction { script: { stopTokAnim() } }
     }
 
     SequentialAnimation {
-        id: removeOne
+        id: removeOneToken
         alwaysRunToEnd: true
         NumberAnimation { target: repeatTok.itemAt(repeatTok.count-1); property: "opacity"; to: 0; easing.type: Easing.OutCubic; duration: animDuration }
         ScriptAction {
@@ -100,6 +100,15 @@ Rectangle {
                     tokenBar.value--
             }
         }
+    }
+
+    NumberAnimation {
+        id: showBar
+        target: tokenBar
+        property: "opacity"
+        from: 0.0
+        to: 1.0
+        duration: 1500
     }
 
     // Drag or click in tokenbar

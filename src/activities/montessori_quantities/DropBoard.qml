@@ -81,15 +81,15 @@ Rectangle {
                 hoverEnabled: true
             }
             Image {
-                width: 32
-                height: 32
+                width: mainArea.tokenSize
+                height: mainArea.tokenSize
                 anchors.right: parent.right
                 anchors.top: parent.top
                 source: "qrc:/gcompris/src/activities/montessori_quantities/resource/erase.svg"
                 visible: (barArea.containsMouse && (tokBar.value > 0))
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: if (tokBar.value > 0) tokBar.removeOne.start()
+                    onClicked: if (tokBar.value > 0) tokBar.removeOneToken.start()
                 }
             }
         }
@@ -105,15 +105,15 @@ Rectangle {
                 hoverEnabled: true
             }
             Image {
-                width: 32
-                height: 32
+                width: mainArea.tokenSize
+                height: mainArea.tokenSize
                 anchors.right: parent.right
                 anchors.top: parent.top
                 source: "qrc:/gcompris/src/activities/montessori_quantities/resource/erase.svg"
                 visible: (tabArea.containsMouse && (tokTab.value > 0))
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: if (tokTab.value > 0) tokTab.removeOne.start()
+                    onClicked: if (tokTab.value > 0) tokTab.removeOneBar.start()
                 }
             }
         }
@@ -128,15 +128,15 @@ Rectangle {
                 hoverEnabled: true
             }
             Image {
-                width: 32
-                height: 32
+                width: mainArea.tokenSize
+                height: mainArea.tokenSize
                 anchors.right: parent.right
                 anchors.top: parent.top
                 source: "qrc:/gcompris/src/activities/montessori_quantities/resource/erase.svg"
                 visible: (cubArea.containsMouse && (tokCub.value > 0))
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: if (tokCub.value > 0) tokCub.removeOne.start()
+                    onClicked: if (tokCub.value > 0) tokCub.removeOneTab.start()
                 }
             }
         }

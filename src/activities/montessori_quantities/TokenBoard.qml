@@ -61,7 +61,11 @@ Rectangle {
                     visible: theTok.visible
                     anchors.fill: parent
                     hoverEnabled: true
-                    onClicked: items.dropBoard.tokBar.addOne.start()
+                    onClicked: {
+                        theTok.opacity = 0.0
+                        items.dropBoard.tokBar.addOneToken.start()
+                        theTok.showTok.start()
+                    }
                 }
             }
         }
@@ -93,7 +97,11 @@ Rectangle {
                     enabled: (items.dropBoard.tokTab.value !== mainArea.mainBase)
                     anchors.fill: parent
                     hoverEnabled: true
-                    onClicked: items.dropBoard.tokTab.addOne.start()
+                    onClicked: {
+                        theBar.opacity = 0.0
+                        items.dropBoard.tokTab.addOneBar.start()
+                        theBar.showBar.start()
+                    }
                 }
             }
         }
@@ -125,7 +133,11 @@ Rectangle {
                     enabled: (items.dropBoard.tokCub.value !== mainArea.mainBase)
                     anchors.fill: parent
                     hoverEnabled: true
-                    onClicked: items.dropBoard.tokCub.addOne.start()
+                    onClicked: {
+                        theTab.opacity = 0.0
+                        items.dropBoard.tokCub.addOneTab.start()
+                        theTab.showTab.start()
+                    }
                 }
             }
         }

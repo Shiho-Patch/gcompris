@@ -15,10 +15,11 @@ import "montessori_quantities.js" as Activity
 
 Rectangle {
     id: token
-    property int    idx: 1
-    property bool   draggable: true
-    property bool   shakeable: false
-    property alias  shaking: anim.running
+    property int idx: 1
+    property bool draggable: true
+    property bool shakeable: false
+    property alias shaking: anim.running
+    property alias showTok: showTok
     width: mainArea.tokenSize
     height: mainArea.tokenSize
     radius: mainArea.tokenSize / 6
@@ -34,6 +35,14 @@ Rectangle {
 //        horizontalAlignment: Text.AlignHCenter
 //    }
 
+    NumberAnimation {
+        id: showTok
+        target: token
+        property: "opacity"
+        from: 0.0
+        to: 1.0
+        duration: 500
+    }
 
     // Drag or clic in token
     MouseArea {

@@ -21,7 +21,7 @@ ActivityBase {
 
     pageComponent: Image {
         id: background
-        source: "qrc:/gcompris/src/activities/mosaic/resource/" + "background.svg"
+        source: "qrc:/gcompris/src/activities/mosaic/resource/background.svg"
         sourceSize.width: width
         sourceSize.height: height
         fillMode: Image.PreserveAspectCrop

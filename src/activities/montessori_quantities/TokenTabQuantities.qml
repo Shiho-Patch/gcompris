@@ -18,12 +18,13 @@ Rectangle {
     property bool draggable: true
     property bool shakeable: false
     property alias shaking: anim.running
-    property alias addOne: addOne
-    property alias holdback: holdback
-    property alias removeOne: removeOne
+    property alias addOneBar: addOneBar
+    property alias holdbackBar: holdbackBar
+    property alias removeOneBar: removeOneBar
     property int value: 1
     property alias tabRow: tabRow
     property alias animState:  barAnim.state
+    property alias showTab: showTab
     property int animDuration: 500
     width:  mainArea.tokenSize * mainArea.mainBase
     height: mainArea.tokenSize * mainArea.mainBase
@@ -31,7 +32,7 @@ Rectangle {
     color: "transparent"
     radius: 3
 
-    function stopAnim() {
+    function stopBarAnim() {
         barAnim.state = ""
         barAnim.visible = false
         if (tokenTab.value < mainArea.mainBase)
@@ -39,8 +40,7 @@ Rectangle {
         if (tokenTab.value === mainArea.mainBase) {
             tokenTab.value = 0
             if (items.nbDigits > 2) {   // if more than two digits, trigger holdback
-//                items.dropBoard.tokCub.animState = "holdback"
-                items.dropBoard.tokCub.holdback.start()
+                items.dropBoard.tokCub.holdbackTab.start()
             }
         }
     }
@@ -72,7 +72,7 @@ Rectangle {
     }
 
     SequentialAnimation {
-        id: addOne
+        id: addOneBar
         alwaysRunToEnd: true
         ScriptAction {  // Set bar position before animation starts. Works fine with a script
             script: {
@@ -98,11 +98,11 @@ Rectangle {
             NumberAnimation { target: barAnim; property: "rotation"; to: 0; easing.type: Easing.OutCubic; duration: animDuration }
             NumberAnimation { target: barAnim; property: "opacity"; to: 1; easing.type: Easing.OutCubic; duration: animDuration }
         }
-        ScriptAction { script: { stopAnim() } }
+        ScriptAction { script: { stopBarAnim() } }
     }
 
     SequentialAnimation {
-        id: holdback
+        id: holdbackBar
         alwaysRunToEnd: true
         ScriptAction {              // Set bar position before animation starts
             script: {
@@ -118,11 +118,11 @@ Rectangle {
             NumberAnimation { target: barAnim; property: "rotation"; to: 0; easing.type: Easing.OutCubic; duration: animDuration }
             NumberAnimation { target: barAnim; property: "opacity"; to: 1; easing.type: Easing.OutCubic; duration: animDuration }
         }
-        ScriptAction { script: { stopAnim() } }
+        ScriptAction { script: { stopBarAnim() } }
     }
 
     SequentialAnimation {
-        id: removeOne
+        id: removeOneBar
         alwaysRunToEnd: true
         NumberAnimation { target: repeatBar.itemAt(repeatBar.count-1); property: "opacity"; to: 0; easing.type: Easing.OutCubic; duration: animDuration }
         ScriptAction {
@@ -131,6 +131,15 @@ Rectangle {
                     tokenTab.value--
             }
         }
+    }
+
+    NumberAnimation {
+        id: showTab
+        target: tokenTab
+        property: "opacity"
+        from: 0.0
+        to: 1.0
+        duration: 500
     }
 
     // Drag or clic in tokentab

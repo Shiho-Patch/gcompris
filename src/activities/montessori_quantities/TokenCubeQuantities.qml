@@ -17,16 +17,16 @@ Rectangle {
     id: tokenCub
     property int value: mainArea.mainBase
     property alias animState:  tabAnim.state
-    property alias addOne: addOne
-    property alias holdback: holdback
-    property alias removeOne: removeOne
+    property alias addOneTab: addOneTab
+    property alias holdbackTab: holdbackTab
+    property alias removeOneTab: removeOneTab
     property int animDuration: 500
     width:  1.45 * (mainArea.tokenSize * mainArea.mainBase)
     height: 1.45 * (mainArea.tokenSize * mainArea.mainBase)
     color: Activity.boardColor
     radius: 3
 
-    function stopAnim() {
+    function stopTabAnim() {
         tokenCub.value++
         tabAnim.visible = false
         tabAnim.state = ""
@@ -65,7 +65,7 @@ Rectangle {
     }
 
     SequentialAnimation {
-        id: addOne
+        id: addOneTab
         alwaysRunToEnd: true
         ScriptAction {  // Set tab position before animation starts. Works fine with a script
             script: {
@@ -91,11 +91,11 @@ Rectangle {
             NumberAnimation { target: tabAnim; property: "rotation"; to: 0; easing.type: Easing.OutCubic; duration: animDuration }
             NumberAnimation { target: tabAnim; property: "opacity"; to: 1; easing.type: Easing.OutCubic; duration: animDuration }
         }
-        ScriptAction { script: { stopAnim() } }
+        ScriptAction { script: { stopTabAnim() } }
     }
 
     SequentialAnimation {
-        id: holdback
+        id: holdbackTab
         alwaysRunToEnd: true
         ScriptAction {              // Set bar position before animation starts
             script: {
@@ -111,11 +111,11 @@ Rectangle {
             NumberAnimation { target: tabAnim; property: "rotation"; to: 0; easing.type: Easing.OutCubic; duration: animDuration }
             NumberAnimation { target: tabAnim; property: "opacity"; to: 1; easing.type: Easing.OutCubic; duration: animDuration }
         }
-        ScriptAction { script: { stopAnim() } }
+        ScriptAction { script: { stopTabAnim() } }
     }
 
     SequentialAnimation {
-        id: removeOne
+        id: removeOneTab
         alwaysRunToEnd: true
         NumberAnimation { target: repeatTab.itemAt(repeatTab.count-1); property: "opacity"; to: 0; easing.type: Easing.OutCubic; duration: animDuration }
         ScriptAction {
