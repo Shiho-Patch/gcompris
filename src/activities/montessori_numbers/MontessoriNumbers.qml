@@ -53,7 +53,7 @@ ActivityBase {
             property alias resultBoard: resultBoard
             property alias cardsBoard: cardsBoard
             property alias locale: background.locale
-//            property alias  cggoal: cggoal        // for debugging purpose
+//            property alias  goalText: goalText        // for debugging purpose
             property var levels: activity.datasetLoader.data
             property int nbDigits
             property int selectedItem
@@ -66,7 +66,7 @@ ActivityBase {
         onStop: { Activity.stop() }
 
 //        GCText {        // for debugging purpose
-//            id: cggoal
+//            id: goalText
 //            anchors.top: parent.top
 //            anchors.left: parent.left
 //            text: ""
@@ -78,7 +78,6 @@ ActivityBase {
             id: mainArea
             property int tokenSize: Math.min(background.width / 30, background.height / 30)
             property int mainBase: 10
-//            anchors.top: cgtitle.bottom
             anchors.top: parent.top
             anchors.bottom: bar.top
             anchors.horizontalCenter: parent.horizontalCenter
@@ -90,9 +89,9 @@ ActivityBase {
                 anchors.top: parent.top
                 anchors.horizontalCenter: parent.horizontalCenter
                 spacing: 10
-                DisplayTokens       { id: displayTokens }
-                ResultBoard         { id: resultBoard  }
-                CardsBoard          { id: cardsBoard   }
+                DisplayTokens { id: displayTokens }
+                ResultBoard { id: resultBoard  }
+                CardsBoard{ id: cardsBoard   }
             }
         }
 

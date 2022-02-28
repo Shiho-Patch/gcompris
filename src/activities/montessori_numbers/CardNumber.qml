@@ -25,7 +25,6 @@ Rectangle {
     radius: 8
 
     GCText {
-        id: cardtext
         anchors.centerIn: parent
         text: (value === -1) ? "" : value
         color: "black"

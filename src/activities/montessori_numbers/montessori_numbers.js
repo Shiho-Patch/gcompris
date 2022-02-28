@@ -55,16 +55,21 @@ function newGoal() {
     items.displayTokens.tokBar.value = unit
     items.displayTokens.tokTab.value = ten
     items.displayTokens.tokCub.value = hundred
-//    items.cggoal.text = goal      // for debugging purpose
+//    items.goalText.text = goal      // for debugging purpose
 }
 
 function checkResult(index, value) {
+    var card1 = items.resultBoard.getValue(1)
+    var card2 = items.resultBoard.getValue(2)
+    // handles the first empty cards as zeros
+    if ((items.levels[currentLevel].digits === 3) && (card2 === -1)) card2 = 0
+    if ((items.levels[currentLevel].digits === 2) && (card1 === -1)) card1 = 0
     var ok = (items.displayTokens.tokBar.value === items.resultBoard.getValue(0))
     if (items.levels[currentLevel].digits > 1) {
-        ok &= (items.displayTokens.tokTab.value === items.resultBoard.getValue(1))
+        ok &= (items.displayTokens.tokTab.value === card1)
     }
     if (items.levels[currentLevel].digits > 2) {
-        ok &= (items.displayTokens.tokCub.value === items.resultBoard.getValue(2))
+        ok &= (items.displayTokens.tokCub.value === card2)
     }
     if (ok) {
         items.bonus.good("sun")

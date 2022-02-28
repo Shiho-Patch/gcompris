@@ -93,9 +93,9 @@ ActivityBase {
                 anchors.left: mainArea.left
                 anchors.right: mainArea.right
                 spacing: 5
-                GoalBoard   { id: goalBoard }
-                DropBoard   { id: dropBoard; z: 2 }
-                TokenBoard  { id: tokenBoard }
+                GoalBoard { id: goalBoard }
+                DropBoard { id: dropBoard; z: 2 }
+                TokenBoard { id: tokenBoard }
             }
         }
 
