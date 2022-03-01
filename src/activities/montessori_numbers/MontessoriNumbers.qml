@@ -38,9 +38,6 @@ ActivityBase {
             activity.stop.connect(stop)
         }
 
-        onWidthChanged:  Activity.refreshLevel()
-        onHeightChanged: Activity.refreshLevel()
-
         // Add here the QML items you need to access in javascript
         QtObject {
             id: items
@@ -52,9 +49,12 @@ ActivityBase {
             property alias displayTokens: displayTokens
             property alias resultBoard: resultBoard
             property alias cardsBoard: cardsBoard
+            property alias score: score
             property alias locale: background.locale
-//            property alias  goalText: goalText        // for debugging purpose
+            property alias  goalText: goalText        // for debugging purpose
             property var levels: activity.datasetLoader.data
+            property int currentSubLevel: 0
+            property int nbSubLevel
             property int nbDigits
             property int selectedItem
             property int rangeMin
@@ -65,14 +65,14 @@ ActivityBase {
         onStart: { Activity.start(items) }
         onStop: { Activity.stop() }
 
-//        GCText {        // for debugging purpose
-//            id: goalText
-//            anchors.top: parent.top
-//            anchors.left: parent.left
-//            text: ""
-//            fontSize: smallSize
-//            visible: true
-//        }
+        GCText {        // for debugging purpose
+            id: goalText
+            anchors.top: parent.top
+            anchors.left: parent.left
+            text: ""
+            fontSize: smallSize
+            visible: true
+        }
 
         Rectangle {
             id: mainArea
@@ -132,12 +132,23 @@ ActivityBase {
         BarButton {
             id: okButton
             source: "qrc:/gcompris/src/core/resource/bar_ok.svg"
-            width: 50 * ApplicationInfo.ratio
+            width: 60 * ApplicationInfo.ratio
             anchors.top: mainArea.top
             anchors.right: mainArea.right
             sourceSize.width: width
             onClicked: Activity.checkResult()
             mouseArea.enabled: !bonus.isPlaying
+        }
+
+        Score {
+            id: score
+            numberOfSubLevels: items.nbSubLevel
+            currentSubLevel: items.currentSubLevel
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: undefined
+            anchors.bottom: undefined
+            scale: 0.7
         }
 
         Bonus {

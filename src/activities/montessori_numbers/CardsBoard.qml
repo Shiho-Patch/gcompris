@@ -21,31 +21,15 @@ Rectangle {
     anchors.horizontalCenter: parent.horizontalCenter
     color: "transparent"
 
-    property int selectorItemSize: Core.fitItems(cardsBoard.width - mainArea.itemsMargin, cardsBoard.height - mainArea.itemsMargin, selector.count)
-
     ListView {
         id: selector
         model: mainArea.mainBase
         width: (mainArea.mainBase * 2 * mainArea.tokenSize) + ((mainArea.mainBase - 1) * spacing)
         height: 3 * mainArea.tokenSize
-        contentHeight: cardsBoard.selectorItemSize
-        contentWidth: cardsBoard.selectorItemSize
         spacing: 10
         orientation: ListView.Horizontal
         interactive: false
         currentIndex: -1
-
-//        highlightFollowsCurrentItem: true
-//        highlight: Rectangle {
-//            color: "red"
-//            border.width: 3
-//            border.color: "black"
-//            opacity: 0.6
-//            x: selector.currentItem.x;
-//            visible: false
-//            Behavior on x { SpringAnimation { spring: 2; damping: 0.2 } }
-//            Behavior on y { SpringAnimation { spring: 2; damping: 0.2 } }
-//        }
 
         delegate: Item {
             id: selectorItem

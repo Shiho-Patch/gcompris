@@ -10,49 +10,16 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("From 0 to 999.")
-    difficulty: 4
+    objective: qsTr("Between 0 and 19 (shuffled).")
+    difficulty: 2
 
     data: [
         {
+            "digits": 2,
             "rangeMin": 0,
-            "rangeMax": 999,
-            "digits": 3
-        },
-        {
-            "rangeMin": 0,
-            "rangeMax": 999,
-            "digits": 3
-        },
-        {
-            "rangeMin": 0,
-            "rangeMax": 999,
-            "digits": 3
-        },
-        {
-            "rangeMin": 0,
-            "rangeMax": 999,
-            "digits": 3
-        },
-        {
-            "rangeMin": 0,
-            "rangeMax": 999,
-            "digits": 3
-        },
-        {
-            "rangeMin": 0,
-            "rangeMax": 999,
-            "digits": 3
-        },
-        {
-            "rangeMin": 0,
-            "rangeMax": 999,
-            "digits": 3
-        },
-        {
-            "rangeMin": 0,
-            "rangeMax": 999,
-            "digits": 3
+            "rangeMax": 19,
+            "ordered": false,
+            "subLevels": 20
         }
     ]
 }
