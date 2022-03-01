@@ -73,21 +73,6 @@ ActivityBase {
             anchors.margins: 5
             color: "transparent"
 
-            // Remove element when dragging out from cub, tab and bar
-//            DropArea {
-//                id: backDrop
-//                anchors.fill: parent
-//                keys: [ "dropcub", "droptab", "dropBar" ]
-//                onDropped: {
-//                    if (drop.source.parent.parent === dropBoard.tokCub)
-//                        dropBoard.tokCub.value--
-//                    else if (drop.source.parent.parent === dropBoard.tokTab)
-//                        dropBoard.tokTab.value--
-//                    else if (drop.source.parent.parent === dropBoard.tokBar)
-//                        dropBoard.tokBar.value--
-//                }
-//            }
-
             Column {
                 anchors.top: parent.top
                 anchors.left: mainArea.left

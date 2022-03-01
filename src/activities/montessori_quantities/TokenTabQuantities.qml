@@ -142,31 +142,6 @@ Rectangle {
         duration: 500
     }
 
-    // Drag or clic in tokentab
-    MouseArea {
-        id: dragArea
-        anchors.fill: (tokenTab.draggable) ? parent : undefined
-        drag.target: (tokenTab.draggable) ? parent : undefined
-        drag.axis: Drag.XAndYAxis
-        drag.smoothed: false
-        onReleased: parent.Drag.drop()
-    }
-
-    Drag.active: dragArea.drag.active
-    Drag.keys: [ "dropcub" ]
-    Drag.hotSpot {
-        x: tokenTab.width / 2
-        y: tokenTab.height / 2
-    }
-
-    states: [
-        State {
-            name: 'dragged'
-            when: tokenTab.Drag.active
-            PropertyChanges { target: tokenTab; x: x; y: y }
-        }
-    ]
-
     SwingAnimation {
         id: anim
         target: tabRow

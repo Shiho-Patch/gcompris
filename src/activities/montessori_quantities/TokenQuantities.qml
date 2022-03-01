@@ -54,21 +54,6 @@ Rectangle {
         onReleased: parent.Drag.drop()
     }
 
-    Drag.active: dragArea.drag.active
-    Drag.keys: [ "dropBar" ]
-    Drag.hotSpot {
-        x: token.width / 2
-        y: token.height / 2
-    }
-
-    states: [
-        State {
-            name: 'dragged'
-            when: token.Drag.active
-            PropertyChanges { target: token; x: x; y: y }
-        }
-    ]
-
     SwingAnimation {
         id: anim
         target: token
