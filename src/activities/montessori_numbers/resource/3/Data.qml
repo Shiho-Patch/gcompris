@@ -6,20 +6,20 @@
  *   Bruno Anselme <be.root@free.fr>
  *
  *   SPDX-License-Identifier: GPL-3.0-or-later
-*/
+ */
 import GCompris 1.0
 
 Data {
-    objective: qsTr("Between 0 and 19 (ordered).")
-    difficulty: 2
+    objective: qsTr("Between 1 and 4.")
+    difficulty: 1
 
     data: [
         {
-            "digits": 2,
-            "rangeMin": 0,
-            "rangeMax": 19,
+            "digits": 1,
+            "rangeMin": 1,
+            "rangeMax": 4,
             "ordered": true,
-            "subLevels": 20
+            "subLevels": 4
         }
     ]
 }

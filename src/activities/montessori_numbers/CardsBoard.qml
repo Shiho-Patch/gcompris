@@ -23,8 +23,8 @@ Rectangle {
 
     ListView {
         id: selector
-        model: mainArea.mainBase
-        width: (mainArea.mainBase * 2 * mainArea.tokenSize) + ((mainArea.mainBase - 1) * spacing)
+        model: Math.min(mainArea.mainBase, items.rangeMax)
+        width: (model * 2 * mainArea.tokenSize) + ((model - 1) * spacing)
         height: 3 * mainArea.tokenSize
         spacing: 10
         orientation: ListView.Horizontal

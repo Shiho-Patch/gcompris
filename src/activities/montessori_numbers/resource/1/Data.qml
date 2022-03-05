@@ -10,16 +10,16 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("Between 1 and 10 (ordered).")
+    objective: qsTr("Between 1 and 2.")
     difficulty: 1
 
     data: [
         {
             "digits": 1,
             "rangeMin": 1,
-            "rangeMax": 10,
+            "rangeMax": 2,
             "ordered": true,
-            "subLevels": 10
+            "subLevels": 2
         }
     ]
 }

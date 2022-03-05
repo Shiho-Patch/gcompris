@@ -91,6 +91,7 @@ function initGoals() {
 function checkResult(index, value) {
     var card1 = items.resultBoard.getValue(1)
     var card2 = items.resultBoard.getValue(2)
+    items.selectedItem = -1     // stops swinging card
     // handles the first empty cards as zeros
     if ((items.levels[currentLevel].digits === 3) && (card2 === -1)) card2 = 0
     if ((items.levels[currentLevel].digits === 2) && (card1 === -1)) card1 = 0
@@ -122,7 +123,7 @@ function playLetter(letter) {
 }
 
 function initLevel() {
-    items.audioVoices.clearQueue()
+//    items.audioVoices.clearQueue()
     items.bar.level = currentLevel + 1
     items.nbDigits = items.levels[currentLevel].digits
     items.displayTokens.digits = items.nbDigits

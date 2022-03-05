@@ -38,7 +38,6 @@ Rectangle {
         onClicked: {
             if (items.selectedItem !== -1) {
                 cardNum.value = (items.nbDigits === 1) ? (items.selectedItem + 1) : items.selectedItem
-                items.audioVoices.play("qrc:/gcompris/src/core/resource/sounds/scroll.wav")
                 items.selectedItem = -1                     // stop swinging card
             }
         }

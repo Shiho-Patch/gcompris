@@ -1,6 +1,6 @@
 /* GCompris - ActivityInfo.qml
  *
- * Copyright (C) 2020 Bruno ANSELME <be.root@free.fr>
+ * Copyright (C) 2022 Bruno ANSELME <be.root@free.fr>
  *
  * Authors:
  *   Bruno Anselme <be.root@free.fr>
@@ -28,5 +28,5 @@ ActivityInfo {
     credit: ""
     section: "math numeration"
     createdInVersion: 30000
-    levels: "1,2,3,4,5,6"
+    levels: "1,2,3,4,5,6,7,8,9,10,11,12,13"
 }
