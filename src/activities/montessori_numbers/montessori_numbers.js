@@ -27,6 +27,13 @@ var cardCount = 3                   // Between 1 and 3
 var goal = 0                        // Goal, integer value
 var locale = ""
 
+var tutorialInstructions = [
+            {
+                "instruction": qsTr("Find the numbers of tokens displayed. Click on a card number, click again in an empty card above.")                ,
+                "instructionQml": ""
+            }
+        ];
+
 function start(items_) {
     items = items_
     // register the voices for the locale
@@ -58,7 +65,6 @@ function newGoal() {
     items.displayTokens.tokBar.value = unit
     items.displayTokens.tokTab.value = ten
     items.displayTokens.tokCub.value = hundred
-//    items.goalText.text = goal      // for debugging purpose
 }
 
 function rangeArray(start, end) {                                   // fill array with incremental values
@@ -73,7 +79,7 @@ function initGoals() {
         for (n = items.rangeMin; n <= items.rangeMax; n++) {        // Fill tmpArray with all values
             tmpArray.push(n)
         }
-        if (!items.levels[currentLevel].ordered) {                  // shuffle elements
+        if (!items.levels[currentLevel].ordered) {                  // shuffle elements if needed
             while (tmpArray.length > 0) {
                 goalsArray.push(tmpArray.splice(Math.floor(Math.random() * tmpArray.length), 1)[0])     // Take first element of returned array
             }
@@ -123,7 +129,6 @@ function playLetter(letter) {
 }
 
 function initLevel() {
-//    items.audioVoices.clearQueue()
     items.bar.level = currentLevel + 1
     items.nbDigits = items.levels[currentLevel].digits
     items.displayTokens.digits = items.nbDigits

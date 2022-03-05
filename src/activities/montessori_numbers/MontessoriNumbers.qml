@@ -51,7 +51,6 @@ ActivityBase {
             property alias cardsBoard: cardsBoard
             property alias score: score
             property alias locale: background.locale
-            property alias  goalText: goalText        // for debugging purpose
             property var levels: activity.datasetLoader.data
             property int currentSubLevel: 0
             property int nbSubLevel
@@ -65,13 +64,22 @@ ActivityBase {
         onStart: { Activity.start(items) }
         onStop: { Activity.stop() }
 
-        GCText {        // for debugging purpose
-            id: goalText
-            anchors.top: parent.top
-            anchors.left: parent.left
-            text: ""
-            fontSize: smallSize
+        // Tutorial section
+        Image {
+            id: tutorialImage
+            source: "qrc:/gcompris/src/activities/guesscount/resource/backgroundW01.svg"
+            anchors.fill: parent
             visible: true
+            z: 5
+            Tutorial {
+                id: tutorialSection
+                useImage: false
+                tutorialDetails: Activity.tutorialInstructions
+                onSkipPressed: {
+                    Activity.initLevel()
+                    tutorialImage.visible = false
+                }
+            }
         }
 
         Rectangle {
@@ -148,7 +156,8 @@ ActivityBase {
             anchors.left: parent.left
             anchors.right: undefined
             anchors.bottom: undefined
-            scale: 0.7
+            visible: !tutorialImage.visible
+            scale: 0.6
         }
 
         Bonus {

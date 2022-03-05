@@ -20,7 +20,7 @@ ActivityInfo {
     description: qsTr("Find the numbers of tokens displayed.")
     //intro: "put here in comment the text for the intro voice"
     //: Help goal
-    goal: ""
+    goal:  qsTr("Find the numbers of tokens displayed. Click on a card number, put this number in the empty card above.")
     //: Help prerequisite
     prerequisite: ""
     //: Help manual
