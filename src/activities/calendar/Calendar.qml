@@ -83,6 +83,63 @@ ActivityBase {
             color: "black"
             opacity: 0.3
         }
+
+        Rectangle {
+            id: navigationBar
+            anchors.top: calendarBox.top
+            anchors.horizontalCenter: calendarBox.horizontalCenter
+            anchors.topMargin: calendarBox.height * 0.02
+            height: calendarBox.height * 0.96 * 0.12
+            width: calendar.width
+            color: "#f2f2f2"
+
+            BarButton {
+                id: previousMonth
+                height: parent.height * 0.8
+                width: previousMonth.height
+                sourceSize.height: previousMonth.height
+                sourceSize.width: previousMonth.width
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.left: parent.left
+                anchors.leftMargin: parent.height * 0.1
+                source: "qrc:/gcompris/src/core/resource/scroll_down.svg"
+                rotation: 90
+                visible: calendar.navigationBarVisible && (calendar.currentDate.getFullYear() > calendar.minimumDate.getFullYear() || (calendar.currentDate.getFullYear() == calendar.minimumDate.getFullYear() && calendar.currentDate.getMonth() > calendar.minimumDate.getMonth()))
+                onClicked: {
+                    calendar.showPreviousMonth();
+                }
+            }
+            GCText {
+                id: dateText
+                visible: calendar.navigationBarVisible
+                text: grid.title
+                color: "#373737"
+                horizontalAlignment: Text.AlignHCenter
+                fontSizeMode: Text.Fit
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.left: previousMonth.right
+                anchors.leftMargin: 2
+                anchors.right: nextMonth.left
+                anchors.rightMargin: 2
+            }
+            BarButton {
+                id: nextMonth
+                height: previousMonth.height
+                width: nextMonth.height
+                sourceSize.height: nextMonth.height
+                sourceSize.width: nextMonth.width
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.right: parent.right
+                anchors.rightMargin: previousMonth.anchors.leftMargin
+                source: "qrc:/gcompris/src/core/resource/scroll_down.svg"
+                rotation: 270
+                visible: calendar.navigationBarVisible && (calendar.currentDate.getFullYear() < calendar.maximumDate.getFullYear() || (calendar.currentDate.getFullYear() == calendar.maximumDate.getFullYear() && calendar.currentDate.getMonth() < calendar.maximumDate.getMonth()));
+                onClicked: {
+                    calendar.showNextMonth();
+                }
+            }
+        }
+
         Rectangle {
             anchors.fill: calendar
             color: "#F2F2F2"
@@ -90,8 +147,9 @@ ActivityBase {
         GridLayout {
             id: calendar
             width: calendarBox.width * 0.96
-            height: calendarBox.height * 0.96
-            anchors.centerIn: calendarBox
+            height: calendarBox.height * 0.96 - navigationBar.height
+            anchors.top: navigationBar.bottom
+            anchors.horizontalCenter: calendarBox.horizontalCenter
             columns: 1
 
             property bool navigationBarVisible
@@ -157,59 +215,6 @@ ActivityBase {
                 calendar.selectedDay = calendar.currentDate.getDate();
             }
 
-            Rectangle {
-                id: navigationBar
-                height: calendar.height * 0.12
-                width: calendar.width
-                color: "#f2f2f2"
-                visible: calendar.navigationBarVisible
-
-                BarButton {
-                    id: previousMonth
-                    height: parent.height * 0.8
-                    width: previousMonth.height
-                    sourceSize.height: previousMonth.height
-                    sourceSize.width: previousMonth.width
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.left: parent.left
-                    anchors.leftMargin: parent.height * 0.1
-                    source: "qrc:/gcompris/src/core/resource/scroll_down.svg"
-                    rotation: 90
-                    visible: calendar.currentDate.getFullYear() > calendar.minimumDate.getFullYear() || (calendar.currentDate.getFullYear() == calendar.minimumDate.getFullYear() && calendar.currentDate.getMonth() > calendar.minimumDate.getMonth())
-                    onClicked: {
-                        calendar.showPreviousMonth();
-                    }
-                }
-                GCText {
-                    id: dateText
-                    text: grid.title
-                    color: "#373737"
-                    horizontalAlignment: Text.AlignHCenter
-                    fontSizeMode: Text.Fit
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.left: previousMonth.right
-                    anchors.leftMargin: 2
-                    anchors.right: nextMonth.left
-                    anchors.rightMargin: 2
-                }
-                BarButton {
-                    id: nextMonth
-                    height: previousMonth.height
-                    width: nextMonth.height
-                    sourceSize.height: nextMonth.height
-                    sourceSize.width: nextMonth.width
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.right: parent.right
-                    anchors.rightMargin: previousMonth.anchors.leftMargin
-                    source: "qrc:/gcompris/src/core/resource/scroll_down.svg"
-                    rotation: 270
-                    visible: calendar.currentDate.getFullYear() < calendar.maximumDate.getFullYear() || (calendar.currentDate.getFullYear() == calendar.maximumDate.getFullYear() && calendar.currentDate.getMonth() < calendar.maximumDate.getMonth())
-                    onClicked: {
-                        calendar.showNextMonth();
-                    }
-                }
-            }
-
             DayOfWeekRow {
                 id: dayOfWeekRow
                 locale: grid.locale
@@ -226,7 +231,8 @@ ActivityBase {
                         minimumPixelSize: 1
                         font.pixelSize: items.horizontalLayout ? parent.height * 0.7 : parent.width * 0.2
                         color: "#373737"
-                        anchors.fill: parent
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.verticalCenter: parent.verticalCenter
                     }
                 }
                 Layout.fillWidth: true
