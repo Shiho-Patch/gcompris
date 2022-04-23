@@ -42,7 +42,7 @@ if(ANDROID AND Qt5Widgets_VERSION_STRING VERSION_GREATER_EQUAL "5.14.0")
   string(REGEX REPLACE "^.(.*)" "${FIRST_LETTER}\\1" ANDROID_ABI_CAP "${ANDROID_ABI}")
   set(CALENDAR_MAKE_PROGRAM ${CALENDAR_MAKE_PROGRAM} -f Makefile.${ANDROID_ABI_CAP})
   # I didn't find a better way to copy the libraries to the lib folder only on Android when doing an aab package...
-  set(EXTRA_INSTALL_ANDROID_CALENDAR ${CMAKE_COMMAND} -E make_directory ${CMAKE_LIBRARY_OUTPUT_DIRECTORY} && ${CMAKE_COMMAND} -E copy ${_calendar_library_dir}${_calendar_library_file} ${CMAKE_LIBRARY_OUTPUT_DIRECTORY} && )
+  set(EXTRA_INSTALL_ANDROID_CALENDAR ${CMAKE_COMMAND} -E make_directory ${CMAKE_LIBRARY_OUTPUT_DIRECTORY} && ${CMAKE_COMMAND} -E copy ${_calendar_library_dir}${_calendar_library_file} ${CMAKE_LIBRARY_OUTPUT_DIRECTORY}/libqtquickcalendarplugin_${ANDROID_ABI}.so && )
 endif()
 
 # for visual studio, we need to create a vcxproj
