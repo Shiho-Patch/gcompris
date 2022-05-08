@@ -53,6 +53,8 @@ Rectangle {
             } else if (Activity._operator == " / ") {
                 fault +=  num1 + " / " + num2 + " = " + (num1 / num2)
             }
+            fault += "<br>"
+
         } else if (activity.type == "primes") {
             if (num1 === 1) {
                 fault += qsTr("1 is not a prime number.")
@@ -64,23 +66,20 @@ Rectangle {
                 if ((num1 / div) % 1 == 0)
                     divisors.push(div)
             }
-
-            fault += qsTr("%1 is divisible by %2").arg(num1).arg(divisors[0])
-
-            if (divisors.length > 2) {
-                for (var div = 1; div < divisors.length - 1; ++div) {
-                    fault += ", " + divisors[div]
-                }
+            var divisorString = "<ul>"
+            for (var div = 0; div < divisors.length; ++div) {
+                divisorString += "<li> " + divisors[div] + "</li>"
             }
-
-            fault += " " + qsTr("and") + " " + divisors[divisors.length - 1] + "."
+            divisorString += "</ul>"
+            //: the first argument corresponds to a number and the second argument corresponds to its divisors formatted as an unordered html format (<ul><li>number 1</li>...</ul>)
+            fault += qsTr("%1 is a non-prime number, its divisors are: %2").arg(num1).arg(divisorString)
 
         } else if (activity.type == "factors") {
             // First we find the multiples of the wrong number.
             var multiples = "" + num1*2 + ", " + num1*3 + ", " + num1*4
 
-            fault += qsTr("Multiples of %1 include %2, ").arg(num1).arg(multiples)
-            fault += qsTr("but %1 is not a multiple of %2.").arg(Activity.getGoal()).arg(num1)
+            fault += qsTr("Multiples of %1 include %2, but %3 is not a multiple of %4.").arg(num1).arg(multiples).arg(Activity.getGoal()).arg(num1) + "<br>"
+
         } else if (activity.type == "multiples") {
             // First we find divisors of the wrong number.
             var divisors = []
@@ -88,16 +87,14 @@ Rectangle {
                 if ((num1 / div) % 1 == 0)
                     divisors.push(div)
             }
-
-            fault += divisors[0]
-
-            if (divisors.length > 2) {
-                for (var div = 1; div < divisors.length - 1; ++div) {
-                    fault += ", " + divisors[div]
-                }
+            var divisorString = "<ul>"
+            for (var div = 0; div < divisors.length; ++div) {
+                divisorString += "<li> " + divisors[div] + "</li>"
             }
+            divisorString += "</ul>"
+            //: the first argument corresponds to a number and the second argument corresponds to its divisors formatted as an unordered html format (<ul><li>number 1</li>...</ul>
+            fault += qsTr("Divisors of %1 are: %2").arg(num1).arg(divisorString)
 
-            fault += " " + qsTr("and %1 are the divisors of %2.").arg(divisors[divisors.length - 1]).arg(num1)
         }
     }
 
@@ -126,7 +123,7 @@ Rectangle {
         anchors.fill: parent
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
-        text: fault + "<br>" + qsTr("Press \"Return\" or click on me to continue.")
+        text: fault + qsTr("Press \"Return\" or click on me to continue.")
         fontSizeMode: Text.Fit
         minimumPointSize: 10
         fontSize: 28
