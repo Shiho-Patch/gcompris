@@ -7,7 +7,7 @@
  *
  *   SPDX-License-Identifier: GPL-3.0-or-later
  */
-import QtQuick 2.9
+import QtQuick 2.12
 import CM 1.0
 //import assets 1.0
 import "../../core"

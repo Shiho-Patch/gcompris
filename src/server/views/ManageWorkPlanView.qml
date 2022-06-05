@@ -14,7 +14,7 @@ import QtQml.Models 2.12
 import CM 1.0
 import "../components"
 import "../../core"
-import QtQuick.Controls 2.2
+import QtQuick.Controls 2.12
 import "."
 
 Item {

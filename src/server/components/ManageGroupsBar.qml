@@ -7,10 +7,9 @@
  *
  *   SPDX-License-Identifier: GPL-3.0-or-later
  */
-import QtQuick 2.9
+import QtQuick 2.12
 import QtQuick.Layouts 1.12
 import "../../core"
-import QtQuick.Dialogs 1.3
 import QtQuick.Controls 2.3
 
 import "../components"
