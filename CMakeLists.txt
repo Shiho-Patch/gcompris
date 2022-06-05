@@ -120,9 +120,9 @@ if((UNIX AND NOT APPLE AND NOT SAILFISHOS AND NOT ANDROID) OR WIN32)
     find_package(OpenSSL REQUIRED)
 endif()
 
-find_package(KF5 QUIET COMPONENTS
-    DocTools
-)
+#find_package(KF5 QUIET COMPONENTS
+#    DocTools
+#)
 if(ECM_FOUND)
     include(KDEInstallDirs)
 
