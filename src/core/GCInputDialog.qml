@@ -93,6 +93,12 @@ Item {
      */
     signal button2Hit
 
+    /**
+     * By default, we should close the dialog whenever a choice has been made.
+     * In some cases (an error), we don't want to close it so we let the choice.
+     */
+    property bool closeDialogOnClick: true
+
     property alias active: loader.active
     property alias loader: loader
     focus: true
@@ -103,7 +109,7 @@ Item {
     }
 
     onStart: { opacity = 1; }
-    onStop: { opacity = 0;}
+    onStop: { opacity = 0; }
     //onClose: destroy()
 
     Behavior on opacity { NumberAnimation { duration: 200 } }
@@ -216,7 +222,9 @@ Item {
             visible: text != ""
             onClicked: {
                 gcdialog.button1Hit()
-                gcdialog.stop()
+                if(closeDialogOnClick) {
+                    gcdialog.stop()
+                }
             }
         }
 
@@ -234,7 +242,9 @@ Item {
             visible: text != ""
             onClicked: {
                 gcdialog.button2Hit()
-                gcdialog.stop()
+                if(closeDialogOnClick) {
+                    gcdialog.stop()
+                }
             }
         }
     }

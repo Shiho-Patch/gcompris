@@ -48,6 +48,12 @@ void UserData::setPassword(const QString &password)
     emit newPassword();
 }
 
+void UserData::setConnectionStatus(const ConnectionStatus::Value status)
+{
+    m_status = status;
+    emit newConnectionStatus();
+}
+
 const QString &UserData::getName() const
 {
     return m_name;
@@ -61,6 +67,11 @@ const QString &UserData::getDateOfBirth() const
 const QString &UserData::getPassword() const
 {
     return m_password;
+}
+
+const ConnectionStatus::Value UserData::getConnectionStatus() const
+{
+    return m_status;
 }
 
 bool UserData::hasGroup(GroupData *g)

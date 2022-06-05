@@ -41,6 +41,8 @@ public:
     QStringList ui_groupsFiltered();
     models::Client *newClient();
 
+    bool checkPassword(const QString &login, const QString &password);
+
 public slots:
     void createGroup(const QString &groupName);
     void updateGroup(const QString &oldGroupName, const QString &newGroupName);

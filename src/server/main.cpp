@@ -80,6 +80,8 @@ int main(int argc, char *argv[])
     controllers::MasterController masterController;
     engine.rootContext()->setContextProperty("masterController", &masterController);
     controllers::NetworkController networkController;
+    networkController.setMasterController(&masterController);
+
     engine.rootContext()->setContextProperty("networkController", &networkController);
     engine.load(QUrl("qrc:/gcompris/src/server/main.qml"));
 
@@ -95,6 +97,7 @@ int main(int argc, char *argv[])
     qmlRegisterType<models::Address>("CM", 1, 0, "Address");
     qmlRegisterType<models::Client>("CM", 1, 0, "Client");
     qmlRegisterType<models::Contact>("CM", 1, 0, "Contact");
+    qmlRegisterUncreatableType<ConnectionStatus>("CM", 1, 0, "ConnectionStatus", "Not creatable as it is an enum type");
 
     // add import path for shipped qml modules:
     engine.addImportPath(QStringLiteral("%1/../lib/qml")

@@ -14,6 +14,9 @@ class QTcpServer;
 class QTcpSocket;
 class QUdpSocket;
 
+#include "gcompris.pb.h"
+
+#include <unordered_map>
 #include <QQmlEngine>
 #include <QJSEngine>
 
@@ -39,11 +42,18 @@ class NetworkController : public QObject
 {
     Q_OBJECT
 
+    Q_PROPERTY(QStringList allInterfaces READ getAllInterfaces CONSTANT)
+
 public:
     explicit NetworkController(QObject *parent = nullptr);
 
     Q_INVOKABLE void broadcastDatagram(const QString &broadcastIp, const QString &deviceId);
     Q_INVOKABLE void sendLoginList(const QStringList &selectedUsers);
+    Q_INVOKABLE void disconnectSession(const QStringList &selectedUsers = QStringList());
+
+   Q_INVOKABLE QStringList getAllInterfaces() const;
+
+   void setMasterController(MasterController *masterController);
 
 private slots:
     void newTcpConnection();
@@ -52,10 +62,13 @@ private slots:
 
 private:
     QTcpServer *tcpServer;
-    QList<QTcpSocket *> list;
+    std::unordered_map<QTcpSocket *, UserData*> usersMap;
     QUdpSocket *udpSocket;
 
+    MasterController *m_masterController;
     std::map<QTcpSocket *, QByteArray> buffers;
+
+    void replyLoginStatus(QTcpSocket *sock, const std::string &login, const network::LoginStatus &status);
 signals:
     void newClientReceived(QTcpSocket *socket);
     void clientDisconnected(QTcpSocket *socket);

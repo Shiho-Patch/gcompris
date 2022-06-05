@@ -329,6 +329,12 @@ QStringList MasterController::ui_groupsFiltered()
     return implementation->groupFilterName;
 }
 
+bool MasterController::checkPassword(const QString &login, const QString &password)
+{
+    // todo
+    return true;
+}
+
 void MasterController::selectClient(Client *client)
 {
 }

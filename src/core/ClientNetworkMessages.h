@@ -31,8 +31,8 @@ signals:
     void hostChanged();
     void portChanged();
     void connectionStatus();
-
     void loginListReceived(const QStringList& logins);
+    void loginConfirmationReceived(const QString& login, bool logOk);
     void requestConnection(const QString& requestDeviceId, const QString& serverIp);
 
 private:

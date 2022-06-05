@@ -12,6 +12,8 @@ import QtQuick.Controls 2.2
 import QtQuick.Layouts 1.12
 import QtQml.Models 2.12
 
+import CM 1.0
+
 import "../components"
 import "../../core"
 
@@ -101,20 +103,19 @@ Item {
 
                     MouseArea {
                         id: pupilDetailsRectangleMouseArea
-                        anchors.right: pupilDetailsRectangle.right //right: pupilCommandOptions.right
+                        anchors.right: pupilDetailsRectangle.right
                         anchors.top: pupilDetailsRectangle.top
                         height: pupilDetailsRectangle.height
                         width: parent.width
 
                         hoverEnabled: true
-                        onEntered: {    //modifyPupilCommandsRectangle.visible = true
+                        onEntered: {
                             pupilDetailsRectangle.color = Style.colourPanelBackgroundHover
                             pupilDetailsRectangle.editPupilRectangleVisible = true
                             pupilDetailsRectangle.optionsPupilRectangleVisible = true
 
                         }
                         onExited: {
-                            ///modifyPupilCommandsRectangle.visible = false
                             pupilDetailsRectangle.color = Style.colourBackground
                             pupilDetailsRectangle.editPupilRectangleVisible = false
                             pupilDetailsRectangle.optionsPupilRectangleVisible = false
@@ -138,6 +139,20 @@ Item {
                                     anchors.verticalCenter: parent.verticalCenter
                                     leftPadding: 20
                                 }
+                            }
+
+                            Rectangle {
+                                id: pupilStatus
+                                Layout.alignment: Qt.AlignLeft
+                                height: parent.height - 10
+                                Layout.minimumWidth: height
+                                radius: width/2
+                                border.color: "black"
+                                color: modelData.status == ConnectionStatus.NOT_CONNECTED ? "white" :
+                                       modelData.status == ConnectionStatus.BAD_PASSWORD_INPUTTED ? "yellow" :
+                                       modelData.status == ConnectionStatus.CONNECTED ? "green" :
+                                       modelData.status == ConnectionStatus.ALREADY_CONNECTED ? "red" :
+                                       modelData.status == ConnectionStatus.DISCONNECTED ? "grey" : "red"
                             }
                         }
                     }
@@ -182,10 +197,40 @@ Item {
                     var users = masterController.ui_users;
                     var usersList = [];
                     for(var i = 0 ; i < users.length; ++ i) {
-                        usersList.push(users[i].name);
+                        if(users[i].status != ConnectionStatus.CONNECTED && users[i].status != ConnectionStatus.ALREADY_CONNECTED) {
+                            usersList.push(users[i].name);
+                        }
                     }
 
                     networkController.sendLoginList(usersList);
+                }
+            }
+            ViewButton {
+                id: disconnectButton
+
+                text: qsTr("Disconnect selected pupils")
+
+                onClicked: {
+                    var usersList = [];
+                    for(var i = 0 ; i < pupilsDetailsRepeater.count ; ++ i) {
+                        if(pupilsDetailsRepeater.itemAt(i).pupilNameCheckBox.checked) {
+                            usersList.push(pupilsDetailsRepeater.itemAt(i).pupilNameCheckBox.text);
+                        }
+                    }
+                    networkController.disconnectSession(usersList);
+                }
+            }
+            ViewButton {
+                id: disconnectAllButton
+
+                text: qsTr("Disconnect everybody")
+
+                onClicked: {
+                    var usersList = [];
+                    for(var i = 0 ; i < pupilsDetailsRepeater.count ; ++ i) {
+                        usersList.push(pupilsDetailsRepeater.itemAt(i).pupilNameCheckBox.text);
+                    }
+                    networkController.disconnectSession(usersList);
                 }
             }
         }

@@ -10,6 +10,7 @@ enum Type {
   LOGIN_LIST = 2;
   LOGIN_REQUEST = 3;
   LOGIN_REPLY = 4;
+  DISCONNECT = 5;
 }
 
 enum LoginStatus {
@@ -49,4 +50,9 @@ message LoginRequest {
 /* Server replies with the status of the login */
 message LoginReply {
   LoginStatus status = 1;
+  string login = 2;
+}
+
+/* Server sends a disconnect message to the client */
+message Disconnect {
 }

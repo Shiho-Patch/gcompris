@@ -165,7 +165,7 @@ void ClientNetworkMessages::readFromSocket()
         container.ParseFromArray(tcpBuffer.constData() + sizeof(qint32), messageSize);
         qDebug() << container.type();
         switch (container.type()) {
-        case network::Type::LOGIN_LIST:
+        case network::Type::LOGIN_LIST: {
             network::LoginList loginList;
             container.data().UnpackTo(&loginList);
             QStringList logins;
@@ -175,6 +175,24 @@ void ClientNetworkMessages::readFromSocket()
             }
             emit loginListReceived(logins);
             break;
+        }
+        case network::Type::DISCONNECT: {
+            network::Disconnect disconnect;
+            container.data().UnpackTo(&disconnect);
+            // TODO do we want to display a message onscreen (you have been disconnected)?
+            disconnectFromServer();
+            break;
+        }
+        case network::Type::LOGIN_REPLY: {
+            network::LoginReply loginReply;
+            container.data().UnpackTo(&loginReply);
+            bool logOk = (loginReply.status() == network::LOGIN_OK);
+            // TODO store in conf (if we want to have it persistent for some reason, schoolwork at home(?), or locally if we want a temporary session) and prevent new login list to be displayed in main.qml
+            emit loginConfirmationReceived(loginReply.login().c_str(), logOk);
+            break;
+        }
+        default:
+            qWarning() << "Received message not handled:" << container.type();
         }
         tcpBuffer = tcpBuffer.mid(messageSize + sizeof(qint32)); // Message handled, remove it from the queue
     }

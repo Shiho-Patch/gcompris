@@ -16,6 +16,23 @@
 
 class GroupData;
 
+class ConnectionStatus
+{
+    Q_GADGET
+public:
+    enum Value {
+        NOT_CONNECTED,
+        BAD_PASSWORD_INPUTTED,
+        CONNECTED,
+        ALREADY_CONNECTED,
+        DISCONNECTED
+    };
+    Q_ENUM(Value);
+
+private:
+    explicit ConnectionStatus();
+};
+
 /**
  * @class UserData
  * @short Contains all the data relative to a user
@@ -35,6 +52,7 @@ class UserData : public DatabaseElement
     // group implies we need to update all the users when we add a grouo,
     // update a group name, remove a pupil from a group...
     Q_PROPERTY(QString groupsList READ getGroupsAsString NOTIFY newGroups)
+    Q_PROPERTY(ConnectionStatus::Value status READ getConnectionStatus NOTIFY newConnectionStatus)
 
 public:
     UserData(const QString &name = QString(), const QString &dateOfBirth = QString(), const QString &password = QString());
@@ -44,11 +62,13 @@ public:
     void setName(const QString &name);
     void setDateOfBirth(const QString &dateOfBirth);
     void setPassword(const QString &password);
+    void setConnectionStatus(const ConnectionStatus::Value status);
 
     const QString &getName() const;
     const QString &getDateOfBirth() const;
     const QString &getPassword() const;
     const QList<GroupData *> getGroups() const;
+    const ConnectionStatus::Value getConnectionStatus() const;
     QString getGroupsAsString() const;
     bool hasGroup(GroupData *g);
     void addGroup(GroupData *g);
@@ -60,12 +80,14 @@ private:
     QString m_dateOfBirth;
     QString m_name;
     QList<GroupData *> m_groups;
+    ConnectionStatus::Value m_status;
 
 signals:
     void newName();
     void newDateOfBirth();
     void newPassword();
     void newGroups();
+    void newConnectionStatus();
 };
 
 Q_DECLARE_METATYPE(UserData)

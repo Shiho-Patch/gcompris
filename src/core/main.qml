@@ -329,6 +329,7 @@ Window {
         property string requestDeviceId
         property string serverIp
         property bool requestAlreadyInProgress: false
+
         onRequestConnection: {
             // Only show request connection on menu
             if(pageView.depth !== 1 || requestAlreadyInProgress) {
@@ -366,10 +367,24 @@ Window {
         button1Text: qsTr("OK")
         button2Text: qsTr("Cancel")
         onButton1Hit: {
-            choosePassword.visible = true
-            choosePassword.start()
+            if(chooseLogin.chosenLogin == "") {
+                closeDialogOnClick = false;
+                Core.showMessageDialog(
+                    chooseLogin,
+                    qsTr("Please select a login in the list or cancel."),
+                    "", null,
+                    "", null);
+            }
+            else {
+                closeDialogOnClick = true;
+                choosePassword.visible = true;
+                choosePassword.start();
+            }
         }
-        focus: true
+        onButton2Hit: {
+            // We need to reset it in case it was changed before by selecting no login
+            closeDialogOnClick = true;
+        }
 
         property string chosenLogin
         property var model
@@ -398,7 +413,9 @@ Window {
         }
         ExclusiveGroup {
             id: exclusiveGroupItem
-            onCurrentChanged: { if(current) chooseLogin.chosenLogin = current.text; }
+            onCurrentChanged: {
+                if(current) chooseLogin.chosenLogin = current.text;
+            }
         }
     }
     GCInputDialog {
@@ -409,6 +426,8 @@ Window {
 
         message: qsTr("Select your password")
         onClose: {
+            // Reinitialise info once we have logged
+            chooseLogin.chosenLogin = ""
             chosenPassword = "";
             choosePassword.visible = false;
         }
@@ -420,7 +439,6 @@ Window {
             console.log("selected user name:", chooseLogin.chosenLogin)
             clientNetworkMessages.sendLoginMessage(chooseLogin.chosenLogin, chosenPassword)
         }
-        focus: true
 
         property string chosenPassword
         content: GridView {
