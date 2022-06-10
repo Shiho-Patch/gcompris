@@ -10,11 +10,11 @@
 import QtQuick 2.12
 import QtQuick.Layouts 1.12
 import QtQml.Models 2.12
+import QtQuick.Controls 2.12
 
 import CM 1.0
 import "../components"
 import "../../core"
-import QtQuick.Controls 2.12
 import "."
 
 Item {

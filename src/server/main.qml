@@ -48,7 +48,7 @@ Window {
     Connections {
         target: masterController.ui_navigationController
         onGoManagePupilsView: contentFrame.replace("views/ManagePupilsView.qml")
-        onGoCreateClientView: contentFrame.replace("views/CreateClientView.qml")
+        onGoFollowResultsView: contentFrame.replace("views/FollowResultsView.qml")
         onGoDashboardView: contentFrame.replace("views/DashboardView.qml")
         onGoDevicesView: contentFrame.replace("views/DevicesView.qml")
         onGoFindClientView: contentFrame.replace("views/FindClientView.qml")

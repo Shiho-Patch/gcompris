@@ -2,8 +2,6 @@
 #include <algorithm>
 #include "master-controller.h"
 
-using namespace models;
-
 namespace controllers {
 
 class MasterController::Implementation
@@ -14,8 +12,7 @@ public:
     {
         databaseController = new DatabaseController(masterController);
         navigationController = new NavigationController(masterController);
-        newClient = new Client(masterController);
-        commandController = new CommandController(masterController, databaseController, navigationController, newClient);
+        commandController = new CommandController(masterController, databaseController, navigationController);
 
         loadDatabase();
     }
@@ -56,8 +53,6 @@ public:
     QList<UserData *> usersToDisplay;
     QStringList groupFilterName;
 
-    // remove below once server ok
-    Client *newClient { nullptr };
 };
 
 MasterController::MasterController(QObject *parent) :
@@ -83,11 +78,6 @@ DatabaseController *MasterController::databaseController()
 NavigationController *MasterController::navigationController()
 {
     return implementation->navigationController;
-}
-
-Client *MasterController::newClient()
-{
-    return implementation->newClient;
 }
 
 void MasterController::createGroup(const QString &groupName)
@@ -335,7 +325,4 @@ bool MasterController::checkPassword(const QString &login, const QString &passwo
     return true;
 }
 
-void MasterController::selectClient(Client *client)
-{
-}
 }
