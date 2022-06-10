@@ -43,23 +43,8 @@ set(server_SRCS
   serverMasterController/models/GroupData.h
   serverMasterController/models/UserData.cpp
   serverMasterController/models/UserData.h
-  serverMasterController/models/client.cpp
-  serverMasterController/models/client.h
-  serverMasterController/models/address.cpp
-  serverMasterController/models/address.h
-  serverMasterController/models/contact.cpp
-  serverMasterController/models/contact.h
   serverMasterController/framework/command.cpp
   serverMasterController/framework/command.h
-  serverMasterController/data/data-decorator.cpp
-  serverMasterController/data/data-decorator.h
-  serverMasterController/data/entity-collection.h
-  serverMasterController/data/entity.cpp
-  serverMasterController/data/entity.h
-  serverMasterController/data/enumerator-decorator.cpp
-  serverMasterController/data/enumerator-decorator.h
-  serverMasterController/data/string-decorator.cpp
-  serverMasterController/data/string-decorator.h
   )
 
 # Add files that do no need to pass through the moc processor

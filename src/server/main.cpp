@@ -33,14 +33,9 @@
 #include "serverMasterController/controllers/network-controller.h"
 #include "serverMasterController/controllers/command-controller.h"
 #include "serverMasterController/controllers/navigation-controller.h"
-#include <data/enumerator-decorator.h>
-#include <data/string-decorator.h>
 #include "serverMasterController/framework/command.h"
 #include <models/GroupData.h>
 #include <models/UserData.h>
-#include <models/address.h>
-#include <models/client.h>
-#include <models/contact.h>
 
 #define GCOMPRIS_SERVER_APPLICATION_NAME "gcompris-server"
 
@@ -90,13 +85,8 @@ int main(int argc, char *argv[])
     qmlRegisterType<controllers::NavigationController>("CM", 1, 0, "NavigationController");
     qmlRegisterType<controllers::CommandController>("CM", 1, 0, "CommandController");
     qmlRegisterType<framework::Command>("CM", 1, 0, "Command");
-    qmlRegisterType<data::EnumeratorDecorator>("CM", 1, 0, "EnumeratorDecorator");
-    qmlRegisterType<data::StringDecorator>("CM", 1, 0, "StringDecorator");
     qmlRegisterType<GroupData>("CM", 1, 0, "GroupData");
     qmlRegisterType<UserData>("CM", 1, 0, "UserData");
-    qmlRegisterType<models::Address>("CM", 1, 0, "Address");
-    qmlRegisterType<models::Client>("CM", 1, 0, "Client");
-    qmlRegisterType<models::Contact>("CM", 1, 0, "Contact");
     qmlRegisterUncreatableType<ConnectionStatus>("CM", 1, 0, "ConnectionStatus", "Not creatable as it is an enum type");
 
     // add import path for shipped qml modules:

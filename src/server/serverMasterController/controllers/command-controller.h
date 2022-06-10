@@ -7,7 +7,6 @@
 #include <framework/command.h>
 #include <controllers/database-controller.h>
 #include <controllers/navigation-controller.h>
-#include <models/client.h>
 
 namespace controllers {
 
@@ -19,7 +18,7 @@ class CommandController : public QObject
     Q_PROPERTY(QQmlListProperty<framework::Command> ui_managePupilsViewContextCommands READ ui_managePupilsViewContextCommands CONSTANT)
 
 public:
-    explicit CommandController(QObject *_parent = nullptr, DatabaseController *databaseController = nullptr, controllers::NavigationController *navigationController = nullptr, models::Client *newClient = nullptr);
+    explicit CommandController(QObject *_parent = nullptr, DatabaseController *databaseController = nullptr, controllers::NavigationController *navigationController = nullptr);
     ~CommandController();
 
     QQmlListProperty<framework::Command> ui_createClientViewContextCommands();

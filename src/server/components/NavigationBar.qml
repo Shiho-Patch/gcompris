@@ -49,7 +49,7 @@ Item {
                 iconCharacter: "\uf681"
                 description: qsTr("Follow results")
                 hoverColour: "#dccd00"
-                onNavigationButtonClicked: masterController.ui_navigationController.goCreateClientView();
+                onNavigationButtonClicked: masterController.ui_navigationController.goFollowResultsView();
             }
             NavigationButton {
                 iconCharacter: "\uf0c0"

@@ -3,8 +3,6 @@
 
 #include <QObject>
 
-#include <models/client.h>
-
 namespace controllers {
 
 class NavigationController : public QObject
@@ -17,7 +15,7 @@ public:
 
 signals:
     void goManagePupilsView();
-    void goCreateClientView();
+    void goFollowResultsView();
     void goDashboardView();
     void goDevicesView();
     void goFindClientView();

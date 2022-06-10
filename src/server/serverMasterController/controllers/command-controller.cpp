@@ -4,15 +4,14 @@
 #include <QDebug>
 
 using namespace framework;
-using namespace models;
 
 namespace controllers {
 
 class CommandController::Implementation
 {
 public:
-    Implementation(CommandController *_commandController, DatabaseController *_databaseController, NavigationController *_navigationController, Client *_newClient) :
-        commandController(_commandController), databaseController(_databaseController), navigationController(_navigationController), newClient(_newClient)
+    Implementation(CommandController *_commandController, DatabaseController *_databaseController, NavigationController *_navigationController) :
+        commandController(_commandController), databaseController(_databaseController), navigationController(_navigationController)
     {
         Command *managePupilsAddPupilToGroupsCommand = new Command(commandController, QChar(0xf0c7), tr("Add to Groups"));
         QObject::connect(managePupilsAddPupilToGroupsCommand, &Command::executed, commandController, &CommandController::onManagePupilsAddPupilToGroupsExecuted);
@@ -39,16 +38,15 @@ public:
 
     DatabaseController *databaseController { nullptr };
     NavigationController *navigationController { nullptr };
-    Client *newClient { nullptr };
     QList<Command *> createClientViewContextCommands {};
     QList<Command *> findClientViewContextCommands {};
     QList<Command *> managePupilsViewContextCommands {};
 };
 
-CommandController::CommandController(QObject *parent, DatabaseController *databaseController, NavigationController *navigationController, Client *newClient) :
+CommandController::CommandController(QObject *parent, DatabaseController *databaseController, NavigationController *navigationController) :
     QObject(parent)
 {
-    implementation.reset(new Implementation(this, databaseController, navigationController, newClient));
+    implementation.reset(new Implementation(this, databaseController, navigationController));
 }
 
 CommandController::~CommandController()
