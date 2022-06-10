@@ -83,7 +83,9 @@ elseif(CMAKE_HOST_APPLE)
   set_source_files_properties(${gcompris_RES} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources")
 endif()
 
+# Either make ClientNetworkMessages within ifdef in the whole code, else add it by default
 if(BUILD_SERVER)
+  add_definitions(-DWITH_SERVER)
   list(APPEND gcompris_SRCS ClientNetworkMessages.cpp ClientNetworkMessages.h)
   include_directories(${Protobuf_INCLUDE_DIRS})
   include_directories(${CMAKE_CURRENT_BINARY_DIR})

@@ -324,6 +324,7 @@ Window {
 
     Connections {
         id: connection
+        // TODO Handle here (how?) if we want to compile without ClientNetworkMessages/protobuf when we don't build the server (do we want this?)
         target: clientNetworkMessages
 
         property string requestDeviceId

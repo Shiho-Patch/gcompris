@@ -135,12 +135,14 @@ if(ECM_FOUND)
     endif()
 endif()
 
+option(BUILD_SERVER "Build the server along the application" ON)
+
 if(BUILD_SERVER)
   set(ANDROID_WIFI_BROADCAST_PERMISSION "<uses-permission android:name=\"android.permission.ACCESS_WIFI_STATE\" />\n
     <uses-permission android:name=\"android.permission.CHANGE_WIFI_MULTICAST_STATE\" />\n
     <uses-permission android:name=\"android.permission.WAKE_LOCK\" />")
 
-  find_package(Protobuf)
+  find_package(Protobuf REQUIRED)
   if(ANDROID)
     if(Protobuf_PROTOC_EXECUTABLE)
       if(NOT TARGET protobuf::protoc)
