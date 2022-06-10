@@ -149,6 +149,8 @@ Popup {
 
                 model: masterController.ui_groups
                 delegate: CheckDelegate {
+                    id: groupSelect
+
                     text: modelData.name
 
                     width: 100
@@ -177,9 +179,15 @@ Popup {
                     currentPupil.name = pupilNameTextInput.text
                     currentPupil.dateOfBirth = pupilYearOfBirthTitleText.text
 
-                    // todo have a check list with all the existing groups instead of inputting the groups manually
-                    var groupList = groupsNamesTextInput.text.split("-");
-
+                    var groupList = [];
+                    // itemAtIndex(i) is Qt >= 5.13, so we workaround by looping
+                    // on the currentIndex to get the information
+                    for(var i = 0 ; i < groupNamesListView.count ; ++ i) {
+                        groupNamesListView.currentIndex = i;
+                        if(groupNamesListView.currentItem.checked) {
+                            groupList.push(groupNamesListView.currentItem.text);
+                        }
+                    }
                     addModifyPupilDialog.accepted(currentPupil, groupList);
                     addModifyPupilDialog.close();
                 }
@@ -193,7 +201,7 @@ Popup {
                 text: qsTr("Cancel")
 
                 onClicked: {
-                   addModifyPupilDialog.close();
+                    addModifyPupilDialog.close();
                 }
             }
         }
