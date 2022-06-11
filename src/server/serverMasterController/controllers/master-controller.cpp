@@ -27,9 +27,9 @@ public:
 
     void filterUsersView()
     {
-        usersToDisplay.clear();
+        QList<UserData *> tmpList;
         if (groupFilterName.isEmpty()) {
-            usersToDisplay << users;
+            tmpList << users;
         }
         else {
             for (UserData *user: users) {
@@ -38,10 +38,11 @@ public:
                                                       return groupFilterName.indexOf(group->getName()) != -1;
                                                   });
                 if (groupIterator != std::end(user->getGroups())) {
-                    usersToDisplay << user;
+                    tmpList << user;
                 }
             }
         }
+        usersToDisplay = tmpList;
     }
 
     MasterController *masterController { nullptr };
@@ -204,7 +205,6 @@ void MasterController::addGroupsToUser(const QString &userName, const QStringLis
         }
     }
     filterUsersView();
-    emit usersChanged();
 }
 
 void MasterController::removeGroupsToUser(const QString &userName, const QStringList &groupList)
@@ -230,7 +230,6 @@ void MasterController::removeGroupsToUser(const QString &userName, const QString
         }
     }
     filterUsersView();
-    emit usersChanged();
 }
 
 void MasterController::deleteUser(const QString &userName)
@@ -243,7 +242,6 @@ void MasterController::deleteUser(const QString &userName)
     if (implementation->databaseController->deleteUser(*user)) {
         implementation->users.removeOne(user);
         filterUsersView();
-        emit usersChanged();
         delete user;
     }
     else {

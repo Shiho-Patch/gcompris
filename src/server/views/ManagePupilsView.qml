@@ -31,19 +31,6 @@ Item {
         onGoRemovePupilToGroupsDialog: removePupilsToGroupsDialog.open()
     }
 
-    ListView {
-        id: selectedPupilsListview
-    }
-
-    Rectangle {
-        anchors.fill: parent
-        color: Style.colourBackground
-        Text {
-            anchors.centerIn: parent
-            text: qsTr("Manage Pupils View")
-        }
-    }
-
     TopBanner {
         id: topBanner
         text: qsTr("Groups and pupils management")
@@ -135,8 +122,6 @@ Item {
                 Rectangle {
                     id: pupilDetailsRectangle
 
-                    //property alias pupilNameCheckBox: pupilDetailsRectangle.pupilDetailsRectangleMouseArea.pupilDetailsRectangleRowLayout.pupilName.pupilNameCheckBox
-
                     property alias pupilNameCheckBox: pupilNameCheckBox
 
                     property bool editPupilRectangleVisible: false
@@ -150,20 +135,19 @@ Item {
 
                     MouseArea {
                         id: pupilDetailsRectangleMouseArea
-                        anchors.right: pupilDetailsRectangle.right //right: pupilCommandOptions.right
+                        anchors.right: pupilDetailsRectangle.right
                         anchors.top: pupilDetailsRectangle.top
                         height: pupilDetailsRectangle.height
                         width: parent.width
 
                         hoverEnabled: true
-                        onEntered: {    //modifyPupilCommandsRectangle.visible = true
+                        onEntered: {
                             pupilDetailsRectangle.color = Style.colourPanelBackgroundHover
                             pupilDetailsRectangle.editPupilRectangleVisible = true
                             pupilDetailsRectangle.optionsPupilRectangleVisible = true
 
                         }
                         onExited: {
-                            ///modifyPupilCommandsRectangle.visible = false
                             pupilDetailsRectangle.color = Style.colourBackground
                             pupilDetailsRectangle.editPupilRectangleVisible = false
                             pupilDetailsRectangle.optionsPupilRectangleVisible = false
@@ -218,7 +202,6 @@ Item {
                             Rectangle {
                                 id: editPupilRectangle
                                 Layout.minimumWidth: 50
-                                //Layout.alignment: Qt.AlignRight
                                 Layout.fillHeight: true
                                 height: 40
 
@@ -240,18 +223,12 @@ Item {
                                     height: parent.height
                                     width: parent.width
 
-                                    //anchors.fill: parent
                                     hoverEnabled: true
                                     onEntered: {
-                                        editIcon.color = Style.colourNavigationBarBackground //Style.colourPanelBackgroundHover
-                                        //pupilDetailsRectangle.editPupilRectangleVisible = true
-                                        //pupilDetailsRectangle.optionsPupilRectangleVisible = true
+                                        editIcon.color = Style.colourNavigationBarBackground
                                     }
                                     onExited: {
-                                        ///modifyPupilCommandsRectangle.visible = false
-                                        editIcon.color = Style.colourCommandBarFontDisabled //Style.colourBackground
-                                        //pupilDetailsRectangle.editPupilRectangleVisible = false
-                                        //pupilDetailsRectangle.optionsPupilRectangleVisible = false
+                                        editIcon.color = Style.colourCommandBarFontDisabled
                                     }
                                     onClicked: {
                                         modifyPupilDialog.pupilName = modelData.name
@@ -294,17 +271,11 @@ Item {
                                     }
 
                                     onEntered: {
-                                        //modifyPupilCommandsRectangle.visible = true
-                                        optionsIcon.color = Style.colourNavigationBarBackground //Style.colourPanelBackgroundHover
-                                        //pupilDetailsRectangle.editPupilRectangleVisible = true
-                                        //pupilDetailsRectangle.optionsPupilRectangleVisible = true
+                                        optionsIcon.color = Style.colourNavigationBarBackground
 
                                     }
                                     onExited: {
-                                        ///modifyPupilCommandsRectangle.visible = false
-                                        optionsIcon.color = Style.colourCommandBarFontDisabled //Style.colourBackground
-                                        //pupilDetailsRectangle.editPupilRectangleVisible = false
-                                        //pupilDetailsRectangle.optionsPupilRectangleVisible = false
+                                        optionsIcon.color = Style.colourCommandBarFontDisabled
                                     }
                                 }
                             }

@@ -9,14 +9,13 @@
  */
 import QtQuick 2.12
 import QtQuick.Layouts 1.12
-import "../../core"
-import QtQuick.Controls 2.3
+import QtQuick.Controls 2.12
 
+import "../../core"
 import "../components"
 
 Item {
     id: pupilsNavigationBarItem
-    property bool isCollapsed: true
     property int groupTextMargin: 30
 
     anchors {
@@ -46,7 +45,6 @@ Item {
 
             //groups header
             Rectangle {
-                id: test
                 height: 60
                 width: parent.width
 
@@ -91,10 +89,9 @@ Item {
                     anchors.fill: parent
                     onClicked: {
                         // Reset filter when clicking on "Groups"
-                        // todo add a "All" text
+                        // TODO add a "All" text
                         resetGroups = true
                         masterController.removeGroupToFilter("");
-                        masterController.filterUsersView();
                         resetGroups = false
                     }
                 }
@@ -177,13 +174,15 @@ Item {
                                 width: elipsis.width
 
                                 hoverEnabled: true
-                                onEntered: {    elipsisText.color = Style.colourNavigationBarBackground
-                                                modifyGroupCommandsRectangle.visible = true
-                                                groupNameRectangle.color = Style.colourPanelBackgroundHover
+                                onEntered: {
+                                    elipsisText.color = Style.colourNavigationBarBackground
+                                    modifyGroupCommandsRectangle.visible = true
+                                    groupNameRectangle.color = Style.colourPanelBackgroundHover
                                 }
-                                onExited: {     elipsisText.color = "grey"
-                                                modifyGroupCommandsRectangle.visible = false
-                                                groupNameRectangle.color = Style.colourBackground
+                                onExited: {
+                                    elipsisText.color = "grey"
+                                    modifyGroupCommandsRectangle.visible = false
+                                    groupNameRectangle.color = Style.colourBackground
                                 }
 
                                 Rectangle {
@@ -325,7 +324,6 @@ Item {
                onClicked: {
                    addAGroupText.color = Style.colourNavigationBarBackground
                    addGroupDialog.open()
-                   console.log("clicked ...")
                }
                onEntered: { addAGroupText.color = Style.colourNavigationBarBackground }
                onExited: { addAGroupText.color = "grey" }

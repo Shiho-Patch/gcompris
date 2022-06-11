@@ -18,20 +18,7 @@ import "../components"
 import "../../core"
 
 Item {
-    id: managePupilsView
-
-    ListView {
-        id: selectedPupilsListview
-    }
-
-    Rectangle {
-        anchors.fill: parent
-        color: Style.colourBackground
-        Text {
-            anchors.centerIn: parent
-            text: qsTr("Connect devices")
-        }
-    }
+    id: devicesView
 
     TopBanner {
         id: topBanner
@@ -44,11 +31,11 @@ Item {
     }
 
     Rectangle {
-        id: managePupilsViewRectangle
+        id: devicesViewRectangle
         anchors.left: pupilsNavigationBar.right
         anchors.top: topBanner.bottom
         anchors.bottom: parent.bottom
-        width: managePupilsView.width / 2
+        width: devicesView.width / 2
 
         ColumnLayout {
             id: pupilsDetailsColumn
@@ -68,7 +55,7 @@ Item {
 
                 Rectangle {
                     id: pupilNameHeader
-                    width: managePupilsViewRectangle.width - 10
+                    width: devicesViewRectangle.width - 10
                     height: parent.height
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
@@ -95,7 +82,7 @@ Item {
                     property bool editPupilRectangleVisible: false
                     property bool optionsPupilRectangleVisible: false
 
-                    width: managePupilsViewRectangle.width
+                    width: devicesViewRectangle.width
                     height: 40
 
                     border.color: "green"
@@ -160,7 +147,7 @@ Item {
             }
         }
         Column {
-            anchors.left: managePupilsViewRectangle.right
+            anchors.left: devicesViewRectangle.right
             anchors.right: parent.right
             Label {
                 text: qsTr("Broadcast ip")

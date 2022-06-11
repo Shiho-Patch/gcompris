@@ -8,13 +8,13 @@
  *   SPDX-License-Identifier: GPL-3.0-or-later
  */
 import QtQuick 2.12
-import "../../core"
 import QtQuick.Controls 2.12
+import "../../core"
 
 Popup {
     id: addModifyGroupDialog
 
-    property string label: "To be modified in calling element."
+    property string label
     property bool textInputReadOnly: false
 
     property alias groupName: addModifyGroupNameTextInput.text
@@ -24,8 +24,11 @@ Popup {
     width: 600
     height: 200
     modal: true
-    focus: true
     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
+
+    // Always force focus on the text input when displaying the popup
+    onOpened: addModifyGroupNameTextInput.forceActiveFocus();
+
     Text {
         id: groupDialogText
 
@@ -45,14 +48,13 @@ Popup {
         y: parent.height / 3
         cursorVisible: false
         selectByMouse: true
-        focus: true
         anchors {
+            topMargin: 20
             top: groupDialogText.bottom
             left: parent.left
             right: parent.right
         }
         readOnly: textInputReadOnly
-        Component.onCompleted: addModifyGroupNameTextInput.forceActiveFocus()
     }
 
     Rectangle {
@@ -83,9 +85,7 @@ Popup {
         anchors.right: saveButton.left
         anchors.bottom: parent.bottom
         text: qsTr("Cancel")
-
         onClicked: {
-           console.log("cancel...")
            addModifyGroupDialog.close();
         }
     }

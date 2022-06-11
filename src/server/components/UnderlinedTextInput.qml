@@ -17,6 +17,7 @@ Item {
     property string defaultText: "Default text, must be set in calling element"
     property alias text: textInput.text
 
+    onFocusChanged: { if(focus) textInput.forceActiveFocus(); }
     TextInput {
         id: textInput
 

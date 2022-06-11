@@ -27,10 +27,12 @@ Popup {
 
     anchors.centerIn: Overlay.overlay
     width: 600
-    height: 400
+    height: 500
     modal: true
     focus: true
     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
+
+    onOpened: pupilNameTextInput.forceActiveFocus();
 
     ColumnLayout {
         height: parent.height
@@ -42,7 +44,7 @@ Popup {
 
             Layout.preferredHeight: 40
             Layout.preferredWidth: errorMessage.implicitWidth
-            Layout.alignment : Qt.AlignHCenter | Qt.AlignCenter
+            Layout.alignment: Qt.AlignHCenter | Qt.AlignCenter
 
             font {
                 family: Style.fontAwesome
@@ -134,8 +136,9 @@ Popup {
         Rectangle {
             id: groupNamesRectangle
 
-            Layout.preferredWidth: parent.width
+            Layout.preferredWidth: parent.width - Layout.leftMargin
             Layout.preferredHeight: 80
+            Layout.fillHeight: true
             Layout.leftMargin: 40
             border.color: "red"
             border.width: 3
@@ -152,9 +155,7 @@ Popup {
                     id: groupSelect
 
                     text: modelData.name
-
-                    width: 100
-
+                    width: groupNamesRectangle.width / 2
                     onCheckedChanged: {
                         print("checked changed: " + index)
                     }
@@ -167,7 +168,7 @@ Popup {
         Rectangle {
             id: commandButtonsRectangle
             Layout.preferredWidth: parent.width
-            Layout.fillHeight: true
+            Layout.preferredHeight: saveButton.height + 5
 
             ViewButton {
                 id: saveButton

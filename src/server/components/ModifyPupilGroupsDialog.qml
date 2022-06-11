@@ -23,7 +23,6 @@ Popup {
 
     QtObject {
         id: items
-        //property Item main: activity.main
         property alias groupNamesListView: groupNamesListView
     }
 
