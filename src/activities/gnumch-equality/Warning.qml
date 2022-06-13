@@ -110,7 +110,7 @@ Rectangle {
     radius: 5
     opacity: 0
     color: "#82E599"
-
+// start with a container
     onOpacityChanged: {
         if (opacity == 0) {
             muncher.opacity = 1
