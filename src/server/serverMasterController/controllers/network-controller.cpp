@@ -88,7 +88,6 @@ void NetworkController::slotReadyRead()
         }
         network::Container container;
         container.ParseFromArray(data.constData() + sizeof(qint32), messageSize);
-        qDebug() << container.type();
         switch (container.type()) {
         case network::Type::CLIENT_ACCEPTED: {
             network::ClientAccepted client;
@@ -125,6 +124,15 @@ void NetworkController::slotReadyRead()
             }
             break;
         }
+        case network::Type::ACTIVITY_RAW_DATA: {
+            network::ActivityRawData rawData;
+            container.data().UnpackTo(&rawData);
+            qDebug() << rawData.activity().c_str() << rawData.timestamp();
+            m_masterController->addActivityDataForUser(*usersMap[clientConnection], QString(rawData.activity().c_str()), rawData.timestamp(), QString(rawData.data().c_str()));
+            break;
+        }
+            default:
+                qWarning() << "Message:" << container.type() << "not handled";
         }
         data = data.mid(messageSize + sizeof(qint32)); // Message handled, remove it from the queue
     }

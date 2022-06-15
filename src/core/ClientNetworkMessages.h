@@ -46,6 +46,7 @@ public:
     Q_INVOKABLE void connectToServer(const QString& serverName);
     Q_INVOKABLE void disconnectFromServer();
     Q_INVOKABLE void sendLoginMessage(const QString &login, const QString& password);
+    Q_INVOKABLE void sendActivityData(const QString &activity,               const QVariantMap &data);
 
     QString host() const{
         return _host;

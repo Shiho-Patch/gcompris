@@ -72,8 +72,6 @@ private:
 signals:
     void newClientReceived(QTcpSocket *socket);
     void clientDisconnected(QTcpSocket *socket);
-    // void loginReceived(QTcpSocket* socket, const Login &log);
-    // void activityDataReceived(QTcpSocket* socket, const ActivityRawData &data);
 };
 }
 

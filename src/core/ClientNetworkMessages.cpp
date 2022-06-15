@@ -142,6 +142,28 @@ void ClientNetworkMessages::sendLoginMessage(const QString &newLogin, const QStr
     tcpSocket->write(encodedContainer.c_str(), encodedContainer.size());
 }
 
+void ClientNetworkMessages::sendActivityData(const QString &activity,
+                                             const QVariantMap &data)
+{
+    if(tcpSocket->state() != QAbstractSocket::ConnectedState)
+        return;
+    /*const QString &username = ApplicationSettings::getInstance()->userName();
+    ActivityRawData activityData { activity, username, QDateTime::currentDateTime(), data };*/
+
+    network::ActivityRawData activityData;
+    activityData.set_activity(activity.toStdString());
+    activityData.set_timestamp(QDateTime::currentMSecsSinceEpoch());
+
+    QByteArray jsonData = QJsonDocument::fromVariant(data).toJson(QJsonDocument::Compact);
+    qDebug() << "Activity:" << activity << "- date:" << QDateTime::currentSecsSinceEpoch() << "- data:" << jsonData;
+    activityData.set_data(jsonData.toStdString());
+    std::string encodedContainer;
+
+    qint32 encodedContainerSize = encodeMessage(network::Type::ACTIVITY_RAW_DATA, activityData, encodedContainer);
+    tcpSocket->write(reinterpret_cast<const char *>(&encodedContainerSize), sizeof(qint32));
+    tcpSocket->write(encodedContainer.c_str(), encodedContainer.size());
+}
+
 void ClientNetworkMessages::readFromSocket()
 {
     QTcpSocket *clientConnection = qobject_cast<QTcpSocket *>(sender());

@@ -323,4 +323,9 @@ bool MasterController::checkPassword(const QString &login, const QString &passwo
     return true;
 }
 
+void MasterController::addActivityDataForUser(const UserData &user, const QString& activity, qint64 timestamp, const QString &rawData)
+{
+    implementation->databaseController->addDataToUser(user, activity, timestamp, rawData);
+}
+
 }

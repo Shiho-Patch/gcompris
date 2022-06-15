@@ -40,6 +40,8 @@ public:
 
     bool checkPassword(const QString &login, const QString &password);
 
+    void addActivityDataForUser(const UserData &user, const QString& activity, qint64 timestamp, const QString &rawData);
+
 public slots:
     void createGroup(const QString &groupName);
     void updateGroup(const QString &oldGroupName, const QString &newGroupName);

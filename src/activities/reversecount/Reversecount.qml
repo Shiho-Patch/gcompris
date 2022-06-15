@@ -60,8 +60,8 @@ ActivityBase {
         onStart: { Activity.start(items) }
         onStop: { Activity.stop() }
 
-        Keys.onEnterPressed: Activity.moveTux()
-        Keys.onReturnPressed: Activity.moveTux()
+        Keys.onEnterPressed: chooseDiceBar.click()
+        Keys.onReturnPressed: chooseDiceBar.click()
 
         onWidthChanged: {
             sizeChangedTimer.restart()

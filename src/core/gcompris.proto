@@ -11,6 +11,7 @@ enum Type {
   LOGIN_REQUEST = 3;
   LOGIN_REPLY = 4;
   DISCONNECT = 5;
+  ACTIVITY_RAW_DATA = 6;
 }
 
 enum LoginStatus {
@@ -55,4 +56,11 @@ message LoginReply {
 
 /* Server sends a disconnect message to the client */
 message Disconnect {
+}
+
+/* Client send data about one activity */
+message ActivityRawData {
+  string activity = 1;
+  int64 timestamp = 2;
+  string data = 3;
 }

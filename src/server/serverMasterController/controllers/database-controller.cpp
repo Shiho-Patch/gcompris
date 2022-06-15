@@ -18,8 +18,8 @@
 #define CREATE_TABLE_USERGROUP \
     "CREATE TABLE IF NOT EXISTS group_users(user_id INT NOT NULL, group_id INT NOT NULL, PRIMARY KEY (user_id, group_id));"
 #define CREATE_TABLE_ACTIVITY_DATA                                                                    \
-    "CREATE TABLE IF NOT EXISTS activity_data(user_name TEXT NOT NULL, activity_name TEXT NOT NULL, " \
-    "date TEXT NOT NULL,data TEXT NOT NULL,PRIMARY KEY(user_name,activity_name,date))"
+    "CREATE TABLE IF NOT EXISTS activity_data(user_id INT NOT NULL, activity_name TEXT NOT NULL, " \
+    "date BIGINT NOT NULL,data TEXT NOT NULL,PRIMARY KEY(user_id,activity_name,date))"
 
 namespace controllers {
 
@@ -204,7 +204,6 @@ void DatabaseController::retrieveAllExistingUsers(QList<UserData *> &allUsers)
         u->setName(query.value(nameIndex).toString());
         u->setDateOfBirth(query.value(dateIndex).toString());
         u->setPassword(query.value(passwordIndex).toString());
-        //retrieveActivityData(u);
         allUsers.push_back(u);
     }
 }
@@ -338,6 +337,24 @@ bool DatabaseController::removeUserToGroup(const UserData &user, const GroupData
         qDebug() << "user-group could not be added " << query.lastError();
     }
     return userGroupRemoved;
+}
+
+bool DatabaseController::addDataToUser(const UserData &user, const QString& activity, qint64 timestamp, const QString &rawData)
+{
+    // insert in table activity_data
+    //activity_data(user_id TEXT NOT NULL, activity_name TEXT NOT NULL, date INT NOT NULL,data TEXT NOT NULL)
+    bool dataAdded = false;
+    QSqlQuery query(implementation->database);
+    query.prepare("INSERT INTO activity_data (user_id, activity_name, date, data) values(:user,:activity, :date, :data)");
+    query.bindValue(":user", user.getPrimaryKey());
+    query.bindValue(":activity", activity);
+    query.bindValue(":date", timestamp);
+    query.bindValue(":data", rawData);
+    dataAdded = query.exec();
+    if (!dataAdded) {
+        qDebug() << "data could not be added " << query.lastError() << "for user" << user.getName();
+    }
+    return dataAdded;
 }
 
 /*----------------------------------------------*/
