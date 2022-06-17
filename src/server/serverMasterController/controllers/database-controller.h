@@ -33,6 +33,9 @@ public:
     bool removeAllGroupsForUser(const UserData &user);
 
     bool addDataToUser(const UserData &user, const QString& activity, qint64 timestamp, const QString &rawData);
+
+    QList<QVariant> getActivityData(const UserData &user, const QString &activity /*, range of date*/);
+
     /* ---------------------- */
     bool createRow(const QString &tableName, const QString &id, const QJsonObject &jsonObject) const;
     bool deleteRow(const QString &tableName, const QString &id) const;

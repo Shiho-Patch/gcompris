@@ -25,6 +25,9 @@ signals:
     void goAddPupilDialog();
     void goAddPupilToGroupsDialog();
     void goRemovePupilToGroupsDialog();
+
+    // Follow result dialogs
+    void goShowPupilActivitiesDataDialog();
 };
 }
 

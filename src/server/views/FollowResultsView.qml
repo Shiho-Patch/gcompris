@@ -16,16 +16,38 @@ import "."
 
 
 Item {
+
+    property var currentData
+
+    onCurrentDataChanged: print(currentData)
     Rectangle {
         anchors.fill: parent
         color: Style.colourBackground
         Text {
             anchors.centerIn: parent
-            text: "Follow Results view"
+            text: currentData ? currentData.toString() : qsTr("Follow Results view")
         }
     }
 
-    /*CommandBar {
-        commandList: masterController.ui_commandController.ui_createClientViewContextCommands
-    }*/
+    Connections {
+        target: masterController.ui_navigationController
+        onGoShowPupilActivitiesDataDialog: selectResultsDialog.open()
+    }
+
+    SelectResultsDialog {
+        id: selectResultsDialog
+
+        label: qsTr("Select a pupil, the activity and the range")
+
+        onAccepted: {
+            console.log("selected", pupilName, activityName)
+            // todo fetch from database. At some point, do we want a local cache?
+            currentData = masterController.getActivityData(pupilName, activityName)
+            selectResultsDialog.close()
+        }
+    }
+
+    CommandBar {
+        commandList: masterController.ui_commandController.ui_followResultViewContextCommands
+    }
 }

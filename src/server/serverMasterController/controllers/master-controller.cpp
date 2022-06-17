@@ -328,4 +328,12 @@ void MasterController::addActivityDataForUser(const UserData &user, const QStrin
     implementation->databaseController->addDataToUser(user, activity, timestamp, rawData);
 }
 
+QList<QVariant> MasterController::getActivityData(const QString &userName, const QString &activity) {
+    UserData *user = getUserByName(userName);
+    if(!user) {
+        qDebug() << "Unable to find user" << userName;
+        return QList<QVariant>();
+    }
+    return implementation->databaseController->getActivityData(*user, activity);
+}
 }

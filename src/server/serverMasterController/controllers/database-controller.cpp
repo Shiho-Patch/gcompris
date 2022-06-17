@@ -357,6 +357,24 @@ bool DatabaseController::addDataToUser(const UserData &user, const QString& acti
     return dataAdded;
 }
 
+// QMap with key the date?
+QList<QVariant> DatabaseController::getActivityData(const UserData &user, const QString &activity /*, range of date*/) {
+    QSqlQuery query(implementation->database);
+    query.prepare("SELECT ROWID, * FROM activity_data WHERE user_id IN (:uid) AND activity_name IN (:activity)");
+    query.bindValue(":uid", user.getPrimaryKey());
+    query.bindValue(":activity", activity);
+    query.exec();
+    const int dataIndex = query.record().indexOf("data");
+    const int dateIndex = query.record().indexOf("date");
+    QList<QVariant> fetchedData;
+    qDebug() << "Found" << query.size() << "records";
+    while (query.next()) {
+        fetchedData << query.value(dataIndex);
+        qDebug() << "data" <<query.value(dataIndex).toString();
+        qDebug() << "date" <<query.value(dateIndex).toInt();
+    }
+    return fetchedData;
+}
 /*----------------------------------------------*/
 bool DatabaseController::createRow(const QString &tableName, const QString &id, const QJsonObject &jsonObject) const
 {

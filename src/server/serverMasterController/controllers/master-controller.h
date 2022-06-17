@@ -56,6 +56,8 @@ public slots:
     void removeGroupToFilter(const QString &groupName);
     Q_INVOKABLE void filterUsersView();
 
+    QList<QVariant> getActivityData(const QString &userName, const QString &activity /*, range of date */);
+
 signals:
     void groupsFilteredChanged();
     void groupsChanged();

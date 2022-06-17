@@ -29,16 +29,21 @@ public:
         QObject::connect(managePupilsAddPupilFromListCommand, &Command::executed, commandController, &CommandController::onManagePupilsAddPupilsFromListExecuted);
         managePupilsViewContextCommands.append(managePupilsAddPupilFromListCommand);
 
-        Command *managePupilsRemovePupilsFromListCommand = new Command(commandController, QChar(0xf503), "Remove Pupil(s)");
+        Command *managePupilsRemovePupilsFromListCommand = new Command(commandController, QChar(0xf503), tr("Remove Pupil(s)"));
         QObject::connect(managePupilsRemovePupilsFromListCommand, &Command::executed, commandController, &CommandController::onManagePupilsRemovePupilsExecuted);
         managePupilsViewContextCommands.append(managePupilsRemovePupilsFromListCommand);
+
+
+        Command *showPupilActivityDataCommand = new Command(commandController, QChar(0xf0c5), tr("Pupil activities results"));
+        QObject::connect(showPupilActivityDataCommand, &Command::executed, commandController, &CommandController::onShowPupilActivitiesDataCommandExecuted);
+        followResultViewContextCommands.append(showPupilActivityDataCommand);
     }
 
     CommandController *commandController { nullptr };
 
     DatabaseController *databaseController { nullptr };
     NavigationController *navigationController { nullptr };
-    QList<Command *> createClientViewContextCommands {};
+    QList<Command *> followResultViewContextCommands {};
     QList<Command *> findClientViewContextCommands {};
     QList<Command *> managePupilsViewContextCommands {};
 };
@@ -53,12 +58,12 @@ CommandController::~CommandController()
 {
 }
 
-QQmlListProperty<Command> CommandController::ui_createClientViewContextCommands()
+QQmlListProperty<Command> CommandController::ui_followResultViewContextCommands()
 {
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
-    return QQmlListProperty<Command>(this, &implementation->createClientViewContextCommands);
+    return QQmlListProperty<Command>(this, &implementation->followResultViewContextCommands);
 #else
-    return QQmlListProperty<Command>(this, implementation->createClientViewContextCommands);
+    return QQmlListProperty<Command>(this, implementation->followResultViewContextCommands);
 #endif
 }
 
@@ -102,5 +107,10 @@ void CommandController::onManagePupilsAddPupilsFromListExecuted()
 void CommandController::onManagePupilsRemovePupilsExecuted()
 {
     implementation->navigationController->goRemovePupilsDialog();
+}
+
+void CommandController::onShowPupilActivitiesDataCommandExecuted()
+{
+    implementation->navigationController->goShowPupilActivitiesDataDialog();
 }
 }
