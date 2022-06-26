@@ -105,7 +105,11 @@ endif()
 
 # only build the lib for testing purpose
 if(BUILD_TESTING)
-  add_library(gcompris_core SHARED ${gcompris_SRCS})
+  if(WIN32)
+    add_library(gcompris_core STATIC ${gcompris_SRCS})
+  else()
+    add_library(gcompris_core SHARED ${gcompris_SRCS})
+  endif()
   target_link_libraries(gcompris_core ${used_qt_modules})
 endif()
 
