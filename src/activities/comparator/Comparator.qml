@@ -157,12 +157,12 @@ ActivityBase {
                 }
 
        Item {
-            id: charList
+            id: excerciseSelectorZone
             width: layoutArea.width * 0.5
             height: parent.height * 0.5
             anchors.right: layoutArea.right
                 Column {
-                    id: charListContent
+                    id: excerciseSelectorZoneContent
                     spacing: 5
                     anchors.right: parent
                     width: parent.width
@@ -252,7 +252,7 @@ ActivityBase {
             id: upDownButtonSet
             height: layoutArea.height * 0.1
             width: layoutArea.width
-            anchors.top: charList.bottom
+            anchors.top: excerciseSelectorZone.bottom
             anchors.topMargin: 20 * ApplicationInfo.ratio
             anchors.right: layoutArea.right
             Row {
