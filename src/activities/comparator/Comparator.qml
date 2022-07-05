@@ -70,86 +70,26 @@ ActivityBase {
             id: dataListModel
         }
        Item {
-            id: wholeExerciceDisplay
+            id: wholeExerciseDisplay
             width: layoutArea.width * 0.5
             height: parent.height * 0.5
             anchors.left: layoutArea.left
                 Column {
-                    id: wholeExerciceDisplayContent
-                    spacing: 5
-                    anchors.right: parent
-                    width: parent.width
+                    id: wholeExerciseDisplayContent
                     Repeater {
                             model: dataListModel
                             delegate:
                             Item {
-                                height: items.size
-                                width: parent.width
-                                property int index: DelegateModel.itemsIndex
                                 Rectangle {
                                     id: mathSymbolDisplay
-                                    height: items.size
-                                    width: items.size
-                                    anchors.horizontalCenter: parent.horizontalCenter
-                                    color: "transparent"
-                                    GCText {
-                                        color: "white"
-                                        text:symbolPlainText
-                                        fontSize: LargeSize
-                                        anchors.fill : parent
-                                        horizontalAlignment: Text.AlignHCenter
-                                        verticalAlignment: Text.AlignVCenter
-                                        MouseArea {
-                                            anchors.fill: parent
-                                            onClicked: {
-                                                if (items.selected > -1 ) {
-                                                dataListModel.get(items.selected).currentlySelected = false
-                                                items.selected = index
-                                                dataListModel.get(items.selected).currentlySelected = true
-                                                }
-                                            items.step = dataListModel.get(items.selected).symbol === "" && items.selected !== -1 ? 0 : 1
-                                            }
-                                        }
-                                    }
                                 }
 
                                 GCText {
                                     id: rightHandSideCharDisplay
-                                    anchors.left: mathSymbolDisplay.right
-                                    anchors.leftMargin: items.size
-                                    color: "white"
-                                    text: rightHandSide
-                                    fontSize: mediumSize
-                                        MouseArea{
-                                        anchors.fill: parent
-                                        onClicked: {
-                                            if (items.selected > -1 ) {
-                                            dataListModel.get(items.selected).currentlySelected = false
-                                            items.selected = index
-                                            dataListModel.get(items.selected).currentlySelected = true
-                                            }
-                                        items.step = dataListModel.get(items.selected).symbol === "" && items.selected !== -1 ? 0 : 1
-                                        }
-                                    }
                                 }
+
                                 GCText {
                                     id: leftHandSideCharDisplay
-                                    color: "#FFFFFF"
-                                    anchors.right: mathSymbolDisplay.left
-                                    anchors.rightMargin: items.size
-                                    text: leftHandSide
-                                    fontSize: mediumSize
-                                    MouseArea {
-                                        anchors.fill: parent
-                                        onClicked: {
-                                            if (items.selected > -1 ) {
-                                            dataListModel.get(items.selected).currentlySelected = false
-                                            items.selected = index
-                                            dataListModel.get(items.selected).currentlySelected = true
-                                            }
-                                            items.step = dataListModel.get(items.selected).symbol === "" && items.selected !== -1 ? 0 : 1
-                                        }
-                                    }
                                 }
                             }
                         }
@@ -157,7 +97,7 @@ ActivityBase {
                 }
 
        Item {
-            id: excerciseSelectorZone
+            id: excerciseSelector
             width: layoutArea.width * 0.5
             height: parent.height * 0.5
             anchors.right: layoutArea.right
@@ -175,73 +115,13 @@ ActivityBase {
                                 property int index: DelegateModel.itemsIndex
                                 Rectangle {
                                     id: mathSymbolDisplay
-                                    height: items.size
-                                    width: items.size
-                                    anchors.horizontalCenter: parent.horizontalCenter
-                                    radius: 10
-                                    color: "orange"
-                                    border.width : 20
-                                    border.color: "#E8E8E8"
-                                    GCText {
-                                        color: "#FFFFFF"
-                                        text: symbol
-                                        font.bold: true
-                                        anchors.fill : parent
-                                        horizontalAlignment: Text.AlignHCenter
-                                        verticalAlignment: Text.AlignVCenter
-                                        MouseArea {
-                                            anchors.fill: parent
-                                            onClicked: {
-                                                if (items.selected > -1 ) {
-                                                dataListModel.get(items.selected).currentlySelected = false
-                                                items.selected = index
-                                                dataListModel.get(items.selected).currentlySelected = true
-                                                }
-                                            items.step = dataListModel.get(items.selected).symbol === "" && items.selected !== -1 ? 0 : 1
-                                            }
-                                        }
-                                    }
                                 }
 
                                 GCText {
                                     id: rightHandSideCharDisplay
-                                    anchors.left: mathSymbolDisplay.right
-                                    anchors.leftMargin: items.size
-                                    color: currentlySelected === true ? "orange" : "white"
-                                    font.bold : currentlySelected === true ? true : false
-                                    text: rightHandSide
-                                    fontSize: mediumSize
-                                        MouseArea{
-                                        anchors.fill: parent
-                                        onClicked: {
-                                            if (items.selected > -1 ) {
-                                            dataListModel.get(items.selected).currentlySelected = false
-                                            items.selected = index
-                                            dataListModel.get(items.selected).currentlySelected = true
-                                            }
-                                        items.step = dataListModel.get(items.selected).symbol === "" && items.selected !== -1 ? 0 : 1
-                                        }
-                                    }
                                 }
                                 GCText {
                                     id: leftHandSideCharDisplay
-                                    color: currentlySelected === true ? "orange" : "#FFFFFF"
-                                    font.bold : currentlySelected === true ? true : false
-                                    anchors.right: mathSymbolDisplay.left
-                                    anchors.rightMargin: items.size
-                                    text: leftHandSide
-                                    fontSize: mediumSize
-                                    MouseArea {
-                                        anchors.fill: parent
-                                        onClicked: {
-                                            if (items.selected > -1 ) {
-                                            dataListModel.get(items.selected).currentlySelected = false
-                                            items.selected = index
-                                            dataListModel.get(items.selected).currentlySelected = true
-                                            }
-                                            items.step = dataListModel.get(items.selected).symbol === "" && items.selected !== -1 ? 0 : 1
-                                        }
-                                    }
                                 }
                             }
                         }
@@ -252,7 +132,7 @@ ActivityBase {
             id: upDownButtonSet
             height: layoutArea.height * 0.1
             width: layoutArea.width
-            anchors.top: excerciseSelectorZone.bottom
+            anchors.top: excerciseSelector.bottom
             anchors.topMargin: 20 * ApplicationInfo.ratio
             anchors.right: layoutArea.right
             Row {
@@ -316,42 +196,14 @@ ActivityBase {
             anchors.topMargin: 20 * ApplicationInfo.ratio
                 GCText {
                     id:leftHandSideHighlightDisplay
-                    color: "#FFFFFF"
-                    verticalAlignment: Text.AlignVCenter
-                    horizontalAlignment: Text.AlignHCenter
-                    anchors.right: inputAreaHighlightDisplay.left
-                    anchors.rightMargin: items.size
-                    height: parent.height
-                    text: (items.selected === -1) ? "" : dataListModel.get(items.selected).leftHandSide.toString()
                 }
 
                 Rectangle {
                         id: inputAreaHighlightDisplay
-                        height: parent.height
-                        width: parent.height
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        radius: 10
-                        color: "#E8E8E8"
-                        visible: items.selected !== -1
-                        GCText {
-                            anchors.centerIn: parent
-                            color: "#000000"
-                            text: (items.step === 1 && items.selected !== -1) ? dataListModel.get(items.selected).symbol : ""
-                            anchors.fill : parent
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                        }
                 }
 
                 GCText {
                     id:rightHandSideHighlightDisplay
-                    color: "#FFFFFF"
-                    verticalAlignment: Text.AlignVCenter
-                    horizontalAlignment: Text.AlignHCenter
-                    anchors.left: inputAreaHighlightDisplay.right
-                    anchors.leftMargin: items.size
-                    height: parent.height
-                    text: (items.selected === -1) ? "" : dataListModel.get(items.selected).rightHandSide.toString()
                 }
         }
 
@@ -367,93 +219,14 @@ ActivityBase {
                 spacing: items.size
                 GCButton {
                     id: lessThanSign
-                    height: parent.height
-                    width: parent.height
-                    onClicked: {
-                        items.step = 0
-                        dataListModel.get(items.selected).symbol = "<"
-                        dataListModel.get(items.selected).symbolPlainText = "  <  "
-                        dataListModel.get(items.selected).visited ++
-                        //increment the numOfRowsSelected by 1 if symbol has been selected for the row
-                        items.numOfRowsSelected = dataListModel.get(items.selected).visited == 1 ? items.numOfRowsSelected + 1 : items.numOfRowsSelected
-                        items.step = 1
-                    }
-                    Rectangle {
-                        anchors.fill: parent
-                        radius: width * 0.5
-                        color: "#6495ED"
-                        border.color: "#FFFFFF"
-                        border.width: 4
-
-                    }
-                    GCText {
-                        anchors.centerIn: parent
-                        verticalAlignment: Text.AlignVCenter
-                        horizontalAlignment: Text.AlignHCenter
-                        text: "<"
-                        fontSize: largeSize
-                        color: "#FFFFFF"
-                    }
                 }
 
                 GCButton {
                     id: equalSign
-                    height: parent.height
-                    width: parent.height
-                    onClicked:{
-                        items.step = 0
-                        dataListModel.get(items.selected).symbol = "="
-                        dataListModel.get(items.selected).symbolPlainText = "  =  "
-                        dataListModel.get(items.selected).visited ++
-                        //increment the numOfRowsSelected by 1 if symbol has been selected for the row
-                        items.numOfRowsSelected = dataListModel.get(items.selected).visited == 1 ? items.numOfRowsSelected + 1 : items.numOfRowsSelected
-                        items.step = 1
-                    }
-                    Rectangle {
-                        anchors.fill: parent
-                        radius: width * 0.5
-                        color: "#6495ED"
-                        border.color: "#FFFFFF"
-                        border.width: 4
-                    }
-                    GCText {
-                        anchors.centerIn: parent
-                        verticalAlignment: Text.AlignVCenter
-                        horizontalAlignment: Text.AlignHCenter
-                        text: "="
-                        fontSize: largeSize
-                        color: "#FFFFFF"
-                    }
                 }
 
                 GCButton {
                     id: greaterThanSign
-                    height: parent.height
-                    width: parent.height
-                    onClicked: {
-                        items.step = 0
-                        dataListModel.get(items.selected).symbol = ">"
-                        dataListModel.get(items.selected).symbolPlainText = "  >  "
-                        dataListModel.get(items.selected).visited ++
-                        //increment the numOfRowsSelected by 1 if symbol has been selected for the row
-                        items.numOfRowsSelected = dataListModel.get(items.selected).visited == 1 ? items.numOfRowsSelected + 1 : items.numOfRowsSelected
-                        items.step = 1
-                    }
-                    Rectangle {
-                        anchors.fill: parent
-                        radius: width * 0.5
-                        color: "#6495ED"
-                        border.color: "#FFFFFF"
-                        border.width: 4
-                    }
-                    GCText {
-                        anchors.centerIn: parent
-                        verticalAlignment: Text.AlignVCenter
-                        horizontalAlignment: Text.AlignHCenter
-                        text: ">"
-                        fontSize: largeSize
-                        color: "#FFFFFF"
-                    }
                 }
             }
         }
