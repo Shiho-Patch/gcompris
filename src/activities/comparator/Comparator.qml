@@ -126,66 +126,23 @@ ActivityBase {
                             }
                         }
                     }
-                }
-
-        Item {
-            id: upDownButtonSet
-            height: layoutArea.height * 0.1
-            width: layoutArea.width
-            anchors.top: excerciseSelector.bottom
-            anchors.topMargin: 20 * ApplicationInfo.ratio
-            anchors.right: layoutArea.right
-            Row {
-                spacing: items.spacing
-                anchors.right: parent.right
-                BarButton {
-                    id: upButton
-                    source: "qrc:/gcompris/src/activities/path_encoding/resource/arrow.svg"
-                    sourceSize.height: parent.height
-                    rotation: -90
-                    Rectangle {
-                        anchors.fill: parent
-                        radius: width * 0.5
-                        color: "#FFFFFF"
-                        border.color: "#000000"
-                        border.width: 4
-                        opacity: 0.2
-                    }
-                    onClicked: {
-                        if (items.selected > -1 ){
-                            dataListModel.get(items.selected).currentlySelected = false
-                            items.selected --
-                            dataListModel.get(items.selected).currentlySelected = true
+                Item {
+                    id: upDownButtonSet
+                    height: layoutArea.height * 0.1
+                    width: layoutArea.width
+                    anchors.top: excerciseSelector.bottom
+                    anchors.topMargin: 20 * ApplicationInfo.ratio
+                    anchors.right: layoutArea.right
+                        BarButton {
+                            id: upButton
                         }
-                        items.step = dataListModel.get(items.selected).symbol === "" && items.selected !== -1 ? 0 : 1
-                    }
-                }
 
-                BarButton {
-                    id: downButton
-                    source: "qrc:/gcompris/src/activities/path_encoding/resource/arrow.svg"
-                    sourceSize.height: parent.height
-                    rotation: +90
-                    Rectangle {
-                        anchors.fill: parent
-                        radius: width * 0.5
-                        color: "#FFFFFF"
-                        border.color: "#000000"
-                        border.width: 4
-                        opacity: 0.2
-                    }
-                    onClicked: {
-                        if (items.selected < (dataListModel.count - 1)){
-                            if(items.selected > -1 ) dataListModel.get(items.selected).currentlySelected = false
-                            items.selected ++
-                            dataListModel.get(items.selected).currentlySelected = true
+                        BarButton {
+                            id: downButton
                         }
-                        items.step = dataListModel.get(items.selected).symbol === "" ? 0 : 1
-
                     }
                 }
-            }
-        }
+
 
        Item {
             id: selectedAnswerArea
