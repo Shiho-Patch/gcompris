@@ -95,7 +95,7 @@ ActivityBase {
                                 width: parent.width
                                 property int modelIndex: DelegateModel.itemsIndex
                                 Rectangle {
-                                    id: mathSymbolDisplay
+                                    id: mathSymbolDisplayText
                                     height: items.sizeOfElement
                                     width: items.sizeOfElement
                                     anchors.horizontalCenter: parent.horizontalCenter
@@ -112,14 +112,15 @@ ActivityBase {
                                 Rectangle {
                                     width: items.sizeOfElement
                                     height: parent.height
-                                    anchors.left: mathSymbolDisplay.right
+                                    anchors.left: mathSymbolDisplayText.right
                                     anchors.leftMargin: items.sizeOfElement
                                     anchors.right: parent.right
                                     color: "transparent"
                                     ComparatorText {
                                         id: rightHandSideCharDisplay
-                                        anchors.left: mathSymbolDisplay.right
-                                        anchors.leftMargin: items.sizeOfElement
+                                        //anchors.left: mathSymbolDisplayText.right
+                                        //anchors.leftMargin: items.sizeOfElement
+                                        anchors.fill : parent
                                         text: rightHandSide
                                         color: currentlySelected === true ? "orange" : "#000000"
                                     }
@@ -128,14 +129,15 @@ ActivityBase {
                                 Rectangle {
                                     width: items.sizeOfElement
                                     height: parent.height
-                                    anchors.right: mathSymbolDisplay.left
+                                    anchors.right: mathSymbolDisplayText.left
                                     anchors.rightMargin: items.sizeOfElement
                                     anchors.left: parent.left
                                     color: "transparent"
                                     ComparatorText {
                                         id: leftHandSideCharDisplay
-                                        anchors.right: mathSymbolDisplay.left
-                                        anchors.rightMargin: items.sizeOfElement
+                                        //anchors.right: mathSymbolDisplayText.left
+                                        //anchors.rightMargin: items.sizeOfElement
+                                         anchors.fill : parent
                                         text: leftHandSide
                                         color: currentlySelected === true ? "orange" : "#000000"
                                     }
