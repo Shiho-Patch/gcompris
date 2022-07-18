@@ -95,6 +95,21 @@ ActivityBase {
                                 width: parent.width
                                 property int modelIndex: DelegateModel.itemsIndex
                                 Rectangle {
+                                    width: items.sizeOfElement
+                                    height: parent.height
+                                    anchors.right: mathSymbolDisplayText.left
+                                    anchors.rightMargin: items.sizeOfElement
+                                    anchors.left: parent.left
+                                    color: "transparent"
+                                    ComparatorText {
+                                        id: leftHandSideCharDisplay
+                                        anchors.fill : parent
+                                        text: leftHandSide
+                                        color: currentlySelected === true ? "orange" : "#000000"
+                                    }
+                                }
+
+                                Rectangle {
                                     id: mathSymbolDisplayText
                                     height: items.sizeOfElement
                                     width: items.sizeOfElement
@@ -114,31 +129,11 @@ ActivityBase {
                                     height: parent.height
                                     anchors.left: mathSymbolDisplayText.right
                                     anchors.leftMargin: items.sizeOfElement
-                                    anchors.right: parent.right
                                     color: "transparent"
                                     ComparatorText {
                                         id: rightHandSideCharDisplay
-                                        //anchors.left: mathSymbolDisplayText.right
-                                        //anchors.leftMargin: items.sizeOfElement
                                         anchors.fill : parent
                                         text: rightHandSide
-                                        color: currentlySelected === true ? "orange" : "#000000"
-                                    }
-                                }
-
-                                Rectangle {
-                                    width: items.sizeOfElement
-                                    height: parent.height
-                                    anchors.right: mathSymbolDisplayText.left
-                                    anchors.rightMargin: items.sizeOfElement
-                                    anchors.left: parent.left
-                                    color: "transparent"
-                                    ComparatorText {
-                                        id: leftHandSideCharDisplay
-                                        //anchors.right: mathSymbolDisplayText.left
-                                        //anchors.rightMargin: items.sizeOfElement
-                                         anchors.fill : parent
-                                        text: leftHandSide
                                         color: currentlySelected === true ? "orange" : "#000000"
                                     }
                                 }
