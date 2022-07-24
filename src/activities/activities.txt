@@ -173,6 +173,7 @@ tangram
 target
 tens_complement
 tens_complement_2
+tens_complement_3
 tic_tac_toe
 tic_tac_toe_2players
 traffic
