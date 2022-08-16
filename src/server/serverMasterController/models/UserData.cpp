@@ -15,7 +15,7 @@
 #include "UserData.h"
 
 UserData::UserData(const QString &name, const QString &dateOfBirth, const QString &password) :
-    m_name(name), m_dateOfBirth(dateOfBirth), m_password(password)
+    m_name(name), m_dateOfBirth(dateOfBirth), m_password(password), m_status(ConnectionStatus::NOT_CONNECTED)
 {
 }
 
