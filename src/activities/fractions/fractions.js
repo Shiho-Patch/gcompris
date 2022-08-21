@@ -1,12 +1,12 @@
 /* GCompris - fractions.js
  *
- * Copyright (C) 2020 Johnny Jazeix <jazeix@gmail.com>
+ * Copyright (C) 2022 Johnny Jazeix <jazeix@gmail.com>
  *
  * SPDX-FileCopyrightText: Johnny Jazeix <jazeix@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 .pragma library
-.import QtQuick 2.6 as Quick
+.import QtQuick 2.12 as Quick
 
 var currentLevel = 0
 var numberOfLevel
@@ -27,13 +27,25 @@ function stop() {
 function initLevel() {
     items.bar.level = currentLevel + 1
 
+    // todo make separate activity
+    if(currentLevel > 8) {
+        items.mode = "findResult"
+    }
+    else {
+        items.mode = "selectPie"
+    }
     items.pieSeries.clear();
-    items.denominatorValue = levels[currentLevel].denominator;
+    items.denominatorValue = (items.mode === "findResult") ? 0 : levels[currentLevel].denominator;
     items.numeratorValue = 0;
-    var size = 1./levels[currentLevel].denominator;
-    for(var i = 0 ; i < items.denominatorValue ; ++ i) {
+    items.denominatorToFind = levels[currentLevel].denominator;
+    items.numeratorToFind = (items.mode === "findResult") ? levels[currentLevel].numerator : 0;
+
+    var size = 1.0 / levels[currentLevel].denominator;
+    for(var i = 0 ; i < items.denominatorToFind ; ++ i) {
         items.pieSeries.append(1, size);
-        items.pieSeries.setSliceStyle(items.pieSeries.count-1, false);
+
+        // Select the good number of slices at the beginning
+        items.pieSeries.setSliceStyle(items.pieSeries.count-1, (items.mode === "findResult" && i < items.numeratorToFind));
     }
 }
 

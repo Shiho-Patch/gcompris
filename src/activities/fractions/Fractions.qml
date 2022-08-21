@@ -1,10 +1,10 @@
 /* GCompris - Fractions.qml
  *
- * SPDX-FileCopyrightText: 2020 Johnny Jazeix <jazeix@gmail.com>
+ * SPDX-FileCopyrightText: 2022 Johnny Jazeix <jazeix@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
-import QtQuick 2.6
-import QtCharts 2.0
+import QtQuick 2.12
+import QtCharts 2.12
 import GCompris 1.0
 
 import "../../core"
@@ -16,6 +16,7 @@ ActivityBase {
     onStart: focus = true
     onStop: {}
 
+    readonly property string mode: "selectPie"
     pageComponent: Rectangle {
         id: background
         color: "#373737"
@@ -39,10 +40,18 @@ ActivityBase {
             property alias pieSeries: pieSeries
             property alias numeratorValue: numeratorText.value
             property alias denominatorValue: denominatorText.value
+            property int numeratorToFind: 0
+            property int denominatorToFind: 0
             property var levels: activity.datasetLoader.data
+            property string mode
+            property bool fixedNumerator: true
+            property bool fixedDenominator: true
         }
 
-        onStart: { Activity.start(items) }
+        onStart: {
+            items.mode = activity.mode;
+            Activity.start(items, activity.mode);
+        }
         onStop: { Activity.stop() }
 
         //instruction rectangle
@@ -90,6 +99,7 @@ ActivityBase {
             PieSeries {
                 id: pieSeries
                 size: 0.9
+
                 PieSlice {
                     value: 1;
                     color: chart.unselectedColor
@@ -98,6 +108,9 @@ ActivityBase {
                 }
 
                 onClicked: {
+                    if(bonus.isPlaying || items.mode === "findResult") {
+                        return;
+                    }
                     if(slice.color == chart.selectedColor) {
                         numeratorText.value --;
                         slice.color = chart.unselectedColor;
@@ -117,102 +130,55 @@ ActivityBase {
             }
         }
 
-        Column {
+        Item {
             id: fractionDisplay
             anchors.verticalCenter: chart.verticalCenter
             anchors.left: chart.right
-            spacing: 15
-            width: 80
-            GCText {
+            width: 140
+            FractionNumber {
                 id: numeratorText
+                value: 0
                 width: fractionDisplay.width
-                horizontalAlignment: Text.AlignHCenter
-                font.weight: Font.DemiBold
-                style: Text.Outline
-                styleColor: "black"
-                color: "white"
-                text: "" + value
-                property int value: 0
+                height: 50
+                interactive: items.mode === "findResult"
+                onLeftClicked: {
+                    if(items.numeratorValue > 0) {
+                        items.numeratorValue --;
+                    }
+                }
+                onRightClicked: {
+                    items.numeratorValue ++;
+                }
             }
-
             Rectangle {
-                width: fractionDisplay.width
+                id: fractionBar
+                width: numeratorText.childrenRect.width
                 height: 5
                 border.width: 5
+                anchors.horizontalCenter: denominatorText.horizontalCenter
+                anchors.top: numeratorText.bottom
+                anchors.topMargin: 10
                 color: "black"
             }
-
-            GCText {
+            FractionNumber {
                 id: denominatorText
+                value: 0
                 width: fractionDisplay.width
-                horizontalAlignment: Text.AlignHCenter
-                font.weight: Font.DemiBold
-                style: Text.Outline
-                styleColor: "black"
-                color: "white"
-                text: "" + value
-                property int value: 0
+                height: 50
+                anchors.topMargin: 10
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.top: fractionBar.bottom
+                interactive: items.mode === "findResult"
+                onLeftClicked: {
+                    if(items.denominatorValue > 0) {
+                        items.denominatorValue --;
+                    }
+                }
+                onRightClicked: {
+                    items.denominatorValue ++;
+                }
             }
         }
-
-        /*Column {
-            anchors.verticalCenter: chart.verticalCenter
-            anchors.left: chart.right
-            spacing: 50
-            Number {
-                id: numerator
-                value: 0
-                width: 50
-                height: 50
-                onLeftClicked: {
-                    if(value > 0) {
-                        -- value;
-                        pieSeries.at(startingPieIndex).color = chart.unselectedColor;
-                    }
-                }
-                onRightClicked: {
-                    if(value < denominator.value) { // Do we want a max
-                        pieSeries.at(value).color = chart.selectedColor;
-                        ++ value;
-                    }
-                }
-            }
-
-            Rectangle {
-                width: 150
-                height: 5
-                border.width: 5
-                color: "black"
-            }
-
-            Number {
-                id: denominator
-                value: 1
-                width: 50
-                height: 50
-                onLeftClicked: {
-                    if(value > 1) {
-                        -- value
-                        pieSeries.remove(pieSeries.at(value));
-                        if(numerator.value > value) {
-                            numerator.value = value;
-                        }
-                    }
-                }
-                onRightClicked: {
-                    if(value < 50) { // Do we want a max?
-                        ++ value
-                        var size = 1./value;
-                        for(var i = 0 ; i < pieSeries.count ; ++ i) {
-                           pieSeries.at(i).value = size;
-                        }
-                        pieSeries.append(value, size);
-                        pieSeries.at(pieSeries.count-1).color = chart.unselectedColor;
-                        setSliceStyle(pieSeries.count-1);
-                    }
-                }
-            }
-        }*/
 
         BarButton {
             id: okButton
@@ -227,14 +193,21 @@ ActivityBase {
             sourceSize.width: 60 * ApplicationInfo.ratio
 
             onClicked: {
-                // count how many selected
-                var selected = 0;
-                for(var i = 0 ; i < pieSeries.count ; ++ i) {
-                    if(pieSeries.at(i).color == chart.selectedColor) {
-                        selected ++;
+                var goodAnswer = false;
+                if(items.mode === "selectPie") {
+                    // count how many selected
+                    var selected = 0;
+                    for(var i = 0 ; i < pieSeries.count ; ++ i) {
+                        if(pieSeries.at(i).color == chart.selectedColor) {
+                            selected ++;
+                        }
                     }
+                    goodAnswer = (selected == items.levels[bar.level-1].numerator);
                 }
-                if(selected == items.levels[bar.level-1].numerator) {
+                else {
+                    goodAnswer = (items.numeratorValue == items.numeratorToFind) && (items.denominatorValue == items.denominatorToFind);
+                }
+                if(goodAnswer) {
                     bonus.good("lion");
                 }
                 else {

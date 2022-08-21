@@ -1,6 +1,6 @@
 /* GCompris - ActivityInfo.qml
  *
- * SPDX-FileCopyrightText: 2020 Johnny Jazeix <jazeix@gmail.com>
+ * SPDX-FileCopyrightText: 2022 Johnny Jazeix <jazeix@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 import GCompris 1.0
@@ -22,7 +22,7 @@ ActivityInfo {
   //: Help manual
   manual: ""
   credit: ""
-  section: "fun"
-  createdInVersion: 9800
-  levels: "1"
+  section: "math"
+  createdInVersion: 30000
+  levels: "1,2"
 }
