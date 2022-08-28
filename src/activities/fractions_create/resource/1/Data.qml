@@ -39,6 +39,18 @@ Data {
             "numerator": 2,
             "denominator": 5,
             "instruction": qsTr("Select two fifths of the pie.")
+        },
+        {
+            "chartType": "pie",
+            "numerator": 5,
+            "denominator": 4,
+            "instruction": qsTr("Select one pie and a quarter of a pie.")
+        },
+        {
+            "chartType": "pie",
+            "numerator": 7,
+            "denominator": 5,
+            "instruction": qsTr("Select one pie and two fifths of a pie.")
         }
     ]
 }

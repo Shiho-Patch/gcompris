@@ -10,7 +10,6 @@ Data {
     difficulty: 3
 
     data: [
-        // second dataset with multipliers
         {
             "chartType": "pie",
             "numerator": 2,

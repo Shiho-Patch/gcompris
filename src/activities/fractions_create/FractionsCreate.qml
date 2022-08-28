@@ -36,9 +36,10 @@ ActivityBase {
             property alias background: background
             property alias bar: bar
             property alias bonus: bonus
-            property alias chartItem: graphLoader.item
+            property alias chartItem: chartDisplay
             property alias numeratorValue: numeratorText.value
             property alias denominatorValue: denominatorText.value
+            readonly property bool horizontalLayout: background.width >= background.height
             readonly property string mode: activity.mode
             property int numeratorToFind: 0
             property int denominatorToFind: 0
@@ -75,34 +76,33 @@ ActivityBase {
             text: items.levels[bar.level-1] ? items.levels[bar.level-1].instruction : ""
             opacity: instruction.opacity
             z: instruction.z
-            fontSize: background.vert ? regularSize : smallSize
+            fontSize: regularSize
             color: "white"
             horizontalAlignment: Text.AlignHCenter
-            width: Math.max(Math.min(parent.width * 0.8, text.length * 8), parent.width * 0.3)
+            width: Math.max(Math.min(parent.width * 0.9, text.length * 8), parent.width * 0.5)
             wrapMode: TextEdit.WordWrap
         }
 
-        Loader {
-            id: graphLoader
+        ChartDisplay {
+            id: chartDisplay
             width: Math.min(parent.width - 2 * (okButton.width + okButton.anchors.rightMargin), parent.height-bar.height * 1.5 - instruction.height)
             height: width
             anchors {
                 top: instruction.bottom
                 horizontalCenter: parent.horizontalCenter
             }
-            asynchronous: false
-            source: items.chartType === "pie" ? "ChartDisplay.qml" : "RectangleDisplay.qml"
         }
 
         Item {
-            id: fractionDisplay
-            anchors.verticalCenter: graphLoader.verticalCenter
-            anchors.left: graphLoader.right
+            id: fractionTextDisplay
+            anchors.verticalCenter: chartDisplay.verticalCenter
+            anchors.left: chartDisplay.right
+            anchors.bottom: okButton.top
             width: 140
             FractionNumber {
                 id: numeratorText
                 value: 0
-                width: fractionDisplay.width
+                width: fractionTextDisplay.width
                 height: 50
                 interactive: activity.mode === "findFraction" && !items.fixedNumerator
                 onLeftClicked: {
@@ -127,7 +127,7 @@ ActivityBase {
             FractionNumber {
                 id: denominatorText
                 value: 0
-                width: fractionDisplay.width
+                width: fractionTextDisplay.width
                 height: 50
                 anchors.topMargin: 10
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -157,7 +157,7 @@ ActivityBase {
             sourceSize.width: 60 * ApplicationInfo.ratio
 
             onClicked: {
-                graphLoader.item.checkAnswer();
+                chartDisplay.checkAnswer();
             }
         }
         DialogChooseLevel {
