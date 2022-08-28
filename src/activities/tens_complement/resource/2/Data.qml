@@ -6,29 +6,30 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("Second Dataset")
+    objective: qsTr("first number from 1 to 4")
     difficulty: 1
     data: [
         {
+            "randomQuestionPosition": false,
             "value": [
                 [
                     {
-                        "numberValue": [8, 2, 3],
-                        "questionValue": [7, 8, 2]
+                        "numberValue": [8, 6, 7],
+                        "questionValue": [3, 4, 2]
                     },
                     {
-                        "numberValue": [3, 6, 5],
-                        "questionValue": [7, 4, 5]
+                        "numberValue": [9, 6, 7],
+                        "questionValue": [1, 4, 3]
                     }
                 ],
                 [
                     {
-                        "numberValue": [1, 2, 8, 4, 3, 2],
-                        "questionValue": [6, 9, 7]
+                        "numberValue": [6, 2, 8, 4, 9, 2],
+                        "questionValue": [2, 1, 4]
                     },
                     {
                         "numberValue": [7, 2, 5, 8, 6, 4],
-                        "questionValue": [8, 5, 3]
+                        "questionValue": [2, 1, 3]
                     }
                 ],
                 [

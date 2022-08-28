@@ -35,7 +35,6 @@ function stop() {
 
 function initLevel() {
     items.bar.level = currentLevel + 1;
-    var numberCardCounter = 1;
     numberOfDatasetLevel = items.levels.length;
     numberOfLevel = items.levels[currentDatasetLevel].value.length * numberOfDatasetLevel;
     datasets = items.levels[currentDatasetLevel].value[currentLevel];
@@ -57,6 +56,7 @@ function initLevel() {
         }
     }
     valueArray[valueArray.length - 1] = datasets[0].totalSum;
+    var numberCardCounter = 1;
     for(var i = 0;i < valueArray.length; i++) {
         var isNumber = true;
         if(valueArray[i] == "+" || valueArray[i] == "(" || valueArray[i] == ")" || valueArray[i] == "=") {
@@ -132,7 +132,7 @@ function displayAnswerArray() {
     }
 }
 
-function resize(row, col) {
+function enlargeSelectedCard(row, col) {
     if(row - 1 == 0) {
         items.firstCardListModel.setProperty(col - 1, "selected", true);
     }
@@ -165,28 +165,40 @@ function swapNumberInsideList(list, position1, position2) {
 }
 
 function swapCardsAndUpdateAnswerArray(list) {
-    swapNumberInsideList(list, numberArray[0][0] - 1, numberArray[1][0] - 1);
-    updateAnswerArray(list, numberArray[0][1], numberArray[0][0] - 1, numberArray[1][0] - 1, numberArray[0][2], numberArray[1][2]);
+    swapNumberInsideList(list, numberArray[0].columnNumber - 1, numberArray[1].columnNumber - 1);
+    updateAnswerArray(list, numberArray[0].rowNumber, numberArray[0].columnNumber - 1, numberArray[1].columnNumber - 1, numberArray[0].numberCardPosition, numberArray[1].numberCardPosition);
 }
 
 function swapNumberCards() {
-    if(numberArray.length == 2 && numberArray[0][1] == numberArray[1][1]) { // if both the numbers are from same rows then we proceed.
-        switch(numberArray[0][1]) {
-            case 1:
-                swapCardsAndUpdateAnswerArray(items.firstCardListModel);
-                break;
-            case 2:
-                swapCardsAndUpdateAnswerArray(items.secondCardListModel);
-                break;
-            case 3:
-                swapCardsAndUpdateAnswerArray(items.thirdCardListModel);
-                break;
-        }
-        numberArray.length = 0;
-        resetSize();
+    switch(numberArray[0].rowNumber) {
+        case 1:
+            swapCardsAndUpdateAnswerArray(items.firstCardListModel);
+            break;
+        case 2:
+            swapCardsAndUpdateAnswerArray(items.secondCardListModel);
+            break;
+        case 3:
+            swapCardsAndUpdateAnswerArray(items.thirdCardListModel);
+            break;
     }
-    else if(numberArray.length == 2 && numberArray[0][1] != numberArray[1][1]) { // if selected numbers are from different rows.
-        numberArray.length = 0;
+    numberArray.length = 0;
+}
+
+function selectedCard(column, row, numberCardPosition) {
+    enlargeSelectedCard(row, column);
+    var card = {
+        rowNumber: row,
+        columnNumber: column,
+        numberCardPosition: numberCardPosition
+    }
+    numberArray.push(card);
+    if(numberArray.length == 2) {
+        if(numberArray[0].rowNumber == numberArray[1].rowNumber) {
+            swapNumberCards();
+        }
+        else {
+            numberArray.length = 0;
+        }
         resetSize();
     }
 }

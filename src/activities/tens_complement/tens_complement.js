@@ -14,17 +14,25 @@ var currentSubLevel = 0;
 var numberOfSubLevel;
 var cardsToDisplay;
 var items;
-var datasets;
+var datasets = [];
 var answerArray = [];
 var cardSize;
 var selected = -1; // "-1" indicates no item selected
 var shuffledDataset = [];
-var currentDatasetLevel = 0;
-var numberOfDatasetLevel;
 
 function start(items_) {
     items = items_;
     currentLevel = 0;
+    datasets.length = 0;
+    for(var indexForDataset = 0; indexForDataset < items.levels.length; indexForDataset++) {
+        for(var indexForLevel = 0; indexForLevel < items.levels[indexForDataset].value.length; indexForLevel++) {
+            var levelObj = {
+                value: items.levels[indexForDataset].value[indexForLevel],
+                randomQuestionPosition: items.levels[indexForDataset].randomQuestionPosition
+            }
+            datasets.push(levelObj);
+        }
+    }
     initLevel();
 }
 
@@ -33,16 +41,14 @@ function stop() {
 
 function initLevel() {
     items.bar.level = currentLevel + 1;
-    numberOfDatasetLevel = items.levels.length;
-    numberOfLevel = items.levels[currentDatasetLevel].value.length * numberOfDatasetLevel;
-    numberOfSubLevel = items.levels[currentDatasetLevel + Math.floor(currentLevel/3)].value[currentLevel%items.levels[currentDatasetLevel].value.length].length;
+    numberOfLevel = datasets.length;
+    numberOfSubLevel = datasets[currentLevel].value.length;
     items.score.currentSubLevel = currentSubLevel + 1;
     items.score.numberOfSubLevels = numberOfSubLevel;
     items.okButton.visible = false;
-    datasets = items.levels[currentDatasetLevel + Math.floor(currentLevel/3)].value[currentLevel%items.levels[currentDatasetLevel].value.length];
     shuffledDataset = [];
     for(var indexForShuffledArray = 0; indexForShuffledArray < numberOfSubLevel; indexForShuffledArray++) {
-        shuffledDataset.push(datasets[indexForShuffledArray]);
+        shuffledDataset.push(datasets[currentLevel].value[indexForShuffledArray]);
     }
     Core.shuffle(shuffledDataset);
     cardsToDisplay = shuffledDataset[currentSubLevel].numberValue.length;
@@ -61,8 +67,10 @@ function initLevel() {
     var questionCardToDisplay = shuffledDataset[currentSubLevel].questionValue.length;
     answerArray = [];
     for(var cardToDisplayIndex = 0; cardToDisplayIndex < questionCardToDisplay; cardToDisplayIndex++) {
-        var toShuffleQuestionValue = ["?", shuffledDataset[currentSubLevel].questionValue[cardToDisplayIndex].toString()];
-        Core.shuffle(toShuffleQuestionValue);
+        var toShuffleQuestionValue = [shuffledDataset[currentSubLevel].questionValue[cardToDisplayIndex].toString(), "?"];
+        if(datasets[currentLevel].randomQuestionPosition) {
+            Core.shuffle(toShuffleQuestionValue);
+        }
         var questionCard = {
             "questionValue1": toShuffleQuestionValue[0],
             "questionValue2": toShuffleQuestionValue[1],
@@ -75,14 +83,6 @@ function initLevel() {
         answerArray.push([toShuffleQuestionValue[0], toShuffleQuestionValue[1]]);
         items.holderListModel.append(questionCard);
     }
-}
-
-function nextDatasetLevel() {
-    if(numberOfDatasetLevel <= ++currentDatasetLevel) {
-        currentDatasetLevel = 0;
-    }
-    currentLevel = 0;
-    initLevel();
 }
 
 function nextLevel() {
@@ -105,6 +105,7 @@ function previousLevel() {
     if(--currentLevel < 0) {
         currentLevel = numberOfLevel - 1;
     }
+    currentSubLevel = 0;
     initLevel();
 }
 
@@ -141,6 +142,14 @@ function reappearNumberCard(value) {
 
 function updateValue() {
     return selected != -1 ? items.cardListModel.get(selected).value.toString() : "?";
+}
+
+function getNumberOfLevels() {
+    var count = 0;
+    for(var indexForOption = 0; indexForOption < items.levels.length; indexForOption++) {
+        count += items.levels[indexForOption].value.length
+    }
+    return count;
 }
 
 function updateVisibility() {

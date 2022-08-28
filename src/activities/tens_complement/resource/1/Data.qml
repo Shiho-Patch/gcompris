@@ -6,19 +6,20 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("10's complement of a given number from 3 cards")
+    objective: qsTr("first number from 5 to 9")
     difficulty: 1
     data: [
         {
+            "randomQuestionPosition": false,
             "value": [
                 [
                     {
-                        "numberValue": [1, 3, 6],
-                        "questionValue": [7, 9, 4]
+                        "numberValue": [1, 3, 4],
+                        "questionValue": [7, 9, 6]
                     },
                     {
-                        "numberValue": [7, 2, 5],
-                        "questionValue": [8, 5, 3]
+                        "numberValue": [1, 2, 5],
+                        "questionValue": [8, 5, 9]
                     }
                 ],
                 [
@@ -28,7 +29,7 @@ Data {
                     },
                     {
                         "numberValue": [7, 2, 5, 8, 6, 4],
-                        "questionValue": [8, 5, 3]
+                        "questionValue": [8, 5, 6]
                     }
                 ],
                 [

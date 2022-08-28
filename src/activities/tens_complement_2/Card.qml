@@ -34,9 +34,7 @@ Item {
             anchors.fill: parent
             onClicked: {
                 if(type == "numberCard" && numberCardPosition != totalNumberCards) {
-                    Activity.resize(rowNumber, columnNumber);
-                    Activity.numberArray.push([columnNumber, rowNumber, numberCardPosition]);
-                    Activity.swapNumberCards();
+                    Activity.selectedCard(columnNumber, rowNumber, numberCardPosition)
                 }
             }
         }
