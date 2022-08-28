@@ -54,6 +54,14 @@ ActivityBase {
         }
         onStop: { Activity.stop() }
 
+        Keys.enabled: !bonus.isPlaying
+
+        Keys.onPressed: {
+            if([Qt.Key_Enter, Qt.Key_Return].indexOf(event.key) != -1 && items.itemIndex !== -1) {
+                okButton.clicked();
+            }
+        }
+
         //instruction rectangle
         Rectangle {
             id: instruction
