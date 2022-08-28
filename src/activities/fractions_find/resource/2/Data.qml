@@ -33,6 +33,22 @@ Data {
             "fixedNumerator": true,
             "fixedDenominator": false,
             "instruction": qsTr("Find the represented fraction.")
+        },
+        {
+            "chartType": "pie",
+            "numerator": 7,
+            "denominator": 4,
+            "fixedNumerator": true,
+            "fixedDenominator": false,
+            "instruction": qsTr("Find the represented fraction.")
+        },
+        {
+            "chartType": "pie",
+            "numerator": 3,
+            "denominator": 2,
+            "fixedNumerator": true,
+            "fixedDenominator": false,
+            "instruction": qsTr("Find the represented fraction.")
         }
     ]
 }

@@ -22,5 +22,11 @@ Data {
             "denominator": 7,
             "instruction": qsTr("Select the closest number of parts of the rectangle to the half but less than the half.")
         },
+        {
+            "chartType": "rectangle",
+            "numerator": 4,
+            "denominator": 3,
+            "instruction": qsTr("Select the closest number of parts of the rectangle to the half but less than the half.")
+        }
     ]
 }

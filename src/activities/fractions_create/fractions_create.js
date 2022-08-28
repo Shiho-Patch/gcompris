@@ -34,7 +34,7 @@ function initLevel() {
     items.denominatorValue = (items.mode === "findFraction" && !items.fixedDenominator) ? 0 : levels[currentLevel].denominator;
     items.denominatorToFind = levels[currentLevel].denominator;
     items.numeratorValue = (items.mode === "findFraction" && items.fixedNumerator) ? levels[currentLevel].numerator : 0;
-    items.numeratorToFind = (items.mode === "findFraction") ? levels[currentLevel].numerator : 0;
+    items.numeratorToFind = levels[currentLevel].numerator;
 
     items.chartItem.initLevel();
 }

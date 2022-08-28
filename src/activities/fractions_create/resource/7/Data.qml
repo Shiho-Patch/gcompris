@@ -10,7 +10,6 @@ Data {
     difficulty: 3
 
     data: [
-        // third dataset with percentage (maybe specific activity?)
         {
             "chartType": "rectangle",
             "numerator": 1,
