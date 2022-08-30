@@ -15,9 +15,9 @@ var displayArray = [
     ["(",null, "+", null, ")", "+","(", null, "+", null, ")", "+", null, "=", null],
     ["(",null, "+", null, ")", "+","(", null, "+", null, ")", "+", "(", null, "+", null, ")", "=", null]
 ];
-var numberArray;
+var selectedValues;
 var valueArray;
-var answerArray = [];
+var equationsArray = [];
 var datasets;
 var correctAnswerImage = "qrc:/gcompris/src/core/resource/apply.svg"
 var wrongAnswerImage = "qrc:/gcompris/src/core/resource/cancel.svg"
@@ -38,14 +38,14 @@ function initLevel() {
     numberOfDatasetLevel = items.levels.length;
     numberOfLevel = items.levels[currentDatasetLevel].value.length * numberOfDatasetLevel;
     datasets = items.levels[currentDatasetLevel].value[currentLevel];
-    items.validationImage1 = null;
-    items.validationImage2 = null;
-    items.validationImage3 = null;
+    items.validationImage1 = "-1";
+    items.validationImage2 = "-1";
+    items.validationImage3 = "-1";
     items.firstCardListModel.clear();
     items.secondCardListModel.clear();
     items.thirdCardListModel.clear();
-    numberArray = [];
-    answerArray.length = 0;
+    selectedValues = [];
+    equationsArray.length = 0;
     valueArray = displayArray[currentLevel];
     items.numberOfCards = valueArray.length;
     var countForNumbersInDataset = 0;
@@ -100,7 +100,7 @@ function initLevel() {
         for(var j = 0; j < datasets[i].numberValue.length; j++) {
             tempArray.push(datasets[i].numberValue[j]);
         }
-        answerArray.push(tempArray);
+        equationsArray.push(tempArray);
     }
 }
 
@@ -124,9 +124,9 @@ function modifyNumberValueInListModel(list) { // this function changes the numbe
 }
 
 function displayAnswerArray() {
-    for(var i = 0; i < answerArray.length; i++) {
-        for(var j = 0; j < answerArray[i].length; j++) {
-            console.log(answerArray[i][j]);
+    for(var i = 0; i < equationsArray.length; i++) {
+        for(var j = 0; j < equationsArray[i].length; j++) {
+            console.log(equationsArray[i][j]);
         }
         console.log()
     }
@@ -152,9 +152,9 @@ function resetSize() {
     }
 }
 
-function updateAnswerArray(list, row, position1, position2, numberCardPosition1, numberCardPosition2) {
-    answerArray[row-1][numberCardPosition1-1] = list.get(position1).value.toString();
-    answerArray[row-1][numberCardPosition2-1] = list.get(position2).value.toString();
+function updateEquationsArray(list, row, position1, position2, numberCardPosition1, numberCardPosition2) {
+    equationsArray[row][numberCardPosition1] = list.get(position1).value.toString();
+    equationsArray[row][numberCardPosition2] = list.get(position2).value.toString();
 }
 
 function swapNumberInsideList(list, position1, position2) {
@@ -165,12 +165,12 @@ function swapNumberInsideList(list, position1, position2) {
 }
 
 function swapCardsAndUpdateAnswerArray(list) {
-    swapNumberInsideList(list, numberArray[0].columnNumber - 1, numberArray[1].columnNumber - 1);
-    updateAnswerArray(list, numberArray[0].rowNumber, numberArray[0].columnNumber - 1, numberArray[1].columnNumber - 1, numberArray[0].numberCardPosition, numberArray[1].numberCardPosition);
+    swapNumberInsideList(list, selectedValues[0].columnNumber - 1, selectedValues[1].columnNumber - 1);
+    updateEquationsArray(list, selectedValues[0].rowNumber - 1, selectedValues[0].columnNumber - 1, selectedValues[1].columnNumber - 1, selectedValues[0].numberCardPosition - 1, selectedValues[1].numberCardPosition - 1);
 }
 
 function swapNumberCards() {
-    switch(numberArray[0].rowNumber) {
+    switch(selectedValues[0].rowNumber) {
         case 1:
             swapCardsAndUpdateAnswerArray(items.firstCardListModel);
             break;
@@ -181,7 +181,7 @@ function swapNumberCards() {
             swapCardsAndUpdateAnswerArray(items.thirdCardListModel);
             break;
     }
-    numberArray.length = 0;
+    selectedValues.length = 0;
 }
 
 function selectedCard(column, row, numberCardPosition) {
@@ -191,13 +191,13 @@ function selectedCard(column, row, numberCardPosition) {
         columnNumber: column,
         numberCardPosition: numberCardPosition
     }
-    numberArray.push(card);
-    if(numberArray.length == 2) {
-        if(numberArray[0].rowNumber == numberArray[1].rowNumber) {
+    selectedValues.push(card);
+    if(selectedValues.length == 2) {
+        if(selectedValues[0].rowNumber == selectedValues[1].rowNumber) {
             swapNumberCards();
         }
         else {
-            numberArray.length = 0;
+            selectedValues.length = 0;
         }
         resetSize();
     }
@@ -226,20 +226,24 @@ function previousLevel() {
 }
 
 function checkAnswer() {
-    var check = [true, true, true];
-    for(var row = 0; row < answerArray.length; row++) {
+    var check = [];
+    for(var i = 0; i < equationsArray.length; i++) {
+        check.push(true);
+    }
+    for(var row = 0; row < equationsArray.length; row++) {
         var isGood = true;
-        for(var col = 1; col < answerArray[row].length; col+=2) {
-            if(parseInt(answerArray[row][col-1]) + parseInt(answerArray[row][col]) != 10) {
+        for(var col = 1; col < equationsArray[row].length; col+=2) {
+            if(parseInt(equationsArray[row][col-1]) + parseInt(equationsArray[row][col]) != 10) {
                 isGood = false;
+                continue;
             }
         }
         if(!isGood) {
             check[row] = false;
         }
     }
-    check[0] ? items.validationImage1 = correctAnswerImage : items.validationImage1 = wrongAnswerImage;
-    check[1] ? items.validationImage2 = correctAnswerImage : items.validationImage2 = wrongAnswerImage;
-    check[2] ? items.validationImage3 = correctAnswerImage : items.validationImage3 = wrongAnswerImage;
+    check[0] ? items.validationImage1 = "correct" : items.validationImage1 = "wrong";
+    check[1] ? items.validationImage2 = "correct" : items.validationImage2 = "wrong";
+    check[2] ? items.validationImage3 = "correct" : items.validationImage3 = "wrong";
     check[0] && check[1] && check[2] ? items.bonus.good("flower") : items.bonus.bad("flower");
 }

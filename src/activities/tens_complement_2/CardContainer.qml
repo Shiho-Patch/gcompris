@@ -10,6 +10,8 @@ Item {
     property ListModel listmodel
     property int numberOfCards
     property string validationImage
+    readonly property string correctAnswerImage: "qrc:/gcompris/src/core/resource/apply.svg"
+    readonly property string wrongAnswerImage:  "qrc:/gcompris/src/core/resource/cancel.svg"
     Rectangle {
         id: cardContainer
         color: "#95F2F8"
@@ -33,10 +35,10 @@ Item {
     }
 
     Image {
-        id: test
+        visible: validationImage == "-1" ? false : true
         height: cardContainer.height * 0.65
         width: cardContainer.height * 0.65
-        source: validationImage
+        source: validationImage == "correct" ? correctAnswerImage : wrongAnswerImage
         anchors {
             left: cardContainer.right
             leftMargin: 5

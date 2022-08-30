@@ -16,7 +16,6 @@ var cardsToDisplay;
 var items;
 var datasets = [];
 var answerArray = [];
-var cardSize;
 var selected = -1; // "-1" indicates no item selected
 var shuffledDataset = [];
 
@@ -59,7 +58,6 @@ function initLevel() {
             "value": shuffledDataset[currentSubLevel].numberValue[cardToDisplayIndex].toString(),
             "visibility": true,
             "index": cardToDisplayIndex,
-            "cardSize": items.cardSize,
             "selected": false
         }
         items.cardListModel.append(card);
@@ -133,9 +131,6 @@ function reappearNumberCard(value) {
             items.cardListModel.setProperty(i, "visibility", true);
             break;
         }
-    }
-    for(var i = 0; i < cardsToDisplay; i++) {
-        items.cardListModel.setProperty(i, "cardSize", items.cardSize);
     }
     updateCardsToInitialSize();
 }

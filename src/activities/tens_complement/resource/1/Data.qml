@@ -6,7 +6,7 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("first number from 5 to 9")
+    objective: qsTr("first number from 1 to 4")
     difficulty: 1
     data: [
         {
@@ -14,32 +14,22 @@ Data {
             "value": [
                 [
                     {
-                        "numberValue": [1, 3, 4],
-                        "questionValue": [7, 9, 6]
+                        "numberValue": [8, 6, 7],
+                        "questionValue": [3, 4, 2]
                     },
                     {
-                        "numberValue": [1, 2, 5],
-                        "questionValue": [8, 5, 9]
+                        "numberValue": [9, 6, 7],
+                        "questionValue": [1, 4, 3]
                     }
                 ],
                 [
                     {
-                        "numberValue": [1, 3, 7, 4, 9, 2],
-                        "questionValue": [6, 9, 7]
+                        "numberValue": [6, 2, 8, 4, 9, 2],
+                        "questionValue": [2, 1, 4]
                     },
                     {
                         "numberValue": [7, 2, 5, 8, 6, 4],
-                        "questionValue": [8, 5, 6]
-                    }
-                ],
-                [
-                    {
-                        "numberValue": [1, 4, 8, 2, 6, 9],
-                        "questionValue": ["?", "?" ,"?"]
-                    },
-                    {
-                        "numberValue": [7, 9, 1, 3, 6, 4],
-                        "questionValue": ["?", "?" ,"?"]
+                        "questionValue": [2, 1, 3]
                     }
                 ]
             ]
