@@ -12,26 +12,73 @@ Data {
     data: [
         {
             "chartType": "pie",
-            "numerator": 1,
-            "denominator": 2,
+            "numerator": 4,
+            "denominator": 5,
             "fixedNumerator": false,
             "fixedDenominator": false,
             "instruction": qsTr("Find the represented fraction.")
         },
         {
             "chartType": "pie",
-            "numerator": 3,
-            "denominator": 10,
             "fixedNumerator": false,
             "fixedDenominator": false,
+            "random": true,
             "instruction": qsTr("Find the represented fraction.")
         },
         {
             "chartType": "pie",
-            "numerator": 9,
-            "denominator": 12,
             "fixedNumerator": false,
             "fixedDenominator": false,
+            "random": true,
+            "instruction": qsTr("Find the represented fraction.")
+        },
+        {
+            "chartType": "pie",
+            "fixedNumerator": false,
+            "fixedDenominator": false,
+            "random": true,
+            "instruction": qsTr("Find the represented fraction.")
+        },
+        {
+            "chartType": "pie",
+            "fixedNumerator": false,
+            "fixedDenominator": false,
+            "random": true,
+            "instruction": qsTr("Find the represented fraction.")
+        },
+        {
+            "chartType": "pie",
+            "fixedNumerator": false,
+            "fixedDenominator": false,
+            "random": true,
+            "instruction": qsTr("Find the represented fraction.")
+        },
+        {
+            "chartType": "pie",
+            "fixedNumerator": false,
+            "fixedDenominator": false,
+            "random": true,
+            "instruction": qsTr("Find the represented fraction.")
+        },
+        {
+            "chartType": "pie",
+            "fixedNumerator": false,
+            "fixedDenominator": false,
+            "random": true,
+            "instruction": qsTr("Find the represented fraction.")
+        },
+        {
+            "chartType": "pie",
+            "fixedNumerator": false,
+            "fixedDenominator": false,
+            "random": true,
+            "instruction": qsTr("Find the represented fraction.")
+        },
+        {
+            "chartType": "pie",
+            "fixedNumerator": false,
+            "fixedDenominator": false,
+            "random": true,
             "instruction": qsTr("Find the represented fraction.")
         }
     ]
