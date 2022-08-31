@@ -30,6 +30,13 @@ Data {
             "denominator": 12,
             //: Select %1 percent of the pie.
             "instruction": qsTr("Select %1% of the pie.").arg(75)
+        },
+        {
+            "chartType": "pie",
+            "numerator": 12,
+            "denominator": 8,
+            //: Select %1 percent of the pie.
+            "instruction": qsTr("Select %1% of the pie.").arg(150)
         }
     ]
 }
