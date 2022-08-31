@@ -31,10 +31,23 @@ function initLevel() {
     items.fixedNumerator = levels[currentLevel].fixedNumerator ? levels[currentLevel].fixedNumerator : false;
     items.fixedDenominator = levels[currentLevel].fixedDenominator ? levels[currentLevel].fixedDenominator : false;
 
-    items.denominatorValue = (items.mode === "findFraction" && !items.fixedDenominator) ? 0 : levels[currentLevel].denominator;
-    items.denominatorToFind = levels[currentLevel].denominator;
-    items.numeratorValue = (items.mode === "findFraction" && items.fixedNumerator) ? levels[currentLevel].numerator : 0;
-    items.numeratorToFind = levels[currentLevel].numerator;
+    if(levels[currentLevel].random) {
+        var min = 2;
+        var max = 12;
+        var randomDenominator = Math.random() * (max - min) + min;
+        // We allow twice the denominator to have 2 pie, but no more to ensure it's still readable on small screens
+        var randomNumerator = Math.random() * (2 * randomDenominator - min) + min;
+        items.denominatorValue = (items.mode === "findFraction" && !items.fixedDenominator) ? 0 : randomDenominator;
+        items.denominatorToFind = randomDenominator;
+        items.numeratorValue = (items.mode === "findFraction" && items.fixedNumerator) ? randomNumerator : 0;
+        items.numeratorToFind = randomNumerator;
+    }
+    else {
+        items.denominatorValue = (items.mode === "findFraction" && !items.fixedDenominator) ? 0 : levels[currentLevel].denominator;
+        items.denominatorToFind = levels[currentLevel].denominator;
+        items.numeratorValue = (items.mode === "findFraction" && items.fixedNumerator) ? levels[currentLevel].numerator : 0;
+        items.numeratorToFind = levels[currentLevel].numerator;
+    }
 
     items.chartItem.initLevel();
 }
