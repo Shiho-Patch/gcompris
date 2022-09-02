@@ -37,14 +37,8 @@ ActivityBase {
             property alias background: background
             property alias bar: bar
             property alias bonus: bonus
-            property alias firstCardListModel: firstCardListModel
-            property alias secondCardListModel: secondCardListModel
-            property alias thirdCardListModel: thirdCardListModel
-            property string validationImage1
-            property string validationImage2
-            property string validationImage3
+            property alias equations: equations
             readonly property var levels: activity.datasetLoader.data
-            property int numberOfCards: 18
         }
 
         onStart: { Activity.start(items) }
@@ -60,15 +54,7 @@ ActivityBase {
         }
 
         ListModel {
-            id: firstCardListModel
-        }
-
-        ListModel {
-            id: secondCardListModel
-        }
-
-        ListModel {
-            id: thirdCardListModel
+            id: equations
         }
 
         Rectangle {
@@ -79,37 +65,16 @@ ActivityBase {
             color: "white"
             radius: 20
             anchors.centerIn: parent
-
-            CardContainer {
-                id: firstCardListContainer
-                height: parent.height / 4;
-                width: parent.width
-                anchors.top: parent.top
-                listmodel: firstCardListModel
-                numberOfCards: items.numberOfCards
-                validationImage: items.validationImage1
-            }
-
-            CardContainer {
-                id: secondCardListContainer
-                height: parent.height / 4;
-                width: parent.width
-                anchors.top: firstCardListContainer.bottom
-                anchors.topMargin: firstCardListContainer.height / 3
-                listmodel: secondCardListModel
-                numberOfCards: items.numberOfCards
-                validationImage: items.validationImage2
-            }
-
-            CardContainer {
-                id: thirdCardListContainer
-                height: parent.height / 4;
-                width: parent.width
-                anchors.top: secondCardListContainer.bottom
-                anchors.topMargin: firstCardListContainer.height / 3
-                listmodel: thirdCardListModel
-                numberOfCards: items.numberOfCards
-                validationImage: items.validationImage3
+            Column {
+                Repeater {
+                    model: items.equations
+                    delegate: CardContainer {
+                        height: containerHolder.height / (items.equations.count + 1)
+                        width: containerHolder.width
+                        listmodel: row
+                        isGood: isGood
+                    }
+                }
             }
         }
 
@@ -122,8 +87,8 @@ ActivityBase {
         BarButton {
             id: okButton
             parent: layoutArea
-            height: firstCardListContainer.height * 0.9
-            width: firstCardListContainer.height * 0.9
+            height: containerHolder.height * 0.2
+            width: containerHolder.height * 0.2
             z: 2
             source: "qrc:/gcompris/src/core/resource/bar_ok.svg"
             anchors {

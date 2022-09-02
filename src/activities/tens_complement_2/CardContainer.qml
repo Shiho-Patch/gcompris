@@ -8,17 +8,19 @@ import "../../core"
 
 Item {
     property ListModel listmodel
-    property int numberOfCards
-    property string validationImage
+    property bool isGood
     readonly property string correctAnswerImage: "qrc:/gcompris/src/core/resource/apply.svg"
     readonly property string wrongAnswerImage:  "qrc:/gcompris/src/core/resource/cancel.svg"
+    property string validationImage: isGood == "correct" ? correctAnswerImage : wrongAnswerImage
+
     Rectangle {
         id: cardContainer
         color: "#95F2F8"
-        height: parent.height
+        height: parent.height * 0.95
         width: parent.width * 0.9
         border.color: "black"
         border.width: 3
+        anchors.centerIn: parent
         radius: 20
 
         ListView {
@@ -29,16 +31,16 @@ Item {
             model: listmodel
             delegate: Card {
                 height: cardContainer.height
-                width: cardContainer.width / numberOfCards
+                width: cardContainer.width / listmodel.count
             }
         }
     }
 
     Image {
-        visible: validationImage == "-1" ? false : true
+        visible: true
         height: cardContainer.height * 0.65
         width: cardContainer.height * 0.65
-        source: validationImage == "correct" ? correctAnswerImage : wrongAnswerImage
+        source: isGood == "correct" ? correctAnswerImage : wrongAnswerImage
         anchors {
             left: cardContainer.right
             leftMargin: 5

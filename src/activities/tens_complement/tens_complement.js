@@ -5,7 +5,6 @@
  *
  */
 .pragma library
-.import QtQuick 2.12 as Quick
 .import "../../core/core.js" as Core
 
 var currentLevel = 0;

@@ -34,6 +34,7 @@ Item {
             anchors.fill: parent
             onClicked: {
                 if(type == "numberCard" && numberCardPosition != totalNumberCards) {
+                    selected = true;
                     Activity.selectedCard(columnNumber, rowNumber, numberCardPosition)
                 }
             }
