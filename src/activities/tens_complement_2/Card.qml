@@ -8,12 +8,15 @@ import "../../core"
 import "tens_complement_2.js" as Activity
 
 Item {
+    property color containerColor
+    readonly property color numberCardColor: "#FFFB9A"
+    readonly property color numberCardBorderColor: "black"
     Rectangle {
-        color: bgColor
+        color: type == "numberCard" || type == "resultCard" ? numberCardColor : containerColor
         height: (selected) ? parent.height : parent.height * 0.8
         width: (selected) ? parent.width : parent.width * 0.9
         border.width: 2
-        border.color: borderColor
+        border.color: type == "numberCard" || type == "resultCard" ? numberCardBorderColor : containerColor
         radius: 20
         anchors.centerIn: parent
 
@@ -33,9 +36,9 @@ Item {
         MouseArea {
             anchors.fill: parent
             onClicked: {
-                if(type == "numberCard" && numberCardPosition != totalNumberCards) {
+                if(selectable == true) {
                     selected = true;
-                    Activity.selectedCard(columnNumber, rowNumber, numberCardPosition)
+                    Activity.selectedCard(columnNumber, rowNumber)
                 }
             }
         }

@@ -34,101 +34,108 @@ function initLevel() {
     selectedValues = [];
 
     for(var indexOfListModel = 0; indexOfListModel < datasets.length; indexOfListModel++) {
-        var numberCardCounter = 1;
-        var model = createNewListModel();
-        var valueArray = getValueArray(indexOfListModel);
-        for(var indexOfDisplayArray = 0; indexOfDisplayArray < valueArray.length; indexOfDisplayArray++) {
+        var model = createNewListModel(items.background);
+        var valueArray = getValueArray(datasets[indexOfListModel].numberValue);
+        for(var indexOfDisplayArray = 0; indexOfDisplayArray < valueArray.length - 1; indexOfDisplayArray++) {
             var isNumber = true;
             if(valueArray[indexOfDisplayArray] == "+" || valueArray[indexOfDisplayArray] == "(" || valueArray[indexOfDisplayArray] == ")" || valueArray[indexOfDisplayArray] == "=") {
                 isNumber = false;
             }
             var numberCard = {
                 "type": "numberCard",
-                "bgColor": "#FFFB9A",
-                "borderColor": "black",
                 "value": valueArray[indexOfDisplayArray].toString(),
-                "rowNumber": indexOfListModel + 1,
-                "columnNumber": indexOfDisplayArray + 1,
+                "rowNumber": indexOfListModel,
+                "columnNumber": indexOfDisplayArray,
                 "selected": false,
-                "numberCardPosition": numberCardCounter,
-                "totalNumberCards": datasets[0].numberValue.length + 1
+                "selectable": true
             }
             var symbolCard= {
                 "type": "symbolCard",
-                "bgColor": "#95F2F8",
-                "borderColor": "#95F2F8",
                 "value": valueArray[indexOfDisplayArray].toString()
             }
             if(isNumber) {
                 model.append(numberCard);
-                numberCardCounter++;
             }
             else {
                 model.append(symbolCard);
             }
         }
+        var resultCard = {
+            "type": "resultCard",
+            "value": valueArray[valueArray.length - 1].toString(),
+        }
+        model.append(resultCard);
         items.equations.append({
-            "row": model,
-            "isGood": "-1"
+            "listmodel": model,
+            "isGood": false,
+            "isValidationImageVisible": false
         });
     }
 }
 
-function createNewListModel() {
-    var newListModel = Qt.createQmlObject('import QtQuick 2.2; \ ListModel {}', items.background);
+/*
+ * This function creates a new list model and attaches it to a parent qml item.
+ */
+function createNewListModel(parent) {
+    var newListModel = Qt.createQmlObject('import QtQuick 2.2; \ ListModel {}', parent);
     return newListModel;
 }
 
-function getValueArray(indexOfListModel) {
+/*
+ * For a given array of numbers this function returns a display string.
+ * It calculates the number of pairs to display and an additional number if the size is odd.
+ */
+function getValueArray(numberArray) {
     var valueArray = [];
-    var countOfNumbersInDataset = datasets[indexOfListModel].numberValue.length;
-    for(var i = 0; i < Math.floor(countOfNumbersInDataset/2); i++) {
-        valueArray.push("(","x", "+", "x",")");
-        if(i != Math.floor(countOfNumbersInDataset/2) - 1) {
+    var countOfNumbers = numberArray.length;
+    var totalSum = 0;
+    var numberOfPairs = Math.floor(countOfNumbers/2);
+    var indexOfNumberValue = 0;
+    for(var i = 0; i < numberOfPairs; i++) {
+        valueArray.push("(");
+        valueArray.push(numberArray[indexOfNumberValue].toString());
+        totalSum += numberArray[indexOfNumberValue];
+        indexOfNumberValue++;
+        valueArray.push("+");
+        valueArray.push(numberArray[indexOfNumberValue].toString());
+        totalSum += numberArray[indexOfNumberValue];
+        indexOfNumberValue++;
+        valueArray.push(")");
+        if(i != numberOfPairs - 1) {
             valueArray.push("+");
         }
     }
-    if(countOfNumbersInDataset%2 != 0) {
-        valueArray.push("+", "x");
+    if(countOfNumbers%2 != 0) {
+        valueArray.push("+");
+        valueArray.push(numberArray[indexOfNumberValue].toString());
+        totalSum += numberArray[indexOfNumberValue];
     }
     valueArray.push("=");
-    var indexOfNumberValue = 0;
-    var totalSum = 0;
-    for(var i = 0; i < valueArray.length - 1; i++) {
-        if(valueArray[i] == "+" || valueArray[i] == "(" || valueArray[i] == ")" || valueArray[i] == "=")  {
-            continue;
-        }
-        else {
-            valueArray[i] = datasets[indexOfListModel].numberValue[indexOfNumberValue];
-            totalSum += parseInt(valueArray[i]);
-            indexOfNumberValue++;
-        }
-    }
     valueArray.push(totalSum.toString());
     return valueArray;
 }
 
 function resetSize() {
     for(var indexOfRows = 0; indexOfRows < items.equations.count; indexOfRows++) {
-        for(var indexOfCards = 0; indexOfCards < items.equations.get(indexOfRows).row.count; indexOfCards++) {
-            items.equations.get(indexOfRows).row.setProperty(indexOfCards, "selected", false);
+        for(var indexOfCards = 0; indexOfCards < items.equations.get(indexOfRows).listmodel.count; indexOfCards++) {
+            items.equations.get(indexOfRows).listmodel.setProperty(indexOfCards, "selected", false);
         }
     }
 }
 
 function swapNumberCards() {
-    var firstClickedValue = items.equations.get(selectedValues[0].rowNumber - 1).row.get(selectedValues[0].columnNumber - 1).value;
-    var secondClickedValue = items.equations.get(selectedValues[0].rowNumber - 1).row.get(selectedValues[1].columnNumber - 1).value;
-    items.equations.get(selectedValues[0].rowNumber - 1).row.setProperty(selectedValues[1].columnNumber - 1, "value", firstClickedValue);
-    items.equations.get(selectedValues[0].rowNumber - 1).row.setProperty(selectedValues[0].columnNumber - 1, "value", secondClickedValue);
+    var selectedEquation = items.equations.get(selectedValues[0].rowNumber).listmodel;
+    var firstClickedValue = selectedEquation.get(selectedValues[0].columnNumber).value;
+    var secondClickedValue = selectedEquation.get(selectedValues[1].columnNumber).value;
+    selectedEquation.setProperty(selectedValues[1].columnNumber, "value", firstClickedValue);
+    selectedEquation.setProperty(selectedValues[0].columnNumber, "value", secondClickedValue);
     selectedValues.length = 0;
 }
 
-function selectedCard(column, row, numberCardPosition) {
+function selectedCard(column, row) {
     var card = {
         rowNumber: row,
-        columnNumber: column,
-        numberCardPosition: numberCardPosition
+        columnNumber: column
     }
     selectedValues.push(card);
     if(selectedValues.length == 2) {
@@ -165,14 +172,16 @@ function previousLevel() {
 }
 
 function checkAnswer() {
+    var isAllCorrect = true;
     for(var indexOfRows = 0; indexOfRows < items.equations.count; indexOfRows++) {
         var numberCardCounter = 0;
         var sum = 0;
         var isRowCorrect = true;
-        for(var indexOfCards = 0; indexOfCards < items.equations.get(indexOfRows).row.count - 1; indexOfCards++) {
-            if(items.equations.get(indexOfRows).row.get(indexOfCards).type == "numberCard") {
+        var currentEquation = items.equations.get(indexOfRows).listmodel;
+        for(var indexOfCards = 0; indexOfCards < currentEquation.count - 1; indexOfCards++) {
+            if(currentEquation.get(indexOfCards).type == "numberCard") {
                 if(numberCardCounter != 2) {
-                    sum += parseInt(items.equations.get(indexOfRows).row.get(indexOfCards).value);
+                    sum += parseInt(currentEquation.get(indexOfCards).value);
                 }
                 numberCardCounter++;
                 if(numberCardCounter == 2) {
@@ -180,12 +189,13 @@ function checkAnswer() {
                         isRowCorrect = false;
                     }
                     numberCardCounter = 0;
-                    console.log(sum);
                     sum = 0;
                 }
             }
         }
-        items.equations.get(indexOfRows).isGood = isRowCorrect ? "correct" : "wrong";
-        console.log(items.equations.get(indexOfRows).isGood);
+        items.equations.get(indexOfRows).isGood = isRowCorrect;
+        items.equations.get(indexOfRows).isValidationImageVisible = true;
+        isAllCorrect = isAllCorrect & isRowCorrect;
     }
+    isAllCorrect ? items.bonus.good("flower") : items.bonus.bad("flower");
 }
