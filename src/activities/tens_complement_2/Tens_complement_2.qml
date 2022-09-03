@@ -71,8 +71,6 @@ ActivityBase {
                     delegate: CardContainer {
                         height: containerHolder.height / (items.equations.count + 1)
                         width: containerHolder.width
-                        listmodel: row
-                        isGood: isGood
                     }
                 }
             }
