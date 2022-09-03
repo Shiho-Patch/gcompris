@@ -7,11 +7,8 @@ import QtQuick 2.12
 import "../../core"
 
 Item {
-    property ListModel listmodel
-    property bool isGood
     readonly property string correctAnswerImage: "qrc:/gcompris/src/core/resource/apply.svg"
     readonly property string wrongAnswerImage:  "qrc:/gcompris/src/core/resource/cancel.svg"
-    property string validationImage: isGood == "correct" ? correctAnswerImage : wrongAnswerImage
 
     Rectangle {
         id: cardContainer
@@ -32,15 +29,16 @@ Item {
             delegate: Card {
                 height: cardContainer.height
                 width: cardContainer.width / listmodel.count
+                containerColor: cardContainer.color
             }
         }
     }
 
     Image {
-        visible: true
+        visible: isValidationImageVisible
         height: cardContainer.height * 0.65
         width: cardContainer.height * 0.65
-        source: isGood == "correct" ? correctAnswerImage : wrongAnswerImage
+        source: isGood === true ? correctAnswerImage : wrongAnswerImage
         anchors {
             left: cardContainer.right
             leftMargin: 5
