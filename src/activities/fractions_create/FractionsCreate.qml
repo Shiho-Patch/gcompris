@@ -81,7 +81,7 @@ ActivityBase {
                 topMargin: 10
                 horizontalCenter: parent.horizontalCenter
             }
-            text: items.levels[bar.level-1] ? items.levels[bar.level-1].instruction : ""
+            text: mode === "findFraction" ? qsTr("Find the represented fraction.") : (items.levels[bar.level-1] ? items.levels[bar.level-1].instruction : "")
             opacity: instruction.opacity
             z: instruction.z
             fontSize: regularSize

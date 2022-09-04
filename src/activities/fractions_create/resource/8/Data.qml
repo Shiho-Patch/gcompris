@@ -14,19 +14,19 @@ Data {
             "chartType": "rectangle",
             "numerator": 2,
             "denominator": 5,
-            "instruction": qsTr("Select as many parts as you can without taking more than half of the pie.")
+            "instruction": qsTr("Select as many parts as you can without taking more than half of the rectangle.")
         },
         {
             "chartType": "rectangle",
             "numerator": 3,
             "denominator": 7,
-            "instruction": qsTr("Select as many parts as you can without taking more than half of the pie.")
+            "instruction": qsTr("Select as many parts as you can without taking more than half of the rectangle.")
         },
         {
             "chartType": "rectangle",
             "numerator": 4,
             "denominator": 3,
-            "instruction": qsTr("Select as many parts as you can without taking more than half of the pie.")
+            "instruction": qsTr("Select as many parts as you can without taking more than half of the rectangle.")
         }
     ]
 }
