@@ -30,9 +30,14 @@ function initLevel() {
     numberOfDatasetLevel = items.levels.length;
     numberOfLevel = items.levels[currentDatasetLevel].value.length * numberOfDatasetLevel;
     datasets = items.levels[currentDatasetLevel].value[currentLevel];
+
+    // To prevent memory leak, we destroy old list models before creating new ones.
+    for(var i = 0; i < items.equations.count; i++) {
+        items.equations.get(i).destroy();
+    }
+
     items.equations.clear();
     selectedValues = [];
-
     for(var indexOfListModel = 0; indexOfListModel < datasets.length; indexOfListModel++) {
         var model = createNewListModel(items.background);
         var valueArray = getValueArray(datasets[indexOfListModel].numberValue);
