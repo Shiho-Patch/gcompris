@@ -36,7 +36,7 @@ Item {
         MouseArea {
             anchors.fill: parent
             onClicked: {
-                if(selectable == true) {
+                if(selectable == true && !Activity.items.bonus.isPlaying) {
                     selected = true;
                     Activity.selectedCard(columnNumber, rowNumber)
                 }

@@ -11,8 +11,6 @@ var numberOfLevel;
 var items;
 var selectedValues;
 var datasets;
-var correctAnswerImage = "qrc:/gcompris/src/core/resource/apply.svg"
-var wrongAnswerImage = "qrc:/gcompris/src/core/resource/cancel.svg"
 var currentDatasetLevel = 0;
 var numberOfDatasetLevel;
 
@@ -23,6 +21,7 @@ function start(items_) {
 }
 
 function stop() {
+    destroyListModels();
 }
 
 function initLevel() {
@@ -30,13 +29,7 @@ function initLevel() {
     numberOfDatasetLevel = items.levels.length;
     numberOfLevel = items.levels[currentDatasetLevel].value.length * numberOfDatasetLevel;
     datasets = items.levels[currentDatasetLevel].value[currentLevel];
-
-    // To prevent memory leak, we destroy old list models before creating new ones.
-    for(var i = 0; i < items.equations.count; i++) {
-        items.equations.get(i).destroy();
-    }
-
-    items.equations.clear();
+    destroyListModels();
     selectedValues = [];
     for(var indexOfListModel = 0; indexOfListModel < datasets.length; indexOfListModel++) {
         var model = createNewListModel(items.background);
@@ -79,6 +72,16 @@ function initLevel() {
 }
 
 /*
+ * This function destroys list models to prevent memory leak.
+ */
+function destroyListModels() {
+    for(var i = 0; i < items.equations.count; i++) {
+        items.equations.get(i).listmodel.destroy();
+    }
+    items.equations.clear();
+}
+
+/*
  * This function creates a new list model and attaches it to a parent qml item.
  */
 function createNewListModel(parent) {
@@ -87,7 +90,7 @@ function createNewListModel(parent) {
 }
 
 /*
- * For a given array of numbers this function returns a display string.
+ * For a given array of numbers this function returns an array of elements to be displayed.
  * It calculates the number of pairs to display and an additional number if the size is odd.
  */
 function getValueArray(numberArray) {
@@ -130,10 +133,17 @@ function resetSize() {
 
 function swapNumberCards() {
     var selectedEquation = items.equations.get(selectedValues[0].rowNumber).listmodel;
-    var firstClickedValue = selectedEquation.get(selectedValues[0].columnNumber).value;
-    var secondClickedValue = selectedEquation.get(selectedValues[1].columnNumber).value;
-    selectedEquation.setProperty(selectedValues[1].columnNumber, "value", firstClickedValue);
-    selectedEquation.setProperty(selectedValues[0].columnNumber, "value", secondClickedValue);
+    var firstPosition = Math.min(selectedValues[0].columnNumber, selectedValues[1].columnNumber);
+    var secondPosition = Math.max(selectedValues[0].columnNumber, selectedValues[1].columnNumber);
+    if(firstPosition != secondPosition) {
+        selectedEquation.move(firstPosition, secondPosition, 1);
+        selectedEquation.move(secondPosition - 1, firstPosition, 1);
+    }
+    for(var indexForEquations = 0; indexForEquations < items.equations.count; indexForEquations++) {
+        for(var indexForListmodel = 0; indexForListmodel < items.equations.get(indexForEquations).listmodel.count; indexForListmodel++) {
+            items.equations.get(indexForEquations).listmodel.setProperty(indexForListmodel, "columnNumber", indexForListmodel);
+        }
+    }
     selectedValues.length = 0;
 }
 
