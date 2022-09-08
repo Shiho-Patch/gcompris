@@ -43,7 +43,6 @@ function initLevel() {
                 "type": "numberCard",
                 "value": valueArray[indexOfDisplayArray].toString(),
                 "rowNumber": indexOfListModel,
-                "columnNumber": indexOfDisplayArray,
                 "selected": false,
                 "selectable": true
             }
@@ -138,11 +137,6 @@ function swapNumberCards() {
     if(firstPosition != secondPosition) {
         selectedEquation.move(firstPosition, secondPosition, 1);
         selectedEquation.move(secondPosition - 1, firstPosition, 1);
-    }
-    for(var indexForEquations = 0; indexForEquations < items.equations.count; indexForEquations++) {
-        for(var indexForListmodel = 0; indexForListmodel < items.equations.get(indexForEquations).listmodel.count; indexForListmodel++) {
-            items.equations.get(indexForEquations).listmodel.setProperty(indexForListmodel, "columnNumber", indexForListmodel);
-        }
     }
     selectedValues.length = 0;
 }
