@@ -6,7 +6,7 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("First Dataset")
+    objective: qsTr("First Dataset.")
     difficulty: 1
     data: [
         {

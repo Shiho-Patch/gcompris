@@ -38,7 +38,7 @@ Item {
             onClicked: {
                 if(selectable == true && !Activity.items.bonus.isPlaying) {
                     selected = true;
-                    Activity.selectedCard(index, rowNumber)
+                    Activity.selectCard({ columnNumber: index, rowNumber: rowNumber })
                 }
             }
         }

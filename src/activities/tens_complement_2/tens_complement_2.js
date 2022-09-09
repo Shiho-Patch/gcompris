@@ -9,10 +9,10 @@
 var currentLevel = 0;
 var numberOfLevel;
 var items;
-var selectedValues;
 var datasets;
 var currentDatasetLevel = 0;
 var numberOfDatasetLevel;
+var previousSelectedCard = undefined;
 
 function start(items_) {
     items = items_
@@ -30,32 +30,27 @@ function initLevel() {
     numberOfLevel = items.levels[currentDatasetLevel].value.length * numberOfDatasetLevel;
     datasets = items.levels[currentDatasetLevel].value[currentLevel];
     destroyListModels();
-    selectedValues = [];
     for(var indexOfListModel = 0; indexOfListModel < datasets.length; indexOfListModel++) {
         var model = createNewListModel(items.background);
         var valueArray = getValueArray(datasets[indexOfListModel].numberValue);
         for(var indexOfDisplayArray = 0; indexOfDisplayArray < valueArray.length - 1; indexOfDisplayArray++) {
-            var isNumber = true;
-            if(valueArray[indexOfDisplayArray] == "+" || valueArray[indexOfDisplayArray] == "(" || valueArray[indexOfDisplayArray] == ")" || valueArray[indexOfDisplayArray] == "=") {
-                isNumber = false;
-            }
-            var numberCard = {
-                "type": "numberCard",
-                "value": valueArray[indexOfDisplayArray].toString(),
-                "rowNumber": indexOfListModel,
-                "selected": false,
-                "selectable": true
-            }
-            var symbolCard= {
-                "type": "symbolCard",
-                "value": valueArray[indexOfDisplayArray].toString()
-            }
-            if(isNumber) {
-                model.append(numberCard);
+            var card = {};
+            if(!Number.isNaN(parseInt(valueArray[indexOfDisplayArray]))) {
+                card = {
+                    "type": "numberCard",
+                    "value": valueArray[indexOfDisplayArray].toString(),
+                    "rowNumber": indexOfListModel,
+                    "selected": false,
+                    "selectable": true
+                }
             }
             else {
-                model.append(symbolCard);
+                card = {
+                    "type": "symbolCard",
+                    "value": valueArray[indexOfDisplayArray].toString()
+                }
             }
+            model.append(card);
         }
         var resultCard = {
             "type": "resultCard",
@@ -122,40 +117,33 @@ function getValueArray(numberArray) {
     return valueArray;
 }
 
-function resetSize() {
-    for(var indexOfRows = 0; indexOfRows < items.equations.count; indexOfRows++) {
-        for(var indexOfCards = 0; indexOfCards < items.equations.get(indexOfRows).listmodel.count; indexOfCards++) {
-            items.equations.get(indexOfRows).listmodel.setProperty(indexOfCards, "selected", false);
-        }
-    }
+function resetSize(firstCard) {
+    items.equations.get(firstCard.rowNumber).listmodel.setProperty(firstCard.columnNumber, "selected", false);
 }
 
-function swapNumberCards() {
-    var selectedEquation = items.equations.get(selectedValues[0].rowNumber).listmodel;
-    var firstPosition = Math.min(selectedValues[0].columnNumber, selectedValues[1].columnNumber);
-    var secondPosition = Math.max(selectedValues[0].columnNumber, selectedValues[1].columnNumber);
+function swapNumberCards(firstCard, secondCard) {
+    var selectedEquation = items.equations.get(firstCard.rowNumber).listmodel;
+    var firstPosition = Math.min(firstCard.columnNumber, secondCard.columnNumber);
+    var secondPosition = Math.max(firstCard.columnNumber, secondCard.columnNumber);
     if(firstPosition != secondPosition) {
         selectedEquation.move(firstPosition, secondPosition, 1);
         selectedEquation.move(secondPosition - 1, firstPosition, 1);
     }
-    selectedValues.length = 0;
 }
 
-function selectedCard(column, row) {
-    var card = {
-        rowNumber: row,
-        columnNumber: column
-    }
-    selectedValues.push(card);
-    if(selectedValues.length == 2) {
-        if(selectedValues[0].rowNumber == selectedValues[1].rowNumber) {
-            swapNumberCards();
+function selectCard(currentSelectedCard) {
+    if(previousSelectedCard != undefined) {
+        if(previousSelectedCard.rowNumber == currentSelectedCard.rowNumber) {
+            swapNumberCards(currentSelectedCard, previousSelectedCard)
         }
-        else {
-            selectedValues.length = 0;
-        }
-        resetSize();
+        resetSize(currentSelectedCard);
+        resetSize(previousSelectedCard);
+        previousSelectedCard = undefined;
     }
+    else {
+        previousSelectedCard = currentSelectedCard;
+    }
+
 }
 
 function nextLevel() {

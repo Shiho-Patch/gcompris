@@ -6,7 +6,7 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("first number from 5 to 9")
+    objective: qsTr("First number from 5 to 9.")
     difficulty: 1
     data: [
         {
