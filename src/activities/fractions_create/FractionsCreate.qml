@@ -38,6 +38,7 @@ ActivityBase {
             property alias bonus: bonus
             property alias numberOfSubLevels: score.numberOfSubLevels
             property alias currentSubLevel: score.currentSubLevel
+            property alias instructionText: instructionTxt.text
             property alias chartItem: chartDisplay
             property alias numeratorValue: numeratorText.value
             property alias denominatorValue: denominatorText.value
@@ -83,9 +84,6 @@ ActivityBase {
                 topMargin: 10
                 horizontalCenter: parent.horizontalCenter
             }
-            text: mode === "findFraction" ?
-                           qsTr("Find the represented fraction.") :
-                           ((items.levels[bar.level-1] && items.levels[bar.level-1][items.currentSubLevel-1]) ? items.levels[bar.level-1][items.currentSubLevel-1].instruction : "")
             opacity: instruction.opacity
             z: instruction.z
             fontSize: regularSize

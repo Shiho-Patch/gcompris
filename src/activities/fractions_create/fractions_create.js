@@ -7,6 +7,7 @@
  */
 .pragma library
 .import QtQuick 2.12 as Quick
+.import "qrc:/gcompris/src/core/core.js" as Core
 
 var currentLevel = 0;
 var numberOfLevel;
@@ -29,7 +30,10 @@ function stop() {
 function initLevel() {
     items.bar.level = currentLevel + 1;
     items.currentSubLevel = 1;
+
     items.numberOfSubLevels = levels[currentLevel].length;
+
+    Core.shuffle(levels[currentLevel]);
 
     initSubLevel();
 }
@@ -44,12 +48,12 @@ function initSubLevel() {
     if(currentSubLevel.random) {
         var minDenominator = 2;
         var minNumerator = 1;
-        var max = 12;
+        var maxDenominator = 12;
         var randomDenominator;
         var randomNumerator;
         // Make sure we don't have twice the same question in a row
         do {
-            randomDenominator = Math.floor(Math.random() * (max - minDenominator) + minDenominator);
+            randomDenominator = Math.floor(Math.random() * (maxDenominator - minDenominator) + minDenominator);
             // We allow twice the denominator to have 2 pie, but no more to ensure it's still readable on small screens
             randomNumerator = Math.floor(Math.random() * (2 * randomDenominator - minNumerator) + minNumerator);
         }
@@ -69,6 +73,13 @@ function initSubLevel() {
 
     previousQuestion.numerator = items.numeratorToFind;
     previousQuestion.denominator = items.denominatorToFind;
+
+    if(items.mode === "findFraction") {
+        items.instructionText = qsTr("Find the represented fraction.");
+    }
+    else {
+        items.instructionText = currentSubLevel.instruction;
+    }
 
     items.chartItem.initLevel();
 }
