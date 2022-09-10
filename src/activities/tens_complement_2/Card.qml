@@ -16,7 +16,7 @@ Item {
         height: (selected) ? parent.height : parent.height * 0.8
         width: (selected) ? parent.width : parent.width * 0.9
         border.width: 2
-        border.color: type == "numberCard" || type == "resultCard" ? numberCardBorderColor : containerColor
+        border.color: (type == "numberCard" || type == "resultCard") ? numberCardBorderColor : containerColor
         radius: 20
         anchors.centerIn: parent
 
@@ -35,11 +35,10 @@ Item {
 
         MouseArea {
             anchors.fill: parent
+            enabled: selectable && !Activity.items.bonus.isPlaying
             onClicked: {
-                if(selectable == true && !Activity.items.bonus.isPlaying) {
-                    selected = true;
-                    Activity.selectCard({ columnNumber: index, rowNumber: rowNumber })
-                }
+                selected = true;
+                Activity.selectCard({ columnNumber: index, rowNumber: rowNumber })
             }
         }
     }

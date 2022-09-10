@@ -107,7 +107,7 @@ function getValueArray(numberArray) {
             valueArray.push("+");
         }
     }
-    if(countOfNumbers%2 != 0) {
+    if(countOfNumbers % 2 != 0) {
         valueArray.push("+");
         valueArray.push(numberArray[indexOfNumberValue].toString());
         totalSum += numberArray[indexOfNumberValue];
@@ -121,7 +121,7 @@ function resetSize(firstCard) {
     items.equations.get(firstCard.rowNumber).listmodel.setProperty(firstCard.columnNumber, "selected", false);
 }
 
-function swapNumberCards(firstCard, secondCard) {
+function swapCards(firstCard, secondCard) {
     var selectedEquation = items.equations.get(firstCard.rowNumber).listmodel;
     var firstPosition = Math.min(firstCard.columnNumber, secondCard.columnNumber);
     var secondPosition = Math.max(firstCard.columnNumber, secondCard.columnNumber);
@@ -134,7 +134,7 @@ function swapNumberCards(firstCard, secondCard) {
 function selectCard(currentSelectedCard) {
     if(previousSelectedCard != undefined) {
         if(previousSelectedCard.rowNumber == currentSelectedCard.rowNumber) {
-            swapNumberCards(currentSelectedCard, previousSelectedCard)
+            swapCards(currentSelectedCard, previousSelectedCard)
         }
         resetSize(currentSelectedCard);
         resetSize(previousSelectedCard);
@@ -174,11 +174,13 @@ function checkAnswer() {
         var numberCardCounter = 0;
         var sum = 0;
         var isRowCorrect = true;
-        var currentEquation = items.equations.get(indexOfRows).listmodel;
+        var currentRow = items.equations.get(indexOfRows);
+        var currentEquation = currentRow.listmodel;
         for(var indexOfCards = 0; indexOfCards < currentEquation.count - 1; indexOfCards++) {
-            if(currentEquation.get(indexOfCards).type == "numberCard") {
+            var currentCard = currentEquation.get(indexOfCards);
+            if(currentCard.type == "numberCard") {
                 if(numberCardCounter != 2) {
-                    sum += parseInt(currentEquation.get(indexOfCards).value);
+                    sum += parseInt(currentCard.value);
                 }
                 numberCardCounter++;
                 if(numberCardCounter == 2) {
@@ -190,8 +192,8 @@ function checkAnswer() {
                 }
             }
         }
-        items.equations.get(indexOfRows).isGood = isRowCorrect;
-        items.equations.get(indexOfRows).isValidationImageVisible = true;
+        currentRow.isGood = isRowCorrect;
+        currentRow.isValidationImageVisible = true;
         isAllCorrect = isAllCorrect & isRowCorrect;
     }
     isAllCorrect ? items.bonus.good("flower") : items.bonus.bad("flower");

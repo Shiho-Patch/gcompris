@@ -51,50 +51,48 @@ ActivityBase {
             anchors.bottomMargin: bar.height * 0.2
             anchors.left: parent.left
             anchors.right: parent.right
-        }
 
-        ListModel {
-            id: equations
-        }
+            ListModel {
+                id: equations
+            }
 
-        Rectangle {
-            id: containerHolder
-            parent: layoutArea
-            height: layoutArea.height * 0.7
-            width: layoutArea.width * 0.6
-            color: "white"
-            radius: 20
-            anchors.centerIn: parent
-            Column {
-                Repeater {
-                    model: items.equations
-                    delegate: CardContainer {
-                        height: containerHolder.height / (items.equations.count + 1)
-                        width: containerHolder.width
+            Rectangle {
+                id: containerHolder
+                height: layoutArea.height * 0.7
+                width: layoutArea.width * 0.6
+                color: "white"
+                radius: 20
+                anchors.centerIn: parent
+                Column {
+                    Repeater {
+                        model: items.equations
+                        delegate: CardContainer {
+                            height: containerHolder.height / (items.equations.count + 1)
+                            width: containerHolder.width
+                        }
                     }
                 }
             }
-        }
 
-        Score {
-            id: score
-            parent: layoutArea
-            color: "black"
-        }
-
-        BarButton {
-            id: okButton
-            parent: layoutArea
-            height: containerHolder.height * 0.2
-            width: containerHolder.height * 0.2
-            z: 2
-            source: "qrc:/gcompris/src/core/resource/bar_ok.svg"
-            anchors {
-                horizontalCenter: layoutArea.horizontalCenter
-                bottom: parent.bottom
+            Score {
+                id: score
+                color: "black"
             }
-            enabled: !bonus.isPlaying
-            onClicked: Activity.checkAnswer()
+
+            BarButton {
+                id: okButton
+                height: containerHolder.height * 0.2
+                width: containerHolder.height * 0.2
+                z: 2
+                source: "qrc:/gcompris/src/core/resource/bar_ok.svg"
+                anchors {
+                    horizontalCenter: layoutArea.horizontalCenter
+                    bottom: parent.bottom
+                }
+                enabled: !bonus.isPlaying
+                onClicked: Activity.checkAnswer()
+            }
+
         }
 
         DialogChooseLevel {
