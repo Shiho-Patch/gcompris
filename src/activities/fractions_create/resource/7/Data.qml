@@ -10,6 +10,7 @@ Data {
     difficulty: 3
 
     data: [
+        [
         {
             "chartType": "rectangle",
             "numerator": 1,
@@ -31,5 +32,29 @@ Data {
             //: Select %1 percent of the rectangle.
             "instruction": qsTr("Select %1% of the rectangle.").arg(75)
         }
+        ],
+        [
+        {
+            "chartType": "rectangle",
+            "numerator": 5,
+            "denominator": 4,
+            //: Select %1 percent of the rectangle.
+            "instruction": qsTr("Select %1% of the rectangle.").arg(125)
+        },
+        {
+            "chartType": "rectangle",
+            "numerator": 3,
+            "denominator": 2,
+            //: Select %1 percent of the rectangle.
+            "instruction": qsTr("Select %1% of the rectangle.").arg(150)
+        },
+        {
+            "chartType": "rectangle",
+            "numerator": 17,
+            "denominator": 10,
+            //: Select %1 percent of the rectangle.
+            "instruction": qsTr("Select %1% of the rectangle.").arg(170)
+        }
+        ]
     ]
 }

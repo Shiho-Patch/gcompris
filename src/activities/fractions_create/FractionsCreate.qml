@@ -36,6 +36,8 @@ ActivityBase {
             property alias background: background
             property alias bar: bar
             property alias bonus: bonus
+            property alias numberOfSubLevels: score.numberOfSubLevels
+            property alias currentSubLevel: score.currentSubLevel
             property alias chartItem: chartDisplay
             property alias numeratorValue: numeratorText.value
             property alias denominatorValue: denominatorText.value
@@ -81,7 +83,9 @@ ActivityBase {
                 topMargin: 10
                 horizontalCenter: parent.horizontalCenter
             }
-            text: mode === "findFraction" ? qsTr("Find the represented fraction.") : (items.levels[bar.level-1] ? items.levels[bar.level-1].instruction : "")
+            text: mode === "findFraction" ?
+                           qsTr("Find the represented fraction.") :
+                           ((items.levels[bar.level-1] && items.levels[bar.level-1][items.currentSubLevel-1]) ? items.levels[bar.level-1][items.currentSubLevel-1].instruction : "")
             opacity: instruction.opacity
             z: instruction.z
             fontSize: regularSize
@@ -156,7 +160,7 @@ ActivityBase {
             id: okButton
             enabled: !bonus.isPlaying
             anchors {
-                bottom: bar.top
+                bottom: score.top
                 right: parent.right
                 rightMargin: 10 * ApplicationInfo.ratio
                 bottomMargin: height * 0.5
@@ -168,6 +172,15 @@ ActivityBase {
                 chartDisplay.checkAnswer();
             }
         }
+
+        Score {
+            id: score
+            anchors {
+                bottom: bar.top
+                right: parent.right
+            }
+        }
+
         DialogChooseLevel {
             id: dialogActivityConfig
             currentActivity: activity.activityInfo
@@ -207,7 +220,7 @@ ActivityBase {
 
         Bonus {
             id: bonus
-            Component.onCompleted: win.connect(Activity.nextLevel)
+            Component.onCompleted: win.connect(Activity.nextSubLevel)
         }
     }
 

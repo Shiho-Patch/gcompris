@@ -10,6 +10,7 @@ Data {
     difficulty: 3
 
     data: [
+        [
         {
             "chartType": "rectangle",
             "numerator": 2,
@@ -27,7 +28,9 @@ Data {
             "numerator": 5,
             "denominator": 10,
             "instruction": qsTr("Select half of the rectangle.")
-        },
+        }
+        ],
+        [
         {
             "chartType": "rectangle",
             "numerator": 2,
@@ -52,5 +55,6 @@ Data {
             "denominator": 10,
             "instruction": qsTr("Select two fifths of the rectangle.")
         }
+        ]
     ]
 }

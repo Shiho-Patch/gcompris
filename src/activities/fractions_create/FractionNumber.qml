@@ -22,8 +22,8 @@ Item {
             sourceSize.width: 50
             width: sourceSize.width
             height: width
-            enabled: fractionNumber.interactive
-            opacity: enabled ? 1 : 0
+            enabled: fractionNumber.interactive && !items.bonus.isPlaying
+            opacity: fractionNumber.interactive ? 1 : 0
             fillMode: Image.PreserveAspectFit
             MouseArea {
                 enabled: true
@@ -52,8 +52,8 @@ Item {
             sourceSize.width: 50
             width: sourceSize.width
             height: width
-            enabled: fractionNumber.interactive
-            opacity: enabled ? 1 : 0
+            enabled: fractionNumber.interactive && !items.bonus.isPlaying
+            opacity: fractionNumber.interactive ? 1 : 0
             fillMode: Image.PreserveAspectFit
             MouseArea {
                 enabled: true

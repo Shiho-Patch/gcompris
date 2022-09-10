@@ -10,6 +10,7 @@ Data {
     difficulty: 3
 
     data: [
+        [
         {
             "chartType": "pie",
             "numerator": 1,
@@ -39,7 +40,9 @@ Data {
             "numerator": 2,
             "denominator": 5,
             "instruction": qsTr("Select two fifths of the pie.")
-        },
+        }
+        ],
+        [
         {
             "chartType": "pie",
             "numerator": 5,
@@ -51,6 +54,25 @@ Data {
             "numerator": 7,
             "denominator": 5,
             "instruction": qsTr("Select one pie and two fifths of a pie.")
+        },
+        {
+            "chartType": "pie",
+            "numerator": 4,
+            "denominator": 3,
+            "instruction": qsTr("Select one pie and a third of a pie.")
+        },
+        {
+            "chartType": "pie",
+            "numerator": 9,
+            "denominator": 6,
+            "instruction": qsTr("Select one pie and half of a pie.")
+        },
+        {
+            "chartType": "pie",
+            "numerator": 14,
+            "denominator": 8,
+            "instruction": qsTr("Select one pie and three quarters of a pie.")
         }
+        ]
     ]
 }

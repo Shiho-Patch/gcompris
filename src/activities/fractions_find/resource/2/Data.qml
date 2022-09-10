@@ -10,19 +10,18 @@ Data {
     difficulty: 3
 
     data: [
+        [
         {
             "chartType": "pie",
-            "numerator": 7,
-            "denominator": 10,
             "fixedNumerator": true,
-            "fixedDenominator": false
+            "fixedDenominator": false,
+            "random": true
         },
         {
             "chartType": "pie",
-            "numerator": 7,
-            "denominator": 5,
             "fixedNumerator": true,
-            "fixedDenominator": false
+            "fixedDenominator": false,
+            "random": true
         },
         {
             "chartType": "pie",
@@ -36,6 +35,14 @@ Data {
             "fixedDenominator": false,
             "random": true
         },
+        {
+            "chartType": "pie",
+            "fixedNumerator": true,
+            "fixedDenominator": false,
+            "random": true
+        },
+        ],
+        [
         {
             "chartType": "pie",
             "fixedNumerator": true,
@@ -66,5 +73,6 @@ Data {
             "fixedDenominator": false,
             "random": true
         }
+        ]
     ]
 }

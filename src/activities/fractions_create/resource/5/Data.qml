@@ -8,8 +8,8 @@ import GCompris 1.0
 Data {
     objective: qsTr("Find the fraction (simplified fractions with a rectangle).")
     difficulty: 3
-
     data: [
+        [
         {
             "chartType": "rectangle",
             "numerator": 1,
@@ -40,5 +40,38 @@ Data {
             "denominator": 5,
             "instruction": qsTr("Select two fifths of the rectangle.")
         }
+        ],
+        [
+        {
+            "chartType": "rectangle",
+            "numerator": 5,
+            "denominator": 4,
+            "instruction": qsTr("Select one rectangle and a quarter of a rectangle.")
+        },
+        {
+            "chartType": "rectangle",
+            "numerator": 7,
+            "denominator": 5,
+            "instruction": qsTr("Select one rectangle and two fifths of a rectangle.")
+        },
+        {
+            "chartType": "rectangle",
+            "numerator": 4,
+            "denominator": 3,
+            "instruction": qsTr("Select one rectangle and a third of a rectangle.")
+        },
+        {
+            "chartType": "rectangle",
+            "numerator": 9,
+            "denominator": 6,
+            "instruction": qsTr("Select one rectangle and half of a rectangle.")
+        },
+        {
+            "chartType": "rectangle",
+            "numerator": 14,
+            "denominator": 8,
+            "instruction": qsTr("Select one rectangle and three quarters of a rectangle.")
+        }
+        ]
     ]
 }

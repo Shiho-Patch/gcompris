@@ -5,11 +5,8 @@
  */
 import GCompris 1.0
 
-Data {
-    objective: qsTr("Fixed denominator with a pie.")
-    difficulty: 3
-
-    data: [
+/**
+ Note: to have a specified numerator and denominator, use:
         {
             "chartType": "pie",
             "numerator": 1,
@@ -17,31 +14,13 @@ Data {
             "fixedNumerator": false,
             "fixedDenominator": true
         },
-        {
-            "chartType": "pie",
-            "numerator": 4,
-            "denominator": 3,
-            "fixedNumerator": false,
-            "fixedDenominator": true
-        },
-        {
-            "chartType": "pie",
-            "fixedNumerator": false,
-            "fixedDenominator": true,
-            "random": true
-        },
-        {
-            "chartType": "pie",
-            "fixedNumerator": false,
-            "fixedDenominator": true,
-            "random": true
-        },
-        {
-            "chartType": "pie",
-            "fixedNumerator": false,
-            "fixedDenominator": true,
-            "random": true
-        },
+*/
+Data {
+    objective: qsTr("Fixed denominator with a pie.")
+    difficulty: 3
+
+    data: [
+        [
         {
             "chartType": "pie",
             "fixedNumerator": false,
@@ -72,5 +51,38 @@ Data {
             "fixedDenominator": true,
             "random": true
         }
+        ],
+        [
+        {
+            "chartType": "pie",
+            "fixedNumerator": false,
+            "fixedDenominator": true,
+            "random": true
+        },
+        {
+            "chartType": "pie",
+            "fixedNumerator": false,
+            "fixedDenominator": true,
+            "random": true
+        },
+        {
+            "chartType": "pie",
+            "fixedNumerator": false,
+            "fixedDenominator": true,
+            "random": true
+        },
+        {
+            "chartType": "pie",
+            "fixedNumerator": false,
+            "fixedDenominator": true,
+            "random": true
+        },
+        {
+            "chartType": "pie",
+            "fixedNumerator": false,
+            "fixedDenominator": true,
+            "random": true
+        }
+        ]
     ]
 }

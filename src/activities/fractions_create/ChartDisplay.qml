@@ -43,10 +43,15 @@ Flow {
             goodAnswer = (items.numeratorValue == items.numeratorToFind) && (items.denominatorValue == items.denominatorToFind);
         }
         if(goodAnswer) {
-            bonus.good("lion");
+            if (items.currentSubLevel === items.numberOfSubLevels) {
+                bonus.good("sun");
+            }
+            else {
+                bonus.good("star");
+            }
         }
         else {
-            bonus.bad("lion");
+            bonus.bad("star");
         }
     }
 }

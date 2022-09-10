@@ -28,12 +28,20 @@ function stop() {
 
 function initLevel() {
     items.bar.level = currentLevel + 1;
-    items.chartType = levels[currentLevel].chartType;
+    items.currentSubLevel = 1;
+    items.numberOfSubLevels = levels[currentLevel].length;
 
-    items.fixedNumerator = levels[currentLevel].fixedNumerator ? levels[currentLevel].fixedNumerator : false;
-    items.fixedDenominator = levels[currentLevel].fixedDenominator ? levels[currentLevel].fixedDenominator : false;
+    initSubLevel();
+}
 
-    if(levels[currentLevel].random) {
+function initSubLevel() {
+    var currentSubLevel = levels[currentLevel][items.currentSubLevel-1];
+    items.chartType = currentSubLevel.chartType;
+
+    items.fixedNumerator = currentSubLevel.fixedNumerator ? currentSubLevel.fixedNumerator : false;
+    items.fixedDenominator = currentSubLevel.fixedDenominator ? currentSubLevel.fixedDenominator : false;
+
+    if(currentSubLevel.random) {
         var minDenominator = 2;
         var minNumerator = 1;
         var max = 12;
@@ -53,10 +61,10 @@ function initLevel() {
         items.numeratorToFind = randomNumerator;
     }
     else {
-        items.denominatorValue = (items.mode === "findFraction" && !items.fixedDenominator) ? 0 : levels[currentLevel].denominator;
-        items.denominatorToFind = levels[currentLevel].denominator;
-        items.numeratorValue = (items.mode === "findFraction" && items.fixedNumerator) ? levels[currentLevel].numerator : 0;
-        items.numeratorToFind = levels[currentLevel].numerator;
+        items.denominatorValue = (items.mode === "findFraction" && !items.fixedDenominator) ? 0 : currentSubLevel.denominator;
+        items.denominatorToFind = currentSubLevel.denominator;
+        items.numeratorValue = (items.mode === "findFraction" && items.fixedNumerator) ? currentSubLevel.numerator : 0;
+        items.numeratorToFind = currentSubLevel.numerator;
     }
 
     previousQuestion.numerator = items.numeratorToFind;
@@ -67,14 +75,25 @@ function initLevel() {
 
 function nextLevel() {
     if(numberOfLevel <= ++currentLevel) {
-        currentLevel = 0
+        currentLevel = 0;
     }
     initLevel();
 }
 
+function nextSubLevel() {
+    items.currentSubLevel ++;
+    if (items.currentSubLevel === items.numberOfSubLevels+1) {
+        nextLevel();
+    }
+    else {
+        initSubLevel();
+    }
+}
+
+
 function previousLevel() {
     if(--currentLevel < 0) {
-        currentLevel = numberOfLevel - 1
+        currentLevel = numberOfLevel - 1;
     }
     initLevel();
 }

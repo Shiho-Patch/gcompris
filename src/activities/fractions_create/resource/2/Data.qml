@@ -10,7 +10,7 @@ Data {
     difficulty: 3
 
     data: [
-        {
+        [{
             "chartType": "pie",
             "numerator": 2,
             "denominator": 4,
@@ -27,7 +27,9 @@ Data {
             "numerator": 5,
             "denominator": 10,
             "instruction": qsTr("Select half of the pie.")
-        },
+        }
+        ],
+        [
         {
             "chartType": "pie",
             "numerator": 2,
@@ -52,5 +54,6 @@ Data {
             "denominator": 10,
             "instruction": qsTr("Select two fifths of the pie.")
         }
+        ]
     ]
 }
