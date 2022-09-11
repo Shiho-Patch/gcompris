@@ -33,6 +33,7 @@ function start(items_) {
             datasets.push(levelObj);
         }
     }
+    numberOfLevel = datasets.length;
     initLevel();
 }
 
@@ -41,7 +42,6 @@ function stop() {
 
 function initLevel() {
     items.bar.level = currentLevel + 1;
-    numberOfLevel = datasets.length;
     numberOfSubLevel = datasets[currentLevel].value.length;
     items.score.currentSubLevel = currentSubLevel + 1;
     items.score.numberOfSubLevels = numberOfSubLevel;
@@ -134,14 +134,6 @@ function reappearNumberCard(value) {
 
 function updateValue() {
     return selected != -1 ? items.cardListModel.get(selected).value.toString() : "?";
-}
-
-function getNumberOfLevels() {
-    var count = 0;
-    for(var indexForOption = 0; indexForOption < items.levels.length; indexForOption++) {
-        count += items.levels[indexForOption].value.length
-    }
-    return count;
 }
 
 function updateVisibility() {

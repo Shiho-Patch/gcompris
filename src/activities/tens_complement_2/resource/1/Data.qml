@@ -6,7 +6,7 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("First Dataset.")
+    objective: qsTr("2 pairs to make from 4 numbers.")
     difficulty: 1
     data: [
         {
@@ -24,24 +24,13 @@ Data {
                 ],
                 [
                     {
-                        "numberValue": [1, 3, 6, 7, 4]
+                        "numberValue": [1, 3, 9, 7]
                     },
                     {
-                        "numberValue": [7, 2, 5, 8, 3]
+                        "numberValue": [7, 6, 4, 3]
                     },
                     {
-                        "numberValue": [1, 4, 8, 6, 9]
-                    }
-                ],
-                [
-                    {
-                        "numberValue": [1, 3, 6, 7, 4, 9]
-                    },
-                    {
-                        "numberValue": [7, 2, 5, 8, 3, 5]
-                    },
-                    {
-                        "numberValue": [1, 4, 8, 6, 9, 2]
+                        "numberValue": [5, 4, 5, 6]
                     }
                 ]
             ]

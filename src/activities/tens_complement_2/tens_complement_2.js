@@ -9,7 +9,7 @@
 var currentLevel = 0;
 var numberOfLevel;
 var items;
-var datasets;
+var datasets = [];
 var currentDatasetLevel = 0;
 var numberOfDatasetLevel;
 var previousSelectedCard = undefined;
@@ -17,6 +17,14 @@ var previousSelectedCard = undefined;
 function start(items_) {
     items = items_
     currentLevel = 0
+    datasets.length = 0;
+    for(var indexForDataset = 0; indexForDataset < items.levels.length; indexForDataset++) {
+        for(var indexForLevel = 0; indexForLevel < items.levels[indexForDataset].value.length; indexForLevel++) {
+            datasets.push(items.levels[indexForDataset].value[indexForLevel]);
+        }
+    }
+    numberOfDatasetLevel = items.levels.length;
+    numberOfLevel = datasets.length;
     initLevel()
 }
 
@@ -26,13 +34,10 @@ function stop() {
 
 function initLevel() {
     items.bar.level = currentLevel + 1;
-    numberOfDatasetLevel = items.levels.length;
-    numberOfLevel = items.levels[currentDatasetLevel].value.length * numberOfDatasetLevel;
-    datasets = items.levels[currentDatasetLevel].value[currentLevel];
     destroyListModels();
-    for(var indexOfListModel = 0; indexOfListModel < datasets.length; indexOfListModel++) {
+    for(var indexOfListModel = 0; indexOfListModel < datasets[currentLevel].length; indexOfListModel++) {
         var model = createNewListModel(items.background);
-        var valueArray = getValueArray(datasets[indexOfListModel].numberValue);
+        var valueArray = getValueArray(datasets[currentLevel][indexOfListModel].numberValue);
         for(var indexOfDisplayArray = 0; indexOfDisplayArray < valueArray.length - 1; indexOfDisplayArray++) {
             var card = {};
             if(!Number.isNaN(parseInt(valueArray[indexOfDisplayArray]))) {
@@ -117,10 +122,6 @@ function getValueArray(numberArray) {
     return valueArray;
 }
 
-function resetSize(firstCard) {
-    items.equations.get(firstCard.rowNumber).listmodel.setProperty(firstCard.columnNumber, "selected", false);
-}
-
 function swapCards(firstCard, secondCard) {
     var selectedEquation = items.equations.get(firstCard.rowNumber).listmodel;
     var firstPosition = Math.min(firstCard.columnNumber, secondCard.columnNumber);
@@ -132,12 +133,13 @@ function swapCards(firstCard, secondCard) {
 }
 
 function selectCard(currentSelectedCard) {
+    items.equations.get(currentSelectedCard.rowNumber).isValidationImageVisible = false;
     if(previousSelectedCard != undefined) {
         if(previousSelectedCard.rowNumber == currentSelectedCard.rowNumber) {
             swapCards(currentSelectedCard, previousSelectedCard)
         }
-        resetSize(currentSelectedCard);
-        resetSize(previousSelectedCard);
+        items.equations.get(currentSelectedCard.rowNumber).listmodel.get(currentSelectedCard.columnNumber).selected = false;
+        items.equations.get(previousSelectedCard.rowNumber).listmodel.get(previousSelectedCard.columnNumber).selected = false;
         previousSelectedCard = undefined;
     }
     else {
