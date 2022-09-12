@@ -8,6 +8,7 @@ import GCompris 1.0
 Data {
     objective: qsTr("Find the fraction (simplified fractions with a rectangle).")
     difficulty: 3
+
     data: [
         [
         {

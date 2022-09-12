@@ -10,8 +10,7 @@ Data {
     difficulty: 3
 
     data: [
-        [
-        {
+        [{
             "chartType": "rectangle",
             "numerator": 2,
             "denominator": 4,
@@ -28,6 +27,18 @@ Data {
             "numerator": 5,
             "denominator": 10,
             "instruction": qsTr("Select half of the rectangle.")
+        },
+        {
+            "chartType": "rectangle",
+            "numerator": 3,
+            "denominator": 9,
+            "instruction": qsTr("Select a third of the rectangle.")
+        },
+        {
+            "chartType": "rectangle",
+            "numerator": 4,
+            "denominator": 6,
+            "instruction": qsTr("Select two thirds of the rectangle.")
         }
         ],
         [
@@ -54,6 +65,12 @@ Data {
             "numerator": 4,
             "denominator": 10,
             "instruction": qsTr("Select two fifths of the rectangle.")
+        },
+        {
+            "chartType": "rectangle",
+            "numerator": 6,
+            "denominator": 10,
+            "instruction": qsTr("Select three fifths of the rectangle.")
         }
         ]
     ]

@@ -14,9 +14,9 @@ Data {
         {
             "chartType": "pie",
             "numerator": 1,
-            "denominator": 2,
+            "denominator": 4,
             //: Select %1 percent of the pie.
-            "instruction": qsTr("Select %1% of the pie.").arg(50)
+            "instruction": qsTr("Select %1% of the pie.").arg(25)
         },
         {
             "chartType": "pie",
@@ -24,6 +24,20 @@ Data {
             "denominator": 10,
             //: Select %1 percent of the pie.
             "instruction": qsTr("Select %1% of the pie.").arg(30)
+        },
+        {
+            "chartType": "pie",
+            "numerator": 1,
+            "denominator": 2,
+            //: Select %1 percent of the pie.
+            "instruction": qsTr("Select %1% of the pie.").arg(50)
+        },
+        {
+            "chartType": "pie",
+            "numerator": 3,
+            "denominator": 5,
+            //: Select %1 percent of the pie.
+            "instruction": qsTr("Select %1% of the pie.").arg(60)
         },
         {
             "chartType": "pie",
