@@ -7,7 +7,7 @@ import GCompris 1.0
 
 Data {
     objective: qsTr("Nothing fixed with a pie.")
-    difficulty: 3
+    difficulty: 5
 
     data: [
         [

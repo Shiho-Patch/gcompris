@@ -17,7 +17,7 @@ import GCompris 1.0
 */
 Data {
     objective: qsTr("Fixed denominator with a pie.")
-    difficulty: 3
+    difficulty: 5
 
     data: [
         [
