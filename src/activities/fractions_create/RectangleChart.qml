@@ -14,6 +14,9 @@ GridView {
     }
     cellWidth: parent.width / model.count
     cellHeight: parent.height
+
+    interactive: false
+
     delegate: Rectangle {
         border.width: 1
         border.color: "black"
