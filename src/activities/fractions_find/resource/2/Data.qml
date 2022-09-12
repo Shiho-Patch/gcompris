@@ -5,72 +5,92 @@
  */
 import GCompris 1.0
 
+/**
+ Note: to have a specified numerator and denominator, use:
+        {
+            "chartType": "rectangle",
+            "numerator": 1,
+            "denominator": 2,
+            "fixedNumerator": false,
+            "fixedDenominator": true
+        },
+*/
 Data {
-    objective: qsTr("Fixed numerator with a pie.")
+    objective: qsTr("Find denominator (with a rectangle).")
     difficulty: 5
 
     data: [
         [
         {
-            "chartType": "pie",
-            "fixedNumerator": true,
-            "fixedDenominator": false,
+            "chartType": "rectangle",
+            "fixedNumerator": false,
+            "fixedDenominator": true,
+            "maxFractions": 1,
             "random": true
         },
         {
-            "chartType": "pie",
-            "fixedNumerator": true,
-            "fixedDenominator": false,
+            "chartType": "rectangle",
+            "fixedNumerator": false,
+            "fixedDenominator": true,
+            "maxFractions": 1,
             "random": true
         },
         {
-            "chartType": "pie",
-            "fixedNumerator": true,
-            "fixedDenominator": false,
+            "chartType": "rectangle",
+            "fixedNumerator": false,
+            "fixedDenominator": true,
+            "maxFractions": 1,
             "random": true
         },
         {
-            "chartType": "pie",
-            "fixedNumerator": true,
-            "fixedDenominator": false,
+            "chartType": "rectangle",
+            "fixedNumerator": false,
+            "fixedDenominator": true,
+            "maxFractions": 1,
             "random": true
         },
         {
-            "chartType": "pie",
-            "fixedNumerator": true,
-            "fixedDenominator": false,
+            "chartType": "rectangle",
+            "fixedNumerator": false,
+            "fixedDenominator": true,
+            "maxFractions": 1,
             "random": true
-        },
+        }
         ],
         [
         {
-            "chartType": "pie",
-            "fixedNumerator": true,
-            "fixedDenominator": false,
+            "chartType": "rectangle",
+            "fixedNumerator": false,
+            "fixedDenominator": true,
+            "maxFractions": 2,
             "random": true
         },
         {
-            "chartType": "pie",
-            "fixedNumerator": true,
-            "fixedDenominator": false,
+            "chartType": "rectangle",
+            "fixedNumerator": false,
+            "fixedDenominator": true,
+            "maxFractions": 2,
             "random": true
         },
         {
-            "chartType": "pie",
-            "fixedNumerator": true,
-            "fixedDenominator": false,
+            "chartType": "rectangle",
+            "fixedNumerator": false,
+            "fixedDenominator": true,
+            "maxFractions": 2,
             "random": true
         },
         {
-            "chartType": "pie",
-            "fixedNumerator": true,
-            "fixedDenominator": false,
+            "chartType": "rectangle",
+            "fixedNumerator": false,
+            "fixedDenominator": true,
+            "maxFractions": 2,
             "random": true
         },
         {
-            "chartType": "pie",
-            "fixedNumerator": true,
-            "fixedDenominator": false,
+            "chartType": "rectangle",
+            "fixedNumerator": false,
+            "fixedDenominator": true,
+            "maxFractions": 2,
             "random": true
         }
         ]

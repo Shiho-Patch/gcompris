@@ -16,7 +16,7 @@ import GCompris 1.0
         },
 */
 Data {
-    objective: qsTr("Fixed denominator with a pie.")
+    objective: qsTr("Find denominator (with a pie).")
     difficulty: 5
 
     data: [
@@ -25,30 +25,35 @@ Data {
             "chartType": "pie",
             "fixedNumerator": false,
             "fixedDenominator": true,
+            "maxFractions": 1,
             "random": true
         },
         {
             "chartType": "pie",
             "fixedNumerator": false,
             "fixedDenominator": true,
+            "maxFractions": 1,
             "random": true
         },
         {
             "chartType": "pie",
             "fixedNumerator": false,
             "fixedDenominator": true,
+            "maxFractions": 1,
             "random": true
         },
         {
             "chartType": "pie",
             "fixedNumerator": false,
             "fixedDenominator": true,
+            "maxFractions": 1,
             "random": true
         },
         {
             "chartType": "pie",
             "fixedNumerator": false,
             "fixedDenominator": true,
+            "maxFractions": 1,
             "random": true
         }
         ],
@@ -57,30 +62,35 @@ Data {
             "chartType": "pie",
             "fixedNumerator": false,
             "fixedDenominator": true,
+            "maxFractions": 2,
             "random": true
         },
         {
             "chartType": "pie",
             "fixedNumerator": false,
             "fixedDenominator": true,
+            "maxFractions": 2,
             "random": true
         },
         {
             "chartType": "pie",
             "fixedNumerator": false,
             "fixedDenominator": true,
+            "maxFractions": 2,
             "random": true
         },
         {
             "chartType": "pie",
             "fixedNumerator": false,
             "fixedDenominator": true,
+            "maxFractions": 2,
             "random": true
         },
         {
             "chartType": "pie",
             "fixedNumerator": false,
             "fixedDenominator": true,
+            "maxFractions": 2,
             "random": true
         }
         ]

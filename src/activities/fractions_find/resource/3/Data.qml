@@ -6,71 +6,81 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("Nothing fixed with a pie.")
+    objective: qsTr("Find numerator (with a pie).")
     difficulty: 5
 
     data: [
         [
         {
             "chartType": "pie",
-            "fixedNumerator": false,
+            "fixedNumerator": true,
             "fixedDenominator": false,
+            "maxFractions": 1,
             "random": true
         },
         {
             "chartType": "pie",
-            "fixedNumerator": false,
+            "fixedNumerator": true,
             "fixedDenominator": false,
+            "maxFractions": 1,
             "random": true
         },
         {
             "chartType": "pie",
-            "fixedNumerator": false,
+            "fixedNumerator": true,
             "fixedDenominator": false,
+            "maxFractions": 1,
             "random": true
         },
         {
             "chartType": "pie",
-            "fixedNumerator": false,
+            "fixedNumerator": true,
             "fixedDenominator": false,
+            "maxFractions": 1,
             "random": true
         },
         {
             "chartType": "pie",
-            "fixedNumerator": false,
+            "fixedNumerator": true,
             "fixedDenominator": false,
+            "maxFractions": 1,
             "random": true
         },
         ],
         [
         {
             "chartType": "pie",
-            "fixedNumerator": false,
+            "fixedNumerator": true,
             "fixedDenominator": false,
+            "maxFractions": 2,
             "random": true
         },
         {
             "chartType": "pie",
-            "fixedNumerator": false,
+            "fixedNumerator": true,
             "fixedDenominator": false,
+            "maxFractions": 2,
             "random": true
         },
         {
             "chartType": "pie",
-            "fixedNumerator": false,
+            "fixedNumerator": true,
             "fixedDenominator": false,
+            "maxFractions": 2,
             "random": true
         },
         {
             "chartType": "pie",
-            "fixedNumerator": false,
+            "fixedNumerator": true,
             "fixedDenominator": false,
+            "maxFractions": 2,
             "random": true
         },
         {
             "chartType": "pie",
-            "fixedNumerator": false,
+            "fixedNumerator": true,
             "fixedDenominator": false,
+            "maxFractions": 2,
             "random": true
         }
         ]
