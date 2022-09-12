@@ -7,7 +7,7 @@ import GCompris 1.0
 
 ActivityInfo {
   name: "fractions_create/FractionsCreate.qml"
-  difficulty: 1
+  difficulty: 5
   icon: "fractions_create/fractions_create.svg"
   author: "Johnny Jazeix &lt;jazeix@gmail.com&gt;"
   //: Activity title
@@ -26,5 +26,5 @@ ActivityInfo {
   credit: ""
   section: "math arithmetic"
   createdInVersion: 30000
-  levels: "1,2,3,4,5,6,7,8"
+  levels: "1,2,3,4,5,6,7,8,9,10"
 }

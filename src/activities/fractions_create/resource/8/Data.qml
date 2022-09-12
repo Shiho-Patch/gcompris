@@ -6,22 +6,54 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("Find the value from questions (with a rectangle).")
-    difficulty: 3
+    objective: qsTr("Find the value represented by a percentage (with a rectangle).")
+    difficulty: 5
 
     data: [
         [
         {
             "chartType": "rectangle",
-            "numerator": 2,
-            "denominator": 5,
-            "instruction": qsTr("Select as many parts as you can without taking more than half of the rectangle.")
+            "numerator": 1,
+            "denominator": 2,
+            //: Select %1 percent of the rectangle.
+            "instruction": qsTr("Select %1% of the rectangle.").arg(50)
         },
         {
             "chartType": "rectangle",
             "numerator": 3,
-            "denominator": 7,
-            "instruction": qsTr("Select as many parts as you can without taking more than half of the rectangle.")
+            "denominator": 10,
+            //: Select %1 percent of the rectangle.
+            "instruction": qsTr("Select %1% of the rectangle.").arg(30)
+        },
+        {
+            "chartType": "rectangle",
+            "numerator": 9,
+            "denominator": 12,
+            //: Select %1 percent of the rectangle.
+            "instruction": qsTr("Select %1% of the rectangle.").arg(75)
+        }
+        ],
+        [
+        {
+            "chartType": "rectangle",
+            "numerator": 5,
+            "denominator": 4,
+            //: Select %1 percent of the rectangle.
+            "instruction": qsTr("Select %1% of the rectangle.").arg(125)
+        },
+        {
+            "chartType": "rectangle",
+            "numerator": 3,
+            "denominator": 2,
+            //: Select %1 percent of the rectangle.
+            "instruction": qsTr("Select %1% of the rectangle.").arg(150)
+        },
+        {
+            "chartType": "rectangle",
+            "numerator": 17,
+            "denominator": 10,
+            //: Select %1 percent of the rectangle.
+            "instruction": qsTr("Select %1% of the rectangle.").arg(170)
         }
         ]
     ]

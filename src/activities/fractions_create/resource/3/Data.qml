@@ -6,68 +6,71 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("Find the value represented by a percentage (with a pie chart).")
-    difficulty: 3
+    objective: qsTr("Find the value (non simplified fractions with a pie chart).")
+    difficulty: 5
 
     data: [
-        [
-        {
+        [{
             "chartType": "pie",
-            "numerator": 1,
+            "numerator": 2,
             "denominator": 4,
-            //: Select %1 percent of the pie.
-            "instruction": qsTr("Select %1% of the pie.").arg(25)
+            "instruction": qsTr("Select half of the pie.")
         },
         {
             "chartType": "pie",
-            "numerator": 3,
+            "numerator": 4,
+            "denominator": 8,
+            "instruction": qsTr("Select half of the pie.")
+        },
+        {
+            "chartType": "pie",
+            "numerator": 5,
             "denominator": 10,
-            //: Select %1 percent of the pie.
-            "instruction": qsTr("Select %1% of the pie.").arg(30)
-        },
-        {
-            "chartType": "pie",
-            "numerator": 1,
-            "denominator": 2,
-            //: Select %1 percent of the pie.
-            "instruction": qsTr("Select %1% of the pie.").arg(50)
+            "instruction": qsTr("Select half of the pie.")
         },
         {
             "chartType": "pie",
             "numerator": 3,
-            "denominator": 5,
-            //: Select %1 percent of the pie.
-            "instruction": qsTr("Select %1% of the pie.").arg(60)
+            "denominator": 9,
+            "instruction": qsTr("Select a third of the pie.")
         },
         {
             "chartType": "pie",
-            "numerator": 9,
-            "denominator": 12,
-            //: Select %1 percent of the pie.
-            "instruction": qsTr("Select %1% of the pie.").arg(75)
+            "numerator": 4,
+            "denominator": 6,
+            "instruction": qsTr("Select two thirds of the pie.")
         }
         ],
         [
         {
             "chartType": "pie",
-            "numerator": 5,
-            "denominator": 4,
-            //: Select %1 percent of the pie.
-            "instruction": qsTr("Select %1% of the pie.").arg(125)
+            "numerator": 2,
+            "denominator": 6,
+            "instruction": qsTr("Select a third of the pie.")
         },
         {
             "chartType": "pie",
-            "numerator": 3,
-            "denominator": 2,
-            //: Select %1 percent of the pie.
-            "instruction": qsTr("Select %1% of the pie.").arg(150)
+            "numerator": 6,
+            "denominator": 9,
+            "instruction": qsTr("Select two thirds of the pie.")
         },
         {
             "chartType": "pie",
-            "numerator": 17,
+            "numerator": 2,
+            "denominator": 8,
+            "instruction": qsTr("Select a quarter of the pie.")
+        },
+        {
+            "chartType": "pie",
+            "numerator": 4,
             "denominator": 10,
-            //: Select %1 percent of the pie.
-            "instruction": qsTr("Select %1% of the pie.").arg(170)
+            "instruction": qsTr("Select two fifths of the pie.")
+        },
+        {
+            "chartType": "pie",
+            "numerator": 6,
+            "denominator": 10,
+            "instruction": qsTr("Select three fifths of the pie.")
         }
         ]
     ]

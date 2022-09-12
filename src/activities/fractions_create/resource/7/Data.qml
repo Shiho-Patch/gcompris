@@ -6,54 +6,68 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("Find the value represented by a percentage (with a rectangle).")
-    difficulty: 3
+    objective: qsTr("Find the value represented by a percentage (with a pie chart).")
+    difficulty: 5
 
     data: [
         [
         {
-            "chartType": "rectangle",
+            "chartType": "pie",
             "numerator": 1,
-            "denominator": 2,
-            //: Select %1 percent of the rectangle.
-            "instruction": qsTr("Select %1% of the rectangle.").arg(50)
+            "denominator": 4,
+            //: Select %1 percent of the pie.
+            "instruction": qsTr("Select %1% of the pie.").arg(25)
         },
         {
-            "chartType": "rectangle",
+            "chartType": "pie",
             "numerator": 3,
             "denominator": 10,
-            //: Select %1 percent of the rectangle.
-            "instruction": qsTr("Select %1% of the rectangle.").arg(30)
+            //: Select %1 percent of the pie.
+            "instruction": qsTr("Select %1% of the pie.").arg(30)
         },
         {
-            "chartType": "rectangle",
+            "chartType": "pie",
+            "numerator": 1,
+            "denominator": 2,
+            //: Select %1 percent of the pie.
+            "instruction": qsTr("Select %1% of the pie.").arg(50)
+        },
+        {
+            "chartType": "pie",
+            "numerator": 3,
+            "denominator": 5,
+            //: Select %1 percent of the pie.
+            "instruction": qsTr("Select %1% of the pie.").arg(60)
+        },
+        {
+            "chartType": "pie",
             "numerator": 9,
             "denominator": 12,
-            //: Select %1 percent of the rectangle.
-            "instruction": qsTr("Select %1% of the rectangle.").arg(75)
+            //: Select %1 percent of the pie.
+            "instruction": qsTr("Select %1% of the pie.").arg(75)
         }
         ],
         [
         {
-            "chartType": "rectangle",
+            "chartType": "pie",
             "numerator": 5,
             "denominator": 4,
-            //: Select %1 percent of the rectangle.
-            "instruction": qsTr("Select %1% of the rectangle.").arg(125)
+            //: Select %1 percent of the pie.
+            "instruction": qsTr("Select %1% of the pie.").arg(125)
         },
         {
-            "chartType": "rectangle",
+            "chartType": "pie",
             "numerator": 3,
             "denominator": 2,
-            //: Select %1 percent of the rectangle.
-            "instruction": qsTr("Select %1% of the rectangle.").arg(150)
+            //: Select %1 percent of the pie.
+            "instruction": qsTr("Select %1% of the pie.").arg(150)
         },
         {
-            "chartType": "rectangle",
+            "chartType": "pie",
             "numerator": 17,
             "denominator": 10,
-            //: Select %1 percent of the rectangle.
-            "instruction": qsTr("Select %1% of the rectangle.").arg(170)
+            //: Select %1 percent of the pie.
+            "instruction": qsTr("Select %1% of the pie.").arg(170)
         }
         ]
     ]

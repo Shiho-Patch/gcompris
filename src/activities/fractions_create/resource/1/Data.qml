@@ -7,7 +7,7 @@ import GCompris 1.0
 
 Data {
     objective: qsTr("Find the fraction (simplified fractions with a pie chart).")
-    difficulty: 3
+    difficulty: 5
 
     data: [
         [

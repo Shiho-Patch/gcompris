@@ -6,71 +6,72 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("Find the value (non simplified fractions with a pie chart).")
-    difficulty: 3
+    objective: qsTr("Find the fraction (simplified fractions with a rectangle).")
+    difficulty: 5
 
     data: [
-        [{
-            "chartType": "pie",
+        [
+        {
+            "chartType": "rectangle",
+            "numerator": 1,
+            "denominator": 2,
+            "instruction": qsTr("Select half of the rectangle.")
+        },
+        {
+            "chartType": "rectangle",
+            "numerator": 1,
+            "denominator": 3,
+            "instruction": qsTr("Select a third of the rectangle.")
+        },
+        {
+            "chartType": "rectangle",
             "numerator": 2,
+            "denominator": 3,
+            "instruction": qsTr("Select two thirds of the rectangle.")
+        },
+        {
+            "chartType": "rectangle",
+            "numerator": 1,
             "denominator": 4,
-            "instruction": qsTr("Select half of the pie.")
+            "instruction": qsTr("Select a quarter of the rectangle.")
         },
         {
-            "chartType": "pie",
-            "numerator": 4,
-            "denominator": 8,
-            "instruction": qsTr("Select half of the pie.")
-        },
-        {
-            "chartType": "pie",
-            "numerator": 5,
-            "denominator": 10,
-            "instruction": qsTr("Select half of the pie.")
-        },
-        {
-            "chartType": "pie",
-            "numerator": 3,
-            "denominator": 9,
-            "instruction": qsTr("Select a third of the pie.")
-        },
-        {
-            "chartType": "pie",
-            "numerator": 4,
-            "denominator": 6,
-            "instruction": qsTr("Select two thirds of the pie.")
+            "chartType": "rectangle",
+            "numerator": 2,
+            "denominator": 5,
+            "instruction": qsTr("Select two fifths of the rectangle.")
         }
         ],
         [
         {
-            "chartType": "pie",
-            "numerator": 2,
-            "denominator": 6,
-            "instruction": qsTr("Select a third of the pie.")
+            "chartType": "rectangle",
+            "numerator": 5,
+            "denominator": 4,
+            "instruction": qsTr("Select one rectangle and a quarter of a rectangle.")
         },
         {
-            "chartType": "pie",
-            "numerator": 6,
-            "denominator": 9,
-            "instruction": qsTr("Select two thirds of the pie.")
+            "chartType": "rectangle",
+            "numerator": 7,
+            "denominator": 5,
+            "instruction": qsTr("Select one rectangle and two fifths of a rectangle.")
         },
         {
-            "chartType": "pie",
-            "numerator": 2,
-            "denominator": 8,
-            "instruction": qsTr("Select a quarter of the pie.")
-        },
-        {
-            "chartType": "pie",
+            "chartType": "rectangle",
             "numerator": 4,
-            "denominator": 10,
-            "instruction": qsTr("Select two fifths of the pie.")
+            "denominator": 3,
+            "instruction": qsTr("Select one rectangle and a third of a rectangle.")
         },
         {
-            "chartType": "pie",
-            "numerator": 6,
-            "denominator": 10,
-            "instruction": qsTr("Select three fifths of the pie.")
+            "chartType": "rectangle",
+            "numerator": 9,
+            "denominator": 6,
+            "instruction": qsTr("Select one rectangle and half of a rectangle.")
+        },
+        {
+            "chartType": "rectangle",
+            "numerator": 14,
+            "denominator": 8,
+            "instruction": qsTr("Select one rectangle and three quarters of a rectangle.")
         }
         ]
     ]
