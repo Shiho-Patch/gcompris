@@ -13,8 +13,8 @@ ActivityInfo {
   //: Activity title
   title: qsTr("Find the fraction")
   //: Help title
-  description: ""
-  //intro: "put here in comment the text for the intro voice"
+  description: qsTr("A fraction is displayed. Select the good numerator and denoominator which represents this fraction.")
+  //intro: "Find the numerator and denominator which represents the fraction"
   //: Help goal
   goal: ""
   //: Help prerequisite
