@@ -78,7 +78,7 @@ function checkAnswer() {
 
         for(var i = 0; i < items.dataListModel.count; ++i) {
 
-            if(! items.dataListModel.get(i).evaluate) {
+            if(!items.dataListModel.get(i).evaluate) {
                 finalEvaluate = false
                     break;
             }
@@ -101,8 +101,6 @@ function checkAnswer() {
     }
 }
 
-const wrongIndices = []
-
 
 function evaluateAnswer() {
 
@@ -112,10 +110,14 @@ function evaluateAnswer() {
             var evaluate = items.dataListModel.get(items.selected).evaluate
 
 
-        if(( leftHandSide < rightHandSide ) && ( symbol !== "<" ) || ( leftHandSide > rightHandSide ) && ( symbol !== ">" ) || ( leftHandSide === rightHandSide ) && ( symbol !== "=")) {
-            wrongIndices.push(items.selected)
-            evaluate = false
-        }
+        if(( leftHandSide < rightHandSide ) && ( symbol !== "<" )) evaluate = false
+
+        else  if (( leftHandSide > rightHandSide ) && ( symbol !== ">" )) evaluate = false
+
+        else if (( leftHandSide === rightHandSide ) && ( symbol !== "=")) evaluate = false
+
+        else evaluate = true
+
 
 }
 
