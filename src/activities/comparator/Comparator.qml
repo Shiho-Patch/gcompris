@@ -51,7 +51,6 @@ ActivityBase {
             property int index: 0
             property bool okClicked: false
             property bool wrongAnswer: false
-
         }
 
         onStart: { Activity.start(items) }
@@ -138,7 +137,8 @@ ActivityBase {
                                         id: leftHandSideCharDisplay
                                         anchors.fill : parent
                                         text: leftHandSide
-                                        color: currentlySelected === true ? "orange" : "#000000"
+                                        color: evaluate == true ? ( currentlySelected === true ? "orange" : "#000000" ) : "red"
+
                                     }
                                 }
 

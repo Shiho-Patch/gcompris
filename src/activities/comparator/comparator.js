@@ -101,6 +101,9 @@ function checkAnswer() {
     }
 }
 
+const wrongIndices = []
+
+
 function evaluateAnswer() {
 
             var leftHandSide = items.dataListModel.get(items.selected).leftHandSide
@@ -108,11 +111,14 @@ function evaluateAnswer() {
             var symbol = items.dataListModel.get(items.selected).symbol
             var evaluate = items.dataListModel.get(items.selected).evaluate
 
+
         if(( leftHandSide < rightHandSide ) && ( symbol !== "<" ) || ( leftHandSide > rightHandSide ) && ( symbol !== ">" ) || ( leftHandSide === rightHandSide ) && ( symbol !== "=")) {
+            wrongIndices.push(items.selected)
             evaluate = false
         }
 
 }
+
 
 function mouseAreaAction(){
     if (items.selected > -1 ) {
