@@ -46,7 +46,7 @@ function initLevel() {
                 "currentlySelected" : false,
                 //adding a counter to check if all rows have been visited or not
                 "visited" : 0,
-                "evaluate" : false
+                "evaluate" : true
             })
         }
     }
@@ -63,7 +63,7 @@ function initLevel() {
                 "currentlySelected" : false,
                 //adding a counter to check if all rows have been visited or not
                 "visited" : 0,
-                "evaluate" : false
+                "evaluate" : true
             })
         }
     }
