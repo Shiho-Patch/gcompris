@@ -10,7 +10,6 @@ import "tens_complement.js" as Activity
 
 Item {
     id: answerContainer
-    property int rowNumber: rowIndex
     readonly property string correctAnswerImage: "qrc:/gcompris/src/core/resource/apply.svg"
     readonly property string wrongAnswerImage:  "qrc:/gcompris/src/core/resource/cancel.svg"
     Rectangle {
@@ -45,7 +44,7 @@ Item {
                 height: parent.height
                 width: parent.width
                 anchors.centerIn: parent
-                text: questionValue1
+                text: questionValueFirst
                 verticalAlignment: Text.AlignVCenter
                 horizontalAlignment: Text.AlignHCenter
             }
@@ -54,12 +53,11 @@ Item {
                 anchors.fill: parent
                 onClicked: {
                     if(firstCardClickable) {
-                        if(firstTextValue.text != "?") {
-                            Activity.reappearNumberCard(firstTextValue.text)
+                        if(questionValueFirst != "?") {
+                            Activity.reappearNumberCard(questionValueFirst)
                         }
-                        firstTextValue.text = Activity.updateValue()
-                        Activity.updateVisibility()
-                        Activity.updateAnswerArray(rowNumber, parent.columnNumber, firstTextValue.text)
+                        questionValueFirst = Activity.getSelectedValue()
+                        Activity.updateVisibility(rowIndex)
                     }
                 }
             }
@@ -96,7 +94,7 @@ Item {
                 height: parent.height
                 width: parent.width
                 anchors.centerIn: parent
-                text: questionValue2
+                text: questionValueSecond
                 verticalAlignment: Text.AlignVCenter
                 horizontalAlignment: Text.AlignHCenter
             }
@@ -105,12 +103,11 @@ Item {
                 anchors.fill: parent
                 onClicked: {
                     if(secondCardClickable) {
-                        if(secondTextValue.text != "?") {
-                            Activity.reappearNumberCard(secondTextValue.text)
+                        if(questionValueSecond != "?") {
+                            Activity.reappearNumberCard(questionValueSecond)
                         }
-                        secondTextValue.text = Activity.updateValue()
-                        Activity.updateVisibility()
-                        Activity.updateAnswerArray(rowNumber, parent.columnNumber, secondTextValue.text)
+                        questionValueSecond = Activity.getSelectedValue()
+                        Activity.updateVisibility(rowIndex)
                     }
                 }
             }

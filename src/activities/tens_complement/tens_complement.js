@@ -14,7 +14,6 @@ var numberOfSubLevel;
 var cardsToDisplay;
 var items;
 var datasets = [];
-var answerArray = [];
 var selected = -1; // "-1" indicates no item selected
 var shuffledDataset = [];
 
@@ -60,22 +59,20 @@ function initLevel() {
         items.cardListModel.append(card);
     }
     var questionCardToDisplay = shuffledDataset[currentSubLevel].questionValue.length;
-    answerArray = [];
     for(var cardToDisplayIndex = 0; cardToDisplayIndex < questionCardToDisplay; cardToDisplayIndex++) {
         var toShuffleQuestionValue = [shuffledDataset[currentSubLevel].questionValue[cardToDisplayIndex].toString(), "?"];
         if(datasets[currentLevel].randomQuestionPosition) {
             Core.shuffle(toShuffleQuestionValue);
         }
         var questionCard = {
-            "questionValue1": toShuffleQuestionValue[0],
-            "questionValue2": toShuffleQuestionValue[1],
+            "questionValueFirst": toShuffleQuestionValue[0],
+            "questionValueSecond": toShuffleQuestionValue[1],
             "firstCardClickable": toShuffleQuestionValue[0] == "?" ? true : false,
             "secondCardClickable": toShuffleQuestionValue[1] == "?" ? true : false,
-            "rowIndex": cardToDisplayIndex + 1,
+            "rowIndex": cardToDisplayIndex,
             "isCorrect": true,
             "tickVisibility": false
         }
-        answerArray.push([toShuffleQuestionValue[0], toShuffleQuestionValue[1]]);
         items.holderListModel.append(questionCard);
     }
 }
@@ -132,59 +129,40 @@ function reappearNumberCard(value) {
     updateCardsToInitialSize();
 }
 
-function updateValue() {
-    return selected != -1 ? items.cardListModel.get(selected).value.toString() : "?";
+function getSelectedValue() {
+    var selectedValue = selected != -1 ? items.cardListModel.get(selected).value.toString() : "?";
+    return selectedValue;
 }
 
-function updateVisibility() {
+function updateVisibility(rowIndex) {
+    items.holderListModel.get(rowIndex).tickVisibility = false;
     if(selected != -1) {
         items.cardListModel.setProperty(selected, "visibility", false);
         selected = -1;
     }
+    showOkButton();
 }
 
 function showOkButton() {
     var checkQuestionMark = true;
-    for(var i = 0; i < answerArray.length; i++) {
-        for(var j = 0; j < answerArray[i].length; j++) {
-            if(answerArray[i][j] == "?") {
-                checkQuestionMark = false;
-                break;
-            }
-        }
-        if(!checkQuestionMark) {
+    for(var i = 0; i < items.holderListModel.count; i++) {
+        var equation = items.holderListModel.get(i);
+        if(equation.questionValueFirst == "?" || equation.questionValueSecond == "?") {
+            checkQuestionMark = false;
             break;
         }
     }
-    if(checkQuestionMark) {
-        items.okButton.visible = true
-    }
-}
-
-function visibilityForAllValidationImages(visibility) {
-    for(var i = 0; i < answerArray.length; i++) {
-        items.holderListModel.setProperty(i, "tickVisibility", visibility)
-    }
-}
-
-function setValidationImage(index, isGood) {
-    items.holderListModel.setProperty(index, "isCorrect", isGood);
-}
-
-function updateAnswerArray(row, column, textValue) {
-    answerArray[row-1][column-1] = textValue;
-    showOkButton();
+    items.okButton.visible = checkQuestionMark;
 }
 
 function checkAnswer() {
     var isAllCorrect = true;
-    for( var i = 0; i < answerArray.length; i++) {
-        var isGood = parseInt(answerArray[i][0]) + parseInt(answerArray[i][1]) == 10 ? true : false;
-        setValidationImage(i, isGood);
-        if(!isGood) {
-            isAllCorrect = false;
-        }
+    for(var i=0;i<items.holderListModel.count;i++) {
+        var equation = items.holderListModel.get(i);
+        var isGood = parseInt(equation.questionValueFirst) + parseInt(equation.questionValueSecond) == 10 ? true : false;
+        items.holderListModel.get(i).isCorrect = isGood;
+        items.holderListModel.get(i).tickVisibility = true;
+        isAllCorrect = isGood & isAllCorrect
     }
-    visibilityForAllValidationImages(true);
     isAllCorrect ? items.bonus.good("flower") : items.bonus.bad("flower");
 }
