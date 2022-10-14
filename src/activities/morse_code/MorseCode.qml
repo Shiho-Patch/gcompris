@@ -17,10 +17,7 @@ ActivityBase {
     id: activity
     property string resourcesUrl: "qrc:/gcompris/src/activities/morse_code/resource/"
     onStart: focus = true
-    onStop: {
-        activity.audioVoices.stop();
-        activity.audioVoices.clearQueue();
-    }
+    onStop: {}
 
     // When opening a dialog, it steals the focus and re set it to the activity.
     // We need to set it back to the textinput item in order to have key events.
@@ -112,20 +109,20 @@ ActivityBase {
             function nextLevel() {
                 if(numberOfLevel - 1 == currentLevel) {
                     currentLevel = 0
-                } else {
+                }
+                else {
                     currentLevel++
                 }
-
                 initLevel();
             }
 
             function previousLevel() {
                 if(currentLevel == 0) {
                     currentLevel = numberOfLevel - 1
-                } else {
+                }
+                else {
                     currentLevel--
                 }
-
                 initLevel();
             }
 
@@ -142,7 +139,8 @@ ActivityBase {
             function check() {
                 if(feedback.value === items.questionValue) {
                     bonus.good('tux');
-                } else {
+                }
+                else {
                     bonus.bad('tux', bonus.checkAnswer);
                 }
             }
@@ -152,7 +150,10 @@ ActivityBase {
             firstScreen.visible = true
             items.start()
         }
-        onStop: {}
+        onStop: {
+            activity.audioVoices.stop();
+            activity.audioVoices.clearQueue();
+        }
 
         Keys.enabled: !bonus.isPlaying
         Keys.onPressed: {
@@ -170,6 +171,7 @@ ActivityBase {
             id: morseConverter
             property string alpha
             property string morse
+            // TODO Need to double check the values just in case...
             property var table : {
              "A" : ".-", "B" : "-...", "C" : "-.-.", "D" : "-..",  "E" : ".", "F" : "..-.", "G" : "--.",
              "H" : "....", "I" : "..", "J" : ".---", "K" : "-.-",  "L" : ".-..","M" : "--","N" : "-.",
@@ -280,7 +282,6 @@ ActivityBase {
                                                        /[\.\-\x00B7 ]+$/
                                            }
                 onTextChanged: {
-                    print(items.questionValue)
                     if(text) {
                         text = text.replace(/\./g, items.middleDot);
                         text = text.toUpperCase();
@@ -433,7 +434,6 @@ ActivityBase {
 
                            ]
                          ]
-
             }
 
             function populateMorse() {
@@ -446,8 +446,9 @@ ActivityBase {
             }
 
             onKeypress: {
-                if(!bonus.isPlaying)
+                if(!bonus.isPlaying) {
                     textInput.appendText(text)
+                }
                 // Set the focus back to the InputText for keyboard input
                 resetFocus();
             }
