@@ -73,65 +73,59 @@ function initLevel() {
 
 function checkAnswer() {
     if(items.okClicked === true) {
-
         var finalEvaluate = true
 
         for(var i = 0; i < items.dataListModel.count; ++i) {
-
             if(!items.dataListModel.get(i).evaluate) {
                 finalEvaluate = false
-                    break;
+                break;
             }
         }
 
         if(finalEvaluate) {
-
             items.bonus.good('flower')
-                items.okClicked = false
-            }
-
+            items.okClicked = false
+        }
         else {
-
             items.bonus.bad('flower')
             items.wrongAnswer = true
             items.okClicked = true
-
-            }
-
+        }
     }
 }
 
 
 function evaluateAnswer() {
+    var leftHandSide = items.dataListModel.get(items.selected).leftHandSide
+    var rightHandSide = items.dataListModel.get(items.selected).rightHandSide
+    var symbol = items.dataListModel.get(items.selected).symbol
+    var evaluate = items.dataListModel.get(items.selected).evaluate
 
-            var leftHandSide = items.dataListModel.get(items.selected).leftHandSide
-            var rightHandSide = items.dataListModel.get(items.selected).rightHandSide
-            var symbol = items.dataListModel.get(items.selected).symbol
-            var evaluate = items.dataListModel.get(items.selected).evaluate
-
-
-        if(( leftHandSide < rightHandSide ) && ( symbol !== "<" )) evaluate = false
-
-        else  if (( leftHandSide > rightHandSide ) && ( symbol !== ">" )) evaluate = false
-
-        else if (( leftHandSide === rightHandSide ) && ( symbol !== "=")) evaluate = false
-
-        else evaluate = true
-
-
+    if((leftHandSide < rightHandSide) && ( symbol !== "<" )) {
+        evaluate = false
+    }
+    else if ((leftHandSide > rightHandSide) && ( symbol !== ">" )) {
+        evaluate = false
+    }
+    else if ((leftHandSide === rightHandSide) && ( symbol !== "=")) {
+        evaluate = false
+    }
+    else {
+        evaluate = true
+    }
 }
 
 
-function mouseAreaAction(){
-    if (items.selected > -1 ) {
+function mouseAreaAction() {
+    if (items.selected > -1) {
         items.dataListModel.get(items.selected).currentlySelected = false
         items.selected = items.index
         items.dataListModel.get(items.selected).currentlySelected = true
     }
     items.step = items.dataListModel.get(items.selected).symbol === "" && items.selected !== -1 ? 0 : 1
 }
-function upAction(){
-    if (items.selected > 0 ){
+function upAction() {
+    if (items.selected > 0) {
         evaluateAnswer()
         items.dataListModel.get(items.selected).currentlySelected = false
         items.selected --
@@ -141,9 +135,9 @@ function upAction(){
     items.step = items.dataListModel.get(items.selected).symbol === "" ? 0 : 1
 
 }
-function downAction(){
-    if (items.selected < (items.dataListModel.count - 1)){
-        if(items.selected > -1 ) {
+function downAction() {
+    if (items.selected < (items.dataListModel.count - 1)) {
+        if(items.selected > -1) {
             evaluateAnswer()
             items.dataListModel.get(items.selected).currentlySelected = false
         }
@@ -167,7 +161,7 @@ function previousLevel() {
     }
     initLevel();
 }
-function clearSymbol(){
+function clearSymbol() {
     items.dataListModel.get(items.selected).symbol = ""
     items.dataListModel.get(items.selected).symbolPlainText = ""
 }

@@ -17,7 +17,7 @@ ActivityInfo {
   title: qsTr("Comparator activity")
   //: Help title
   description: ""
-  //intro: "put here in comment the text for the intro voice"
+  //intro: "Select the correct comparator sign for each pair of numbers in the list."
   //: Help goal
   goal: ""
   //: Help prerequisite
@@ -25,7 +25,7 @@ ActivityInfo {
   //: Help manual
   manual: ""
   credit: ""
-  section: "math numberation"
-  createdInVersion:30000
+  section: "math numeration"
+  createdInVersion: 30000
   levels: "1,2,3,4,5,6,7"
 }

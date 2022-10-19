@@ -20,7 +20,7 @@ ActivityBase {
     onStart: focus = true
     onStop: {}
 
-    pageComponent: Image{
+    pageComponent: Image {
         id: background
         source: "qrc:/gcompris/src/activities/checkers/resource/background-wood.svg"
         anchors.centerIn: parent
@@ -74,7 +74,7 @@ ActivityBase {
         Keys.onPressed: {
             switch(event.key) {
             case Qt.Key_Less :
-                event.accepted = true
+                event.accepted = true;
                 lessThanSign.clicked()
                 break;
             case Qt.Key_Equal :
@@ -82,7 +82,7 @@ ActivityBase {
                 equalSign.clicked()
                 break;
             case Qt.Key_Greater :
-                event.accepted = true
+                event.accepted = true;
                 greaterThanSign.clicked()
                 break;
             case Qt.Key_Up :
@@ -135,7 +135,7 @@ ActivityBase {
                                     color: "transparent"
                                     ComparatorText {
                                         id: leftHandSideCharDisplay
-                                        anchors.fill : parent
+                                        anchors.fill: parent
                                         text: leftHandSide
                                         color: evaluate == true ? ( currentlySelected === true ? "orange" : "#000000" ) : "red"
 
@@ -150,8 +150,8 @@ ActivityBase {
                                     color: "transparent"
                                     ComparatorText {
                                         color: "black"
-                                        text:" " + symbol + " "
-                                        anchors.fill : parent
+                                        text: " " + symbol + " "
+                                        anchors.fill: parent
                                         horizontalAlignment: Text.AlignHCenter
                                         verticalAlignment: Text.AlignVCenter
                                     }
@@ -166,7 +166,7 @@ ActivityBase {
                                     color: "transparent"
                                     ComparatorText {
                                         id: rightHandSideCharDisplay
-                                        anchors.fill : parent
+                                        anchors.fill: parent
                                         text: rightHandSide
                                         color: currentlySelected === true ? "orange" : "#000000"
                                     }
@@ -182,7 +182,7 @@ ActivityBase {
             id: upDownButtonSet
             height: layoutArea.height * 0.1
             width: layoutArea.width
-            anchors.top: charList.bottom
+            anchors.bottom: wholeExerciceDisplay.bottom
             anchors.topMargin: 20 * ApplicationInfo.ratio
             anchors.right: layoutArea.right
             //visible: items.selected === -1 ? false : true
@@ -211,7 +211,7 @@ ActivityBase {
                     id: downButton
                     source: "qrc:/gcompris/src/activities/path_encoding/resource/arrow.svg"
                     sourceSize.height: parent.height
-                    rotation: +90
+                    rotation: 90
                     Rectangle {
                         anchors.fill: parent
                         radius: width * 0.5
@@ -379,9 +379,8 @@ ActivityBase {
         BarButton {
             id: okButton
             source: "qrc:/gcompris/src/core/resource/bar_ok.svg"
-            height: items.sizeOfElement
-            width: items.sizeOfElement
             visible: items.numOfRowsSelected == dataListModel.count
+            sourceSize.width: 60 * ApplicationInfo.ratio
             anchors {
                 right: parent.right
                 rightMargin: 20
@@ -434,7 +433,5 @@ ActivityBase {
             id: bonus
             Component.onCompleted: win.connect(Activity.nextLevel)
         }
-
     }
-
 }
