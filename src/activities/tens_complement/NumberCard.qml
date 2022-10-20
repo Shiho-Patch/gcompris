@@ -34,8 +34,8 @@ Item {
         MouseArea {
             anchors.fill: parent
             onClicked: {
-                if(!Activity.items.bonus.isPlaying) {
-                    Activity.selectedCard(index)
+                if(!items.bonus.isPlaying) {
+                    Activity.selectCard(index)
                 }
             }
         }

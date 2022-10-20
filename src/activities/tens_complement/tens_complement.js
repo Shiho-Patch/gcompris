@@ -22,12 +22,13 @@ function start(items_) {
     currentLevel = 0;
     datasets.length = 0;
     for(var indexForDataset = 0; indexForDataset < items.levels.length; indexForDataset++) {
-        for(var indexForLevel = 0; indexForLevel < items.levels[indexForDataset].value.length; indexForLevel++) {
-            var shuffledValues = items.levels[indexForDataset].value[indexForLevel];
+        var level = items.levels[indexForDataset];
+        for(var indexForLevel = 0; indexForLevel < level.value.length; indexForLevel++) {
+            var shuffledValues = level.value[indexForLevel];
             Core.shuffle(shuffledValues)
             var levelObj = {
                 value: shuffledValues,
-                randomQuestionPosition: items.levels[indexForDataset].randomQuestionPosition
+                randomQuestionPosition: level.randomQuestionPosition
             }
             datasets.push(levelObj);
         }
@@ -107,7 +108,7 @@ function updateCardsToInitialSize() {
     }
 }
 
-function selectedCard(index) {
+function selectCard(index) {
     updateCardsToInitialSize();
     selected = index;
     updateSize();
@@ -140,10 +141,12 @@ function updateVisibility(rowIndex) {
         items.cardListModel.setProperty(selected, "visibility", false);
         selected = -1;
     }
-    showOkButton();
+    if(shouldShowOkButton()) {
+        items.okButton.visible = true;
+    }
 }
 
-function showOkButton() {
+function shouldShowOkButton() {
     var checkQuestionMark = true;
     for(var i = 0; i < items.holderListModel.count; i++) {
         var equation = items.holderListModel.get(i);
@@ -152,17 +155,22 @@ function showOkButton() {
             break;
         }
     }
-    items.okButton.visible = checkQuestionMark;
+    return checkQuestionMark;
 }
 
 function checkAnswer() {
     var isAllCorrect = true;
-    for(var i=0;i<items.holderListModel.count;i++) {
+    for(var i = 0 ; i < items.holderListModel.count ; i ++) {
         var equation = items.holderListModel.get(i);
         var isGood = parseInt(equation.questionValueFirst) + parseInt(equation.questionValueSecond) == 10 ? true : false;
         items.holderListModel.get(i).isCorrect = isGood;
         items.holderListModel.get(i).tickVisibility = true;
-        isAllCorrect = isGood & isAllCorrect
+        isAllCorrect = isGood & isAllCorrect;
     }
-    isAllCorrect ? items.bonus.good("flower") : items.bonus.bad("flower");
+    if(isAllCorrect) {
+        items.bonus.good("flower");
+    }
+    else {
+        items.bonus.bad("flower");
+    }
 }

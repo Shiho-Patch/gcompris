@@ -11,7 +11,7 @@ import "tens_complement.js" as Activity
 Item {
     id: answerContainer
     readonly property string correctAnswerImage: "qrc:/gcompris/src/core/resource/apply.svg"
-    readonly property string wrongAnswerImage:  "qrc:/gcompris/src/core/resource/cancel.svg"
+    readonly property string wrongAnswerImage: "qrc:/gcompris/src/core/resource/cancel.svg"
     Rectangle {
         id: answerRectangle
         color: "#95F2F8"
@@ -36,7 +36,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             border.width: 2
             border.color: "black"
-            color: "yellow"
+            color: firstCardClickable ? "yellow" : "orange"
             radius: parent.radius
 
             GCText {
@@ -84,7 +84,7 @@ Item {
                 horizontalCenter: parent.horizontalCenter
                 verticalCenter: parent.verticalCenter
             }
-            color: "yellow"
+            color: secondCardClickable ? "yellow" : "orange"
             border.width: 2
             border.color: "black"
             radius: parent.radius
@@ -130,7 +130,7 @@ Item {
             height: firstPlaceHolder.height
             width: firstPlaceHolder.width
             anchors.right: parent.right
-            color: "yellow"
+            color: "orange"
             border.width: 2
             border.color: "black"
             radius: parent.radius
@@ -149,8 +149,7 @@ Item {
     Image {
         id: validationImage
         visible: tickVisibility
-        height: firstPlaceHolder.height * 0.7
-        width: firstPlaceHolder.width * 0.7
+        sourceSize.width: firstPlaceHolder.width * 0.7
         source: isCorrect ? correctAnswerImage : wrongAnswerImage
         anchors {
             left: answerRectangle.right
