@@ -1,6 +1,6 @@
 /* GCompris - Data.qml
  *
- * SPDX-FileCopyrightText: 2022 Samarth Raj <mailforsamarth@gmail.com>
+ * SPDX-FileCopyrightText: 2022 Johnny Jazeix <jazeix@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 import GCompris 1.0
@@ -10,29 +10,24 @@ Data {
     difficulty: 1
     data: [
         {
-            "randomQuestionPosition": false,
-            "value": [
-                [
-                    {
-                        "numberValue": [1, 3, 4],
-                        "questionValue": [7, 9, 6]
-                    },
-                    {
-                        "numberValue": [1, 2, 5],
-                        "questionValue": [8, 5, 9]
-                    }
-                ],
-                [
-                    {
-                        "numberValue": [1, 3, 7, 4, 9, 2],
-                        "questionValue": [6, 9, 7]
-                    },
-                    {
-                        "numberValue": [7, 2, 5, 8, 6, 4],
-                        "questionValue": [8, 5, 6]
-                    }
-                ]
-            ]
+            randomValues: true,
+            randomQuestionPosition: false,
+            numberOfSublevels: 5,
+            numberOfEquations: 3,
+            numberOfNumbersInLeftContainer: 3,
+            findBothNumbers: false,
+            minimumFirstValue: 5,
+            maximumFirstValue: 9
+        },
+        {
+            randomValues: true,
+            randomQuestionPosition: false,
+            numberOfSublevels: 5,
+            numberOfEquations: 3,
+            numberOfNumbersInLeftContainer: 6,
+            findBothNumbers: false,
+            minimumFirstValue: 5,
+            maximumFirstValue: 9
         }
     ]
 }

@@ -14,7 +14,7 @@ ActivityInfo {
   title: qsTr("Ten's Complement")
   //: Help title
   description: ""
-  //intro: "put here in comment the text for the intro voice"
+  //intro: "Create pairs of numbers equal to ten. Select a number in the list, then select an empty spot of an operation to move the selected number there."
   //: Help goal
   goal: ""
   //: Help prerequisite
@@ -24,5 +24,5 @@ ActivityInfo {
   credit: ""
   section: "math arithmetic"
   createdInVersion: 30000
-  levels: "1,2,3"
+  levels: "1,2,3,4"
 }
