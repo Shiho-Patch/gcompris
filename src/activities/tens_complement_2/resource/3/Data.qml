@@ -13,17 +13,73 @@ Data {
             "value": [
                 [
                     {
-                        "numberValue": [1, 3, 6, 7, 4, 9]
+                        "randomValues": true,
+                        "numberOfElements": 6
                     },
                     {
-                        "numberValue": [7, 2, 5, 8, 3, 5]
+                        "randomValues": true,
+                        "numberOfElements": 6
                     },
                     {
-                        "numberValue": [1, 4, 8, 6, 9, 2]
+                        "randomValues": true,
+                        "numberOfElements": 6
+                    }
+                ],
+                [
+                    {
+                        "randomValues": true,
+                        "numberOfElements": 6
+                    },
+                    {
+                        "randomValues": true,
+                        "numberOfElements": 6
+                    },
+                    {
+                        "randomValues": true,
+                        "numberOfElements": 6
+                    },
+                    {
+                        "randomValues": true,
+                        "numberOfElements": 6
+                    }
+                ],
+                [
+                    {
+                        "randomValues": true,
+                        "numberOfElements": 6
+                    },
+                    {
+                        "randomValues": true,
+                        "numberOfElements": 6
+                    },
+                    {
+                        "randomValues": true,
+                        "numberOfElements": 6
+                    },
+                    {
+                        "randomValues": true,
+                        "numberOfElements": 6
+                    }
+                ],
+                [
+                    {
+                        "randomValues": true,
+                        "numberOfElements": 6
+                    },
+                    {
+                        "randomValues": true,
+                        "numberOfElements": 6
+                    },
+                    {
+                        "randomValues": true,
+                        "numberOfElements": 6
+                    },
+                    {
+                        "randomValues": true,
+                        "numberOfElements": 6
                     }
                 ]
             ]
         }
     ]
 }
-
