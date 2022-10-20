@@ -25,18 +25,18 @@ function start(items_) {
     }
     numberOfDatasetLevel = items.levels.length;
     numberOfLevel = datasets.length;
-    initLevel()
+    initLevel();
 }
 
 function stop() {
-    destroyListModels();
+    clearListModels();
 }
 
 function initLevel() {
     items.bar.level = currentLevel + 1;
-    destroyListModels();
+    clearListModels();
     for(var indexOfListModel = 0; indexOfListModel < datasets[currentLevel].length; indexOfListModel++) {
-        var model = createNewListModel(items.background);
+        var model = [];
         var valueArray = getValueArray(datasets[currentLevel][indexOfListModel].numberValue);
         for(var indexOfDisplayArray = 0; indexOfDisplayArray < valueArray.length - 1; indexOfDisplayArray++) {
             var card = {};
@@ -55,13 +55,13 @@ function initLevel() {
                     "value": valueArray[indexOfDisplayArray].toString()
                 }
             }
-            model.append(card);
+            model.push(card);
         }
         var resultCard = {
             "type": "resultCard",
             "value": valueArray[valueArray.length - 1].toString(),
         }
-        model.append(resultCard);
+        model.push(resultCard);
         items.equations.append({
             "listmodel": model,
             "isGood": false,
@@ -70,22 +70,8 @@ function initLevel() {
     }
 }
 
-/*
- * This function destroys list models to prevent memory leak.
- */
-function destroyListModels() {
-    for(var i = 0; i < items.equations.count; i++) {
-        items.equations.get(i).listmodel.destroy();
-    }
+function clearListModels() {
     items.equations.clear();
-}
-
-/*
- * This function creates a new list model and attaches it to a parent qml item.
- */
-function createNewListModel(parent) {
-    var newListModel = Qt.createQmlObject('import QtQuick 2.2; \ ListModel {}', parent);
-    return newListModel;
 }
 
 /*
@@ -188,6 +174,7 @@ function checkAnswer() {
                 if(numberCardCounter == 2) {
                     if(sum != 10) {
                         isRowCorrect = false;
+                        break;
                     }
                     numberCardCounter = 0;
                     sum = 0;
@@ -198,5 +185,10 @@ function checkAnswer() {
         currentRow.isValidationImageVisible = true;
         isAllCorrect = isAllCorrect & isRowCorrect;
     }
-    isAllCorrect ? items.bonus.good("flower") : items.bonus.bad("flower");
+    if(isAllCorrect) {
+        items.bonus.good("flower");
+    }
+    else {
+        items.bonus.bad("flower");
+    }
 }

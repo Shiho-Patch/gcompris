@@ -14,7 +14,7 @@ ActivityInfo {
   title: qsTr("Tens complement 2")
   //: Help title
   description: ""
-  //intro: "put here in comment the text for the intro voice"
+  //intro: "Create pairs of numbers equal to ten. Select a number, then select another number of the same operation to swap their position."
   //: Help goal
   goal: ""
   //: Help prerequisite
