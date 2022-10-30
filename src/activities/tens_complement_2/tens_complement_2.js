@@ -5,6 +5,7 @@
  *
  */
 .pragma library
+.import "qrc:/gcompris/src/core/core.js" as Core
 
 var currentLevel = 0;
 var numberOfLevel;
@@ -37,7 +38,7 @@ function initLevel() {
     clearListModels();
     for(var indexOfListModel = 0; indexOfListModel < datasets[currentLevel].length; indexOfListModel++) {
         var model = [];
-        var valueArray = getValueArray(datasets[currentLevel][indexOfListModel].numberValue);
+        var valueArray = getValueArray(datasets[currentLevel][indexOfListModel]);
         for(var indexOfDisplayArray = 0; indexOfDisplayArray < valueArray.length - 1; indexOfDisplayArray++) {
             var card = {};
             if(!Number.isNaN(parseInt(valueArray[indexOfDisplayArray]))) {
@@ -80,18 +81,47 @@ function clearListModels() {
  */
 function getValueArray(numberArray) {
     var valueArray = [];
-    var countOfNumbers = numberArray.length;
     var totalSum = 0;
-    var numberOfPairs = Math.floor(countOfNumbers/2);
     var indexOfNumberValue = 0;
+    var countOfNumbers = numberArray.randomValues ? numberArray.numberOfElements : numberArray.numberValue.length;
+    var numberOfPairs = Math.floor(countOfNumbers / 2);
+    var values = [];
+    if(numberArray.randomValues) {
+        var numberOfPairsFilled = 0;
+        while(numberOfPairsFilled != numberOfPairs) {
+            // Get a number between 1 and 9
+            var randomNumber = Math.floor(1 + Math.random() * 9);
+            if(values.indexOf(randomNumber) > -1) {
+                continue; // Avoid having twice the same numbers
+            }
+            values.push(randomNumber);
+            values.push(10 - randomNumber);
+            numberOfPairsFilled ++;
+        };
+        if(countOfNumbers % 2 != 0) {
+            // Add a random number at the end between 1 and 9
+            values.push(Math.floor(Math.random() * 9) + 1);
+        }
+    }
+    else {
+        values = numberArray.numberValue;
+    }
+    if(numberArray.randomizeOrder == undefined || numberArray.randomizeOrder == true) {
+        do {
+            // Shuffle the numbers before creating the model.
+            // Make sure at least the first computation is not correct to avoid having the possibility to have all good answers at start
+            Core.shuffle(values);
+        } while(values[0] + values[1] == 10);
+    }
+
     for(var i = 0; i < numberOfPairs; i++) {
         valueArray.push("(");
-        valueArray.push(numberArray[indexOfNumberValue].toString());
-        totalSum += numberArray[indexOfNumberValue];
+        valueArray.push(values[indexOfNumberValue].toString());
+        totalSum += values[indexOfNumberValue];
         indexOfNumberValue++;
         valueArray.push("+");
-        valueArray.push(numberArray[indexOfNumberValue].toString());
-        totalSum += numberArray[indexOfNumberValue];
+        valueArray.push(values[indexOfNumberValue].toString());
+        totalSum += values[indexOfNumberValue];
         indexOfNumberValue++;
         valueArray.push(")");
         if(i != numberOfPairs - 1) {
@@ -100,8 +130,8 @@ function getValueArray(numberArray) {
     }
     if(countOfNumbers % 2 != 0) {
         valueArray.push("+");
-        valueArray.push(numberArray[indexOfNumberValue].toString());
-        totalSum += numberArray[indexOfNumberValue];
+        valueArray.push(values[indexOfNumberValue].toString());
+        totalSum += values[indexOfNumberValue];
     }
     valueArray.push("=");
     valueArray.push(totalSum.toString());
