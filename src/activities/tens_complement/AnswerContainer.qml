@@ -28,7 +28,6 @@ Item {
 
         Rectangle {
             id: firstPlaceHolder
-            property int columnNumber: 1
             height: parent.height
             width: Math.min(firstPlaceHolder.height, parent.width/4)
             anchors.top: parent.top
@@ -77,7 +76,6 @@ Item {
 
         Rectangle {
             id: secondPlaceHolder
-            property int columnNumber: 2
             height: firstPlaceHolder.height
             width: firstPlaceHolder.width
             anchors {
