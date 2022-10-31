@@ -11,7 +11,6 @@ var currentLevel = 0;
 var numberOfLevel;
 var currentSubLevel = 0;
 var numberOfSubLevel;
-var cardsToDisplay;
 var items;
 var datasets = [];
 var selected = -1; // "-1" indicates no item selected
@@ -47,10 +46,10 @@ function initLevel() {
     items.score.numberOfSubLevels = numberOfSubLevel;
     items.okButton.visible = false;
     shuffledDataset = datasets[currentLevel].value;
-    cardsToDisplay = shuffledDataset[currentSubLevel].numberValue.length;
+    var cardsToDisplay = shuffledDataset[currentSubLevel].numberValue.length;
     items.cardListModel.clear();
     items.holderListModel.clear();
-    for(var cardToDisplayIndex = 0; cardToDisplayIndex < cardsToDisplay; cardToDisplayIndex++) {
+    for(var cardToDisplayIndex = 0 ; cardToDisplayIndex < cardsToDisplay ; cardToDisplayIndex++) {
         var card = {
             "value": shuffledDataset[currentSubLevel].numberValue[cardToDisplayIndex].toString(),
             "visibility": true,
@@ -59,9 +58,9 @@ function initLevel() {
         }
         items.cardListModel.append(card);
     }
-    var questionCardToDisplay = shuffledDataset[currentSubLevel].questionValue.length;
-    for(var cardToDisplayIndex = 0; cardToDisplayIndex < questionCardToDisplay; cardToDisplayIndex++) {
-        var toShuffleQuestionValue = [shuffledDataset[currentSubLevel].questionValue[cardToDisplayIndex].toString(), "?"];
+    var questionCardToDisplay = shuffledDataset[currentSubLevel].questionValue;
+    for(var cardToDisplayIndex = 0 ; cardToDisplayIndex < questionCardToDisplay.length ; cardToDisplayIndex++) {
+        var toShuffleQuestionValue = [questionCardToDisplay[cardToDisplayIndex].toString(), "?"];
         if(datasets[currentLevel].randomQuestionPosition) {
             Core.shuffle(toShuffleQuestionValue);
         }
@@ -71,7 +70,7 @@ function initLevel() {
             "firstCardClickable": toShuffleQuestionValue[0] == "?" ? true : false,
             "secondCardClickable": toShuffleQuestionValue[1] == "?" ? true : false,
             "rowIndex": cardToDisplayIndex,
-            "isCorrect": true,
+            "isCorrect": false,
             "tickVisibility": false
         }
         items.holderListModel.append(questionCard);
@@ -102,32 +101,23 @@ function previousLevel() {
     initLevel();
 }
 
-function updateCardsToInitialSize() {
-    for(var i = 0; i < cardsToDisplay; i++) {
-        items.cardListModel.setProperty(i, "selected", false);
-    }
-}
-
 function selectCard(index) {
-    updateCardsToInitialSize();
-    selected = index;
-    updateSize();
-}
-
-function updateSize() {
+    // Unselect previous card if one was selected
     if(selected != -1) {
-        items.cardListModel.setProperty(selected, "selected", true);
+        items.cardListModel.setProperty(selected, "selected", false);
     }
+    selected = index;
+    items.cardListModel.setProperty(selected, "selected", true);
 }
 
 function reappearNumberCard(value) {
-    for(var i = 0; i < cardsToDisplay; i++) {
+    var cardsToDisplay = shuffledDataset[currentSubLevel].numberValue.length;
+    for(var i = 0 ; i < cardsToDisplay ; i++) {
         if(value == shuffledDataset[currentSubLevel].numberValue[i]) {
             items.cardListModel.setProperty(i, "visibility", true);
             break;
         }
     }
-    updateCardsToInitialSize();
 }
 
 function getSelectedValue() {
@@ -138,12 +128,12 @@ function getSelectedValue() {
 function updateVisibility(rowIndex) {
     items.holderListModel.get(rowIndex).tickVisibility = false;
     if(selected != -1) {
+        // Unselect it
+        items.cardListModel.setProperty(selected, "selected", false);
         items.cardListModel.setProperty(selected, "visibility", false);
         selected = -1;
     }
-    if(shouldShowOkButton()) {
-        items.okButton.visible = true;
-    }
+    items.okButton.visible = shouldShowOkButton();
 }
 
 function shouldShowOkButton() {
@@ -163,8 +153,8 @@ function checkAnswer() {
     for(var i = 0 ; i < items.holderListModel.count ; i ++) {
         var equation = items.holderListModel.get(i);
         var isGood = parseInt(equation.questionValueFirst) + parseInt(equation.questionValueSecond) == 10 ? true : false;
-        items.holderListModel.get(i).isCorrect = isGood;
-        items.holderListModel.get(i).tickVisibility = true;
+        equation.isCorrect = isGood;
+        equation.tickVisibility = true;
         isAllCorrect = isGood & isAllCorrect;
     }
     if(isAllCorrect) {
