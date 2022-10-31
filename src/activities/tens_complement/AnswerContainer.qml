@@ -12,6 +12,7 @@ Item {
     id: answerContainer
     readonly property string correctAnswerImage: "qrc:/gcompris/src/core/resource/apply.svg"
     readonly property string wrongAnswerImage: "qrc:/gcompris/src/core/resource/cancel.svg"
+
     Rectangle {
         id: answerRectangle
         color: "#95F2F8"
@@ -26,41 +27,16 @@ Item {
             margins: 10
         }
 
-        Rectangle {
+        AnswerNumberCard {
             id: firstPlaceHolder
-            property int columnNumber: 1
             height: parent.height
-            width: Math.min(firstPlaceHolder.height, parent.width/4)
+            width: Math.min(firstPlaceHolder.height, parent.width / 4)
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
-            border.width: 2
-            border.color: "black"
-            color: firstCardClickable ? "yellow" : "orange"
-            radius: parent.radius
-
-            GCText {
-                id: firstTextValue
-                height: parent.height
-                width: parent.width
-                anchors.centerIn: parent
-                text: questionValueFirst
-                verticalAlignment: Text.AlignVCenter
-                horizontalAlignment: Text.AlignHCenter
-            }
-
-            MouseArea {
-                anchors.fill: parent
-                onClicked: {
-                    if(firstCardClickable) {
-                        if(questionValueFirst != "?") {
-                            Activity.reappearNumberCard(questionValueFirst)
-                        }
-                        questionValueFirst = Activity.getSelectedValue()
-                        Activity.updateVisibility(rowIndex)
-                    }
-                }
-            }
+            text: leftValue
+            index: 0
+            clickable: firstCardClickable
         }
 
         GCText {
@@ -75,42 +51,12 @@ Item {
             }
         }
 
-        Rectangle {
+        AnswerNumberCard {
             id: secondPlaceHolder
-            property int columnNumber: 2
-            height: firstPlaceHolder.height
-            width: firstPlaceHolder.width
-            anchors {
-                horizontalCenter: parent.horizontalCenter
-                verticalCenter: parent.verticalCenter
-            }
-            color: secondCardClickable ? "yellow" : "orange"
-            border.width: 2
-            border.color: "black"
-            radius: parent.radius
-
-            GCText {
-                id: secondTextValue
-                height: parent.height
-                width: parent.width
-                anchors.centerIn: parent
-                text: questionValueSecond
-                verticalAlignment: Text.AlignVCenter
-                horizontalAlignment: Text.AlignHCenter
-            }
-
-            MouseArea {
-                anchors.fill: parent
-                onClicked: {
-                    if(secondCardClickable) {
-                        if(questionValueSecond != "?") {
-                            Activity.reappearNumberCard(questionValueSecond)
-                        }
-                        questionValueSecond = Activity.getSelectedValue()
-                        Activity.updateVisibility(rowIndex)
-                    }
-                }
-            }
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: rightValue
+            clickable: secondCardClickable
+            index: 1
         }
 
         GCText {
