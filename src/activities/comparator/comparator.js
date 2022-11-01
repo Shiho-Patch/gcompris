@@ -99,19 +99,19 @@ function evaluateAnswer() {
     var leftHandSide = items.dataListModel.get(items.selected).leftHandSide
     var rightHandSide = items.dataListModel.get(items.selected).rightHandSide
     var symbol = items.dataListModel.get(items.selected).symbol
-    var evaluate = items.dataListModel.get(items.selected).evaluate
+   // var evaluate = items.dataListModel.get(items.selected).evaluate
 
     if((leftHandSide < rightHandSide) && ( symbol !== "<" )) {
-        evaluate = false
+        items.dataListModel.get(items.selected).evaluate = false
     }
     else if ((leftHandSide > rightHandSide) && ( symbol !== ">" )) {
-        evaluate = false
+        items.dataListModel.get(items.selected).evaluate = false
     }
     else if ((leftHandSide === rightHandSide) && ( symbol !== "=")) {
-        evaluate = false
+        items.dataListModel.get(items.selected).evaluate = false
     }
     else {
-        evaluate = true
+        items.dataListModel.get(items.selected).evaluate = true
     }
 }
 
@@ -124,8 +124,11 @@ function mouseAreaAction() {
     }
     items.step = items.dataListModel.get(items.selected).symbol === "" && items.selected !== -1 ? 0 : 1
 }
+
+
 function upAction() {
     if (items.selected > 0) {
+        console.log("no")
         evaluateAnswer()
         items.dataListModel.get(items.selected).currentlySelected = false
         items.selected --
@@ -138,6 +141,7 @@ function upAction() {
 function downAction() {
     if (items.selected < (items.dataListModel.count - 1)) {
         if(items.selected > -1) {
+            console.log("no")
             evaluateAnswer()
             items.dataListModel.get(items.selected).currentlySelected = false
         }
@@ -161,6 +165,7 @@ function previousLevel() {
     }
     initLevel();
 }
+
 function clearSymbol() {
     items.dataListModel.get(items.selected).symbol = ""
     items.dataListModel.get(items.selected).symbolPlainText = ""
