@@ -14,9 +14,9 @@ ActivityInfo {
   icon: "comparator/comparator.svg"
   author: "Aastha Chauhan &lt;aastha.chauhan01@gmail.com&gt;"
   //: Activity title
-  title: qsTr("Comparator activity")
+  title: qsTr("Compare numbers")
   //: Help title
-  description: ""
+  description: qsTr("A list of numbers are displayed two by two. Select the correct comparison sign for each pair. Is the first number lower, greater or equal to the second one?")
   //intro: "Select the correct comparator sign for each pair of numbers in the list."
   //: Help goal
   goal: ""
@@ -27,5 +27,5 @@ ActivityInfo {
   credit: ""
   section: "math numeration"
   createdInVersion: 30000
-  levels: "1,2,3,4,5,6,7"
+  levels: "1,2,3,4,5,6"
 }
