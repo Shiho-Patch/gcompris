@@ -7,7 +7,6 @@
  *   SPDX-License-Identifier: GPL-3.0-or-later
  */
 .pragma library
-.import QtQuick 2.12 as Quick
 
 var currentLevel = 0
 var numberOfLevel
@@ -26,14 +25,11 @@ function stop() {
 function initLevel() {
     items.bar.level = currentLevel + 1
     items.dataListModel.clear()
-    items.selected = -1
-    items.step = 0
-    items.numOfRowsSelected = 0
+    items.numberOfRowsCompleted = 0
     var minValue = items.levels[currentLevel].minValue
     var maxValue = items.levels[currentLevel].maxValue
     var count = items.levels[currentLevel].count
     //RandomDataset
-    console.log(items.levels[currentLevel].toString())
     if(items.levels[currentLevel].random) {
         for(var i = 0; i < count; ++i) {
             var leftHandSide = Math.floor(Math.random() * (maxValue - minValue)) + minValue
@@ -42,11 +38,7 @@ function initLevel() {
                 "leftHandSide": leftHandSide.toString(),
                 "rightHandSide": rightHandSide.toString(),
                 "symbol": "",
-                "symbolPlainText" : ".....",
-                "currentlySelected" : false,
-                //adding a counter to check if all rows have been visited or not
-                "visited" : 0,
-                "evaluate" : true
+                "evaluate": true
             })
         }
     }
@@ -59,97 +51,69 @@ function initLevel() {
             items.dataListModel.append({
                 "leftHandSide": leftHandSide.toString(),
                 "rightHandSide": rightHandSide.toString(),
-                "symbol": ".....",
-                "currentlySelected" : false,
-                //adding a counter to check if all rows have been visited or not
-                "visited" : 0,
-                "evaluate" : true
+                "symbol": "",
+                "evaluate": true
             })
         }
     }
-    downAction()
-    items.okClicked = true
+    // Refresh the bindings by forcing a change of value and always select the first line by default
+    items.selectedLine = 1;
+    items.selectedLine = 0;
 }
 
 function checkAnswer() {
-    if(items.okClicked === true) {
-        var finalEvaluate = true
+    var finalEvaluate = true
 
-        for(var i = 0; i < items.dataListModel.count; ++i) {
-            if(!items.dataListModel.get(i).evaluate) {
-                finalEvaluate = false
-                break;
-            }
-        }
-
-        if(finalEvaluate) {
-            items.bonus.good('flower')
-            items.okClicked = false
-        }
-        else {
-            items.bonus.bad('flower')
-            items.wrongAnswer = true
-            items.okClicked = true
+    for(var i = 0; i < items.dataListModel.count; ++i) {
+        var line = items.dataListModel.get(i);
+        if(!evaluateAnswer(line)) {
+            finalEvaluate = false;
+            line.evaluate = false;
         }
     }
-}
 
-
-function evaluateAnswer() {
-    var leftHandSide = items.dataListModel.get(items.selected).leftHandSide
-    var rightHandSide = items.dataListModel.get(items.selected).rightHandSide
-    var symbol = items.dataListModel.get(items.selected).symbol
-   // var evaluate = items.dataListModel.get(items.selected).evaluate
-
-    if((leftHandSide < rightHandSide) && ( symbol !== "<" )) {
-        items.dataListModel.get(items.selected).evaluate = false
-    }
-    else if ((leftHandSide > rightHandSide) && ( symbol !== ">" )) {
-        items.dataListModel.get(items.selected).evaluate = false
-    }
-    else if ((leftHandSide === rightHandSide) && ( symbol !== "=")) {
-        items.dataListModel.get(items.selected).evaluate = false
+    if(finalEvaluate) {
+        items.bonus.good('flower')
     }
     else {
-        items.dataListModel.get(items.selected).evaluate = true
+        items.bonus.bad('flower')
     }
 }
 
 
-function mouseAreaAction() {
-    if (items.selected > -1) {
-        items.dataListModel.get(items.selected).currentlySelected = false
-        items.selected = items.index
-        items.dataListModel.get(items.selected).currentlySelected = true
+function evaluateAnswer(line) {
+    var leftHandSide = line.leftHandSide
+    var rightHandSide = line.rightHandSide
+    var symbol = line.symbol
+
+    var isCorrectAnswer = true;
+
+    if((leftHandSide < rightHandSide) && ( symbol !== "<" )) {
+        isCorrectAnswer= false
     }
-    items.step = items.dataListModel.get(items.selected).symbol === "" && items.selected !== -1 ? 0 : 1
+    else if ((leftHandSide > rightHandSide) && ( symbol !== ">" )) {
+        isCorrectAnswer = false
+    }
+    else if ((leftHandSide === rightHandSide) && ( symbol !== "=")) {
+        isCorrectAnswer = false
+    }
+    return isCorrectAnswer;
 }
 
+function mouseAreaAction(index) {
+    items.selectedLine = index;
+}
 
 function upAction() {
-    if (items.selected > 0) {
-        console.log("no")
-        evaluateAnswer()
-        items.dataListModel.get(items.selected).currentlySelected = false
-        items.selected --
-        items.dataListModel.get(items.selected).currentlySelected = true
-        evaluateAnswer()
+    if (items.selectedLine > 0) {
+        items.selectedLine --
     }
-    items.step = items.dataListModel.get(items.selected).symbol === "" ? 0 : 1
-
 }
+
 function downAction() {
-    if (items.selected < (items.dataListModel.count - 1)) {
-        if(items.selected > -1) {
-            console.log("no")
-            evaluateAnswer()
-            items.dataListModel.get(items.selected).currentlySelected = false
-        }
-        items.selected ++
-        items.dataListModel.get(items.selected).currentlySelected = true
-        evaluateAnswer()
+    if (items.selectedLine < (items.dataListModel.count - 1)) {
+        items.selectedLine ++
     }
-    items.step = items.dataListModel.get(items.selected).symbol === "" ? 0 : 1
 }
 
 function nextLevel() {
@@ -164,9 +128,4 @@ function previousLevel() {
         currentLevel = numberOfLevel - 1
     }
     initLevel();
-}
-
-function clearSymbol() {
-    items.dataListModel.get(items.selected).symbol = ""
-    items.dataListModel.get(items.selected).symbolPlainText = ""
 }
