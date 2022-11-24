@@ -21,10 +21,6 @@ var indexOfNumberInAnswerArray = [1, 3, 6];
 var selectedAnswerCardRow = -1;
 var selectedAnswerCardIndex = -1;
 var datasets;
-var numberToSplit1;
-var numberToSplit2;
-var correctAnswerImage = "qrc:/gcompris/src/core/resource/apply.svg"
-var wrongAnswerImage = "qrc:/gcompris/src/core/resource/cancel.svg"
 
 function start(items_) {
     items = items_
@@ -42,8 +38,6 @@ function initLevel() {
     numberOfSubLevel = items.levels[currentLevel].value.length;
     items.score.numberOfSubLevels = numberOfSubLevel;
     items.okButton.visible = false;
-    items.tickVisibility = false;
-    items.tickVisibility2 = false;
     var shuffledDatasetArray = [];
     for(var indexForShuffledArray = 0; indexForShuffledArray < numberOfSubLevel; indexForShuffledArray++) {
         shuffledDatasetArray.push(indexForShuffledArray);
@@ -65,17 +59,25 @@ function initLevel() {
         }
         items.cardListModel.append(card);
     }
+
+    /////// TODO for loop for all the items...
+    // Maybe at same time rework of the datasets
+    var megaModel = {
+        "addition": [],
+        "secondRow": [],
+        "isValidationImageVisible": false,
+        "isGood": false
+    };
+
     var indexCounter = 0;
-    for(var i = 0; i < questionArrayValue.length; i++) {
-        if(questionArrayValue[i] != "+" && questionArrayValue[i] != "(" && questionArrayValue[i] != ")" && questionArrayValue[i] != "=") {
-            questionArrayValue[i] = datasets.questionValue[indexCounter].toString();
-            indexCounter++;
-        }
-    }
     for(var i = 0; i < questionArrayValue.length; i++) {
         var isNumber = true;
         if(questionArrayValue[i] == "+" || questionArrayValue[i] == "(" || questionArrayValue[i] == ")" || questionArrayValue[i] == "=") {
             isNumber = false;
+        }
+        else {
+            questionArrayValue[i] = datasets.questionValue[indexCounter].toString();
+            indexCounter++;
         }
         var card = {
             "value": questionArrayValue[i].toString(),
@@ -88,29 +90,17 @@ function initLevel() {
             "isAnswerCard": false,
             "isNumberContainerCard": false
         }
-        items.questionListModel.append(card);
-        items.questionListModel2.append(card);
+        megaModel.addition.push(card);
     }
     indexCounter = 0;
-    for(var i = 0; i < questionArrayValue.length; i++) {
-        if(questionArrayValue[i] != "+" && questionArrayValue[i] != "(" && questionArrayValue[i] != ")" && questionArrayValue[i] != "=") {
-            items.questionListModel2.setProperty(i, "value", datasets.questionValue2[indexCounter].toString());
-            indexCounter++;
-        }
-    }
-    numberToSplit1 = items.questionListModel.get(3).value.toString();
-    numberToSplit2 = items.questionListModel2.get(3).value.toString();
-    indexCounter = 0;
-    for(var i = 0; i < answerArrayValue.length; i++) {
-        if(answerArrayValue[i] != "+" && answerArrayValue[i] != "(" && answerArrayValue[i] != ")" && answerArrayValue[i] != "=") {
-            answerArrayValue[i] = datasets.splitValue[indexCounter].toString();
-            indexCounter++;
-        }
-    }
     for(var i = 0; i < answerArrayValue.length; i++) {
         var isNumber = true;
         if(answerArrayValue[i] == "+" || answerArrayValue[i] == "(" || answerArrayValue[i] == ")" || answerArrayValue[i] == "=") {
             isNumber = false;
+        }
+        else {
+            answerArrayValue[i] = datasets.splitValue[indexCounter].toString();
+            indexCounter++;
         }
         var card = {
             "value": answerArrayValue[i].toString(),
@@ -123,17 +113,9 @@ function initLevel() {
             "isAnswerCard": answerArrayValue[i] == "?" ? true : false,
             "isNumberContainerCard": false
         }
-        items.answerListModel.append(card);
-        items.answerListModel2.append(card);
+        megaModel.secondRow.push(card);
     }
-    indexCounter = 0;
-    for(var i = 0; i < answerArrayValue.length; i++) {
-        if(answerArrayValue[i] != "+" && answerArrayValue[i] != "(" && answerArrayValue[i] != ")" && answerArrayValue[i] != "=") {
-            items.answerListModel2.setProperty(i, "value", datasets.splitValue2[indexCounter].toString());
-            items.answerListModel2.setProperty(i, "row", 2);
-            indexCounter++;
-        }
-    }
+    items.holderListModel.append(megaModel);
 }
 
 function nextLevel() {
@@ -197,50 +179,45 @@ function reappearNumberCard(value) {
 
 function clearAllListModels() {
     items.cardListModel.clear();
-    items.questionListModel.clear();
-    items.questionListModel2.clear();
-    items.answerListModel.clear();
-    items.answerListModel2.clear();
-}
-
-function playWrongClickSound() {
-    items.audioEffects.play('qrc:/gcompris/src/core/resource/sounds/crash.wav');
+    items.holderListModel.clear();
 }
 
 function showOkButton() {
-    var okButtonVisibility = true;
-    if(items.answerListModel.get(indexOfNumberInAnswerArray[1]).value == "?" || items.answerListModel.get(indexOfNumberInAnswerArray[2]).value == "?") {
-        okButtonVisibility = false
+    var checkQuestionMark = true;
+    for(var i = 0; i < items.holderListModel.count; i++) {
+        var equation = items.holderListModel.get(i).secondRow;
+        for(var j = 0; j < equation.count; j++) {
+            var answer = equation.get(j);
+            if(answer.value == "?") {
+                checkQuestionMark = false;
+                break;
+            }
+        }
     }
-    if(items.answerListModel2.get(indexOfNumberInAnswerArray[1]).value == "?" || items.answerListModel2.get(indexOfNumberInAnswerArray[2]).value == "?") {
-        okButtonVisibility = false
-    }
-    if(okButtonVisibility) {
-        items.okButton.visible = true;
-    }
+
+    items.okButton.visible = checkQuestionMark;
+    return checkQuestionMark;
 }
 
 function checkAnswer() {
-    var check1 = true;
-    var check2 = true
-    // separately checking for answers in both (top and bottom) containers.
-    if(parseInt(items.answerListModel.get(indexOfNumberInAnswerArray[0]).value) + parseInt(items.answerListModel.get(indexOfNumberInAnswerArray[1]).value) != 10) {
-        check1 = false;
+    var allOk = true;
+    for(var i = 0; i < items.holderListModel.count; i++) {
+        var check = true;
+        var equation = items.holderListModel.get(i);
+        var solution = equation.secondRow;
+        if(parseInt(solution.get(indexOfNumberInAnswerArray[0]).value) + parseInt(solution.get(indexOfNumberInAnswerArray[1]).value) != 10) {
+            check = false;
+        }
+        if(parseInt(solution.get(indexOfNumberInAnswerArray[1]).value) + parseInt(solution.get(indexOfNumberInAnswerArray[2]).value) != 9) {// TODO FIXME, not 9
+            check = false;
+        }
+        if(!check) {
+            allOk = false;
+        }
+        equation.isValidationImageVisible = true;
+        equation.isGood = check;
     }
-    if(parseInt(items.answerListModel.get(indexOfNumberInAnswerArray[1]).value) + parseInt(items.answerListModel.get(indexOfNumberInAnswerArray[2]).value) != numberToSplit1) {
-        check1 = false;
-    }
-    if(parseInt(items.answerListModel2.get(indexOfNumberInAnswerArray[0]).value) + parseInt(items.answerListModel2.get(indexOfNumberInAnswerArray[1]).value) != 10) {
-        check2 = false;
-    }
-    if(parseInt(items.answerListModel2.get(indexOfNumberInAnswerArray[1]).value) + parseInt(items.answerListModel2.get(indexOfNumberInAnswerArray[2]).value) != numberToSplit2) {
-        check2 = false;
-    }
-    check1 ? items.validationImage = correctAnswerImage : items.validationImage = wrongAnswerImage;
-    check2 ? items.validationImage2 =  correctAnswerImage : items.validationImage2 = wrongAnswerImage;
-    items.tickVisibility = true;
-    items.tickVisibility2 = true;
-    if(check1 && check2) {
+    if(allOk) {
         items.bonus.good("flower");
     }
     else {

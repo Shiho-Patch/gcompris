@@ -37,17 +37,10 @@ ActivityBase {
             property alias bonus: bonus
             property GCSfx audioEffects: activity.audioEffects
             property alias cardListModel: cardListModel
-            property alias questionListModel: questionListModel
-            property alias answerListModel: answerListModel
-            property alias questionListModel2: questionListModel2
-            property alias answerListModel2: answerListModel2
+            property alias holderListModel: holderListModel
             property alias score: score
             property alias okButton: okButton
             readonly property var levels: activity.datasetLoader.data
-            property bool tickVisibility
-            property bool tickVisibility2
-            property string validationImage
-            property string validationImage2
             property double cardSize: Core.fitItems(numberContainer.width, numberContainer.height, 6)
         }
 
@@ -98,19 +91,7 @@ ActivityBase {
         }
 
         ListModel {
-            id: questionListModel
-        }
-
-        ListModel {
-            id: answerListModel
-        }
-
-        ListModel {
-            id: questionListModel2
-        }
-
-        ListModel {
-            id: answerListModel2
+            id: holderListModel
         }
 
         Rectangle {
@@ -120,34 +101,16 @@ ActivityBase {
             width: parent.width * 0.65
             anchors.left: numberContainer.right
 
-            ContainerBox {
-                id: topContainer
-                height: parent.height * 0.4
-                width: parent.width * 0.7
-                anchors {
-                    horizontalCenter: parent.horizontalCenter
-                    top: parent.top
-                    topMargin: 10
+            ListView {
+                height: parent.height
+                width: parent.width
+                interactive: false
+                anchors.centerIn: parent
+                model: holderListModel
+                delegate: ContainerBox {
+                    height: activityArea.height * 0.4
+                    width: activityArea.width
                 }
-                questionListModel: questionListModel
-                answerListModel: answerListModel
-                tickVisibility: items.tickVisibility
-                validationImage: items.validationImage
-            }
-
-            ContainerBox {
-                id: bottomContainer
-                height: parent.height * 0.4
-                width: parent.width * 0.7
-                anchors {
-                    horizontalCenter: parent.horizontalCenter
-                    top: topContainer.bottom
-                    topMargin: 10
-                }
-                questionListModel: questionListModel2
-                answerListModel: answerListModel2
-                tickVisibility: items.tickVisibility2
-                validationImage: items.validationImage2
             }
         }
 
