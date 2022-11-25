@@ -85,7 +85,11 @@ ActivityBase {
                 cellWidth: items.cardSize
                 model: cardListModel
                 delegate: Card {
-
+                    onClicked: {
+                        Activity.updateAllCardsToInitialSize()
+                        Activity.selected = index
+                        Activity.updateSize()
+                    }
                 }
             }
         }

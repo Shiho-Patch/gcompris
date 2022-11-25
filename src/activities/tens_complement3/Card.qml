@@ -5,17 +5,18 @@
  */
 import QtQuick 2.12
 import "../../core"
-import "tens_complement3.js" as Activity
 
 Rectangle {
     id: numberCard
     visible: visibility
     height: cardSize * 0.9
     width: cardSize * 0.9
-    color: backgroundColor
-    border.color: borderColor
+    color: isSignSymbol ? "transparent" : (clickable ? "#FFFB9A" : "orange")
+    border.color: isSignSymbol ? "transparent" : "black"
     border.width: 3
     radius: 15
+
+    signal clicked
 
     GCText {
         id: numberText
@@ -31,25 +32,9 @@ Rectangle {
 
     MouseArea {
         anchors.fill: parent
+        enabled: clickable
         onClicked: {
-            if(isNumberContainerCard) {
-                Activity.updateAllCardsToInitialSize()
-                Activity.selected = index
-                Activity.updateSize()
-                Activity.numArray.push(index)
-            }
-            if(isAnswerCard) {
-                if(numberText.text != "?") {
-                    Activity.reappearNumberCard(numberText.text)
-                    value = "?"
-                }
-                else {
-                    Activity.selectedAnswerCardRow = row
-                    Activity.selectedAnswerCardIndex = index
-                    value = Activity.getEnteredCard()
-                    Activity.showOkButton()
-                }
-            }
+            numberCard.clicked();
         }
     }
 }

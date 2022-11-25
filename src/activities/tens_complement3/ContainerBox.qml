@@ -72,10 +72,22 @@ Rectangle {
             delegate: Card {
                 height: answerContainer.height * 0.8
                 width: answerContainer.width / 10
+                onClicked: {
+                    if(isAnswerCard) {
+                        if(value != "?") {
+                            Activity.reappearNumberCard(value)
+                            value = "?"
+                        }
+                        else {
+                            value = Activity.getEnteredCard()
+                        }
+                        Activity.showOkButton()
+                    }
+                }
             }
         }
     }
-
+    
     Image {
         visible: isValidationImageVisible
         sourceSize.height: answerContainer.height

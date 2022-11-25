@@ -5,7 +5,6 @@
  *
  */
 .pragma library
-.import QtQuick 2.12 as Quick
 .import "../../core/core.js" as Core
 
 var currentLevel = 0;
@@ -14,12 +13,9 @@ var currentSubLevel = 0;
 var numberOfSubLevel;
 var items;
 var selected = -1;
-var numArray = [];
 var questionArrayValue = [null, "+", null, "=", null];
 var answerArrayValue = ["(", null, "+", null, ")", "+", null, "=", null];
 var indexOfNumberInAnswerArray = [1, 3, 6];
-var selectedAnswerCardRow = -1;
-var selectedAnswerCardIndex = -1;
 var datasets;
 
 function start(items_) {
@@ -49,13 +45,10 @@ function initLevel() {
         var card = {
             "value": datasets.numberValue[i].toString(),
             "visibility": true,
-            "index": i,
-            "row": 1,
             "cardSize": items.cardSize,
-            "backgroundColor": "#FFFB9A",
-            "borderColor": "black",
-            "isAnswerCard": false,
-            "isNumberContainerCard": true
+            "isSignSymbol": false,
+            "clickable": true,
+            "isAnswerCard": false
         }
         items.cardListModel.append(card);
     }
@@ -82,13 +75,10 @@ function initLevel() {
         var card = {
             "value": questionArrayValue[i].toString(),
             "visibility": true,
-            "index": i,
-            "row": 1,
             "cardSize": 100,
-            "backgroundColor": isNumber ? "#FFFB9A" : "#88A2FE",
-            "borderColor": isNumber ? "black" : "#88A2FE",
-            "isAnswerCard": false,
-            "isNumberContainerCard": false
+            "isSignSymbol": !isNumber,
+            "clickable": false,
+            "isAnswerCard": false
         }
         megaModel.addition.push(card);
     }
@@ -105,13 +95,10 @@ function initLevel() {
         var card = {
             "value": answerArrayValue[i].toString(),
             "visibility": true,
-            "index": i,
-            "row": 1,
             "cardSize": 100,
-            "backgroundColor": isNumber ? "#FFFB9A" : "#95F2F8",
-            "borderColor": isNumber ? "black" : "#95F2F8",
-            "isAnswerCard": answerArrayValue[i] == "?" ? true : false,
-            "isNumberContainerCard": false
+            "clickable": (answerArrayValue[i] === "?"),
+            "isSignSymbol": !isNumber,
+            "isAnswerCard": answerArrayValue[i] === "?"
         }
         megaModel.secondRow.push(card);
     }
@@ -136,7 +123,7 @@ function nextSubLevel() {
 
 function previousLevel() {
     if(--currentLevel < 0) {
-        currentLevel = numberOfLevel - 1
+        currentLevel = numberOfLevel - 1;
     }
     initLevel();
 }
@@ -174,7 +161,7 @@ function reappearNumberCard(value) {
             break;
         }
     }
-    updateAllCardsToInitialSize()
+    updateAllCardsToInitialSize();
 }
 
 function clearAllListModels() {
