@@ -35,9 +35,9 @@ ActivityBase {
             property alias background: background
             property alias bar: bar
             property alias bonus: bonus
-            property GCSfx audioEffects: activity.audioEffects
             property alias cardListModel: cardListModel
             property alias holderListModel: holderListModel
+            property int selectedIndex: -1
             property alias score: score
             property alias okButton: okButton
             readonly property var levels: activity.datasetLoader.data
@@ -85,10 +85,9 @@ ActivityBase {
                 cellWidth: items.cardSize
                 model: cardListModel
                 delegate: Card {
+                    selected: index == items.selectedIndex
                     onClicked: {
-                        Activity.updateAllCardsToInitialSize()
-                        Activity.selected = index
-                        Activity.updateSize()
+                        items.selectedIndex = index;
                     }
                 }
             }

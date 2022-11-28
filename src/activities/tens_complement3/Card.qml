@@ -9,12 +9,14 @@ import "../../core"
 Rectangle {
     id: numberCard
     visible: visibility
-    height: cardSize * 0.9
-    width: cardSize * 0.9
+    height: selected ? cardSize : cardSize * 0.9
+    width: selected ? cardSize : cardSize * 0.9
     color: isSignSymbol ? "transparent" : (clickable ? "#FFFB9A" : "orange")
     border.color: isSignSymbol ? "transparent" : "black"
     border.width: 3
     radius: 15
+
+    property bool selected: false
 
     signal clicked
 
