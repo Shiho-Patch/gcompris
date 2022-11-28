@@ -6,18 +6,25 @@
 import QtQuick 2.12
 import "../../core"
 
-Rectangle {
+Item {
     id: numberCard
     visible: visibility
-    height: cardSize * 0.9
-    width: cardSize * 0.9
-    color: isSignSymbol ? "transparent" : (clickable ? "#FFFB9A" : "orange")
-    border.color: isSignSymbol ? "transparent" : "black"
-    border.width: 3
-    radius: 15
+    height: items.cardSize
+    width: items.cardSize
+
+    property bool selected: false
 
     signal clicked
 
+    Rectangle {
+        height: selected ? parent.height : parent.height * 0.9
+        width: height
+        color: isSignSymbol ? "transparent" : (clickable ? "#FFFB9A" : "orange")
+        border.color: isSignSymbol ? "transparent" : "black"
+        border.width: 3
+        radius: 15
+        anchors.centerIn: parent
+    }
     GCText {
         id: numberText
         width: parent.width
@@ -32,7 +39,7 @@ Rectangle {
 
     MouseArea {
         anchors.fill: parent
-        enabled: clickable
+        enabled: clickable// (TODO Fix error after winning:) && !items.bonus.isPlaying
         onClicked: {
             numberCard.clicked();
         }

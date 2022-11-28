@@ -35,9 +35,9 @@ ActivityBase {
             property alias background: background
             property alias bar: bar
             property alias bonus: bonus
-            property GCSfx audioEffects: activity.audioEffects
             property alias cardListModel: cardListModel
             property alias holderListModel: holderListModel
+            property int selectedIndex: -1
             property alias score: score
             property alias okButton: okButton
             readonly property var levels: activity.datasetLoader.data
@@ -54,96 +54,91 @@ ActivityBase {
             anchors.bottomMargin: bar.height * 0.2
             anchors.left: parent.left
             anchors.right: parent.right
-        }
 
-        ListModel {
-            id: cardListModel
-        }
-
-        Rectangle {
-            id: numberContainer
-            parent: layoutArea
-            height: parent.height * 0.4
-            width: parent.width * 0.32
-            anchors {
-                left: layoutArea.left
-                verticalCenter: parent.verticalCenter
-                leftMargin: layoutArea.width * 0.02
+            ListModel {
+                id: cardListModel
             }
-            color: "pink"
-            border.width: 2
-            border.color: "black"
-            radius: 30
 
-            GridView {
-                id: container
-                height: parent.height
-                width: parent.width
-                interactive: false
-                anchors.centerIn: parent
-                cellHeight: items.cardSize
-                cellWidth: items.cardSize
-                model: cardListModel
-                delegate: Card {
-                    onClicked: {
-                        Activity.updateAllCardsToInitialSize()
-                        Activity.selected = index
-                        Activity.updateSize()
+            Rectangle {
+                id: numberContainer
+                height: parent.height * 0.4
+                width: parent.width * 0.32
+                anchors {
+                    left: layoutArea.left
+                    verticalCenter: parent.verticalCenter
+                    leftMargin: layoutArea.width * 0.02
+                }
+                color: "pink"
+                border.width: 2
+                border.color: "black"
+                radius: 30
+
+                GridView {
+                    id: container
+                    height: parent.height
+                    width: parent.width
+                    interactive: false
+                    anchors.centerIn: parent
+                    cellHeight: items.cardSize
+                    cellWidth: items.cardSize
+                    model: cardListModel
+                    delegate: Card {
+                        selected: index == items.selectedIndex
+                        onClicked: {
+                            items.selectedIndex = index;
+                        }
                     }
                 }
             }
-        }
 
-        ListModel {
-            id: holderListModel
-        }
+            ListModel {
+                id: holderListModel
+            }
 
-        Rectangle {
-            id: activityArea
-            parent: layoutArea
-            height: parent.height
-            width: parent.width * 0.65
-            anchors.left: numberContainer.right
-
-            ListView {
+            Rectangle {
+                id: activityArea
                 height: parent.height
-                width: parent.width
-                interactive: false
-                anchors.centerIn: parent
-                model: holderListModel
-                delegate: ContainerBox {
-                    height: activityArea.height * 0.4
-                    width: activityArea.width
+                width: parent.width * 0.65
+                anchors.left: numberContainer.right
+
+                ListView {
+                    height: parent.height
+                    width: parent.width
+                    interactive: false
+                    anchors.centerIn: parent
+                    model: holderListModel
+                    delegate: ContainerBox {
+                        height: activityArea.height * 0.4
+                        width: activityArea.width
+                    }
+                }
+
+                BarButton {
+                    id: okButton
+                    visible: false
+                    z: 10
+                    source: "qrc:/gcompris/src/core/resource/bar_ok.svg"
+                    anchors {
+                        horizontalCenter: parent.horizontalCenter
+                        bottom: parent.bottom
+                    }
+                    sourceSize.height: Math.min(layoutArea.height * 0.15, layoutArea.width * 0.15)
+                    sourceSize.width: Math.min(layoutArea.height * 0.15, layoutArea.width * 0.15)
+                    height: sourceSize.height
+                    width: sourceSize.width
+                    enabled: !bonus.isPlaying
+                    onClicked: Activity.checkAnswer()
                 }
             }
-        }
-
-        Score {
-            id: score
-            parent: layoutArea
-            color: "#76F361"
-            anchors {
-                bottomMargin: 5
-                rightMargin: 5
+            
+            Score {
+                id: score
+                color: "#76F361"
+                anchors {
+                    bottomMargin: 5
+                    rightMargin: 5
+                }
             }
-        }
-
-        BarButton {
-            id: okButton
-            visible: false
-            parent: activityArea
-            z: 10
-            source: "qrc:/gcompris/src/core/resource/bar_ok.svg"
-            anchors {
-                horizontalCenter: parent.horizontalCenter
-                bottom: parent.bottom
-            }
-            sourceSize.height: Math.min(layoutArea.height * 0.15, layoutArea.width * 0.15)
-            sourceSize.width: Math.min(layoutArea.height * 0.15, layoutArea.width * 0.15)
-            height: sourceSize.height
-            width: sourceSize.width
-            enabled: !bonus.isPlaying
-            onClicked: Activity.checkAnswer()
         }
 
         DialogChooseLevel {

@@ -12,11 +12,9 @@ var numberOfLevel;
 var currentSubLevel = 0;
 var numberOfSubLevel;
 var items;
-var selected = -1;
 var questionArrayValue = [null, "+", null, "=", null];
 var answerArrayValue = ["(", null, "+", null, ")", "+", null, "=", null];
 var indexOfNumberInAnswerArray = [1, 3, 6];
-var datasets;
 
 function start(items_) {
     items = items_
@@ -31,78 +29,83 @@ function initLevel() {
     items.bar.level = currentLevel + 1;
     items.score.currentSubLevel = currentSubLevel + 1;
     numberOfLevel = items.levels.length;
-    numberOfSubLevel = items.levels[currentLevel].value.length;
+    numberOfSubLevel = items.levels[currentLevel].values.length;
     items.score.numberOfSubLevels = numberOfSubLevel;
     items.okButton.visible = false;
-    var shuffledDatasetArray = [];
-    for(var indexForShuffledArray = 0; indexForShuffledArray < numberOfSubLevel; indexForShuffledArray++) {
-        shuffledDatasetArray.push(indexForShuffledArray);
-    }
-    Core.shuffle(shuffledDatasetArray);
-    datasets = items.levels[currentLevel].value[shuffledDatasetArray[currentSubLevel]];
     clearAllListModels();
-    for(var i = 0; i < 6; i++) {
-        var card = {
-            "value": datasets.numberValue[i].toString(),
-            "visibility": true,
-            "cardSize": items.cardSize,
-            "isSignSymbol": false,
-            "clickable": true,
-            "isAnswerCard": false
-        }
-        items.cardListModel.append(card);
+    var currentDataset = items.levels[currentLevel];
+    if(currentDataset.randomValues) {
+        numberOfSubLevel = currentDataset.numberOfSublevels;
+        // TODO
     }
+    else {
+        var sublevel = currentDataset.values[currentSubLevel];
+        numberOfSubLevel = currentDataset.values.length;
+        var numberValue = sublevel.numberValue;
 
-    /////// TODO for loop for all the items...
-    // Maybe at same time rework of the datasets
-    var megaModel = {
-        "addition": [],
-        "secondRow": [],
-        "isValidationImageVisible": false,
-        "isGood": false
-    };
+        // Fill left container
+        for(var i = 0; i < numberValue.length; i++) {
+            var card = {
+                "value": numberValue[i].toString(),
+                "visibility": true,
+                "isSignSymbol": false,
+                "clickable": true,
+                "isAnswerCard": false
+            }
+            items.cardListModel.append(card);
+        }
 
-    var indexCounter = 0;
-    for(var i = 0; i < questionArrayValue.length; i++) {
-        var isNumber = true;
-        if(questionArrayValue[i] == "+" || questionArrayValue[i] == "(" || questionArrayValue[i] == ")" || questionArrayValue[i] == "=") {
-            isNumber = false;
+        /////// TODO rework of the datasets
+        for(var equationIndex = 0; equationIndex < sublevel.questions.length; equationIndex ++) {
+            var megaModel = {
+                "addition": [],
+                "secondRow": [],
+                "isValidationImageVisible": false,
+                "isGood": false
+            };
+
+            var question = sublevel.questions[equationIndex];
+            var indexCounter = 0;
+            for(var i = 0; i < questionArrayValue.length; i++) {
+                var isNumber = true;
+                if(questionArrayValue[i] == "+" || questionArrayValue[i] == "(" || questionArrayValue[i] == ")" || questionArrayValue[i] == "=") {
+                    isNumber = false;
+                }
+                else {
+                    questionArrayValue[i] = question.questionValue[indexCounter].toString();
+                    indexCounter++;
+                }
+                var card = {
+                    "value": questionArrayValue[i].toString(),
+                    "visibility": true,
+                    "isSignSymbol": !isNumber,
+                    "clickable": false,
+                    "isAnswerCard": false
+                }
+                megaModel.addition.push(card);
+            }
+            indexCounter = 0;
+            for(var i = 0; i < answerArrayValue.length; i++) {
+                var isNumber = true;
+                if(answerArrayValue[i] == "+" || answerArrayValue[i] == "(" || answerArrayValue[i] == ")" || answerArrayValue[i] == "=") {
+                    isNumber = false;
+                }
+                else {
+                    answerArrayValue[i] = question.splitValue[indexCounter].toString();
+                    indexCounter++;
+                }
+                var card = {
+                    "value": answerArrayValue[i].toString(),
+                    "visibility": true,
+                    "clickable": (answerArrayValue[i] === "?"),
+                    "isSignSymbol": !isNumber,
+                    "isAnswerCard": answerArrayValue[i] === "?"
+                }
+                megaModel.secondRow.push(card);
+            }
+            items.holderListModel.append(megaModel);
         }
-        else {
-            questionArrayValue[i] = datasets.questionValue[indexCounter].toString();
-            indexCounter++;
-        }
-        var card = {
-            "value": questionArrayValue[i].toString(),
-            "visibility": true,
-            "cardSize": 100,
-            "isSignSymbol": !isNumber,
-            "clickable": false,
-            "isAnswerCard": false
-        }
-        megaModel.addition.push(card);
     }
-    indexCounter = 0;
-    for(var i = 0; i < answerArrayValue.length; i++) {
-        var isNumber = true;
-        if(answerArrayValue[i] == "+" || answerArrayValue[i] == "(" || answerArrayValue[i] == ")" || answerArrayValue[i] == "=") {
-            isNumber = false;
-        }
-        else {
-            answerArrayValue[i] = datasets.splitValue[indexCounter].toString();
-            indexCounter++;
-        }
-        var card = {
-            "value": answerArrayValue[i].toString(),
-            "visibility": true,
-            "cardSize": 100,
-            "clickable": (answerArrayValue[i] === "?"),
-            "isSignSymbol": !isNumber,
-            "isAnswerCard": answerArrayValue[i] === "?"
-        }
-        megaModel.secondRow.push(card);
-    }
-    items.holderListModel.append(megaModel);
 }
 
 function nextLevel() {
@@ -128,40 +131,24 @@ function previousLevel() {
     initLevel();
 }
 
-function updateAllCardsToInitialSize() {
-    for( var i = 0; i < 6; i++) {
-        items.cardListModel.setProperty(i, "cardSize", items.cardSize);
-    }
-}
-
-function updateSize() {
-    if(selected != -1) {
-        items.cardListModel.setProperty(selected, "cardSize", items.cardSize  * 1.1);
-    }
-}
-
-function hideSelectedNumberCard() {
-    items.cardListModel.setProperty(selected, "visibility", false);
-}
-
 function getEnteredCard() {
-    if(selected == -1) {
+    if(items.selectedIndex == -1) {
         return "?";
     }
-    hideSelectedNumberCard();
-    var tempSelected = selected;
-    selected = -1;
+    items.cardListModel.setProperty(items.selectedIndex, "visibility", false);
+    var tempSelected = items.selectedIndex;
+    items.selectedIndex = -1;
     return items.cardListModel.get(tempSelected).value.toString();
 }
 
 function reappearNumberCard(value) {
-    for(var i = 0; i < datasets.numberValue.length; i++) {
-        if(value == datasets.numberValue[i] && items.cardListModel.get(i).visibility == false) {
+    for(var i = 0; i < items.cardListModel.count; i++) {
+        var card = items.cardListModel.get(i);
+        if(value == card.value && card.visibility == false) {
             items.cardListModel.setProperty(i, "visibility", true);
             break;
         }
     }
-    updateAllCardsToInitialSize();
 }
 
 function clearAllListModels() {
@@ -195,7 +182,8 @@ function checkAnswer() {
         if(parseInt(solution.get(indexOfNumberInAnswerArray[0]).value) + parseInt(solution.get(indexOfNumberInAnswerArray[1]).value) != 10) {
             check = false;
         }
-        if(parseInt(solution.get(indexOfNumberInAnswerArray[1]).value) + parseInt(solution.get(indexOfNumberInAnswerArray[2]).value) != 9) {// TODO FIXME, not 9
+        var rest = parseInt(solution.get(solution.count-1).value)-10;
+        if(parseInt(solution.get(indexOfNumberInAnswerArray[2]).value) != rest) {
             check = false;
         }
         if(!check) {
