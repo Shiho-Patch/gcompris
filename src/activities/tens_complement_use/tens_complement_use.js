@@ -1,4 +1,4 @@
-/* GCompris - tens_complement3.js
+/* GCompris - tens_complement_use.js
  *
  * SPDX-FileCopyrightText: 2022 Samarth Raj <mailforsamarth@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later

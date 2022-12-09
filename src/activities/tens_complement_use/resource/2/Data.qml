@@ -6,8 +6,9 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("Split the 10's complement of the given number")
-    difficulty: 1
+    objective: qsTr("Result between 20 and 29.")
+
+    difficulty: 4
     data: [
         {
             "values": [
