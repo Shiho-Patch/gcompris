@@ -5,7 +5,7 @@
  */
 import QtQuick 2.12
 import "../../core"
-import "tens_complement3.js" as Activity
+import "tens_complement_use.js" as Activity
 
 Rectangle {
     id: cardContainer
