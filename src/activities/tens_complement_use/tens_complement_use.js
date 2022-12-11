@@ -29,14 +29,103 @@ function initLevel() {
     items.bar.level = currentLevel + 1;
     items.score.currentSubLevel = currentSubLevel + 1;
     numberOfLevel = items.levels.length;
-    numberOfSubLevel = items.levels[currentLevel].values.length;
-    items.score.numberOfSubLevels = numberOfSubLevel;
     items.okButton.visible = false;
     clearAllListModels();
     var currentDataset = items.levels[currentLevel];
     if(currentDataset.randomValues) {
         numberOfSubLevel = currentDataset.numberOfSublevels;
-        // TODO
+
+        var cards = [];
+        // Fill the right panel
+        for(var equationIndex = 0; equationIndex < currentDataset.numberOfEquations; equationIndex ++) {
+            var megaModel = {
+                "addition": [],
+                "secondRow": [],
+                "isValidationImageVisible": false,
+                "isGood": false
+            };
+
+            var resultToFind = Math.floor(Math.random() * (currentDataset.maxResult - currentDataset.minResult + 1)) + currentDataset.minResult;
+
+            // Add the last number to find first
+            cards.push({
+                "value": (resultToFind-10).toString(),
+                "visibility": true,
+                "isSignSymbol": false,
+                "clickable": true,
+                "isAnswerCard": false
+            });
+            // Ensure we have at least two numbers where the sum is ten
+            var firstNumberOfSum = Math.floor(Math.random() * 9) + 1;
+            var counterpart = (10 - firstNumberOfSum).toString();
+            cards.push({
+                "value": counterpart,
+                "visibility": true,
+                "isSignSymbol": false,
+                "clickable": true,
+                "isAnswerCard": false
+            });
+
+            var indexCounter = 0;
+            var questionValue = [firstNumberOfSum, resultToFind-firstNumberOfSum, resultToFind];
+            for(var i = 0; i < questionArrayValue.length; i++) {
+                var isNumber = true;
+                if(questionArrayValue[i] == "+" || questionArrayValue[i] == "(" || questionArrayValue[i] == ")" || questionArrayValue[i] == "=") {
+                    isNumber = false;
+                }
+                else {
+                    questionArrayValue[i] = questionValue[indexCounter].toString();
+                    indexCounter++;
+                }
+                var card = {
+                    "value": questionArrayValue[i].toString(),
+                    "visibility": true,
+                    "isSignSymbol": !isNumber,
+                    "clickable": false,
+                    "isAnswerCard": false
+                }
+                megaModel.addition.push(card);
+            }
+            indexCounter = 0;
+            var splitValue = [firstNumberOfSum, "?", "?", resultToFind];
+            for(var i = 0; i < answerArrayValue.length; i++) {
+                var isNumber = true;
+                if(answerArrayValue[i] == "+" || answerArrayValue[i] == "(" || answerArrayValue[i] == ")" || answerArrayValue[i] == "=") {
+                    isNumber = false;
+                }
+                else {
+                    answerArrayValue[i] = splitValue[indexCounter].toString();
+                    indexCounter++;
+                }
+                var card = {
+                    "value": answerArrayValue[i].toString(),
+                    "visibility": true,
+                    "clickable": (answerArrayValue[i] === "?"),
+                    "isSignSymbol": !isNumber,
+                    "isAnswerCard": answerArrayValue[i] === "?"
+                }
+                megaModel.secondRow.push(card);
+            }
+            items.holderListModel.append(megaModel);
+        }
+
+        // Fill left container
+        for(var i = 0; i < currentDataset.numberOfNumbersInLeftContainer-cards.length+1; i++) {
+            var randomNumber = Math.floor(Math.random() * 9) + 1;
+            var card = {
+                "value": randomNumber.toString(),
+                "visibility": true,
+                "isSignSymbol": false,
+                "clickable": true,
+                "isAnswerCard": false
+            }
+            cards.push(card);
+        }
+        // Shuffle and add to the model
+        Core.shuffle(cards);
+        for(var i = 0 ; i < cards.length ; ++ i) {
+            items.cardListModel.append(cards[i]);
+        }
     }
     else {
         var sublevel = currentDataset.values[currentSubLevel];
@@ -106,6 +195,7 @@ function initLevel() {
             items.holderListModel.append(megaModel);
         }
     }
+    items.score.numberOfSubLevels = numberOfSubLevel;
 }
 
 function nextLevel() {
