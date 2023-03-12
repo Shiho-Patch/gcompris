@@ -392,17 +392,17 @@ public:
     void setIsAutomaticDownloadsEnabled(const bool newIsAutomaticDownloadsEnabled);
 
     quint32 filterLevelMin() const { return m_filterLevelMin; }
-    void setFilterLevelMin(const quint32 newFilterLevelMin)
+    void setFilterLevelMin(const quint32 newFilterLevelMin, bool updateValueInConf = true)
     {
         m_filterLevelMin = newFilterLevelMin;
-        Q_EMIT filterLevelMinChanged();
+        Q_EMIT filterLevelMinChanged(updateValueInConf);
     }
 
     quint32 filterLevelMax() const { return m_filterLevelMax; }
-    void setFilterLevelMax(const quint32 newFilterLevelMax)
+    void setFilterLevelMax(const quint32 newFilterLevelMax, bool updateValueInConf = true)
     {
         m_filterLevelMax = newFilterLevelMax;
-        Q_EMIT filterLevelMaxChanged();
+        Q_EMIT filterLevelMaxChanged(updateValueInConf);
     }
 
     bool isKioskMode() const { return m_isKioskMode; }
@@ -527,6 +527,11 @@ public:
      */
     Q_INVOKABLE bool useExternalWordset();
 
+    void forceDifficulty(quint32 newFilterLevelMin, quint32 newFilterLevelMax) {
+        setFilterLevelMin(newFilterLevelMin, false);
+        setFilterLevelMax(newFilterLevelMax, false);
+    }
+
 protected Q_SLOTS:
 
     Q_INVOKABLE void notifyAudioVoicesEnabledChanged();
@@ -542,8 +547,8 @@ protected Q_SLOTS:
     Q_INVOKABLE void notifyFontLetterSpacingChanged();
     Q_INVOKABLE void notifyEmbeddedFontChanged();
     Q_INVOKABLE void notifyAutomaticDownloadsEnabledChanged();
-    Q_INVOKABLE void notifyFilterLevelMinChanged();
-    Q_INVOKABLE void notifyFilterLevelMaxChanged();
+    Q_INVOKABLE void notifyFilterLevelMinChanged(bool updateValueInConf = true);
+    Q_INVOKABLE void notifyFilterLevelMaxChanged(bool updateValueInConf = true);
     Q_INVOKABLE void notifyKioskModeChanged();
     Q_INVOKABLE void notifySectionVisibleChanged();
     Q_INVOKABLE void notifyExitConfirmationChanged();
@@ -622,8 +627,8 @@ Q_SIGNALS:
     void fontLetterSpacingChanged();
     void embeddedFontChanged();
     void automaticDownloadsEnabledChanged();
-    void filterLevelMinChanged();
-    void filterLevelMaxChanged();
+    void filterLevelMinChanged(bool updateValueInConf = true);
+    void filterLevelMaxChanged(bool updateValueInConf = true);
     void kioskModeChanged();
     void sectionVisibleChanged();
     void exitConfirmationChanged();
