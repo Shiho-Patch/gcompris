@@ -191,51 +191,7 @@ ApplicationSettings::ApplicationSettings(const QString &configPath, QObject *par
 ApplicationSettings::~ApplicationSettings()
 {
     // make sure settings file is up2date:
-    // general group
-    m_config.beginGroup(GENERAL_GROUP_KEY);
-    m_config.setValue(ENABLE_AUDIO_VOICES_KEY, m_isAudioVoicesEnabled);
-    m_config.setValue(ENABLE_BACKGROUND_MUSIC_KEY, m_isBackgroundMusicEnabled);
-    m_config.setValue(FILTERED_BACKGROUND_MUSIC_KEY, m_filteredBackgroundMusic);
-    m_config.setValue(BACKGROUND_MUSIC_VOLUME_KEY, m_backgroundMusicVolume);
-    m_config.setValue(AUDIO_EFFECTS_VOLUME_KEY, m_audioEffectsVolume);
-    m_config.setValue(LOCALE_KEY, m_locale);
-    m_config.setValue(FONT_KEY, m_font);
-    m_config.setValue(IS_CURRENT_FONT_EMBEDDED, m_isEmbeddedFont);
-    m_config.setValue(FULLSCREEN_KEY, m_isFullscreen);
-    m_config.setValue(PREVIOUS_HEIGHT_KEY, m_previousHeight);
-    m_config.setValue(PREVIOUS_WIDTH_KEY, m_previousWidth);
-    m_config.setValue(VIRTUALKEYBOARD_KEY, m_isVirtualKeyboard);
-    m_config.setValue(ENABLE_AUTOMATIC_DOWNLOADS, m_isAutomaticDownloadsEnabled);
-    m_config.setValue(FILTER_LEVEL_MIN, m_filterLevelMin);
-    m_config.setValue(FILTER_LEVEL_MAX, m_filterLevelMax);
-    m_config.setValue(KIOSK_KEY, m_isKioskMode);
-    m_config.setValue(SECTION_VISIBLE, m_sectionVisible);
-    m_config.setValue(EXIT_CONFIRMATION, m_exitConfirmation);
-    m_config.setValue(WORDSET, m_wordset);
-    m_config.setValue(USE_WORDSET, m_useWordset);
-    m_config.setValue(DEFAULT_CURSOR, m_defaultCursor);
-    m_config.setValue(NO_CURSOR, m_noCursor);
-    m_config.setValue(BASE_FONT_SIZE_KEY, m_baseFontSize);
-    m_config.setValue(FONT_CAPITALIZATION, m_fontCapitalization);
-    m_config.setValue(FONT_LETTER_SPACING, m_fontLetterSpacing);
-    m_config.endGroup();
-
-    // admin group
-    m_config.beginGroup(ADMIN_GROUP_KEY);
-    m_config.setValue(DOWNLOAD_SERVER_URL_KEY, m_downloadServerUrl);
-    m_config.setValue(CACHE_PATH_KEY, m_cachePath);
-    m_config.setValue(USERDATA_PATH_KEY, m_userDataPath);
-    m_config.setValue(RENDERER_KEY, m_renderer);
-    m_config.endGroup();
-
-    // internal group
-    m_config.beginGroup(INTERNAL_GROUP_KEY);
-    m_config.setValue(EXE_COUNT_KEY, m_exeCount);
-    m_config.setValue(LAST_GC_VERSION_RAN, m_lastGCVersionRan);
-    m_config.endGroup();
-
     m_config.sync();
-
     m_instance = nullptr;
 }
 
@@ -348,14 +304,18 @@ void ApplicationSettings::notifyAutomaticDownloadsEnabledChanged()
 
 void ApplicationSettings::notifyFilterLevelMinChanged()
 {
-    updateValueInConfig(GENERAL_GROUP_KEY, FILTER_LEVEL_MIN, m_filterLevelMin);
     qDebug() << "filterLevelMin set to: " << m_filterLevelMin;
+    if (!m_filterLevelOverridedByCommandLineOption) {
+        updateValueInConfig(GENERAL_GROUP_KEY, FILTER_LEVEL_MIN, m_filterLevelMin);
+    }
 }
 
 void ApplicationSettings::notifyFilterLevelMaxChanged()
 {
-    updateValueInConfig(GENERAL_GROUP_KEY, FILTER_LEVEL_MAX, m_filterLevelMax);
     qDebug() << "filterLevelMax set to: " << m_filterLevelMax;
+    if (!m_filterLevelOverridedByCommandLineOption) {
+        updateValueInConfig(GENERAL_GROUP_KEY, FILTER_LEVEL_MAX, m_filterLevelMax);
+    }
 }
 
 void ApplicationSettings::notifyKioskModeChanged()
@@ -478,7 +438,9 @@ bool ApplicationSettings::isFavorite(const QString &activity)
 
 void ApplicationSettings::setCurrentLevels(const QString &activity, const QStringList &level, bool sync)
 {
-    updateValueInConfig(LEVELS_GROUP_KEY, activity, level, sync);
+    if (!m_filterLevelOverridedByCommandLineOption) {
+        updateValueInConfig(LEVELS_GROUP_KEY, activity, level, sync);
+    }
 }
 
 QStringList ApplicationSettings::currentLevels(const QString &activity)
