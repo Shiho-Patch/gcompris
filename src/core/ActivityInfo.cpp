@@ -215,6 +215,7 @@ void ActivityInfo::fillDatasets(QQmlEngine *engine)
 {
     quint32 levelMin = ApplicationSettings::getInstance()->filterLevelMin();
     quint32 levelMax = ApplicationSettings::getInstance()->filterLevelMax();
+    qDebug() << "fillDataset: MIN" << levelMin << "MAX" << levelMax;
     for (const QString &level: qAsConst(m_levels)) {
         QString url = QString("qrc:/gcompris/src/activities/%1/resource/%2/Data.qml").arg(m_name.split('/')[0], level);
         QQmlComponent componentRoot(engine, QUrl(url));
@@ -296,7 +297,7 @@ void ActivityInfo::setCurrentLevels()
     computeMinMaxDifficulty();
 }
 
-void ActivityInfo::enableDatasetsBetweenDifficulties(quint32 levelMin, quint32 levelMax)
+void ActivityInfo::enableDatasetsBetweenDifficulties(quint32 levelMin, quint32 levelMax, bool storeInConf)
 {
     QStringList newLevels;
     for (auto it = m_datasets.begin(); it != m_datasets.end(); ++it) {
@@ -310,7 +311,7 @@ void ActivityInfo::enableDatasetsBetweenDifficulties(quint32 levelMin, quint32 l
         }
     }
     setCurrentLevels(newLevels);
-    ApplicationSettings::getInstance()->setCurrentLevels(m_name, m_currentLevels, false);
+    ApplicationSettings::getInstance()->setCurrentLevels(m_name, m_currentLevels, storeInConf, false);
 }
 
 void ActivityInfo::addDataset(const QString &name, Dataset *dataset)

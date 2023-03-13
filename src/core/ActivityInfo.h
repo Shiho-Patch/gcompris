@@ -187,7 +187,7 @@ public:
     bool hasDataset() const;
     QQmlListProperty<Dataset> datasets();
     void fillDatasets(QQmlEngine *engine);
-    void enableDatasetsBetweenDifficulties(quint32 levelMin, quint32 levelMax);
+    void enableDatasetsBetweenDifficulties(quint32 levelMin, quint32 levelMax, bool storeInConf = true);
 
     void addDataset(const QString &name, Dataset *dataset);
     Q_INVOKABLE Dataset *getDataset(const QString &name) const;

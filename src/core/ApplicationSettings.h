@@ -571,7 +571,7 @@ protected Q_SLOTS:
 public Q_SLOTS:
     Q_INVOKABLE bool isFavorite(const QString &activity);
     Q_INVOKABLE void setFavorite(const QString &activity, bool favorite);
-    Q_INVOKABLE void setCurrentLevels(const QString &activity, const QStringList &level, bool sync = true);
+    Q_INVOKABLE void setCurrentLevels(const QString &activity, const QStringList &level, bool storeInConf = true, bool sync = true);
     Q_INVOKABLE QStringList currentLevels(const QString &activity);
 
     Q_INVOKABLE void saveBaseFontSize();

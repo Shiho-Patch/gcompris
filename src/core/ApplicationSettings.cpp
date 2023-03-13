@@ -436,9 +436,11 @@ bool ApplicationSettings::isFavorite(const QString &activity)
     return favorite;
 }
 
-void ApplicationSettings::setCurrentLevels(const QString &activity, const QStringList &level, bool sync)
+void ApplicationSettings::setCurrentLevels(const QString &activity, const QStringList &level, bool storeInConf, bool sync)
 {
-    updateValueInConfig(LEVELS_GROUP_KEY, activity, level, sync);
+    if(storeInConf) {
+        updateValueInConfig(LEVELS_GROUP_KEY, activity, level, sync);
+    }
 }
 
 QStringList ApplicationSettings::currentLevels(const QString &activity)

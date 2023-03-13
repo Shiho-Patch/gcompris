@@ -12,6 +12,7 @@
 #include <QQuickWindow>
 #include <QQmlApplicationEngine>
 #include <QQmlComponent>
+#include <QQmlContext>
 #include <QStandardPaths>
 #include <QObject>
 #include <QTranslator>
@@ -310,6 +311,31 @@ int main(int argc, char *argv[])
         ActivityInfoTree::setStartingActivity(startingActivity);
     }
 
+    QQmlApplicationEngine engine(QUrl("qrc:/gcompris/src/core/main.qml"));
+    QObject::connect(&engine, &QQmlApplicationEngine::quit, DownloadManager::getInstance(),
+                     &DownloadManager::shutdown);
+    // add import path for shipped qml modules:
+    engine.addImportPath(QStringLiteral("%1/../lib/qml")
+                             .arg(QCoreApplication::applicationDirPath()));
+
+#if __ANDROID__ && QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+    // Find box2d
+    engine.addImportPath(QStringLiteral("assets:/"));
+#endif
+
+    ApplicationInfo::getInstance()->setBox2DInstalled(engine);
+
+    if (parser.isSet(exportActivitiesAsSQL)) {
+        ActivityInfoTree *menuTree(qobject_cast<ActivityInfoTree *>(ActivityInfoTree::menuTreeProvider(&engine, nullptr)));
+        menuTree->exportAsSQL();
+        return 0;
+    }
+
+    if (parser.isSet(clListActivities)) {
+        ActivityInfoTree *menuTree(qobject_cast<ActivityInfoTree *>(ActivityInfoTree::menuTreeProvider(&engine, nullptr)));
+        menuTree->listActivities();
+        return 0;
+    }
     // Start on specific difficulties
     if (parser.isSet(clDifficultyRange)) {
         QString difficultyRange = parser.value(clDifficultyRange);
@@ -335,32 +361,9 @@ int main(int argc, char *argv[])
 
         qDebug() << QStringLiteral("Setting difficulty between %1 and %2").arg(minDifficulty).arg(maxDifficulty);
         ApplicationSettings::getInstance()->forceDifficulty(minDifficulty, maxDifficulty);
-    }
-
-    QQmlApplicationEngine engine(QUrl("qrc:/gcompris/src/core/main.qml"));
-    QObject::connect(&engine, &QQmlApplicationEngine::quit, DownloadManager::getInstance(),
-                     &DownloadManager::shutdown);
-    // add import path for shipped qml modules:
-    engine.addImportPath(QStringLiteral("%1/../lib/qml")
-                             .arg(QCoreApplication::applicationDirPath()));
-
-#if __ANDROID__ && QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
-    // Find box2d
-    engine.addImportPath(QStringLiteral("assets:/"));
-#endif
-
-    ApplicationInfo::getInstance()->setBox2DInstalled(engine);
-
-    if (parser.isSet(exportActivitiesAsSQL)) {
-        ActivityInfoTree *menuTree(qobject_cast<ActivityInfoTree *>(ActivityInfoTree::menuTreeProvider(&engine, nullptr)));
-        menuTree->exportAsSQL();
-        return 0;
-    }
-
-    if (parser.isSet(clListActivities)) {
-        ActivityInfoTree *menuTree(qobject_cast<ActivityInfoTree *>(ActivityInfoTree::menuTreeProvider(&engine, nullptr)));
-        menuTree->listActivities();
-        return 0;
+        ActivityInfoTree *activityInfoTree = qvariant_cast<ActivityInfoTree*>(engine.rootObjects().value(0)->property("ActivityInfoTree"));
+        qDebug() << activityInfoTree << engine.rootContext()->contextProperty("ActivityInfoTree");
+        ActivityInfoTree::getInstance()->minMaxFiltersChanged(minDifficulty, maxDifficulty, false);
     }
 
     QObject *topLevel = engine.rootObjects().value(0);
