@@ -361,9 +361,8 @@ int main(int argc, char *argv[])
 
         qDebug() << QStringLiteral("Setting difficulty between %1 and %2").arg(minDifficulty).arg(maxDifficulty);
         ApplicationSettings::getInstance()->forceDifficulty(minDifficulty, maxDifficulty);
-        ActivityInfoTree *activityInfoTree = qvariant_cast<ActivityInfoTree*>(engine.rootObjects().value(0)->property("ActivityInfoTree"));
-        qDebug() << activityInfoTree << engine.rootContext()->contextProperty("ActivityInfoTree");
         ActivityInfoTree::getInstance()->minMaxFiltersChanged(minDifficulty, maxDifficulty, false);
+        ActivityInfoTree::getInstance()->filterByTag("favorite");
     }
 
     QObject *topLevel = engine.rootObjects().value(0);

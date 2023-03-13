@@ -162,6 +162,11 @@ class ApplicationSettings : public QObject
     Q_PROPERTY(quint32 filterLevelMax READ filterLevelMax WRITE setFilterLevelMax NOTIFY filterLevelMaxChanged)
 
     /**
+     * Show difficulty level filter in settings. Disabled when we force the values via command-line option.
+     */
+    Q_PROPERTY(bool isFilterLevelSettingsVisible READ isFilterLevelSettingsVisible WRITE setFilterLevelSettingsVisible NOTIFY filterLevelSettingsVisibleChanged)
+
+    /**
      * Whether kiosk mode is currently active.
      */
     Q_PROPERTY(bool isKioskMode READ isKioskMode WRITE setKioskMode NOTIFY kioskModeChanged)
@@ -405,6 +410,13 @@ public:
         Q_EMIT filterLevelMaxChanged(updateValueInConf);
     }
 
+    bool isFilterLevelSettingsVisible() const { return m_isFilterLevelSettingsVisible; }
+    void setFilterLevelSettingsVisible(const bool newValue)
+    {
+        m_isFilterLevelSettingsVisible = newValue;
+        Q_EMIT filterLevelSettingsVisibleChanged();
+    }
+
     bool isKioskMode() const { return m_isKioskMode; }
     void setKioskMode(const bool newMode)
     {
@@ -530,6 +542,7 @@ public:
     void forceDifficulty(quint32 newFilterLevelMin, quint32 newFilterLevelMax) {
         setFilterLevelMin(newFilterLevelMin, false);
         setFilterLevelMax(newFilterLevelMax, false);
+        m_isFilterLevelSettingsVisible = false;
     }
 
 protected Q_SLOTS:
@@ -629,6 +642,7 @@ Q_SIGNALS:
     void automaticDownloadsEnabledChanged();
     void filterLevelMinChanged(bool updateValueInConf = true);
     void filterLevelMaxChanged(bool updateValueInConf = true);
+    void filterLevelSettingsVisibleChanged();
     void kioskModeChanged();
     void sectionVisibleChanged();
     void exitConfirmationChanged();
@@ -671,6 +685,7 @@ private:
     qreal m_fontLetterSpacing;
     quint32 m_filterLevelMin;
     quint32 m_filterLevelMax;
+    bool m_isFilterLevelSettingsVisible = true;
     bool m_defaultCursor;
     bool m_noCursor;
     QString m_locale;
