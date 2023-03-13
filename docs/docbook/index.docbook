@@ -306,6 +306,10 @@ or make it show real car images instead of filled rectangles (traffic).</para>
 <entry>Specify the activity when starting GCompris.</entry>
 </row>
 <row>
+<entry>--difficulty value/min-max</entry>
+<entry>For the session, force the GCompris activities difficulties to be at either value or between min and max values.</entry>
+</row>
+<row>
 <entry>--export-activities-as-sql</entry>
 <entry>Export activities as SQL.</entry>
 </row>
