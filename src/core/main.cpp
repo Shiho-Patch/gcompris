@@ -343,18 +343,18 @@ int main(int argc, char *argv[])
         quint32 minDifficulty = levels[0].toUInt();
         quint32 maxDifficulty = minDifficulty;
         // If we have a range, take the second value as max difficulty
-        if(levels.size() > 1) {
+        if (levels.size() > 1) {
             maxDifficulty = levels[1].toUInt();
         }
-        if(minDifficulty > maxDifficulty) {
+        if (minDifficulty > maxDifficulty) {
             qWarning() << "Minimal level must be lower than maximum level";
             return -1;
         }
-        if(minDifficulty < 1 || minDifficulty > 6) {
+        if (minDifficulty < 1 || minDifficulty > 6) {
             qWarning() << "Minimal level must between 1 and 6";
             return -1;
         }
-        if(maxDifficulty < 1 || maxDifficulty > 6) {
+        if (maxDifficulty < 1 || maxDifficulty > 6) {
             qWarning() << "Maximal level must between 1 and 6";
             return -1;
         }

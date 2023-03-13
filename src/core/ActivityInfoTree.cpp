@@ -357,7 +357,7 @@ void ActivityInfoTree::minMaxFiltersChanged(quint32 levelMin, quint32 levelMax, 
     for (ActivityInfo *activity: qAsConst(m_menuTreeFull)) {
         activity->enableDatasetsBetweenDifficulties(levelMin, levelMax, doSynchronize);
     }
-    if(doSynchronize) {
+    if (doSynchronize) {
         ApplicationSettings::getInstance()->sync();
     }
 }

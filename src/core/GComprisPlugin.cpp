@@ -36,7 +36,7 @@ void GComprisPlugin::registerTypes(const char *uri)
                                               "ApplicationInfo", ApplicationInfo::applicationInfoProvider);
 
     qmlRegisterSingletonType<ActivityInfoTree>(uri, versionMajor, versionMinor,
-                                      "ActivityInfoTree", ActivityInfoTree::menuTreeProvider);
+                                               "ActivityInfoTree", ActivityInfoTree::menuTreeProvider);
     qmlRegisterType<Dataset>(uri, versionMajor, versionMinor, "Data");
     qmlRegisterType<ActivityInfo>(uri, versionMajor, versionMinor, "ActivityInfo");
     qmlRegisterSingletonType<ApplicationSettings>(uri, versionMajor, versionMinor,

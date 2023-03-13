@@ -305,7 +305,7 @@ void ApplicationSettings::notifyAutomaticDownloadsEnabledChanged()
 void ApplicationSettings::notifyFilterLevelMinChanged(bool updateValueInConf)
 {
     qDebug() << "filterLevelMin set to: " << m_filterLevelMin << updateValueInConf;
-    if(updateValueInConf) {
+    if (updateValueInConf) {
         updateValueInConfig(GENERAL_GROUP_KEY, FILTER_LEVEL_MIN, m_filterLevelMin);
     }
 }
@@ -313,7 +313,7 @@ void ApplicationSettings::notifyFilterLevelMinChanged(bool updateValueInConf)
 void ApplicationSettings::notifyFilterLevelMaxChanged(bool updateValueInConf)
 {
     qDebug() << "filterLevelMax set to: " << m_filterLevelMax << updateValueInConf;
-    if(updateValueInConf) {
+    if (updateValueInConf) {
         updateValueInConfig(GENERAL_GROUP_KEY, FILTER_LEVEL_MAX, m_filterLevelMax);
     }
 }
@@ -438,7 +438,7 @@ bool ApplicationSettings::isFavorite(const QString &activity)
 
 void ApplicationSettings::setCurrentLevels(const QString &activity, const QStringList &level, bool storeInConf, bool sync)
 {
-    if(storeInConf) {
+    if (storeInConf) {
         updateValueInConfig(LEVELS_GROUP_KEY, activity, level, sync);
     }
 }

@@ -539,7 +539,8 @@ public:
      */
     Q_INVOKABLE bool useExternalWordset();
 
-    void forceDifficulty(quint32 newFilterLevelMin, quint32 newFilterLevelMax) {
+    void forceDifficulty(quint32 newFilterLevelMin, quint32 newFilterLevelMax)
+    {
         setFilterLevelMin(newFilterLevelMin, false);
         setFilterLevelMax(newFilterLevelMax, false);
         m_isFilterLevelSettingsVisible = false;
