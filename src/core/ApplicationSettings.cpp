@@ -302,18 +302,18 @@ void ApplicationSettings::notifyAutomaticDownloadsEnabledChanged()
     qDebug() << "enableAutomaticDownloads set to: " << m_isAutomaticDownloadsEnabled;
 }
 
-void ApplicationSettings::notifyFilterLevelMinChanged(bool updateValueInConf)
+void ApplicationSettings::notifyFilterLevelMinChanged()
 {
     qDebug() << "filterLevelMin set to: " << m_filterLevelMin;
-    if (updateValueInConf) {
+    if (!m_filterLevelOverridedByCommandLineOption) {
         updateValueInConfig(GENERAL_GROUP_KEY, FILTER_LEVEL_MIN, m_filterLevelMin);
     }
 }
 
-void ApplicationSettings::notifyFilterLevelMaxChanged(bool updateValueInConf)
+void ApplicationSettings::notifyFilterLevelMaxChanged()
 {
     qDebug() << "filterLevelMax set to: " << m_filterLevelMax;
-    if (updateValueInConf) {
+    if (!m_filterLevelOverridedByCommandLineOption) {
         updateValueInConfig(GENERAL_GROUP_KEY, FILTER_LEVEL_MAX, m_filterLevelMax);
     }
 }
