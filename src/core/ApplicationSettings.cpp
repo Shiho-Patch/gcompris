@@ -304,7 +304,7 @@ void ApplicationSettings::notifyAutomaticDownloadsEnabledChanged()
 
 void ApplicationSettings::notifyFilterLevelMinChanged(bool updateValueInConf)
 {
-    qDebug() << "filterLevelMin set to: " << m_filterLevelMin << updateValueInConf;
+    qDebug() << "filterLevelMin set to: " << m_filterLevelMin;
     if (updateValueInConf) {
         updateValueInConfig(GENERAL_GROUP_KEY, FILTER_LEVEL_MIN, m_filterLevelMin);
     }
@@ -312,7 +312,7 @@ void ApplicationSettings::notifyFilterLevelMinChanged(bool updateValueInConf)
 
 void ApplicationSettings::notifyFilterLevelMaxChanged(bool updateValueInConf)
 {
-    qDebug() << "filterLevelMax set to: " << m_filterLevelMax << updateValueInConf;
+    qDebug() << "filterLevelMax set to: " << m_filterLevelMax;
     if (updateValueInConf) {
         updateValueInConfig(GENERAL_GROUP_KEY, FILTER_LEVEL_MAX, m_filterLevelMax);
     }
@@ -436,9 +436,9 @@ bool ApplicationSettings::isFavorite(const QString &activity)
     return favorite;
 }
 
-void ApplicationSettings::setCurrentLevels(const QString &activity, const QStringList &level, bool storeInConf, bool sync)
+void ApplicationSettings::setCurrentLevels(const QString &activity, const QStringList &level, bool sync)
 {
-    if (storeInConf) {
+    if (!m_filterLevelOverridedByCommandLineOption) {
         updateValueInConfig(LEVELS_GROUP_KEY, activity, level, sync);
     }
 }
@@ -455,7 +455,6 @@ template <class T>
 void ApplicationSettings::updateValueInConfig(const QString &group,
                                               const QString &key, const T &value, bool sync)
 {
-    qDebug() << "Update value in conf" << key << value;
     m_config.beginGroup(group);
     m_config.setValue(key, value);
     m_config.endGroup();

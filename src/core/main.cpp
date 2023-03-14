@@ -210,7 +210,7 @@ int main(int argc, char *argv[])
     parser.addOption(clListActivities);
 
     QCommandLineOption clDifficultyRange("difficulty",
-                                         QObject::tr("Specify the range of the activity difficulties to display for the session. Either a single value (3), or a range (1-3). Value must be between 1 and 6."), "difficulty");
+                                         QObject::tr("Specify the range of the activity difficulties to display for the session. Either a single value (3), or a range (1-3). Values must be between 1 and 6."), "difficulty");
     parser.addOption(clDifficultyRange);
 
     parser.process(app);
@@ -360,7 +360,7 @@ int main(int argc, char *argv[])
         }
 
         qDebug() << QStringLiteral("Setting difficulty between %1 and %2").arg(minDifficulty).arg(maxDifficulty);
-        ApplicationSettings::getInstance()->forceDifficulty(minDifficulty, maxDifficulty);
+        ApplicationSettings::getInstance()->setDifficultyFromCommandLine(minDifficulty, maxDifficulty);
         ActivityInfoTree::getInstance()->minMaxFiltersChanged(minDifficulty, maxDifficulty, false);
         ActivityInfoTree::getInstance()->filterByTag("favorite");
     }
