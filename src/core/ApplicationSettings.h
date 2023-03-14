@@ -398,17 +398,17 @@ public:
     void setIsAutomaticDownloadsEnabled(const bool newIsAutomaticDownloadsEnabled);
 
     quint32 filterLevelMin() const { return m_filterLevelMin; }
-    void setFilterLevelMin(const quint32 newFilterLevelMin, bool updateValueInConf = true)
+    void setFilterLevelMin(const quint32 newFilterLevelMin)
     {
         m_filterLevelMin = newFilterLevelMin;
-        Q_EMIT filterLevelMinChanged(updateValueInConf);
+        Q_EMIT filterLevelMinChanged();
     }
 
     quint32 filterLevelMax() const { return m_filterLevelMax; }
-    void setFilterLevelMax(const quint32 newFilterLevelMax, bool updateValueInConf = true)
+    void setFilterLevelMax(const quint32 newFilterLevelMax)
     {
         m_filterLevelMax = newFilterLevelMax;
-        Q_EMIT filterLevelMaxChanged(updateValueInConf);
+        Q_EMIT filterLevelMaxChanged();
     }
 
     bool filterLevelOverridedByCommandLineOption() const { return m_filterLevelOverridedByCommandLineOption; }
@@ -542,9 +542,9 @@ public:
 
     void setDifficultyFromCommandLine(quint32 newFilterLevelMin, quint32 newFilterLevelMax)
     {
-        setFilterLevelMin(newFilterLevelMin, false);
-        setFilterLevelMax(newFilterLevelMax, false);
         m_filterLevelOverridedByCommandLineOption = true;
+        setFilterLevelMin(newFilterLevelMin);
+        setFilterLevelMax(newFilterLevelMax);
     }
 
 protected Q_SLOTS:
@@ -562,8 +562,8 @@ protected Q_SLOTS:
     Q_INVOKABLE void notifyFontLetterSpacingChanged();
     Q_INVOKABLE void notifyEmbeddedFontChanged();
     Q_INVOKABLE void notifyAutomaticDownloadsEnabledChanged();
-    Q_INVOKABLE void notifyFilterLevelMinChanged(bool updateValueInConf = true);
-    Q_INVOKABLE void notifyFilterLevelMaxChanged(bool updateValueInConf = true);
+    Q_INVOKABLE void notifyFilterLevelMinChanged();
+    Q_INVOKABLE void notifyFilterLevelMaxChanged();
     Q_INVOKABLE void notifyKioskModeChanged();
     Q_INVOKABLE void notifySectionVisibleChanged();
     Q_INVOKABLE void notifyExitConfirmationChanged();
@@ -642,8 +642,8 @@ Q_SIGNALS:
     void fontLetterSpacingChanged();
     void embeddedFontChanged();
     void automaticDownloadsEnabledChanged();
-    void filterLevelMinChanged(bool updateValueInConf = true);
-    void filterLevelMaxChanged(bool updateValueInConf = true);
+    void filterLevelMinChanged();
+    void filterLevelMaxChanged();
     void filterLevelOverridedByCommandLineOptionChanged();
     void kioskModeChanged();
     void sectionVisibleChanged();

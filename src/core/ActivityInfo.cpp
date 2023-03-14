@@ -296,7 +296,7 @@ void ActivityInfo::setCurrentLevels()
     computeMinMaxDifficulty();
 }
 
-void ActivityInfo::enableDatasetsBetweenDifficulties(quint32 levelMin, quint32 levelMax, bool storeInConf)
+void ActivityInfo::enableDatasetsBetweenDifficulties(quint32 levelMin, quint32 levelMax)
 {
     QStringList newLevels;
     for (auto it = m_datasets.begin(); it != m_datasets.end(); ++it) {
