@@ -345,19 +345,8 @@ Window {
             })
 
             if(ActivityInfoTree.startingActivity != "") {
-                startApplicationTimer.start();
-            }
-        }
-
-        Timer {
-            id: startApplicationTimer
-            interval: 2000
-            repeat: false
-
-            onTriggered: {
                 print("Start activity", ActivityInfoTree.startingActivity);
                 pageView.currentItem.startActivity(ActivityInfoTree.startingActivity);
-                ActivityInfoTree.startingActivity = "";
             }
         }
 
