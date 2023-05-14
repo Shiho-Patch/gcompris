@@ -1,0 +1,18 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: GCompris
+Upstream-Contact: GCompris <support@gcompris.net>
+Source: https://invent.kde.org/education/gcompris-qt
+
+# Sample paragraph, commented out:
+#
+# Files: src/*
+# Copyright: $YEAR $NAME <$CONTACT>
+# License: ...
+
+Files: images/*
+Copyright: 2016 Timothée Giet
+License: GPL-3.0-or-later
+
+Files: src/activities/advanced_colors/resource/*.svg
+Copyright: 2019 Timothée Giet
+License: CC-BY-SA-4.0
