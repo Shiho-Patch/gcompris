@@ -9,6 +9,8 @@ Source: https://invent.kde.org/education/gcompris-qt
 # Copyright: $YEAR $NAME <$CONTACT>
 # License: ...
 
+# TODO Handle activities icons!
+
 Files: images/*
 Copyright: 2016 Timothée Giet
 License: GPL-3.0-or-later
@@ -16,3 +18,91 @@ License: GPL-3.0-or-later
 Files: src/activities/advanced_colors/resource/*.svg
 Copyright: 2019 Timothée Giet
 License: CC-BY-SA-4.0
+
+Files: src/activities/algebra_by/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/algorithm/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/align4_2players/resource/*.svg
+Copyright: 2015-2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+# TODO!
+Files: src/activities/align4_2players/resource/*.wav
+Copyright: 2015-2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/analog_electricity/resource/*.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/baby_mouse/resource/*.svg
+Copyright: 2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+# TODO! baby_tangram
+
+
+Files: src/activities/babymatch/resource/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/babymatch/resource/images/*.svg
+Copyright: 2015-2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/babyshapes/resource/food/*.svg
+Copyright: 2015-2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/babyshapes/resource/shapeBackground/*.svg
+Copyright: 2015-2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/babyshapes/resource/dog1/*.svg
+Copyright: 2000-2008 Bruno Coudoin and others
+License: GPL-3.0-only
+
+Files: src/activities/babyshapes/resource/dog2/*.svg
+Copyright: 2000-2008 Bruno Coudoin and others
+License: GPL-3.0-only
+
+Files: src/activities/babyshapes/resource/image/*.svg
+Copyright: 2000-2008 Bruno Coudoin and others
+License: GPL-3.0-only
+
+Files: src/activities/balancebox/resource/*.svg
+Copyright: 2022 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/ballcatch/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+# TODO! ballcatch tuxok.wav / youcannot.wav
+
+Files: src/activities/bargame/resource/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/binary_bulb/resource/*.svg
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/binary_bulb/resource/transistor.svg
+Copyright: 2018 Inductiveload
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/braille_alphabets/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/braille_fun/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
