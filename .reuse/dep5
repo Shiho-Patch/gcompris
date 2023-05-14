@@ -9,10 +9,738 @@ Source: https://invent.kde.org/education/gcompris-qt
 # Copyright: $YEAR $NAME <$CONTACT>
 # License: ...
 
+# TODO Handle activities icons!
+
+Files: docs/docbook/*.png
+Copyright: 2020 Johnny Jazeix
+License: CC-BY-SA-4.0
+
+Files: docs/docbook/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: fastlane/metadata/android/en-US/images/*.png
+Files: fastlane/metadata/android/en-US/images/*/*.png
+Copyright: 2022 Timothée Giet
+License: CC-BY-SA-4.0
+
 Files: images/*
 Copyright: 2016 Timothée Giet
 License: GPL-3.0-or-later
 
-Files: src/activities/advanced_colors/resource/*.svg
+Files: src/activities/advanced_colors/*.svg
 Copyright: 2019 Timothée Giet
 License: CC-BY-SA-4.0
+
+Files: src/activities/algebra_*/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/algorithm/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/align4*/*.svg
+Copyright: 2015-2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+# TODO!
+Files: src/activities/align4_2players/resource/*.wav
+Copyright: 2011 jberkuta14
+Copyright: 2014 kwahmah_02
+License: CC-BY-3.0
+Comment:
+  A mix of the 2 sounds
+    https://www.freesound.org/people/jberkuta14/sounds/134894/ (under CC-BY-3.0)
+    https://www.freesound.org/people/kwahmah_02/sounds/251366/ (under CC0-1.0)
+
+Files: src/activities/alphabet-sequence/*.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/analog_electricity/*.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/baby_keyboard/*.svg
+Copyright: 2015-2022 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/baby_mouse/*.svg
+Copyright: 2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+# TODO! baby_tangram
+Files: src/activities/baby_tangram/baby_tangram.svg
+Copyright: 2019 Johnny Jazeix
+License: CC-BY-SA-4.0
+
+Files: src/activities/babymatch/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/babymatch/resource/images/*.svg
+Copyright: 2015-2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/babyshapes/babyshapes.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/babyshapes/resource/food/*.svg
+Copyright: 2015-2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/babyshapes/resource/shapeBackground/*.svg
+Copyright: 2015-2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/babyshapes/resource/dog1/*.webp
+Copyright: 2000-2008 Bruno Coudoin and others
+License: GPL-3.0-only
+
+Files: src/activities/babyshapes/resource/dog2/*.webp
+Copyright: 2000-2008 Bruno Coudoin and others
+License: GPL-3.0-only
+
+Files: src/activities/babyshapes/resource/image/*.webp
+Copyright: 2000-2008 Bruno Coudoin and others
+License: GPL-3.0-only
+
+Files: src/activities/balancebox/*.svg
+Copyright: 2022 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/ballcatch/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/ballcatch/resource/youcannot.wav
+Files: src/activities/ballcatch/resource/tuxok.wav
+Copyright: 2016 Pere Pujal i Carabantes
+License: CC-BY-SA-4.0
+Comment: Files from TuxPaint (https://sourceforge.net/p/tuxpaint/tuxpaint/ci/master/tree/data/sounds/)
+
+Files: src/activities/bargame*/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/binary_bulb/*.svg
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/binary_bulb/resource/transistor.svg
+Copyright: 2018 Inductiveload
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/braille_alphabets/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/braille_fun/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/calendar/*.svg
+Copyright: 2015-2022 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/canal_lock/*.svg
+Copyright: 2015-2022 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/canal_lock/resource/door_open.wav
+Copyright: 2012 lolamadeus
+License: CC0-1.0
+Comment: https://www.freesound.org/people/lolamadeus/sounds/161228/
+
+Files: src/activities/canal_lock/resource/door_close.wav
+Copyright: 2012 lolamadeus
+License: CC0-1.0
+Comment: https://www.freesound.org/people/lolamadeus/sounds/161230/
+
+Files: src/activities/canal_lock/resource/lock.wav
+Copyright: 2009 MAJ061785
+License: CC-BY-3.0
+Comment: https://www.freesound.org/people/MAJ061785/sounds/85533/
+
+Files: src/activities/canal_lock/resource/water_fill.wav
+Copyright: 2007 inchadney
+License: CC-BY-4.0
+Comment: https://www.freesound.org/people/inchadney/sounds/34681/
+
+Files: src/activities/categorization/categorization.svg
+Files: src/activities/categorization/resource/background.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/categorization/resource/images/alphabets/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+Comment: Base on Kabel font
+
+Files: src/activities/categorization/resource/images/alphabets/alphabets.webp
+Copyright: 2017 Divyam Madaan
+License: CC-BY-SA-4.0
+
+Files: src/activities/categorization/resource/images/numbers/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+Comment: Base on Kabel font
+
+Files: src/activities/categorization/resource/images/numbers/numbers.webp
+Copyright: 2017 Divyam Madaan
+License: CC-BY-SA-4.0
+
+Files: src/activities/checkers*/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/chess*/*.svg
+Copyright: 2016-2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/chronos/chronos.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+# All except chronos-tuxtree*.svg
+Files: src/activities/chronos/images/*
+Copyright: 2016 Franck Doucet
+License: GPL-3.0-only
+
+Files: src/activities/chronos/images/chronos-tuxtree*.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/clickgame/resource/bubble.wav
+Copyright: 2016 Pere Pujal i Carabantes
+License: CC-BY-SA-4.0
+Comment: Files from TuxPaint (https://sourceforge.net/p/tuxpaint/tuxpaint/ci/master/tree/data/sounds/)
+
+Files: src/activities/clickgame/resource/drip.wav
+Copyright: 2016 Pere Pujal i Carabantes
+License: CC-BY-SA-4.0
+Comment: Files from TuxPaint (https://sourceforge.net/p/tuxpaint/tuxpaint/ci/master/tree/magic/sounds/)
+
+Files: src/activities/color_mix/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/colors/resource/*.svg
+Copyright: 2019 Timothée Giet
+License: GPL-3.0-or-later
+
+Files: src/activities/comparator/resource/*.svg
+Copyright: 2022 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/crane/resource/*.svg
+Copyright: 2015-2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/crane/resource/letters/*.svg
+Copyright: 2016-2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/details/details.svg
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/details/resource/image/Chenonceau_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: CC-BY-SA-4.0
+Comment: based on an original image by Ra-smit, license CC-BY-SA 3.0, source at https://commons.wikimedia.org/wiki/File:Chateau_de_Chenonceau_2008.jpg
+
+Files: src/activities/details/resource/image/EgeskovSlotSpejling_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: CC-BY-SA-4.0
+Comment: based on an original image by Malene Thyssen, license CC-BY-SA 3.0, source at https://commons.wikimedia.org/wiki/File:Egeskov_Slot_spejling.jpg
+
+Files: src/activities/details/resource/image/Eglise_dAuvers-sur-Oise_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: Unlicense
+Comment: based on an original painting by Van Gogh, Public domain image, https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Church_in_Auvers-sur-Oise,_View_from_the_Chevet_-_Google_Art_Project.jpg
+
+Files: src/activities/details/resource/image/EilanDonanCastle_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: CC-BY-SA-4.0
+Comment: based on a photo by Guillaume Piolle, license CC-BY 3.0, source at https://commons.wikimedia.org/wiki/File:Eilean_Donan_castle_-_95mm.jpg
+
+Files: src/activities/details/resource/image/FanoeWindmill_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: CC-BY-SA-4.0
+Comment: based on a photo by Cnyborg, license CC-BY-SA 3.0, source at https://commons.wikimedia.org/wiki/File:DK_Fanoe_Windmill01.JPG
+
+Files: src/activities/details/resource/image/GizahPyramids_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: CC-BY-SA-4.0
+Comment: based on a photo by Ricardo Liberato, license CC-BY-SA 2.0, source at https://commons.wikimedia.org/wiki/File:Pyramids_at_Gizah.jpg
+
+Files: src/activities/details/resource/image/Gogh4_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: Unlicense
+Comment: based on an original painting by Van Gogh, Public domain image, https://commons.wikimedia.org/wiki/File:Gogh4.jpg
+
+Files: src/activities/details/resource/image/Louvre_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: CC-BY-SA-4.0
+Comment: based on a photo by Benh LIEU SONG, license CC-BY-SA 3.0, source at https://commons.wikimedia.org/wiki/File:Louvre_2007_02_24_c.jpg
+
+Files: src/activities/details/resource/image/Nagoya_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: CC-BY-SA-4.0
+Comment: based on a photo by Base64, license CC-BY-SA 3.0, source at https://commons.wikimedia.org/wiki/File:Nagoya_Castle(Edit2).jpg
+
+Files: src/activities/details/resource/image/NDP_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: CC-BY-SA-4.0
+Comment: based on a photo by Sanchezn, license CC-BY-SA 3.0, source at https://commons.wikimedia.org/wiki/File:NotreDameDeParis.jpg
+
+Files: src/activities/details/resource/image/Neuschwanstein_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: CC-BY-SA-4.0
+Comment: based on a photo by Softeis, license CC-BY-SA 3.0, source at https://commons.wikimedia.org/wiki/File:Castle_Neuschwanstein.jpg
+
+Files: src/activities/details/resource/image/OperaSidney_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: CC-BY-SA-4.0
+Comment: based on a photo by David Iliff, license CC-BY-SA 3.0, source at https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_-_Dec_2008.jpg
+
+Files: src/activities/details/resource/image/PortraitOfPereTanguy_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: Unlicense
+Comment: based on an original painting by Van Gogh, Public domain image, https://commons.wikimedia.org/wiki/File:Le_Pere_Tanguy.jpg
+
+Files: src/activities/details/resource/image/TajMahal_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: CC-BY-SA-4.0
+Comment: based on a photo by Dhirad, license CC-BY-SA 3.0, source at https://commons.wikimedia.org/wiki/File:Taj_Mahal_in_March_2004.jpg
+
+Files: src/activities/details/resource/image/TourEiffel_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: CC-BY-SA-4.0
+Comment: based on a photo by Benh LIEU SONG, license CC-BY-SA 3.0, source at https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg
+
+Files: src/activities/details/resource/image/TowerBridgeLondon_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: CC-BY-SA-4.0
+Comment: based on a photo by David Iliff, license CC-BY-SA 4.0, source at https://commons.wikimedia.org/wiki/File:Tower_Bridge_London_Feb_2006.jpg
+
+Files: src/activities/details/resource/image/Van_Gogh_The_Night_Cafe_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: Unlicense
+Comment: based on an original painting by Van Gogh, Public domain image, https://commons.wikimedia.org/wiki/File:Night_Cafe_in_Arles,_The.jpg
+
+Files: src/activities/details/resource/image/VincentVanGogh0012_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: Unlicense
+Comment: based on an original painting by Van Gogh, Public domain image, https://commons.wikimedia.org/wiki/File:Vincent_Van_Gogh_0012.jpg
+
+Files: src/activities/details/resource/image/VincentVanGogh0013_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: Unlicense
+Comment: based on an original painting by Van Gogh, Public domain image, https://commons.wikimedia.org/wiki/File:Vincent_Van_Gogh_0013.jpg
+
+Files: src/activities/details/resource/image/VincentVanGogh0019_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: Unlicense
+Comment: based on an original painting by Van Gogh, Public domain image, https://commons.wikimedia.org/wiki/File:Vincent_Van_Gogh_0019.jpg
+
+Files: src/activities/details/resource/image/VincentVanGoghBridge_*.webp
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: Unlicense
+Comment: based on an original painting by Van Gogh, Public domain image, https://commons.wikimedia.org/wiki/File:Vincent_Van_Gogh_0014.jpg
+
+Files: src/activities/digital_electricity/resource/*
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/drawletters/resource/*.svg
+Copyright: 2016 Nitish Chauhan
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/drawletters/resource/paper.svg
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/drawnumbers/resource/*.svg
+Copyright: 2016 Nitish Chauhan
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/drawnumbers/resource/paper.svg
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/enumerate/resource/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/family/resource/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/fifteen/resource/*.svg
+Copyright: 2016 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/followline/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/football/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/geo-country/MapSources/*
+Copyright: 2021 Timothée Giet
+License: CC-BY-SA-4.0
+Comment:
+  Read sources file to have more information on how to create new maps
+
+# All except Spain
+Files: src/activities/geo-country/resource/*/*.svgz
+Copyright: 2021 Timothée Giet
+License: CC-BY-SA-4.0
+Comment:
+  All the maps (except romania-historical and lithuania-cultural) were created based on data from OpenStreetMap (downloaded with https://osm-boundaries.com/), converted to country-specific projections using reproject (https://www.npmjs.com/package/reproject), converted to svg with geojson-to-svg (https://www.npmjs.com/package/geojson-to-svg), and then heavily edited in Inkscape.
+  romania-historical map was based on https://commons.wikimedia.org/wiki/File:Romania_historic_regions.svg (CC-BY-SA 3.0 Unported license, by Andein), with heavy editing in Inkscape.
+  lithuania-cultural map was based on https://commons.wikimedia.org/wiki/File:Liet-etno-regionai.png (public domain license), with heavy editing in Inkscape.
+
+Files: src/activities/geo-country/resource/spain/spain_*.svgz
+Copyright: 2022 Jesús Espino
+License: CC-BY-SA-4.0
+
+Files: src/activities/geography/resource/*/*.svgz
+Copyright: 2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/gletters/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/gnumch-*/*.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/gnumch-equality/resource/eat.wav
+Copyright: 2000-2008 Bruno Coudoin and others
+License: GPL-3.0-only
+
+Files: src/activities/graph-coloring/resource/shapes/*.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/gravity/resource/*.svg
+Copyright: 2015-2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/gravity/resource/neptune.webp
+Copyright: 1989 NASA
+Copyright: 2020 Timothée Giet
+License: Unlicense
+Comment: original source at https://commons.wikimedia.org/wiki/File:Neptune.jpg
+
+Files: src/activities/gravity/resource/mars.webp
+Copyright: 2001 NASA and the Hubble Heritage Team
+Copyright: 2020 Timothée Giet
+License: Unlicense
+Comment: original source at https://commons.wikimedia.org/wiki/File:Mars_Hubble.jpg
+
+Files: src/activities/guesscount/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/guessnumber/*.svg
+Copyright: 2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/guessnumber/helicopter.wav
+Copyright: 2013 fridobeck
+License: CC-BY-3.0
+Comment: original source from https://web.archive.org/web/20180316105002/https://freesound.org/people/fridobeck/sounds/194250/ - https://freesound.org/people/deleted_user_3544904/sounds/194250/
+
+Files: src/activities/hangman/*.svg
+Copyright: 2016 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/hangman/resource/fog.png
+Copyright: 2015 Rajdeep Kaur
+License: CC-BY-SA-4.0
+
+Files: src/activities/hanoi*/*.svg
+Copyright: 2017-2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/hexagon/hexagon.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/hexagon/resource/hexagon.svg
+Files: src/activities/hexagon/resource/hexagon_border.svg
+Copyright: 2000-2008 Bruno Coudoin and others
+License: GPL-3.0-only
+
+Files: src/activities/hexagon/resource/strawberry.svg
+Copyright: 2000-2008 Franck Doucet
+License: GPL-3.0-only
+
+Files: src/activities/hexagon/hexagon.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/instruments/resource/*.svg
+Copyright: 2000-2008 Bruno Coudoin and others
+License: GPL-3.0-only
+
+Files: src/activities/land_safe/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/lang/resource/words_sample/*.webp
+Copyright: 2012 art4apps.org
+Copyright: 2022 Timothée Giet
+License: CC-BY-SA-4.0
+Comment:
+  Originally released by art4apps.org under the CC-BY-SA 3.0 license (https://web.archive.org/web/20120908214126/http://www.art4apps.org/). Upscaled and smoothed images.
+
+Files: src/activities/learn_*/*.svg
+Copyright: 2020-2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/left_right_click/*.svg
+Copyright: 2022 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/leftright/*.svg
+Copyright: 2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/leftright/resource/*.webp
+Copyright: 2000-2008 Bruno Coudoin
+License: GPL-3.0-only
+
+Files: src/activities/lightsoff/*.svg
+Copyright: 2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/magic-hat*/*.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/maze*/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/memory*/*.svg
+Copyright: 2015-2023 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/memory/resource/card_flip.wav
+Copyright: 2014 f4ngy
+License: CC-BY-4.0
+
+Files: src/activities/menu/resource/*.svg
+Copyright: 2015-2019 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/mining/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/missing-letter/*.svg
+Copyright: 2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/money*/*.svg
+Copyright: 2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/money/resource/money1.wav
+Copyright: 2008 florian_reinke
+License: CC0-1.0
+Source: https://www.freesound.org/people/florian_reinke/sounds/63523/
+
+Files: src/activities/money/resource/money2.wav
+Copyright: 2013 keweldog
+License: CC0-1.0
+Source: https://www.freesound.org/people/keweldog/sounds/181761/
+
+Files: src/activities/mosaic/*.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/nine_men_morris*/*.svg
+Copyright: 2016-2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/paintings/resource/image/*.webp
+Copyright: 1994-2006 Nicolas Pioch
+Copyright: 2008 Bruno Coudoin
+License: GPL-3.0-only
+Comment:
+  All the paintings are from the WebMuseum.
+  As per the WebMuseum license, the paintings are released under the GPLv3 or later.
+  http://www.ibiblio.org/wm/about/license.html
+
+Files: src/activities/path*/*.svg
+Copyright: 2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/penalty/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/planegame/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/piano_composition/piano_composition.svg
+Files: src/activities/piano_composition/add.svg
+Files: src/activities/piano_composition/bassClefButton.svg
+Files: src/activities/piano_composition/erase.svg
+Files: src/activities/piano_composition/lyrics.svg
+Files: src/activities/piano_composition/open.svg
+Files: src/activities/piano_composition/piano.svg
+Files: src/activities/piano_composition/play.svg
+Files: src/activities/piano_composition/save.svg
+Files: src/activities/piano_composition/stop.svg
+Files: src/activities/piano_composition/trebleClefButton.svg
+Files: src/activities/piano_composition/undo.svg
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/piano_composition/resource/bassClef.svg
+Copyright: 2006 Rick van der Zwet
+License: CC0-1.0
+Comment: image from https://openclipart.org/detail/12475/bass-clef
+
+Files: src/activities/piano_composition/resource/trebleClef.svg
+Copyright: 2006 Rick van der Zwet
+License: CC0-1.0
+Comment: image from https://openclipart.org/detail/12473/treble-clef
+
+Files: src/activities/piano_composition/resource/blackflat.svg
+Copyright: 2006 dannya
+License: CC0-1.0
+Comment: image from https://openclipart.org/detail/198043/mono-music-flat
+
+Files: src/activities/piano_composition/resource/blacksharp.svg
+Copyright: 2006 dannya
+License: CC0-1.0
+Comment: image from https://openclipart.org/detail/198039/mono-music-cross
+
+Files: src/activities/piano_composition/resource/half-note.svg
+Copyright: 2010 Jason Rebuck
+License: CC0-1.0
+Comment: image from https://openclipart.org/detail/92971/half-note-stem-facing-up
+
+Files: src/activities/piano_composition/resource/quarter-note.svg
+Copyright: 2010 Jason Rebuck
+License: CC0-1.0
+Comment: image from https://openclipart.org/detail/92875/quarter-note-stem-facing-up
+
+Files: src/activities/piano_composition/resource/eighth-note.svg
+Copyright: 2010 Jason Rebuck
+License: CC0-1.0
+Comment: image from https://openclipart.org/detail/92869/eighth-note-stem-facing-up
+
+Files: src/activities/piano_composition/resource/genericNoteHalf.svg
+Copyright: 2010 Jason Rebuck
+License: CC0-1.0
+Comment: image from https://openclipart.org/detail/92971/half-note-(stem-facing-up)-by-jaschon
+
+Files: src/activities/piano_composition/resource/genericNoteEighth.svg
+Copyright: 2010 Jason Rebuck
+License: CC0-1.0
+Comment: image from https://openclipart.org/detail/92869/eighth-note-(stem-facing-up)-by-jaschon
+
+Files: src/activities/piano_composition/resource/whole-note.svg
+Copyright: 2011 Chandler Isaac Klebs
+License: CC0-1.0
+Comment: image from https://openclipart.org/detail/140893/whole-note
+
+Files: src/activities/play_piano/*.svg
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/play_rhythm/*.svg
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/positions/*.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/programmingMaze/*.svg
+Copyright: 2019-2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/readingh/*.svg
+Files: src/activities/readingv/*.svg
+Copyright: 2016 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/redraw/*.svg
+Files: src/activities/redraw_symmetrical/*.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/redraw/resource/brush.wav
+Copyright: 2009 acrober
+License: CC0-1.0
+Source: https://www.freesound.org/people/acrober/sounds/86113/
+
+Files: src/activities/redraw/resource/erase.wav
+Copyright: 2011 esperri
+License: CC0-1.0
+Source: https://www.freesound.org/people/esperri/sounds/119143/
+
+Files: src/activities/renewable_energy/*.svg
+Copyright: 2022 Timothée Giet
+License: CC-BY-SA-4.0
+Comment: images in resource/ are based on artwork by Cabaraux Stéphane, 2008
+
+Files: src/activities/reversecount/*.svg
+Copyright: 2016-2019 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/reversecount/resource/icy_walk.wav
+Copyright: 2007 tim kahn
+License: CC-BY-4
+Source: https://www.freesound.org/people/Corsica_S/sounds/28662/
+
+Files: src/activities/roman_numerals/*.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/sudoku/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/traffic/resource/*.svg
+Copyright: 2022 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/traffic/resource/car.wav
+Copyright: 2012 henrique85n
+License: CC-BY-SA-3.0
+Source: https://www.freesound.org/people/henrique85n/sounds/160442/
+Comment: extract
+
+Files: src/core/resource/bonus/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/core/resource/sounds/completetask.wav
+Copyright: 2015 Brandon Morris
+License: CC0-1.0
+Source: https://opengameart.org/content/completion-sound
+
+Files: src/core/resource/sounds/win.wav
+Copyright: 2014 Gabriel Araujo
+License: CC0-1.0
+Source: https://www.freesound.org/people/GabrielAraujo/sounds/242501/
