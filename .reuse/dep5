@@ -48,6 +48,10 @@ Files: images/*
 Copyright: 2016 Timothée Giet
 License: GPL-3.0-or-later
 
+Files: src/activityintro2msg.awk
+Copyright: 2019 Pino Toscano
+License: CC0-1.0
+
 Files: src/activities/advanced_colors/*.svg
 Copyright: 2019 Timothée Giet
 License: CC-BY-SA-4.0
@@ -248,20 +252,16 @@ Files: src/activities/color_mix/*.svg
 Copyright: 2015 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/colors/resource/*.svg
+Files: src/activities/colors/*.svg
 Copyright: 2019 Timothée Giet
 License: GPL-3.0-or-later
 
-Files: src/activities/comparator/resource/*.svg
+Files: src/activities/comparator/*.svg
 Copyright: 2022 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/crane/resource/*.svg
+Files: src/activities/crane/*.svg
 Copyright: 2015-2020 Timothée Giet
-License: CC-BY-SA-4.0
-
-Files: src/activities/crane/resource/letters/*.svg
-Copyright: 2016-2020 Timothée Giet
 License: CC-BY-SA-4.0
 
 Files: src/activities/details/details.svg
@@ -373,7 +373,8 @@ Copyright: 2000, 2008 Bruno Coudoin and others
 License: Unlicense
 Comment: based on an original painting by Van Gogh, Public domain image, https://commons.wikimedia.org/wiki/File:Vincent_Van_Gogh_0014.jpg
 
-Files: src/activities/digital_electricity/resource/*
+Files: src/activities/digital_electricity/*.svg
+Files: src/activities/digital_electricity/*.webp
 Copyright: 2018 Timothée Giet
 License: CC-BY-SA-4.0
 
@@ -382,6 +383,7 @@ Copyright: 2016 Nitish Chauhan
 Copyright: 2018 Timothée Giet
 License: CC-BY-SA-4.0
 
+Files: src/activities/drawletters/drawletters.svg
 Files: src/activities/drawletters/resource/paper.svg
 Copyright: 2018 Timothée Giet
 License: CC-BY-SA-4.0
@@ -391,28 +393,37 @@ Copyright: 2016 Nitish Chauhan
 Copyright: 2018 Timothée Giet
 License: CC-BY-SA-4.0
 
+Files: src/activities/drawnumbers/drawnumbers.svg
 Files: src/activities/drawnumbers/resource/paper.svg
 Copyright: 2018 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/enumerate/resource/*.svg
+Files: src/activities/enumerate/*.svg
 Copyright: 2017 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/family/resource/*.svg
+Files: src/activities/family*/*.svg
 Copyright: 2017 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/fifteen/resource/*.svg
+Files: src/activities/fifteen/*.svg
 Copyright: 2016 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/followline/resource/*.svg
+Files: src/activities/find_the_day/find_the_day.svg
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/followline/*.svg
 Copyright: 2015 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/football/resource/*.svg
+Files: src/activities/football/*.svg
 Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/fractions_*/*.svg
+Copyright: 2022 Timothée Giet
 License: CC-BY-SA-4.0
 
 Files: src/activities/geo-country/MapSources/*
@@ -434,7 +445,11 @@ Files: src/activities/geo-country/resource/spain/spain_*.svgz
 Copyright: 2022 Jesús Espino
 License: CC-BY-SA-4.0
 
-Files: src/activities/geography/resource/*/*.svgz
+Files: src/activities/geography/geography.svg
+Copyright: 2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/geography/resource/*.svgz
 Copyright: 2021 Timothée Giet
 License: CC-BY-SA-4.0
 
@@ -458,13 +473,13 @@ Files: src/activities/gravity/resource/*.svg
 Copyright: 2015-2020 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/gravity/resource/neptune.webp
+Files: src/activities/gravity/resource/planet0.webp
 Copyright: 1989 NASA
 Copyright: 2020 Timothée Giet
 License: Unlicense
 Comment: original source at https://commons.wikimedia.org/wiki/File:Neptune.jpg
 
-Files: src/activities/gravity/resource/mars.webp
+Files: src/activities/gravity/resource/planet1.webp
 Copyright: 2001 NASA and the Hubble Heritage Team
 Copyright: 2020 Timothée Giet
 License: Unlicense
