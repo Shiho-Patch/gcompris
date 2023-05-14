@@ -9,10 +9,275 @@ Source: https://invent.kde.org/education/gcompris-qt
 # Copyright: $YEAR $NAME <$CONTACT>
 # License: ...
 
+# TODO Handle activities icons!
+
+Files: docs/docbook/*.png
+Copyright: 2020 Johnny Jazeix
+License: CC-BY-SA-4.0
+
+Files: docs/docbook/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: fastlane/metadata/android/en-US/images/*.png
+Files: fastlane/metadata/android/en-US/images/*/*.png
+Copyright: 2022 Timothée Giet
+License: CC-BY-SA-4.0
+
 Files: images/*
 Copyright: 2016 Timothée Giet
 License: GPL-3.0-or-later
 
+# Activities icons
+Files: src/activities/*/*.svg
+Copyright: 2015-2023 Timothée Giet
+License: CC-BY-SA-4.0
+
 Files: src/activities/advanced_colors/resource/*.svg
 Copyright: 2019 Timothée Giet
 License: CC-BY-SA-4.0
+
+Files: src/activities/algebra_by/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/algorithm/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/align4_2players/resource/*.svg
+Copyright: 2015-2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+# TODO!
+Files: src/activities/align4_2players/resource/*.wav
+Copyright: 2015-2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/analog_electricity/resource/*.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/baby_mouse/resource/*.svg
+Copyright: 2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+# TODO! baby_tangram
+
+
+Files: src/activities/babymatch/resource/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/babymatch/resource/images/*.svg
+Copyright: 2015-2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/babyshapes/resource/food/*.svg
+Copyright: 2015-2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/babyshapes/resource/shapeBackground/*.svg
+Copyright: 2015-2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/babyshapes/resource/dog1/*.webp
+Copyright: 2000-2008 Bruno Coudoin and others
+License: GPL-3.0-or-later
+
+Files: src/activities/babyshapes/resource/dog2/*.webp
+Copyright: 2000-2008 Bruno Coudoin and others
+License: GPL-3.0-or-later
+
+Files: src/activities/babyshapes/resource/image/*.webp
+Copyright: 2000-2008 Bruno Coudoin and others
+License: GPL-3.0-or-later
+
+Files: src/activities/balancebox/resource/*.svg
+Copyright: 2022 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/ballcatch/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+# TODO! ballcatch tuxok.wav / youcannot.wav
+
+Files: src/activities/bargame/resource/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/binary_bulb/resource/*.svg
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/binary_bulb/resource/transistor.svg
+Copyright: 2018 Inductiveload
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/braille_alphabets/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/braille_fun/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/color_mix/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/colors/resource/*.svg
+Copyright: 2019 Timothée Giet
+License: GPL-3.0-or-later
+
+Files: src/activities/comparator/resource/*.svg
+Copyright: 2022 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/crane/resource/*.svg
+Copyright: 2015-2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/crane/resource/letters/*.svg
+Copyright: 2016-2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/digital_electricity/resource/*
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/drawletters/resource/*.svg
+Copyright: 2016 Nitish Chauhan
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/drawletters/resource/paper.svg
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/drawnumbers/resource/*.svg
+Copyright: 2016 Nitish Chauhan
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/drawnumbers/resource/paper.svg
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/enumerate/resource/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/family/resource/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/fifteen/resource/*.svg
+Copyright: 2016 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/followline/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/football/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/geography/resource/*/*.svgz
+Copyright: 2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/gletters/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/gnumch-equality/resource/*.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/gnumch-equality/resource/eat.wav
+Copyright: 2000-2008 Bruno Coudoin and others
+License: GPL-3.0-or-later
+
+Files: src/activities/graph-coloring/resource/shapes/*.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/gravity/resource/*.svg
+Copyright: 2015-2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/guesscount/resource/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/hangman/resource/background.svg
+Copyright: 2016 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/hangman/resource/fog.png
+Copyright: 2015 Rajdeep Kaur
+License: CC-BY-SA-4.0
+
+Files: src/activities/instruments/resource/*.svg
+Copyright: 2000-2008 Bruno Coudoin and others
+License: GPL-3.0-or-later
+
+Files: src/activities/lang/resource/words_sample/*.webp
+Copyright: 2012 art4apps.org
+Copyright: 2022 Timothée Giet
+License: CC-BY-SA-4.0
+Comment:
+  Originally released by art4apps.org under the CC-BY-SA 3.0 license (https://web.archive.org/web/20120908214126/http://www.art4apps.org/). Upscaled and smoothed images.
+  
+Files: src/activities/learn_decimals/resource/*.svg
+Copyright: 2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/menu/resource/*.svg
+Copyright: 2015-2019 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/mosaic/resource/*.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/paintings/resource/image/*.webp
+Copyright: 1994-2006 Nicolas Pioch
+Copyright: 2008 Bruno Coudoin
+License: GPL-3.0-or-later
+Comment:
+  All the paintings are from the WebMuseum.
+  As per the WebMuseum license, the paintings are released under the GPLv3 or later.
+  http://www.ibiblio.org/wm/about/license.html
+
+Files: src/activities/sudoku/resource/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/traffic/resource/*.svg
+Copyright: 2022 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/traffic/resource/car.wav
+Copyright: 2012 henrique85n
+License: CC-BY-SA-3.0
+Source: https://www.freesound.org/people/henrique85n/sounds/160442/
+Comment: extract
+
+Files: src/core/resource/bonus/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/core/resource/sounds/completetask.wav
+Copyright: 2015 Brandon Morris
+License: CC0-1.0
+Source: https://opengameart.org/content/completion-sound
+
+Files: src/core/resource/sounds/win.wav
+Copyright: 2014 Gabriel Araujo
+License: CC0-1.0
+Source: https://www.freesound.org/people/GabrielAraujo/sounds/242501/
