@@ -9,7 +9,7 @@ Source: https://invent.kde.org/education/gcompris-qt
 # Copyright: $YEAR $NAME <$CONTACT>
 # License: ...
 
-Files: .clang-format .gitattributes .gitmodules publiccode.yml HACKING README README.md
+Files: .clang-format .flatpak-manifest.json .gitattributes .gitmodules publiccode.yml HACKING README README.md
 Copyright: None
 License: CC0-1.0
 
@@ -49,6 +49,10 @@ Files: src/activityintro2msg.awk
 Copyright: 2019 Pino Toscano
 License: CC0-1.0
 
+Files: src/activities/activities.txt
+Copyright: None
+License: CC0-1.0
+
 Files: src/activities/advanced_colors/*.svg
 Copyright: 2019 Timothée Giet
 License: CC-BY-SA-4.0
@@ -57,7 +61,7 @@ Files: src/activities/algebra_*/*.svg
 Copyright: 2015 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/algorithm/resource/*.svg
+Files: src/activities/algorithm/*.svg
 Copyright: 2015 Timothée Giet
 License: CC-BY-SA-4.0
 
@@ -65,8 +69,7 @@ Files: src/activities/align4*/*.svg
 Copyright: 2015-2017 Timothée Giet
 License: CC-BY-SA-4.0
 
-# TODO, check the combination of the license!
-Files: src/activities/align4_2players/resource/*.wav
+Files: src/activities/align4_2players/resource/slide.wav
 Copyright: 2011 jberkuta14
 Copyright: 2014 kwahmah_02
 License: CC-BY-3.0
@@ -128,7 +131,12 @@ Files: src/activities/babyshapes/resource/image/*.webp
 Copyright: 2000-2008 Bruno Coudoin and others
 License: GPL-3.0-only
 
-Files: src/activities/balancebox/*.svg
+Files: src/activities/balancebox/balancebox.svg
+Copyright: 2015 Timothée Giet
+Copyright: 2015 Holger Kaelberer
+License: CC-BY-SA-4.0
+
+Files: src/activities/balancebox/resource/*.svg
 Copyright: 2022 Timothée Giet
 License: CC-BY-SA-4.0
 
@@ -260,7 +268,8 @@ Copyright: 2015-2020 Timothée Giet
 License: CC-BY-SA-4.0
 
 Files: src/activities/details/details.svg
-Copyright: 2018 Timothée Giet
+Copyright: 2016-2017 Timothée Giet
+Copyright: 2016-2017 Ilya Bizyaev
 License: CC-BY-SA-4.0
 
 Files: src/activities/details/resource/image/Chenonceau_*.webp
@@ -377,7 +386,12 @@ Copyright: 2016 Nitish Chauhan
 Copyright: 2018 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/drawletters/drawletters.svg src/activities/drawletters/resource/paper.svg
+Files: src/activities/drawletters/drawletters.svg
+Copyright: 2018 Timothée Giet
+Copyright: 2016-2017 Ilya Bizyaev
+License: CC-BY-SA-4.0
+
+Files: src/activities/drawletters/resource/paper.svg
 Copyright: 2018 Timothée Giet
 License: CC-BY-SA-4.0
 
@@ -495,7 +509,8 @@ Copyright: 2022 Jesús Espino
 License: CC-BY-SA-4.0
 
 Files: src/activities/geography/geography.svg
-Copyright: 2021 Timothée Giet
+Copyright: 2017 Timothée Giet
+Copyright: 2017 Harpreet S
 License: CC-BY-SA-4.0
 
 Files: src/activities/geography/resource/*.svgz
@@ -513,6 +528,11 @@ License: CC-BY-SA-4.0
 Files: src/activities/gnumch-equality/resource/eat.wav
 Copyright: 2000-2008 Bruno Coudoin and others
 License: GPL-3.0-only
+
+Files: src/activities/graph-coloring/graph-coloring.svg
+Copyright: 2016-2017 Timothée Giet
+Copyright: 2016-2017 Ilya Bizyaev
+License: CC-BY-SA-4.0
 
 Files: src/activities/graph-coloring/resource/shapes/*.svg
 Copyright: 2020 Timothée Giet
@@ -534,7 +554,12 @@ Copyright: 2020 Timothée Giet
 License: Unlicense
 Comment: original source at https://commons.wikimedia.org/wiki/File:Mars_Hubble.jpg
 
-Files: src/activities/guesscount/*.svg
+Files: src/activities/guesscount/guesscount.svg
+Copyright: 2017 Rahul Yadav
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/guesscount/resource/*.svg
 Copyright: 2017 Timothée Giet
 License: CC-BY-SA-4.0
 
@@ -555,7 +580,12 @@ Files: src/activities/hangman/resource/fog.png
 Copyright: 2015 Rajdeep Kaur
 License: CC-BY-SA-4.0
 
-Files: src/activities/hanoi*/*.svg
+Files: src/activities/hanoi/hanoi.svg src/activities/hanoi_real/hanoi_real.svg
+Copyright: 2017 Timothée Giet
+Copyright: 2017 Harpreet S
+License: CC-BY-SA-4.0
+
+Files: src/activities/hanoi*/resource/*.svg
 Copyright: 2017-2021 Timothée Giet
 License: CC-BY-SA-4.0
 
@@ -573,6 +603,11 @@ License: GPL-3.0-only
 
 Files: src/activities/hexagon/hexagon.svg
 Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/imagename/imagename.svg
+Copyright: 2016-2017 Timothée Giet
+Copyright: 2016-2017 Ilya Bizyaev
 License: CC-BY-SA-4.0
 
 Files: src/activities/instruments/resource/*.svg
@@ -606,6 +641,11 @@ Files: src/activities/leftright/resource/*.webp
 Copyright: 2000-2008 Bruno Coudoin
 License: GPL-3.0-only
 
+Files: src/activities/letter-in-word/letter-in-word.svg
+Copyright: 2016-2017 Timothée Giet
+Copyright: 2016-2017 Ilya Bizyaev
+License: CC-BY-SA-4.0
+
 Files: src/activities/lightsoff/*.svg
 Copyright: 2021 Timothée Giet
 License: CC-BY-SA-4.0
@@ -617,6 +657,19 @@ License: CC-BY-SA-4.0
 Files: src/activities/maze*/*.svg
 Copyright: 2015 Timothée Giet
 License: CC-BY-SA-4.0
+
+Files: src/activities/melody/melody.svg
+Copyright: 2016-2017 Timothée Giet
+Copyright: 2016-2017 Ilya Bizyaev
+License: CC-BY-SA-4.0
+
+Files: src/activities/melody/resource/knock.wav
+Copyright: 2018 Timothée Giet
+License: GPL-3.0-only
+
+Files: src/activities/melody/resource/xylophone*
+Copyright: 2000, 2008 Bruno Coudoin and others
+License: GPL-3.0-only
 
 Files: src/activities/memory*/*.svg
 Copyright: 2015-2023 Timothée Giet
@@ -634,7 +687,12 @@ Files: src/activities/mining/*.svg
 Copyright: 2015 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/missing-letter/*.svg
+Files: src/activities/missing-letter/missing-letter.svg
+Copyright: 2016-2017 Timothée Giet
+Copyright: 2016-2017 Ilya Bizyaev
+License: CC-BY-SA-4.0
+
+Files: src/activities/missing-letter/resource/*.svg
 Copyright: 2021 Timothée Giet
 License: CC-BY-SA-4.0
 
@@ -656,11 +714,21 @@ Files: src/activities/mosaic/*.svg
 Copyright: 2020 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/nine_men_morris*/*.svg
+Files: src/activities/nine_men_morris/nine_men_morris.svg src/activities/nine_men_morris_2players/nine_men_morris_2players.svg
+Copyright: 2016 Timothée Giet
+Copyright: 2016 Pulkit Gupta
+License: CC-BY-SA-4.0
+
+Files: src/activities/nine_men_morris/resource/*.svg
 Copyright: 2016-2021 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/number_sequence/*.svg
+Files: src/activities/number_sequence/number_sequence.svg
+Copyright: 2016-2017 Timothée Giet
+Copyright: 2016-2017 Ilya Bizyaev
+License: CC-BY-SA-4.0
+
+Files: src/activities/number_sequence/resource/*.svg
 Copyright: 2000-2018 Timothée Giet
 License: GPL-3.0-or-later
 Comment: Original images from Olivier Ponchaut (https://github.com/gcompris/GCompris-gtk/blob/master/src/drawnumber-activity/resources/drawnumber/README)
@@ -673,8 +741,9 @@ Files: src/activities/oware*/*.svg
 Copyright: 2021 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/paintings/*.svg
-Copyright: 2021 Timothée Giet
+Files: src/activities/paintings/paintings.svg
+Copyright: 2016-2017 Timothée Giet
+Copyright: 2016-2017 Ilya Bizyaev
 License: CC-BY-SA-4.0
 
 Files: src/activities/paintings/resource/image/*.webp
@@ -696,6 +765,7 @@ License: CC-BY-SA-4.0
 
 Files: src/activities/photo_hunter/photo_hunter.svg
 Copyright: 2016 Timothée Giet
+Copyright: 2017 Harpreet S
 License: CC-BY-SA-4.0
 
 Files: src/activities/planegame/*.svg
@@ -772,6 +842,14 @@ Files: src/activities/programmingMaze/*.svg
 Copyright: 2019-2021 Timothée Giet
 License: CC-BY-SA-4.0
 
+Files: src/activities/railroad/railroad.svg
+Copyright: 2015-2022 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/railroad/resource/*.svg
+Copyright: 2018 Timothée Giet
+License: CC-BY-SA-4.0
+
 Files: src/activities/readingh/*.svg src/activities/readingv/*.svg
 Copyright: 2016 Timothée Giet
 License: CC-BY-SA-4.0
@@ -785,7 +863,7 @@ Copyright: 2009 acrober
 License: CC0-1.0
 Source: https://www.freesound.org/people/acrober/sounds/86113/
 
-Files: src/activities/redraw/resource/erase.wav
+Files: src/activities/redraw/resource/eraser.wav
 Copyright: 2011 esperri
 License: CC0-1.0
 Source: https://www.freesound.org/people/esperri/sounds/119143/
@@ -804,7 +882,12 @@ Copyright: 2007 tim kahn
 License: CC-BY-4.0
 Source: https://www.freesound.org/people/Corsica_S/sounds/28662/
 
-Files: src/activities/roman_numerals/*.svg
+Files: src/activities/roman_numerals/roman_numerals.svg
+Copyright: 2016-2017 Timothée Giet
+Copyright: 2016-2017 Ilya Bizyaev
+License: CC-BY-SA-4.0
+
+Files: src/activities/roman_numerals/resource/*.svg
 Copyright: 2020 Timothée Giet
 License: CC-BY-SA-4.0
 
@@ -833,53 +916,53 @@ Files: src/activities/solar_system/*.svg
 Copyright: 2018 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/gravity/resource/mercury.webp
+Files: src/activities/solar_system/resource/mercury.webp
 Copyright: 2011 NASA
 Copyright: 2018 Timothée Giet
 License: Unlicense
 Comment: original source at https://en.wikipedia.org/wiki/File:Mercury_Globe-MESSENGER_mosaic_centered_at_0degN-0degE.jpg
 
-Files: src/activities/gravity/resource/venus.webp
+Files: src/activities/solar_system/resource/venus.webp
 Copyright: 2013 NASA
 License: Unlicense
 Comment: original source at https://commons.wikimedia.org/wiki/File:Venus_globe_-_transparent_background.png
 
-Files: src/activities/gravity/resource/earth.webp
+Files: src/activities/solar_system/resource/earth.webp
 Copyright: 2005 NASA
 Copyright: 2018 Timothée Giet
 License: Unlicense
 Comment: original source at https://commons.wikimedia.org/wiki/File:The_Blue_Marble.jpg
 
-Files: src/activities/gravity/resource/mars.webp
+Files: src/activities/solar_system/resource/mars.webp
 Copyright: 2001 NASA and the Hubble Heritage Team
 Copyright: 2020 Timothée Giet
 License: Unlicense
 Comment: original source at https://commons.wikimedia.org/wiki/File:Mars_Hubble.jpg
 
-Files: src/activities/gravity/resource/jupiter.webp
+Files: src/activities/solar_system/resource/jupiter.webp
 Copyright: 1990 NASA
 License: Unlicense
 Comment: original source at https://commons.wikimedia.org/wiki/File:Jupiter_(transparent).png
 
-Files: src/activities/gravity/resource/saturn.webp
+Files: src/activities/solar_system/resource/saturn.webp
 Copyright: 2009 NASA
 Copyright: 2018 Timothée Giet
 License: Unlicense
 Comment: original source at https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg
 
-Files: src/activities/gravity/resource/uranus.webp
+Files: src/activities/solar_system/resource/uranus.webp
 Copyright: 1986 NASA
 Copyright: 2018 Timothée Giet
 License: Unlicense
 Comment: original source at https://commons.wikimedia.org/wiki/File:Uranus.jpg
 
-Files: src/activities/gravity/resource/neptune.webp
+Files: src/activities/solar_system/resource/neptune.webp
 Copyright: 1989 NASA
 Copyright: 2020 Timothée Giet
 License: Unlicense
 Comment: original source at https://commons.wikimedia.org/wiki/File:Neptune.jpg
 
-Files: src/activities/gravity/resource/sun.webp
+Files: src/activities/solar_system/resource/sun.webp
 Copyright: 2010 NASA
 Copyright: 2020 Timothée Giet
 License: Unlicense
@@ -893,8 +976,38 @@ Files: src/activities/sudoku/*.svg
 Copyright: 2015 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/superbrain/*.svg
+Files: src/activities/submarine/*.svg
+Copyright: 2017 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/superbrain/superbrain.svg
+Copyright: 2015 Bruno Coudoin
+License: CC-BY-SA-4.0
+
+Files: src/activities/superbrain/resource/*.svg
 Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/target/target.svg
+Copyright: 2015-2022 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/target/resource/*.svg
+Copyright: 2019 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/target/resource/arrow.wav
+Copyright: 2012 gezortenplotz
+Copyright: 2006 Consul92
+License: CC-BY-3.0
+Comment:
+  A mix of the 2 sounds
+    https://www.freesound.org/people/gezortenplotz/sounds/20131/ (under CC-BY-3.0)
+    https://www.freesound.org/people/Consul92/sounds/171306/ (under CC0-1.0)
+
+Files: src/activities/tangram/tangram.svg
+Copyright: 2016-2017 Timothée Giet
+Copyright: 2016-2017 Ilya Bizyaev
 License: CC-BY-SA-4.0
 
 Files: src/activities/tens_complement*/*.svg
@@ -923,6 +1036,10 @@ Comment: images in resource/ are based on artwork by Cabaraux Stéphane, 2008
 Files: src/activities/watercycle/resource/*.wav
 Copyright: 2000-2008 Bruno Coudoin and others
 License: GPL-3.0-only
+
+Files: src/activities/wordsgame/wordsgame.svg
+Copyright: 2015-2022 Timothée Giet
+License: CC-BY-SA-4.0
 
 Files: src/core/resource/bonus/*.svg
 Copyright: 2015 Timothée Giet
