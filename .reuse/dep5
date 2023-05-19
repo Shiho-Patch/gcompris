@@ -241,6 +241,14 @@ Files: src/activities/chronos/images/chronos-tuxtree*.svg
 Copyright: 2020 Timothée Giet
 License: CC-BY-SA-4.0
 
+Files: src/activities/click_on_letter/resource/NoteForDatasets
+Copyright: NONE
+License: CC0-1.0
+
+Files: src/activities/click_on_letter/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
 Files: src/activities/clickgame/resource/bubble.wav
 Copyright: 2016 Pere Pujal i Carabantes
 License: CC-BY-SA-4.0
@@ -251,7 +259,51 @@ Copyright: 2016 Pere Pujal i Carabantes
 License: CC-BY-SA-4.0
 Comment: Files from TuxPaint (https://sourceforge.net/p/tuxpaint/tuxpaint/ci/master/tree/magic/sounds/)
 
-Files: src/activities/color_mix/*.svg
+Files: src/activities/clickgame/resource/sea1.webp
+Copyright: 2018 Ruthven
+License: CC0-1.0
+Comment: https://commons.wikimedia.org/wiki/File:Parco_archeologico_di_Baia_-_via_herculanea_2.jpg
+
+Files: src/activities/clickgame/resource/sea2.webp
+Copyright: 2018 Ruthven
+License: CC0-1.0
+Comment: https://commons.wikimedia.org/wiki/File:Parco_archeologico_di_Baia_-_portus_Julius_4.jpg
+
+Files: src/activities/clickgame/resource/sea3.webp
+Copyright: 2009 SolarSurfer
+License: Unlicense
+Comment: https://commons.wikimedia.org/wiki/File:Finding_Nemo_Porthole.JPG
+
+Files: src/activities/clickgame/resource/sea4.webp
+Copyright: 2016 Pseudopanax
+License: Unlicense
+Comment: https://commons.wikimedia.org/wiki/File:Black_coral_at_Milford_Sound_Underwater_Observatory.jpg
+
+Files: src/activities/clickgame/resource/sea5.webp
+Copyright: 2008 Rita Segantini
+License: Unlicense
+Comment: https://commons.wikimedia.org/wiki/File:DSCN1716.JPG
+
+Files: src/activities/clickgame/resource/sea6.webp
+Copyright: 2013 U.S. Fish and Wildlife Service
+License: Unlicense
+Comment: https://commons.wikimedia.org/wiki/File:Basket_starfish_underwater_astrophyton_muriatum.jpg
+
+# All except the sea* images
+Files: src/activities/clickgame/resource/b*.webp src/activities/clickgame/resource/c*.webp src/activities/clickgame/resource/d*.webp src/activities/clickgame/resource/f*.webp src/activities/clickgame/resource/m*.webp src/activities/clickgame/resource/n*.webp src/activities/clickgame/resource/Q*.webp src/activities/clickgame/resource/shark1.webp src/activities/clickgame/resource/six_barred.webp src/activities/clickgame/resource/teeth.webp
+Copyright: 1992-1996 Jonathan Greenblatt, Dave Lemke, Eric Bina
+License: Unlicense
+Comment: Images are from xfishtank
+
+Files: src/activities/clickgame/resource/bubble.svg
+Copyright: 2020 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/clockgame/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/color_mix*/*.svg
 Copyright: 2015 Timothée Giet
 License: CC-BY-SA-4.0
 
@@ -538,7 +590,7 @@ Files: src/activities/graph-coloring/resource/shapes/*.svg
 Copyright: 2020 Timothée Giet
 License: CC-BY-SA-4.0
 
-Files: src/activities/gravity/resource/*.svg
+Files: src/activities/gravity/*.svg
 Copyright: 2015-2020 Timothée Giet
 License: CC-BY-SA-4.0
 
@@ -667,7 +719,7 @@ Files: src/activities/melody/resource/knock.wav
 Copyright: 2018 Timothée Giet
 License: GPL-3.0-only
 
-Files: src/activities/melody/resource/xylophone*
+Files: src/activities/melody/resource/xylofon*
 Copyright: 2000, 2008 Bruno Coudoin and others
 License: GPL-3.0-only
 
