@@ -764,7 +764,7 @@ Source: https://www.freesound.org/people/keweldog/sounds/181761/
 
 Files: src/activities/morse_code/resource/dash.wav src/activities/morse_code/resource/dot.wav
 Copyright: 2019 Crasy Marvin
-License: Apache License 2.0
+License: Apache-2.0
 
 Files: src/activities/morse_code/resource/silence.wav
 Copyright: 2022 Johnny Jazeix
@@ -778,6 +778,10 @@ Files: src/activities/mosaic/*.svg
 Copyright: 2020 Timothée Giet
 License: CC-BY-SA-4.0
 
+Files: src/activities/note_names/note_names.svg
+Copyright: 2015-2022 Timothée Giet
+License: CC-BY-SA-4.0
+
 Files: src/activities/nine_men_morris/nine_men_morris.svg src/activities/nine_men_morris_2players/nine_men_morris_2players.svg
 Copyright: 2016 Timothée Giet
 Copyright: 2016 Pulkit Gupta
@@ -785,6 +789,10 @@ License: CC-BY-SA-4.0
 
 Files: src/activities/nine_men_morris/resource/*.svg
 Copyright: 2016-2021 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/numbers-odd-even/numbers-odd-even.svg
+Copyright: 2015-2022 Timothée Giet
 License: CC-BY-SA-4.0
 
 Files: src/activities/number_sequence/number_sequence.svg
@@ -808,6 +816,10 @@ License: CC-BY-SA-4.0
 Files: src/activities/paintings/paintings.svg
 Copyright: 2016-2017 Timothée Giet
 Copyright: 2016-2017 Ilya Bizyaev
+License: CC-BY-SA-4.0
+
+Files: src/activities/paintings/resource/bg.svg
+Copyright: 2017 Timothée Giet
 License: CC-BY-SA-4.0
 
 Files: src/activities/paintings/resource/image/*.webp
