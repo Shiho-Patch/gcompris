@@ -80,6 +80,7 @@ hanoi_real
 hexagon
 imagename
 instruments
+kenken
 land_safe
 lang
 learn_additions
