@@ -1,10 +1,10 @@
-/* GCompris - KenkenCase.qml
+/* GCompris - CalcudokuCase.qml
  *
  * SPDX-FileCopyrightText: 2023 Johnny Jazeix <jazeix@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 import QtQuick 2.12
-import "kenken.js" as Activity
+import "calcudoku.js" as Activity
 import GCompris 1.0
 import "../../core"
 

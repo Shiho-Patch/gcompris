@@ -23,6 +23,7 @@ bargame_2players
 binary_bulb
 braille_alphabets
 braille_fun
+calcudoku
 calendar
 canal_lock
 categorization
@@ -80,7 +81,6 @@ hanoi_real
 hexagon
 imagename
 instruments
-kenken
 land_safe
 lang
 learn_additions
