@@ -8,28 +8,28 @@
 .import QtQuick 2.12 as Quick
 .import "qrc:/gcompris/src/core/core.js" as Core
 
-var currentLevel = 0
-var numberOfLevel
-var items
-var symbols
-var url = "qrc:/gcompris/src/activities/kenken/resource/"
+var currentLevel = 0;
+var numberOfLevel;
+var items;
+var symbols;
+var url = "qrc:/gcompris/src/activities/kenken/resource/";
 
-var cages = [];
-var cagesIndexes = []; // Easier to browse
+var cages = []; // { "indexes": [], "result": integer, "operator": "" }
+var cagesIndexes = []; // for each cage, remember which cage it is in
 var initialKenken;
 
 function start(items_) {
-    items = items_
-    currentLevel = 0
-    items.score.currentSubLevel = 1
-    numberOfLevel = items.levels.length
+    items = items_;
+    currentLevel = 0;
+    items.score.currentSubLevel = 1;
+    numberOfLevel = items.levels.length;
     // Shuffle all levels
     for(var nb = 0 ; nb < items.levels.length ; ++ nb) {
         if(items.levels[nb]["data"]) {
             Core.shuffle(items.levels[nb]["data"]);
         }
     }
-    initLevel()
+    initLevel();
 }
 
 function stop() {
@@ -76,31 +76,27 @@ function computeResult(values, indexes, operator) {
     var result = operator == "*" ? 1 : 0;
     for(var index = 0 ; index < indexes.length ; ++ index) {
         var value = values[indexes[index]];
-        print(operator, result, value);
+        //print(operator, result, value);
         if(operator == ":") {
             if(result == 0) {
                 result = value;
             }
+            else if(result > value) {
+                result = result / value;
+            }
             else {
-                if(result > value) {
-                    result = result / value;
-                }
-                else {
-                    result = value / result;
-                }
+                result = value / result;
             }
         }
         else if(operator == "-") {
             if(result == 0) {
                 result = value;
             }
+            else if(result > value) {
+                result = result - value;
+            }
             else {
-                if(result > value) {
-                    result = result - value;
-                }
-                else {
-                    result = value - result;
-                }
+                result = value - result;
             }
         }
         else if(operator == "*") {
@@ -162,9 +158,9 @@ function generateLevel(size, allowedOperators) {
             cages.push({"indexes": newCage, "result": -1, "operator": ""});
         }
     }
-    print("Level", level);
-    print("Cages", JSON.stringify(cages));
-    print("cagesIndexes", cagesIndexes);
+    //print("Level", level);
+    //print("Cages", JSON.stringify(cages));
+    //print("cagesIndexes", cagesIndexes);
     // Now, if there are 2 elements, it's either - or /, we should favorise if they are allowed, if it is more it can only be + or *. Don't do * if the result is above 100 ?
     for(var cageId = 0 ; cageId < cages.length ; ++ cageId) {
         var currentCage = cages[cageId];
@@ -250,8 +246,8 @@ function initLevel() {
         initialKenken = items.levels[currentLevel]["data"][items.score.currentSubLevel-1];
     }
 
-    items.columns = initialKenken.size
-    items.rows = items.columns
+    items.columns = initialKenken.size;
+    items.rows = items.columns;
 
     var cagesCount = initialKenken.cages.length;
     var operatorsPositions = [];
@@ -270,9 +266,9 @@ function initLevel() {
         operatorResult.result = "" + currentCage.result;
         operatorsPositions[currentCage.indexes[0]] = operatorResult;
     }
-    print("initLevel, cages", JSON.stringify(cages));
-    print("initLevel, operatorsPositions", JSON.stringify(operatorsPositions));
-    print("initLevel, cagesIndexes", JSON.stringify(cagesIndexes));
+    //print("initLevel, cages", JSON.stringify(cages));
+    //print("initLevel, operatorsPositions", JSON.stringify(operatorsPositions));
+    //print("initLevel, cagesIndexes", JSON.stringify(cagesIndexes));
     // Create grid
     for(var i = 0 ; i < items.rows ; ++ i) {
         for(var j = 0 ; j < items.columns ; ++ j) {
@@ -439,64 +435,27 @@ function isLegal(posX, posY, value) {
  be entered up front.
 */
 function isSolved() {
+    var level = [];
     for(var i = 0 ; i < items.kenkenModel.count ; ++ i) {
         var value = items.kenkenModel.get(i).textValue;
         if(value == "")
-            return false
+            return false;
+        level[i] = parseInt(value);
     }
     // for each cage, check if the count is correct
     for(var r = 0 ; r < cages.length ; ++ r) {
         var currentCage = cages[r];
         var operator = currentCage.operator;
-        var result = operator == "*" ? 1 : 0;
-        for(var index = 0 ; index < currentCage.indexes.length ; ++ index) {
-            var value = parseInt(items.kenkenModel.get(currentCage.indexes[index]).textValue);
-            if(operator == ":") {
-                print(result, value);
-                if(result == 0) {
-                    result = value;
-                }
-                else {
-                    if(result > value) {
-                        result = result / value;
-                    }
-                    else {
-                        result = value / result;
-                    }
-                }
-            }
-            else if(operator == "-") {
-                if(result == 0) {
-                    result = value;
-                }
-                else {
-                    if(result > value) {
-                        result = result - value;
-                    }
-                    else {
-                        result = value - result;
-                    }
-                }
-            }
-            else if(operator == "*") {
-                result = result * value;
-            }
-            else if(operator == "+") {
-                result = result + value;
-            }
-            else {
-                result = value;
-            }
-        }
+        var result = computeResult(level, currentCage.indexes, operator);
         if(result != currentCage.result) {
             return false;
         }
     }
-    return true
+    return true;
 }
 
 function restoreState(mCase) {
-    items.kenkenModel.get(mCase.gridIndex).mState = mCase.isInitial ? "initial" : "default"
+    items.kenkenModel.get(mCase.gridIndex).mState = mCase.isInitial ? "initial" : "default";
 }
 
 function dataToImageSource(data) {

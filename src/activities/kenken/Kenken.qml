@@ -44,8 +44,8 @@ ActivityBase {
             property alias score: score
             property GCSfx audioEffects: activity.audioEffects
             property alias availablePiecesModel: availablePieces
-            property alias columns: sudoColumn.columns
-            property alias rows: sudoColumn.rows
+            property alias columns: kenkenColumn.columns
+            property alias rows: kenkenColumn.rows
             property alias kenkenModel: kenkenModel
             readonly property var levels: activity.datasetLoader.data
         }
@@ -129,7 +129,7 @@ ActivityBase {
                 topMargin: 2 * ApplicationInfo.ratio
             }
 
-            id: sudoColumn
+            id: kenkenColumn
             width:  Math.min(background.width - availablePieces.width -
                              availablePieces.anchors.leftMargin,
                              background.height - 2 * bar.height)
@@ -143,10 +143,10 @@ ActivityBase {
                 Component {
                     id: blueSquare
                     KenkenCase {
-                        x: (index%sudoColumn.columns)*width
-                        y: Math.floor(index/sudoColumn.columns)*height
-                        width: parent != null ? parent.width / sudoColumn.columns : 1
-                        height: parent != null ? parent.height/ sudoColumn.columns : 1
+                        x: (index % kenkenColumn.columns) * width
+                        y: Math.floor(index / kenkenColumn.columns) * height
+                        width: parent != null ? parent.width / kenkenColumn.columns : 1
+                        height: parent != null ? parent.height / kenkenColumn.columns : 1
                         gridIndex: index
                         isInitial: initial
                         operator: operatorValue
@@ -164,15 +164,15 @@ ActivityBase {
 
         MouseArea {
             id: dynamic
-            anchors.fill: sudoColumn
+            anchors.fill: kenkenColumn
             enabled: !bonus.isPlaying
             hoverEnabled: true
 
             property int previousHoveredCase: -1
             onPositionChanged: {
-                var x = Math.floor(sudoColumn.rows * mouseX / (sudoColumn.width+1));
-                var y = Math.floor(sudoColumn.columns * mouseY / (sudoColumn.height+1));
-                var id = x + y * sudoColumn.rows;
+                var x = Math.floor(kenkenColumn.rows * mouseX / (kenkenColumn.width+1));
+                var y = Math.floor(kenkenColumn.columns * mouseY / (kenkenColumn.height+1));
+                var id = x + y * kenkenColumn.rows;
 
                 // Only color if we can modify the case
                 if(kenkenModel.get(id).mState === "default")
@@ -192,8 +192,8 @@ ActivityBase {
             }
 
             onClicked: {
-                var x = Math.floor(sudoColumn.rows * mouseX / sudoColumn.width);
-                var y = Math.floor(sudoColumn.columns * mouseY / sudoColumn.height);
+                var x = Math.floor(kenkenColumn.rows * mouseX / kenkenColumn.width);
+                var y = Math.floor(kenkenColumn.columns * mouseY / kenkenColumn.height);
                 Activity.clickOn(x, y)
             }
         }
