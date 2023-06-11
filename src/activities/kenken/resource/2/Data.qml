@@ -10,15 +10,13 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("Small grids with +/- operators.")
-    difficulty: 3
+    objective: qsTr("Small grids with + and - operators.")
+    difficulty: 4
 
     property var symbols: [
         {"imgName": "1.svg", "text": '1'},
         {"imgName": "2.svg", "text": '2'},
-        {"imgName": "3.svg", "text": '3'},
-        {"imgName": "4.svg", "text": '4'},
-        {"imgName": "5.svg", "text": '5'}
+        {"imgName": "3.svg", "text": '3'}
     ]
 
     data: [
@@ -28,27 +26,6 @@ Data {
             "symbols": symbols,
             "size": 3,
             "operators": ["+", "-"]
-        },
-        {
-            "random": true,
-            "length": 20,
-            "symbols": symbols,
-            "size": 3,
-            "operators": ["+", "-", "*", ":"]
-        },
-        {
-            "random": true,
-            "length": 20,
-            "symbols": symbols,
-            "size": 4,
-            "operators": ["+", "-", "*"]
-        },
-        {
-            "random": true,
-            "length": 20,
-            "symbols": symbols,
-            "size": 5,
-            "operators": ["+", "-", "*", ":"]
         }
     ]
 }

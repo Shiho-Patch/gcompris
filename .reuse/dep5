@@ -2408,6 +2408,10 @@ Files: src/activities/instruments/resource/*.svg
 Copyright: 2000-2008 Bruno Coudoin and others
 License: GPL-3.0-only
 
+Files: src/activities/kenken/*.svg
+Copyright: 2015 Timothée Giet
+License: CC-BY-SA-4.0
+
 Files: src/activities/land_safe/*.svg
 Copyright: 2017 Timothée Giet
 License: CC-BY-SA-4.0
