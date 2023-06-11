@@ -1,4 +1,4 @@
-/* GCompris - kenken.js
+/* GCompris - calcudoku.js
  *
  * SPDX-FileCopyrightText: 2023 Johnny Jazeix <jazeix@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -8,28 +8,28 @@
 .import QtQuick 2.12 as Quick
 .import "qrc:/gcompris/src/core/core.js" as Core
 
-var currentLevel = 0
-var numberOfLevel
-var items
-var symbols
-var url = "qrc:/gcompris/src/activities/kenken/resource/"
+var currentLevel = 0;
+var numberOfLevel;
+var items;
+var symbols;
+var url = "qrc:/gcompris/src/activities/calcudoku/resource/";
 
-var cages = [];
-var cagesIndexes = []; // Easier to browse
-var initialKenken;
+var cages = []; // { "indexes": [], "result": integer, "operator": "" }
+var cagesIndexes = []; // for each cage, remember which cage it is in
+var initialCalcudoku;
 
 function start(items_) {
-    items = items_
-    currentLevel = 0
-    items.score.currentSubLevel = 1
-    numberOfLevel = items.levels.length
+    items = items_;
+    currentLevel = 0;
+    items.score.currentSubLevel = 1;
+    numberOfLevel = items.levels.length;
     // Shuffle all levels
     for(var nb = 0 ; nb < items.levels.length ; ++ nb) {
         if(items.levels[nb]["data"]) {
             Core.shuffle(items.levels[nb]["data"]);
         }
     }
-    initLevel()
+    initLevel();
 }
 
 function stop() {
@@ -76,31 +76,27 @@ function computeResult(values, indexes, operator) {
     var result = operator == "*" ? 1 : 0;
     for(var index = 0 ; index < indexes.length ; ++ index) {
         var value = values[indexes[index]];
-        print(operator, result, value);
+        //print(operator, result, value);
         if(operator == ":") {
             if(result == 0) {
                 result = value;
             }
+            else if(result > value) {
+                result = result / value;
+            }
             else {
-                if(result > value) {
-                    result = result / value;
-                }
-                else {
-                    result = value / result;
-                }
+                result = value / result;
             }
         }
         else if(operator == "-") {
             if(result == 0) {
                 result = value;
             }
+            else if(result > value) {
+                result = result - value;
+            }
             else {
-                if(result > value) {
-                    result = result - value;
-                }
-                else {
-                    result = value - result;
-                }
+                result = value - result;
             }
         }
         else if(operator == "*") {
@@ -162,9 +158,9 @@ function generateLevel(size, allowedOperators) {
             cages.push({"indexes": newCage, "result": -1, "operator": ""});
         }
     }
-    print("Level", level);
-    print("Cages", JSON.stringify(cages));
-    print("cagesIndexes", cagesIndexes);
+    //print("Level", level);
+    //print("Cages", JSON.stringify(cages));
+    //print("cagesIndexes", cagesIndexes);
     // Now, if there are 2 elements, it's either - or /, we should favorise if they are allowed, if it is more it can only be + or *. Don't do * if the result is above 100 ?
     for(var cageId = 0 ; cageId < cages.length ; ++ cageId) {
         var currentCage = cages[cageId];
@@ -240,26 +236,26 @@ function initLevel() {
     for(var i = items.availablePiecesModel.model.count-1 ; i >= 0 ; -- i) {
         items.availablePiecesModel.model.remove(i);
     }
-    items.kenkenModel.clear();
+    items.calcudokuModel.clear();
     if(items.levels[currentLevel].random) {
         items.score.numberOfSubLevels = items.levels[currentLevel]["length"]
-        initialKenken = generateLevel(items.levels[currentLevel]["size"], items.levels[currentLevel]["operators"]);
+        initialCalcudoku = generateLevel(items.levels[currentLevel]["size"], items.levels[currentLevel]["operators"]);
     }
     else {
         items.score.numberOfSubLevels = items.levels[currentLevel]["data"].length
-        initialKenken = items.levels[currentLevel]["data"][items.score.currentSubLevel-1];
+        initialCalcudoku = items.levels[currentLevel]["data"][items.score.currentSubLevel-1];
     }
 
-    items.columns = initialKenken.size
-    items.rows = items.columns
+    items.columns = initialCalcudoku.size;
+    items.rows = items.columns;
 
-    var cagesCount = initialKenken.cages.length;
+    var cagesCount = initialCalcudoku.cages.length;
     var operatorsPositions = [];
     cages = [];
-    cagesIndexes = []; // Easier to browse
+    cagesIndexes = [];
 
     for(var v = 0 ; v < cagesCount ; ++ v) {
-        var currentCage = initialKenken.cages[v];
+        var currentCage = initialCalcudoku.cages[v];
         cages.push(currentCage);
         for (var p = 0 ; p < currentCage.indexes.length ; ++ p) {
             cagesIndexes[currentCage.indexes[p]] = v;
@@ -270,13 +266,13 @@ function initLevel() {
         operatorResult.result = "" + currentCage.result;
         operatorsPositions[currentCage.indexes[0]] = operatorResult;
     }
-    print("initLevel, cages", JSON.stringify(cages));
-    print("initLevel, operatorsPositions", JSON.stringify(operatorsPositions));
-    print("initLevel, cagesIndexes", JSON.stringify(cagesIndexes));
+    //print("initLevel, cages", JSON.stringify(cages));
+    //print("initLevel, operatorsPositions", JSON.stringify(operatorsPositions));
+    //print("initLevel, cagesIndexes", JSON.stringify(cagesIndexes));
     // Create grid
     for(var i = 0 ; i < items.rows ; ++ i) {
         for(var j = 0 ; j < items.columns ; ++ j) {
-            var id = i*items.columns+j;
+            var id = i * items.columns + j;
             var operator = "";
             var result = "";
             if(operatorsPositions[id] != undefined) {
@@ -284,7 +280,6 @@ function initLevel() {
                 result = operatorsPositions[id].result;
             }
 
-            // Get cage for this index
             var cage = cages[cagesIndexes[id]].indexes;
             // Check walls
             // Top
@@ -309,7 +304,7 @@ function initLevel() {
             }
 
 
-            items.kenkenModel.append({
+            items.calcudokuModel.append({
                                          'textValue': "", // Empty for now, TODO check if we want initial values, else remove it
                                          'initial': false, // remove this if we don't have default values
                                          'mState': "default",
@@ -319,27 +314,27 @@ function initLevel() {
                                          'leftWall': leftWall,
                                          'rightWall': rightWall,
                                          'bottomWall': bottomWall
-                                     })
+                                     });
         }
     }
 
-    for(var line = 0 ; line < initialKenken.size ; ++ line) {
+    for(var line = 0 ; line < initialCalcudoku.size ; ++ line) {
         items.availablePiecesModel.model.append({"imgName": (line+1)+".svg", "text": ""+(line+1)});
     }
 }
 
 function nextLevel() {
-    items.score.currentSubLevel = 1
+    items.score.currentSubLevel = 1;
     if(numberOfLevel <= ++currentLevel) {
-        currentLevel = 0
+        currentLevel = 0;
     }
     initLevel();
 }
 
 function previousLevel() {
-    items.score.currentSubLevel = 1
+    items.score.currentSubLevel = 1;
     if(--currentLevel < 0) {
-        currentLevel = numberOfLevel - 1
+        currentLevel = numberOfLevel - 1;
     }
     initLevel();
 }
@@ -349,21 +344,21 @@ function previousLevel() {
  And bail out if no more levels are available
 */
 function incrementLevel() {
-    items.score.currentSubLevel ++
+    items.score.currentSubLevel ++;
 
     if(items.score.currentSubLevel > items.score.numberOfSubLevels) {
         // Try the next level
-        items.score.currentSubLevel = 1
-        currentLevel ++
+        items.score.currentSubLevel = 1;
+        currentLevel ++;
     }
     if(currentLevel >= numberOfLevel) {
-        currentLevel = 0
+        currentLevel = 0;
     }
     initLevel();
 }
 
 function clickOn(caseX, caseY) {
-    var currentCase = caseX + caseY * initialKenken.size;
+    var currentCase = caseX + caseY * initialCalcudoku.size;
 
     var currentSymbol = items.availablePiecesModel.model.get(items.availablePiecesModel.view.currentIndex);
     var isGood = isLegal(caseX, caseY, currentSymbol.text);
@@ -371,22 +366,22 @@ function clickOn(caseX, caseY) {
       If current case is empty, we look if it is legal and put the symbol.
       Else, we colorize the existing cases in conflict with the one pressed
     */
-    if(items.kenkenModel.get(currentCase).textValue == "") {
+    if(items.calcudokuModel.get(currentCase).textValue == "") {
         if(isGood) {
-            items.audioEffects.play('qrc:/gcompris/src/core/resource/sounds/win.wav')
-            items.kenkenModel.get(currentCase).textValue = currentSymbol.text
+            items.audioEffects.play('qrc:/gcompris/src/core/resource/sounds/win.wav');
+            items.calcudokuModel.get(currentCase).textValue = currentSymbol.text;
         } else {
-            items.audioEffects.play('qrc:/gcompris/src/core/resource/sounds/smudge.wav')
+            items.audioEffects.play('qrc:/gcompris/src/core/resource/sounds/smudge.wav');
         }
     }
     else {
         // Already a symbol in this case, we remove it
-        items.audioEffects.play('qrc:/gcompris/src/core/resource/sounds/darken.wav')
-        items.kenkenModel.get(currentCase).textValue = ""
+        items.audioEffects.play('qrc:/gcompris/src/core/resource/sounds/darken.wav');
+        items.calcudokuModel.get(currentCase).textValue = "";
     }
 
     if(isSolved()) {
-        items.bonus.good("flower")
+        items.bonus.good("flower");
     }
 }
 
@@ -404,99 +399,61 @@ function isLegal(posX, posY, value) {
         if (x == clickedCase)
             continue
 
-        var rowValue = items.kenkenModel.get(x)
+        var rowValue = items.calcudokuModel.get(x)
 
         if(value == rowValue.textValue) {
-            items.kenkenModel.get(x).mState = "error";
+            items.calcudokuModel.get(x).mState = "error";
             possible = false
         }
     }
 
     var firstY = posX;
-    var lastY = items.kenkenModel.count - items.columns + firstY;
+    var lastY = items.calcudokuModel.count - items.columns + firstY;
 
     // Check this number is not already in a column
     for (var y = firstY ; y <= lastY ; y += items.columns) {
         if (y == clickedCase)
-            continue
+            continue;
 
-        var colValue = items.kenkenModel.get(y)
+        var colValue = items.calcudokuModel.get(y);
 
         if(value == colValue.textValue) {
-            items.kenkenModel.get(y).mState = "error";
-            possible = false
+            items.calcudokuModel.get(y).mState = "error";
+            possible = false;
         }
     }
 
     // TODO Check if we want to block if a cage is filled but result is wrong
-    return possible
+    return possible;
 }
 
 /*
- Return true or false if the given kenken is solved
+ Return true or false if the given calcudoku is solved
  We don't really check it's solved, only that all squares
  have a value. This works because only valid numbers can
  be entered up front.
 */
 function isSolved() {
-    for(var i = 0 ; i < items.kenkenModel.count ; ++ i) {
-        var value = items.kenkenModel.get(i).textValue;
+    var level = [];
+    for(var i = 0 ; i < items.calcudokuModel.count ; ++ i) {
+        var value = items.calcudokuModel.get(i).textValue;
         if(value == "")
-            return false
+            return false;
+        level[i] = parseInt(value);
     }
     // for each cage, check if the count is correct
     for(var r = 0 ; r < cages.length ; ++ r) {
         var currentCage = cages[r];
-        var operator = currentCage.operator;
-        var result = operator == "*" ? 1 : 0;
-        for(var index = 0 ; index < currentCage.indexes.length ; ++ index) {
-            var value = parseInt(items.kenkenModel.get(currentCage.indexes[index]).textValue);
-            if(operator == ":") {
-                print(result, value);
-                if(result == 0) {
-                    result = value;
-                }
-                else {
-                    if(result > value) {
-                        result = result / value;
-                    }
-                    else {
-                        result = value / result;
-                    }
-                }
-            }
-            else if(operator == "-") {
-                if(result == 0) {
-                    result = value;
-                }
-                else {
-                    if(result > value) {
-                        result = result - value;
-                    }
-                    else {
-                        result = value - result;
-                    }
-                }
-            }
-            else if(operator == "*") {
-                result = result * value;
-            }
-            else if(operator == "+") {
-                result = result + value;
-            }
-            else {
-                result = value;
-            }
-        }
+        var result = computeResult(level, currentCage.indexes, currentCage.operator);
         if(result != currentCage.result) {
             return false;
         }
     }
-    return true
+    return true;
 }
 
 function restoreState(mCase) {
-    items.kenkenModel.get(mCase.gridIndex).mState = mCase.isInitial ? "initial" : "default"
+    items.calcudokuModel.get(mCase.gridIndex).mState = mCase.isInitial ? "initial" : "default";
 }
 
 function dataToImageSource(data) {

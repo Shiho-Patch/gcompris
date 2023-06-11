@@ -1,4 +1,4 @@
-/* GCompris - Kenken.qml
+/* GCompris - Calcudoku.qml
  *
  * SPDX-FileCopyrightText: 2023 Johnny Jazeix <jazeix@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -8,7 +8,7 @@ import QtQuick 2.12
 import GCompris 1.0
 
 import "../../core"
-import "kenken.js" as Activity
+import "calcudoku.js" as Activity
 import "."
 
 ActivityBase {
@@ -44,9 +44,9 @@ ActivityBase {
             property alias score: score
             property GCSfx audioEffects: activity.audioEffects
             property alias availablePiecesModel: availablePieces
-            property alias columns: sudoColumn.columns
-            property alias rows: sudoColumn.rows
-            property alias kenkenModel: kenkenModel
+            property alias columns: calcudokuColumn.columns
+            property alias rows: calcudokuColumn.rows
+            property alias calcudokuModel: calcudokuModel
             readonly property var levels: activity.datasetLoader.data
         }
         onStart: Activity.start(items)
@@ -112,13 +112,13 @@ ActivityBase {
             Activity.onKeyPressed(event);
         }
 
-        KenkenListWidget {
+        CalcudokuListWidget {
             id: availablePieces
             audioEffects: activity.audioEffects
         }
 
         ListModel {
-            id: kenkenModel
+            id: calcudokuModel
         }
 
         Grid {
@@ -129,7 +129,7 @@ ActivityBase {
                 topMargin: 2 * ApplicationInfo.ratio
             }
 
-            id: sudoColumn
+            id: calcudokuColumn
             width:  Math.min(background.width - availablePieces.width -
                              availablePieces.anchors.leftMargin,
                              background.height - 2 * bar.height)
@@ -137,16 +137,16 @@ ActivityBase {
 
             Repeater {
                 id: repeater
-                model: kenkenModel
+                model: calcudokuModel
                 delegate: blueSquare
 
                 Component {
                     id: blueSquare
-                    KenkenCase {
-                        x: (index%sudoColumn.columns)*width
-                        y: Math.floor(index/sudoColumn.columns)*height
-                        width: parent != null ? parent.width / sudoColumn.columns : 1
-                        height: parent != null ? parent.height/ sudoColumn.columns : 1
+                    CalcudokuCase {
+                        x: (index % calcudokuColumn.columns) * width
+                        y: Math.floor(index / calcudokuColumn.columns) * height
+                        width: parent != null ? parent.width / calcudokuColumn.columns : 1
+                        height: parent != null ? parent.height / calcudokuColumn.columns : 1
                         gridIndex: index
                         isInitial: initial
                         operator: operatorValue
@@ -164,36 +164,36 @@ ActivityBase {
 
         MouseArea {
             id: dynamic
-            anchors.fill: sudoColumn
+            anchors.fill: calcudokuColumn
             enabled: !bonus.isPlaying
             hoverEnabled: true
 
             property int previousHoveredCase: -1
             onPositionChanged: {
-                var x = Math.floor(sudoColumn.rows * mouseX / (sudoColumn.width+1));
-                var y = Math.floor(sudoColumn.columns * mouseY / (sudoColumn.height+1));
-                var id = x + y * sudoColumn.rows;
+                var x = Math.floor(calcudokuColumn.rows * mouseX / (calcudokuColumn.width+1));
+                var y = Math.floor(calcudokuColumn.columns * mouseY / (calcudokuColumn.height+1));
+                var id = x + y * calcudokuColumn.rows;
 
                 // Only color if we can modify the case
-                if(kenkenModel.get(id).mState === "default")
-                    kenkenModel.get(id).mState = "hovered";
+                if(calcudokuModel.get(id).mState === "default")
+                    calcudokuModel.get(id).mState = "hovered";
 
                 // Restore previous case if different from the new one
                 if(previousHoveredCase != id) {
-                    if(previousHoveredCase != -1 && kenkenModel.get(previousHoveredCase).mState === "hovered")
-                        kenkenModel.get(previousHoveredCase).mState = "default"
+                    if(previousHoveredCase != -1 && calcudokuModel.get(previousHoveredCase).mState === "hovered")
+                        calcudokuModel.get(previousHoveredCase).mState = "default"
                     previousHoveredCase = id
                 }
             }
             onExited: {
-                if(previousHoveredCase != -1 && kenkenModel.get(previousHoveredCase).mState === "hovered")
-                    kenkenModel.get(previousHoveredCase).mState = "default"
+                if(previousHoveredCase != -1 && calcudokuModel.get(previousHoveredCase).mState === "hovered")
+                    calcudokuModel.get(previousHoveredCase).mState = "default"
                 previousHoveredCase = -1
             }
 
             onClicked: {
-                var x = Math.floor(sudoColumn.rows * mouseX / sudoColumn.width);
-                var y = Math.floor(sudoColumn.columns * mouseY / sudoColumn.height);
+                var x = Math.floor(calcudokuColumn.rows * mouseX / calcudokuColumn.width);
+                var y = Math.floor(calcudokuColumn.columns * mouseY / calcudokuColumn.height);
                 Activity.clickOn(x, y)
             }
         }

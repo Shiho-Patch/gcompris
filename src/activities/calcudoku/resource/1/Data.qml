@@ -9,17 +9,8 @@
  */
 import GCompris 1.0
 
-Data {
-    objective: qsTr("Small grids using symbols.")
-    difficulty: 3
-
-  property var symbols: [
-        {"imgName": "1.svg", "text": '1'},
-        {"imgName": "2.svg", "text": '2'},
-        {"imgName": "3.svg", "text": '3'},
-        {"imgName": "4.svg", "text": '4'}
-    ]
-
+/**
+Create a manual level:
     data: [
         {
             "random": false,
@@ -64,38 +55,29 @@ Data {
                         }
                     ],
                     "size": 4
-                },
-                {
-                    "cages": [
-                        {
-                            indexes: [0, 3],
-                            result: 2,
-                            operator: ":"
-                        },
-                        {
-                            indexes: [1, 2],
-                            result: 2,
-                            operator: "-"
-                        },
-                        {
-                            indexes: [6, 7],
-                            result: 6,
-                            operator: "*"
-                        },
-                        {
-                            indexes: [4, 5],
-                            result: 5,
-                            operator: "+"
-                        },
-                        {
-                            indexes: [8],
-                            result: 1,
-                            operator: ""
-                        }
-                    ],
-                    "size": 3
                 }
             ]
+        }
+    ]
+*/
+
+Data {
+    objective: qsTr("Small grids with + operator.")
+    difficulty: 3
+
+    property var symbols: [
+        {"imgName": "1.svg", "text": '1'},
+        {"imgName": "2.svg", "text": '2'},
+        {"imgName": "3.svg", "text": '3'}
+    ]
+
+    data: [
+        {
+            "random": true,
+            "length": 20,
+            "symbols": symbols,
+            "size": 3,
+            "operators": ["+"]
         }
     ]
 }

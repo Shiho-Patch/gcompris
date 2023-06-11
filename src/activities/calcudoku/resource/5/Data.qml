@@ -10,8 +10,8 @@
 import GCompris 1.0
 
 Data {
-    objective: qsTr("Small grids with +/- operators.")
-    difficulty: 3
+    objective: qsTr("Large grids with +, -, * and : operators.")
+    difficulty: 6
 
     property var symbols: [
         {"imgName": "1.svg", "text": '1'},
@@ -22,27 +22,6 @@ Data {
     ]
 
     data: [
-        {
-            "random": true,
-            "length": 20,
-            "symbols": symbols,
-            "size": 3,
-            "operators": ["+", "-"]
-        },
-        {
-            "random": true,
-            "length": 20,
-            "symbols": symbols,
-            "size": 3,
-            "operators": ["+", "-", "*", ":"]
-        },
-        {
-            "random": true,
-            "length": 20,
-            "symbols": symbols,
-            "size": 4,
-            "operators": ["+", "-", "*"]
-        },
         {
             "random": true,
             "length": 20,
