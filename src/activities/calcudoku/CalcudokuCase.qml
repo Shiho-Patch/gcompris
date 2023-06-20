@@ -11,9 +11,6 @@ import "../../core"
 
 Rectangle {
     id: mCase
-    border.width: 4
-    border.color: "#2a2a2a"
-
     property string text
     property bool isInitial
     property string operator
@@ -23,6 +20,9 @@ Rectangle {
     property bool leftWallVisible
     property bool rightWallVisible
     property bool bottomWallVisible
+
+    property int gridLineSize: Math.round(2 * ApplicationInfo.ratio)
+    property int cageLineSize: Math.round(3 * ApplicationInfo.ratio)
 
     signal stop
 
@@ -53,47 +53,35 @@ Rectangle {
     }
     Rectangle {
         id: topWall
-        visible: topWallVisible
-        border.color: "white"
-        border.width: height
-        height: 5
-        width: parent.width-2*height
-        anchors.top: parent.top
+        color: topWallVisible ? "#2a2a2a" : "#808080"
+        height: topWallVisible ? cageLineSize : gridLineSize
+        width: topWallVisible ? parent.width + cageLineSize : parent.width - cageLineSize
+        anchors.verticalCenter: parent.top
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.topMargin: 5
     }
     Rectangle {
         id: leftWall
-        visible: leftWallVisible
-        border.color: "white"
-        border.width: width
-        width: 5
-        height: parent.height-2*width
-        anchors.left: parent.left
+        color: leftWallVisible ? "#2a2a2a" : "#808080"
+        width: leftWallVisible ? cageLineSize : gridLineSize
+        height: leftWallVisible ? parent.height + cageLineSize : parent.height - cageLineSize
+        anchors.horizontalCenter: parent.left
         anchors.verticalCenter: parent.verticalCenter
-        anchors.leftMargin: 5
     }
     Rectangle {
         id: rightWall
-        visible: rightWallVisible
-        border.color: "white"
-        border.width: width
-        width: 5
-        height: parent.height-2*width
-        anchors.right: parent.right
+        color: rightWallVisible ? "#2a2a2a" : "#808080"
+        width: rightWallVisible ? cageLineSize : gridLineSize
+        height: rightWallVisible ? parent.height + cageLineSize : parent.height - cageLineSize
+        anchors.horizontalCenter: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        anchors.rightMargin: 5
     }
     Rectangle {
         id: bottomWall
-        visible: bottomWallVisible
-        border.color: "white"
-        border.width: height
-        height: 5
-        width: parent.width-2*height
-        anchors.bottom: parent.bottom
+        color: bottomWallVisible ? "#2a2a2a" : "#808080"
+        height: bottomWallVisible ? cageLineSize : gridLineSize
+        width: bottomWallVisible ? parent.width + cageLineSize : parent.width - cageLineSize
+        anchors.verticalCenter: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottomMargin: 5
     }
 
     states: [
