@@ -11,18 +11,13 @@ import "../../core"
 
 Rectangle {
     id: mCase
+    border.color: "#808080"
+    border.width: ApplicationInfo.ratio
     property string text
     property bool isInitial
     property string operator
     property string result
     property int gridIndex
-    property bool topWallVisible
-    property bool leftWallVisible
-    property bool rightWallVisible
-    property bool bottomWallVisible
-
-    property int gridLineSize: Math.round(2 * ApplicationInfo.ratio)
-    property int cageLineSize: Math.round(3 * ApplicationInfo.ratio)
 
     signal stop
 
@@ -51,52 +46,20 @@ Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
     }
-    Rectangle {
-        id: topWall
-        color: topWallVisible ? "#2a2a2a" : "#808080"
-        height: topWallVisible ? cageLineSize : gridLineSize
-        width: topWallVisible ? parent.width + cageLineSize : parent.width - cageLineSize
-        anchors.verticalCenter: parent.top
-        anchors.horizontalCenter: parent.horizontalCenter
-    }
-    Rectangle {
-        id: leftWall
-        color: leftWallVisible ? "#2a2a2a" : "#808080"
-        width: leftWallVisible ? cageLineSize : gridLineSize
-        height: leftWallVisible ? parent.height + cageLineSize : parent.height - cageLineSize
-        anchors.horizontalCenter: parent.left
-        anchors.verticalCenter: parent.verticalCenter
-    }
-    Rectangle {
-        id: rightWall
-        color: rightWallVisible ? "#2a2a2a" : "#808080"
-        width: rightWallVisible ? cageLineSize : gridLineSize
-        height: rightWallVisible ? parent.height + cageLineSize : parent.height - cageLineSize
-        anchors.horizontalCenter: parent.right
-        anchors.verticalCenter: parent.verticalCenter
-    }
-    Rectangle {
-        id: bottomWall
-        color: bottomWallVisible ? "#2a2a2a" : "#808080"
-        height: bottomWallVisible ? cageLineSize : gridLineSize
-        width: bottomWallVisible ? parent.width + cageLineSize : parent.width - cageLineSize
-        anchors.verticalCenter: parent.bottom
-        anchors.horizontalCenter: parent.horizontalCenter
-    }
 
     states: [
         State {
             name: "default"
             PropertyChanges {
                 target: mCase
-                color: "#33333333"
+                color: "#D6F2FC"
             }
         },
         State {
             name: "error"
             PropertyChanges {
                 target: mCase
-                color: "#AAEE1111"
+                color: "#EB7878"
             }
             PropertyChanges {
                 target: restoreColorTimer
@@ -107,14 +70,14 @@ Rectangle {
             name: "hovered"
             PropertyChanges {
                 target: mCase
-                color: "#EE1111EE"
+                color: "#78B4EB"
             }
         },
         State {
             name: "initial"
             PropertyChanges {
                 target: mCase
-                color: "#AA996699"
+                color: "#EAD9F2"
             }
         }
     ]
