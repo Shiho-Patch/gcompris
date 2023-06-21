@@ -12,7 +12,7 @@ var currentLevel = 0;
 var numberOfLevel;
 var items;
 var symbols;
-var url = "qrc:/gcompris/src/activities/calcudoku/resource/";
+var url = "qrc:/gcompris/src/activities/sudoku/resource/";
 
 var cages = []; // { "indexes": [], "result": integer, "operator": "" }
 var cagesIndexes = []; // for each cage, remember which cage it is in
