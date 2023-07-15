@@ -9,6 +9,7 @@
 
 .pragma library
 .import QtQuick 2.12 as Quick
+.import GCompris 1.0 as GCompris //for ApplicationInfoTree
 .import "qrc:/gcompris/src/core/core.js" as Core
 
 var currentLevel = 0
@@ -19,7 +20,8 @@ var url = "qrc:/gcompris/src/activities/sudoku/resource/"
 
 function start(items_) {
     items = items_
-    currentLevel = 0
+    print(items.bar, items.bar.level)
+    currentLevel = GCompris.ActivityInfoTree.startingLevel-1;
     items.score.currentSubLevel = 1
     numberOfLevel = items.levels.length
     // Shuffle all levels
