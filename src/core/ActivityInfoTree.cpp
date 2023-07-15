@@ -19,6 +19,7 @@
 #include <QTextStream>
 
 QString ActivityInfoTree::m_startingActivity = "";
+int ActivityInfoTree::m_startingLevel = 0;
 ActivityInfoTree *ActivityInfoTree::m_instance = nullptr;
 
 ActivityInfoTree::ActivityInfoTree(QObject *parent) :
@@ -265,6 +266,7 @@ QObject *ActivityInfoTree::menuTreeProvider(QQmlEngine *engine, QJSEngine *scrip
 
     const QStringList activities = getActivityList();
     QString startingActivity = m_startingActivity;
+    int startingLevel = m_startingLevel;
     for (const QString &line: activities) {
         QString url = QString("qrc:/gcompris/src/activities/%1/ActivityInfo.qml").arg(line);
         if (!QResource::registerResource(
