@@ -395,8 +395,8 @@ Window {
             repeat: false
 
             onTriggered: {
-                print("Start activity", ActivityInfoTree.startingActivity);
-                pageView.currentItem.startActivity(ActivityInfoTree.startingActivity);
+                print("Start activity", ActivityInfoTree.startingActivity, "at level", ActivityInfoTree.startingLevel);
+                pageView.currentItem.startActivity(ActivityInfoTree.startingActivity, ActivityInfoTree.startingLevel);
             }
         }
 
