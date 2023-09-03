@@ -168,7 +168,6 @@ var truckList = [
   baseUrl + "truck4.svg"
 ];
 
-var currentLevel = 0;
 var currentSubLevel = 0;
 var level = null;
 var maxLevel = 13;
@@ -187,7 +186,9 @@ var isMoving = false;
 function start(items_, mode_) {
     items = items_;
     mode = mode_;
-    currentLevel = 0;
+    if(GCompris.ActivityInfoTree.startingLevel < maxLevel) {
+        items.currentLevel = GCompris.ActivityInfoTree.startingLevel;
+    }
     currentSubLevel = 0;
     initLevel();
 }
@@ -367,7 +368,6 @@ function initLevel() {
     cleanupActiveCars();
     truckIndex = 0;
     carIndex = 0;
-    items.bar.level = currentLevel + 1;
     if (currentSubLevel == 0) {
         // initialize level
         items.score.numberOfSubLevels = maxSubLevel;
@@ -375,21 +375,21 @@ function initLevel() {
     // initialize sublevel
     haveWon = false;
     items.score.currentSubLevel = currentSubLevel + 1;
-    cars = dataList[(currentLevel * maxSubLevel) + currentSubLevel].split(",");
+    cars = dataList[(items.currentLevel * maxSubLevel) + currentSubLevel].split(",");
     drawJam();
 }
 
 function nextLevel() {
-    if(maxLevel <= ++currentLevel ) {
-        currentLevel = 0
+    if(maxLevel <= ++items.currentLevel) {
+        items.currentLevel = 0
     }
     currentSubLevel = 0;
     initLevel();
 }
 
 function previousLevel() {
-    if(--currentLevel < 0) {
-        currentLevel = maxLevel - 1
+    if(--items.currentLevel < 0) {
+        items.currentLevel = maxLevel - 1
     }
     currentSubLevel = 0;
     initLevel();
