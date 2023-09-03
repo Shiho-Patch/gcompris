@@ -10,13 +10,15 @@
  */
 .pragma library
 .import QtQuick 2.12 as Quick
+.import GCompris 1.0 as GCompris
 
-var currentLevel = 0
 var items
 
 function start(items_) {
     items = items_
-    currentLevel = 0
+    if(GCompris.ActivityInfoTree.startingLevel < items.numberOfLevel) {
+        items.currentLevel = GCompris.ActivityInfoTree.startingLevel;
+    }
     initLevel()
 }
 
@@ -24,19 +26,24 @@ function stop() {
 }
 
 function initLevel() {
-    items.bar.level = currentLevel + 1
 }
 
 function nextLevel() {
-    if(items.numberOfLevel <= ++currentLevel ) {
-        currentLevel = 0
+    if(items.numberOfLevel <= items.currentLevel + 1) {
+        items.currentLevel = 0
+    }
+    else {
+        items.currentLevel ++;
     }
     initLevel();
 }
 
 function previousLevel() {
-    if(--currentLevel < 0) {
-        currentLevel = items.numberOfLevel - 1
+    if(items.currentLevel - 1 < 0) {
+        items.currentLevel = items.numberOfLevel - 1
+    }
+    else {
+        items.currentLevel --;
     }
     initLevel();
 }
