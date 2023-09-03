@@ -205,7 +205,6 @@ var levelProperty = [
             }
         ]
 var currentImageId = 0
-var currentLevel = 0
 var items
 var activity
 var background
@@ -224,7 +223,9 @@ function start(activity_, background_, bar_, bonus_, items_) {
     bar = bar_
     bonus = bonus_
     items = items_
-    currentLevel = 0
+    if(GCompris.ActivityInfoTree.startingLevel < levelProperty.length) {
+        items.currentLevel = GCompris.ActivityInfoTree.startingLevel;
+    }
     isActivityStopped = false
     initLevel()
     items.killedFishes = 0
@@ -240,28 +241,28 @@ function initLevel() {
         return;
 
     destroyFishes();
-    bar.level = currentLevel + 1
+    bar.level = items.currentLevel + 1
     background.source = "qrc:/gcompris/src/activities/clickgame/resource/sea" +
             bar.level + ".webp"
-    var nbFish = levelProperty[currentLevel].nbFish
+    var nbFish = levelProperty[items.currentLevel].nbFish
     createdFishes = new Array(nbFish)
     for(var i = 0;  i < nbFish; ++i) {
-         createdFishes[i] = createFish(levelProperty[currentLevel].minDuration)
+         createdFishes[i] = createFish(levelProperty[items.currentLevel].minDuration)
     }
     items.score.numberOfSubLevels = nbFish
 }
 
 function nextLevel() {
-    if(levelProperty.length <= ++currentLevel) {
-        currentLevel = 0
+    if(levelProperty.length <= ++items.currentLevel) {
+        items.currentLevel = 0
     }
 
     initLevel();
 }
 
 function previousLevel() {
-    if(--currentLevel < 0) {
-        currentLevel = levelProperty.length - 1
+    if(--items.currentLevel < 0) {
+        items.currentLevel = levelProperty.length - 1
     }
 
     initLevel();
