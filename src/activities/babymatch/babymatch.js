@@ -13,7 +13,6 @@
 .import GCompris 1.0 as GCompris //for ApplicationInfo
 
 var useMultipleDataset;
-var currentLevel = 1;
 var currentSubLevel = 0;
 var numberOfLevel;
 var numberOfSubLevel;
@@ -36,7 +35,9 @@ function start(items_, imagesUrl_, soundsUrl_, boardsUrl_, levelCount_, answerGl
     numberOfLevel = useMultipleDataset ? items.levels.length : levelCount_;
     glowEnabledDefault = answerGlow_;
     displayDropCircle = displayDropCircle_;
-    currentLevel = 1;
+    if(GCompris.ActivityInfoTree.startingLevel < numberOfLevel) {
+        items.currentLevel = GCompris.ActivityInfoTree.startingLevel;
+    }
     currentSubLevel = 0;
     numberOfSubLevel = 0;
     resetData();
@@ -63,11 +64,10 @@ function stop() {
 }
 
 function initLevel() {
-    items.bar.level = currentLevel;
     if(useMultipleDataset)
-        items.dataset.source = items.levels[currentLevel-1][currentSubLevel];
+        items.dataset.source = items.levels[items.currentLevel][currentSubLevel];
     else
-        items.dataset.source = boardsUrl + "board" + "/" + "board" + currentLevel + "_" + currentSubLevel + ".qml";
+        items.dataset.source = boardsUrl + "board" + "/" + "board" + (items.currentLevel+1) + "_" + currentSubLevel + ".qml";
     var levelData = items.dataset.item;
     resetData();
     items.availablePieces.view.currentDisplayedGroup = 0;
@@ -199,8 +199,8 @@ function nextSubLevel() {
 function nextLevel() {
     currentSubLevel = 0;
     numberOfSubLevel = 0;
-    if(numberOfLevel < ++currentLevel) {
-        currentLevel = 1;
+    if(numberOfLevel <= ++items.currentLevel) {
+        items.currentLevel = 0;
     }
     initLevel();
 }
@@ -208,8 +208,8 @@ function nextLevel() {
 function previousLevel() {
     currentSubLevel = 0;
     numberOfSubLevel = 0;
-    if(--currentLevel < 1) {
-        currentLevel = numberOfLevel;
+    if(--items.currentLevel < 0) {
+        items.currentLevel = numberOfLevel-1;
     }
     initLevel();
 }
