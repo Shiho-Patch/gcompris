@@ -351,14 +351,25 @@ Window {
             checkBackgroundMusic();
             if(changelog.isNewerVersion(ApplicationSettings.lastGCVersionRan, ApplicationInfo.GCVersionCode)) {
                 lastGCVersionRanCopy = ApplicationSettings.lastGCVersionRan;
+
+                const newDatasets = changelog.getNewDatasetsBetween(ApplicationSettings.lastGCVersionRan, ApplicationInfo.GCVersionCode);
+
                 // display log between ApplicationSettings.lastGCVersionRan and ApplicationInfo.GCVersionCode
                 Core.showMessageDialog(
                 pageView,
                 qsTr("GCompris has been updated! Here are the new changes:<br/>") + changelog.getLogBetween(ApplicationSettings.lastGCVersionRan, ApplicationInfo.GCVersionCode),
                 "", null,
                 "", null,
-                function() { pageView.currentItem.focus = true }
+                function() {
+                    if(newDatasets.length != 0) {
+                        showNewDatasetsDialog(newDatasets);
+                    }
+                    else {
+                        pageView.currentItem.focus = true;
+                    }
+                }
                 );
+
                 // Store new version after update
                 ApplicationSettings.lastGCVersionRan = ApplicationInfo.GCVersionCode;
             }
@@ -366,6 +377,68 @@ Window {
         //Store version on first run in any case
         if(ApplicationSettings.lastGCVersionRan === 0)
             ApplicationSettings.lastGCVersionRan = ApplicationInfo.GCVersionCode;
+    }
+
+    Loader {
+        id: newDatasetsDialog
+        property var newDatasetsModel
+        sourceComponent: GCDialog2 {
+            parent: pageView
+            isDestructible: false
+            button1Text: qsTr("Apply")
+            button2Text: qsTr("Cancel")
+            onButton1Hit: {
+                newDatasetsModel.forEach(function(activity) {
+                    if(activity.overrideExistingLevels) {
+                        ActivityInfoTree.resetLevels(activity.activityName);
+                    }
+                })
+            }
+            active: newDatasetsDialog.active
+            content: Component {
+                Column {
+                    id: activitiesWithNewDatasetsColumn
+                    width: parent.width
+                    height: newDatasetsRepeater.contentHeight
+
+                    Repeater {
+                        id: newDatasetsRepeater
+                        model: newDatasetsDialog.newDatasetsModel
+
+                        delegate: Row {
+                            spacing: 10
+                            height: children.contentHeight
+                            // TODO Handle long titles in multiple lines like for objectives in datasets
+                            CheckBox /*GCDialogCheckBox */ /* -> TODO check why click does not work! */ {
+                                id: activityCheckbox
+                                width: activitiesWithNewDatasetsColumn.width - indicatorImageHeight - 50
+                                text: modelData.activityTitle
+                                checked: modelData.overrideExistingLevels
+                                onClicked: {
+                                    var dataset = newDatasetsModel.find(function(v) {
+                                        return v.activity == modelData.activity;
+})
+                                    dataset.overrideExistingLevels = checked;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            onClose: {
+                newDatasetsDialog.active = false;
+                pageView.currentItem.focus = true;
+            }
+        }
+        anchors.fill: pageView
+        active: false
+        onStatusChanged: if (status == Loader.Ready) item.start()
+    }
+
+    function showNewDatasetsDialog(newDatasets) {
+        newDatasetsDialog.newDatasetsModel = newDatasets;
+        newDatasetsDialog.active = true;
     }
 
     Loading {
