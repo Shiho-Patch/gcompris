@@ -61,6 +61,29 @@ ActivityInfo *ActivityInfoTree::menuTreeAt(QQmlListProperty<ActivityInfo> *prope
     return nullptr;
 }
 
+QQmlListProperty<ActivityInfo> ActivityInfoTree::getMenuTreeFull()
+{
+    return { this, nullptr, &menuTreeFullCount, &menuTreeFullAt };
+}
+
+QList<ActivityInfo>::size_type ActivityInfoTree::menuTreeFullCount(QQmlListProperty<ActivityInfo> *property)
+{
+    ActivityInfoTree *obj = qobject_cast<ActivityInfoTree *>(property->object);
+    if (obj != nullptr)
+        return obj->m_menuTreeFull.count();
+
+    return 0;
+}
+
+ActivityInfo *ActivityInfoTree::menuTreeFullAt(QQmlListProperty<ActivityInfo> *property, QList<ActivityInfo>::size_type index)
+{
+    ActivityInfoTree *obj = qobject_cast<ActivityInfoTree *>(property->object);
+    if (obj != nullptr)
+        return obj->m_menuTreeFull.at(index);
+
+    return nullptr;
+}
+
 ActivityInfo *ActivityInfoTree::menuTree(int index) const
 {
     return m_menuTree.at(index);
