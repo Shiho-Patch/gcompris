@@ -27,20 +27,17 @@ QtObject {
      */
     property var changelog: [
             { "versionCode": 40000, "content": [
-                qsTr("Translation added for Swahili"),
                 qsTr("Many usability improvements"),
                 qsTr("Many new images"),
                 qsTr("Many bug fixes")
-                ],
-                "newDatasets": ["algebra_by"]
+                ]
             },
             { "versionCode": 30300, "content": [
                 qsTr("Translations added for Arabic and Esperanto"),
                 qsTr("Many translation updates"),
                 qsTr("Many new images"),
                 qsTr("Many bug fixes")
-                ], // TODO DO NOT COMMIT THE NEXT LINE
-                "newDatasets": ["sudoku", "traffic", "submarine", "algebra_plus"]
+                ]
             },
             { "versionCode": 30200, "content": [
                 qsTr("New command-line option (--difficulty {value|min-max}) to start GCompris at specific difficulty"),
