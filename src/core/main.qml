@@ -382,9 +382,10 @@ Window {
     Loader {
         id: newDatasetsDialog
         property var newDatasetsModel
-        sourceComponent: GCDialog2 {
+        sourceComponent: GCDialog {
             parent: pageView
             isDestructible: false
+            message: qsTr("Some activities have new dataset available. Do you want to reset their dataset selection?")
             button1Text: qsTr("Apply")
             button2Text: qsTr("Cancel")
             onButton1Hit: {
@@ -394,32 +395,28 @@ Window {
                     }
                 })
             }
-            active: newDatasetsDialog.active
             content: Component {
                 Column {
                     id: activitiesWithNewDatasetsColumn
+                    spacing: 5 * ApplicationInfo.ratio
                     width: parent.width
-                    height: newDatasetsRepeater.contentHeight
 
                     Repeater {
                         id: newDatasetsRepeater
                         model: newDatasetsDialog.newDatasetsModel
 
-                        delegate: Row {
-                            spacing: 10
-                            height: children.contentHeight
-                            // TODO Handle long titles in multiple lines like for objectives in datasets
-                            CheckBox /*GCDialogCheckBox */ /* -> TODO check why click does not work! */ {
-                                id: activityCheckbox
-                                width: activitiesWithNewDatasetsColumn.width - indicatorImageHeight - 50
-                                text: modelData.activityTitle
-                                checked: modelData.overrideExistingLevels
-                                onClicked: {
-                                    var dataset = newDatasetsModel.find(function(v) {
-                                        return v.activity == modelData.activity;
-                                    })
-                                    dataset.overrideExistingLevels = checked;
-                                }
+                        delegate: GCDialogCheckBox {
+                            id: activityCheckbox
+                            width: parent.width
+                            labelTextFontSize: 12
+                            indicatorImageHeight: 40 * ApplicationInfo.ratio
+                            text: modelData.activityTitle
+                            checked: modelData.overrideExistingLevels
+                            onClicked: {
+                                var dataset = newDatasetsModel.find(function(v) {
+                                    return v.activity == modelData.activity;
+                                })
+                                dataset.overrideExistingLevels = checked;
                             }
                         }
                     }
