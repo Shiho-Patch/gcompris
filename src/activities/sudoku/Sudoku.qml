@@ -89,6 +89,7 @@ ActivityBase {
 
         Bar {
             id: bar
+            level: items.currentLevel + 1
             content: BarEnumContent { value: help | home | level | reload | activityConfig }
             onHelpClicked: {
                 displayDialog(dialogHelp)
@@ -100,7 +101,6 @@ ActivityBase {
             onNextLevelClicked: Activity.nextLevel()
             onReloadClicked: Activity.initLevel()
             onHomeClicked: activity.home()
-            level: items.currentLevel + 1
         }
 
         Bonus {
