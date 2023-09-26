@@ -85,6 +85,7 @@ ActivityBase {
 
         Bar {
             id: bar
+            level: items.currentLevel + 1
             content: BarEnumContent { value: useMultipleDataset ? (help | home | level | activityConfig) : (help | home | level) }
             onHelpClicked: displayDialog(dialogHelp);
             onPreviousLevelClicked: Activity.previousLevel();
@@ -97,7 +98,6 @@ ActivityBase {
                 Activity.initLevel();
                 displayDialog(dialogActivityConfig);
              }
-            level: items.currentLevel + 1
         }
 
         DialogChooseLevel {
