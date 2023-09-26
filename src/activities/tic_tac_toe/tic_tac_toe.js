@@ -206,7 +206,6 @@ function setMove() {
     var playerState = items.playSecond ? "2" : "1"
     var computerState = items.playSecond ? "1" : "2"
 
-print(items.currentLevel);
     if (items.currentLevel > 0) {
         var value = evaluateBoard(computerState)
         if (value != -1) {
