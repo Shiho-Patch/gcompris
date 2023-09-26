@@ -11,6 +11,7 @@
 .pragma library
 .import QtQuick 2.12 as Quick
 .import GCompris 1.0 as GCompris
+.import "qrc:/gcompris/src/core/core.js" as Core
 
 var items
 
@@ -29,22 +30,12 @@ function initLevel() {
 }
 
 function nextLevel() {
-    if(items.numberOfLevel <= items.currentLevel + 1) {
-        items.currentLevel = 0
-    }
-    else {
-        items.currentLevel ++;
-    }
+    items.currentLevel = Core.getNextLevel(items.currentLevel, items.numberOfLevel);
     initLevel();
 }
 
 function previousLevel() {
-    if(items.currentLevel - 1 < 0) {
-        items.currentLevel = items.numberOfLevel - 1
-    }
-    else {
-        items.currentLevel --;
-    }
+    items.currentLevel = Core.getPreviousLevel(items.currentLevel, items.numberOfLevel);
     initLevel();
 }
 
