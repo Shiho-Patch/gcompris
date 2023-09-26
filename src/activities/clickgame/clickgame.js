@@ -12,6 +12,7 @@
 .pragma library
 .import QtQuick 2.12 as Quick
 .import GCompris 1.0 as GCompris
+.import "qrc:/gcompris/src/core/core.js" as Core
 
 var fishes = [
             {
@@ -253,18 +254,12 @@ function initLevel() {
 }
 
 function nextLevel() {
-    if(levelProperty.length <= ++items.currentLevel) {
-        items.currentLevel = 0
-    }
-
+    items.currentLevel = Core.getNextLevel(items.currentLevel, levelProperty.length);
     initLevel();
 }
 
 function previousLevel() {
-    if(--items.currentLevel < 0) {
-        items.currentLevel = levelProperty.length - 1
-    }
-
+    items.currentLevel = Core.getPreviousLevel(items.currentLevel, levelProperty.length);
     initLevel();
 }
 
