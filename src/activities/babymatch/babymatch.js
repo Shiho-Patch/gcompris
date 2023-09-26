@@ -11,6 +11,7 @@
 .pragma library
 .import QtQuick 2.12 as Quick
 .import GCompris 1.0 as GCompris //for ApplicationInfo
+.import "qrc:/gcompris/src/core/core.js" as Core
 
 var useMultipleDataset;
 var currentSubLevel = 0;
@@ -187,7 +188,7 @@ function hideInstructions() {
 }
 
 function nextSubLevel() {
-	if(numberOfSubLevel < ++currentSubLevel) {
+    if(numberOfSubLevel < ++currentSubLevel) {
         currentSubLevel = 0;
         numberOfSubLevel = 0;
         nextLevel();
@@ -199,18 +200,14 @@ function nextSubLevel() {
 function nextLevel() {
     currentSubLevel = 0;
     numberOfSubLevel = 0;
-    if(numberOfLevel <= ++items.currentLevel) {
-        items.currentLevel = 0;
-    }
+    items.currentLevel = Core.getNextLevel(items.currentLevel, numberOfLevel);
     initLevel();
 }
 
 function previousLevel() {
     currentSubLevel = 0;
     numberOfSubLevel = 0;
-    if(--items.currentLevel < 0) {
-        items.currentLevel = numberOfLevel-1;
-    }
+    items.currentLevel = Core.getPreviousLevel(items.currentLevel, numberOfLevel);
     initLevel();
 }
 
