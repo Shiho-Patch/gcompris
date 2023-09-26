@@ -79,17 +79,13 @@ function initLevel() {
 
 function nextLevel() {
     items.score.currentSubLevel = 1
-    if(numberOfLevel <= ++items.currentLevel) {
-        items.currentLevel = 0
-    }
+    items.currentLevel = Core.getNextLevel(items.currentLevel, numberOfLevel);
     initLevel();
 }
 
 function previousLevel() {
     items.score.currentSubLevel = 1
-    if(--items.currentLevel < 0) {
-        items.currentLevel = numberOfLevel - 1
-    }
+    items.currentLevel = Core.getPreviousLevel(items.currentLevel, numberOfLevel);
     initLevel();
 }
 
