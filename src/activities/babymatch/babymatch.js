@@ -36,9 +36,9 @@ function start(items_, imagesUrl_, soundsUrl_, boardsUrl_, levelCount_, answerGl
     numberOfLevel = useMultipleDataset ? items.levels.length : levelCount_;
     glowEnabledDefault = answerGlow_;
     displayDropCircle = displayDropCircle_;
-    if(GCompris.ActivityInfoTree.startingLevel < numberOfLevel) {
-        items.currentLevel = GCompris.ActivityInfoTree.startingLevel;
-    }
+
+    items.currentLevel = Core.getInitialLevel(numberOfLevel);
+
     currentSubLevel = 0;
     numberOfSubLevel = 0;
     resetData();
