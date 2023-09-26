@@ -9,7 +9,6 @@
 
 .pragma library
 .import QtQuick 2.12 as Quick
-.import GCompris 1.0 as GCompris //for ActivityInfoTree
 .import "qrc:/gcompris/src/core/core.js" as Core
 
 var numberOfLevel
@@ -21,9 +20,8 @@ function start(items_) {
     items = items_
     items.score.currentSubLevel = 1
     numberOfLevel = items.levels.length
-    if(GCompris.ActivityInfoTree.startingLevel < numberOfLevel) {
-        items.currentLevel = GCompris.ActivityInfoTree.startingLevel;
-    }
+    items.currentLevel = Core.getInitialLevel(numberOfLevel);
+
     // Shuffle all levels
     for(var nb = 0 ; nb < items.levels.length ; ++ nb) {
         Core.shuffle(items.levels[nb]["data"]);
