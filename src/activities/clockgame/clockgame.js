@@ -9,7 +9,6 @@
  *   SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-.import GCompris 1.0 as GCompris
 .import "qrc:/gcompris/src/core/core.js" as Core
 
 var numberOfLevel = 10;
@@ -23,9 +22,7 @@ var targetHour;
 function start(items_) {
     items = items_;
     numberOfLevel = items.levels.length;
-    if(GCompris.ActivityInfoTree.startingLevel < numberOfLevel) {
-        items.currentLevel = GCompris.ActivityInfoTree.startingLevel;
-    }
+    items.currentLevel = Core.getInitialLevel(numberOfLevel);
     items.currentTry = 0;
     pastQuestionsH = [];
     pastQuestionsM = [];
