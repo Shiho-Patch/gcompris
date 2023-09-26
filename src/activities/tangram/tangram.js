@@ -10,16 +10,13 @@
  */
 .pragma library
 .import QtQuick 2.12 as Quick
-.import GCompris 1.0 as GCompris
 .import "qrc:/gcompris/src/core/core.js" as Core
 
 var items
 
 function start(items_) {
     items = items_
-    if(GCompris.ActivityInfoTree.startingLevel < items.numberOfLevel) {
-        items.currentLevel = GCompris.ActivityInfoTree.startingLevel;
-    }
+    items.currentLevel = Core.getInitialLevel(items.numberOfLevel);
     initLevel()
 }
 
