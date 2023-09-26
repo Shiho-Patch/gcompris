@@ -224,9 +224,7 @@ function start(activity_, background_, bar_, bonus_, items_) {
     bar = bar_
     bonus = bonus_
     items = items_
-    if(GCompris.ActivityInfoTree.startingLevel < levelProperty.length) {
-        items.currentLevel = GCompris.ActivityInfoTree.startingLevel;
-    }
+    items.currentLevel = Core.getInitialLevel(levelProperty.length);
     isActivityStopped = false
     initLevel()
     items.killedFishes = 0
