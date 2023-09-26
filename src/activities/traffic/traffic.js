@@ -11,7 +11,6 @@
 
 .pragma library
 .import QtQuick 2.12 as Quick
-.import GCompris 1.0 as GCompris
 .import QtQml 2.12 as Qml
 .import "qrc:/gcompris/src/core/core.js" as Core
 
@@ -187,9 +186,7 @@ var isMoving = false;
 function start(items_, mode_) {
     items = items_;
     mode = mode_;
-    if(GCompris.ActivityInfoTree.startingLevel < maxLevel) {
-        items.currentLevel = GCompris.ActivityInfoTree.startingLevel;
-    }
+    items.currentLevel = Core.getInitialLevel(maxLevel);
     currentSubLevel = 0;
     initLevel();
 }
