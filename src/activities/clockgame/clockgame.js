@@ -10,6 +10,7 @@
  */
 
 .import GCompris 1.0 as GCompris
+.import "qrc:/gcompris/src/core/core.js" as Core
 
 var numberOfLevel = 10;
 var items;
@@ -177,9 +178,7 @@ function checkAnswer() {
 }
 
 function nextLevel() {
-    if (numberOfLevel <= ++items.currentLevel) {
-        items.currentLevel = 0;
-    }
+    items.currentLevel = Core.getNextLevel(items.currentLevel, numberOfLevel);
     items.currentTry = 0;
     pastQuestionsH = [];
     pastQuestionsM = [];
@@ -188,9 +187,7 @@ function nextLevel() {
 }
 
 function previousLevel() {
-    if (--items.currentLevel < 0) {
-        items.currentLevel = numberOfLevel - 1;
-    }
+    items.currentLevel = Core.getPreviousLevel(items.currentLevel, numberOfLevel);
     items.currentTry = 0;
     pastQuestionsH = [];
     pastQuestionsM = [];
