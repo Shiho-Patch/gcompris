@@ -13,9 +13,8 @@ var items
 
 function start(items_) {
     items = items_;
-    if(GCompris.ActivityInfoTree.startingLevel < numberOfLevel) {
-        items.currentLevel = GCompris.ActivityInfoTree.startingLevel;
-    }
+    // Make sure numberOfLevel is initialized before calling Core.getInitialLevel
+    items.currentLevel = Core.getInitialLevel(numberOfLevel)
     initLevel();
 }
 
