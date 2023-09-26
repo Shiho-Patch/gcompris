@@ -13,6 +13,7 @@
 .import QtQuick 2.12 as Quick
 .import GCompris 1.0 as GCompris
 .import QtQml 2.12 as Qml
+.import "qrc:/gcompris/src/core/core.js" as Core
 
 /* The format and the dataset for the traffic game in gcompris
  * is taken from
@@ -380,17 +381,13 @@ function initLevel() {
 }
 
 function nextLevel() {
-    if(maxLevel <= ++items.currentLevel) {
-        items.currentLevel = 0
-    }
+    items.currentLevel = Core.getNextLevel(items.currentLevel, maxLevel);
     currentSubLevel = 0;
     initLevel();
 }
 
 function previousLevel() {
-    if(--items.currentLevel < 0) {
-        items.currentLevel = maxLevel - 1
-    }
+    items.currentLevel = Core.getPreviousLevel(items.currentLevel, maxLevel);
     currentSubLevel = 0;
     initLevel();
 }
