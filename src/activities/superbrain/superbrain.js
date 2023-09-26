@@ -11,6 +11,7 @@
 .pragma library
 .import QtQuick 2.12 as Quick
 .import GCompris 1.0 as GCompris
+.import "qrc:/gcompris/src/core/core.js" as Core
 
 var maxLevel = 8;
 var currentSubLevel = 0;
@@ -185,17 +186,13 @@ function checkGuess()
 }
 
 function nextLevel() {
-    if(maxLevel <= ++items.currentLevel) {
-        items.currentLevel = 0;
-    }
+    items.currentLevel = Core.getNextLevel(items.currentLevel, maxLevel);
     currentSubLevel = 0;
     initLevel();
 }
 
 function previousLevel() {
-    if(--items.currentLevel < 0) {
-        items.currentLevel = maxLevel - 1
-    }
+    items.currentLevel = Core.getPreviousLevel(items.currentLevel, maxLevel);
     currentSubLevel = 0;
     initLevel();
 }
