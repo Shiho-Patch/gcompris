@@ -9,7 +9,6 @@
  */
 .pragma library
 .import QtQuick 2.12 as Quick
-.import GCompris 1.0 as GCompris
 .import "qrc:/gcompris/src/core/core.js" as Core
 
 var numberOfLevel = 5
@@ -28,9 +27,7 @@ var stopper     //For stopping game when doing reset
 
 function start(items_, twoPlayer_) {
     items = items_
-    if(GCompris.ActivityInfoTree.startingLevel < numberOfLevel) {
-        items.currentLevel = GCompris.ActivityInfoTree.startingLevel
-    }
+    items.currentLevel = Core.getInitialLevel(numberOfLevel);
     currentPlayer = 1
     twoPlayer = twoPlayer_
     items.playSecond = 0
