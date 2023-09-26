@@ -11,6 +11,7 @@
 .pragma library
 .import QtQuick 2.12 as Quick
 .import GCompris 1.0 as GCompris
+.import "qrc:/gcompris/src/core/core.js" as Core
 
 var url = "qrc:/gcompris/src/activities/simplepaint/resource/"
 
@@ -158,22 +159,12 @@ function initLevel() {
 }
 
 function nextLevel() {
-    if(numberOfLevel <= items.currentLevel + 1) {
-        items.currentLevel = 0
-    }
-    else {
-        items.currentLevel ++
-    }
+    items.currentLevel = Core.getNextLevel(items.currentLevel, numberOfLevel);
     initLevel();
 }
 
 function previousLevel() {
-    if(items.currentLevel - 1 < 0) {
-        items.currentLevel = numberOfLevel - 1
-    }
-    else {
-        items.currentLevel --
-    }
+    items.currentLevel = Core.getPreviousLevel(items.currentLevel, numberOfLevel);
     initLevel();
 }
 
