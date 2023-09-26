@@ -79,16 +79,12 @@ function initLevel() {
 }
 
 function nextLevel() {
-    if(maxLevel <= ++items.currentLevel) {
-        items.currentLevel = 0
-    }
+    items.currentLevel = Core.getNextLevel(items.currentLevel, maxLevel);
     initLevel();
 }
 
 function previousLevel() {
-    if(--items.currentLevel < 0) {
-        items.currentLevel = maxLevel - 1
-    }
+    items.currentLevel = Core.getPreviousLevel(items.currentLevel, maxLevel);
     initLevel();
 }
 
