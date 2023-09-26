@@ -10,7 +10,6 @@
  */
 .pragma library
 .import QtQuick 2.12 as Quick
-.import GCompris 1.0 as GCompris
 .import "qrc:/gcompris/src/core/core.js" as Core
 
 var maxLevel = 8;
@@ -64,9 +63,7 @@ var STATUS_CORRECT = 2;
 
 function start(items_) {
     items = items_;
-    if(GCompris.ActivityInfoTree.startingLevel < maxLevel) {
-        items.currentLevel = GCompris.ActivityInfoTree.startingLevel;
-    }
+    items.currentLevel = Core.getInitialLevel(maxLevel);
     currentSubLevel = 0;
     initLevel();
 }
