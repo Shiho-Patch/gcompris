@@ -10,7 +10,6 @@
  */
 .pragma library
 .import QtQuick 2.12 as Quick
-.import GCompris 1.0 as GCompris
 .import "qrc:/gcompris/src/core/core.js" as Core
 
 var url = "qrc:/gcompris/src/activities/simplepaint/resource/"
@@ -129,10 +128,7 @@ var background
 function start(items_, _background) {
     background = _background
     items = items_
-    if(GCompris.ActivityInfoTree.startingLevel < numberOfLevel) {
-        items.currentLevel = GCompris.ActivityInfoTree.startingLevel;
-    }
-
+    Core.getInitialLevel(numberOfLevel);
     initLevel()
 }
 
