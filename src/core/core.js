@@ -32,6 +32,21 @@ function shuffle(o) {
     return o;
 }
 
+function getNextLevel(currentLevel, numberOfLevel) {
+    var level = currentLevel + 1;
+    if(numberOfLevel <= level) {
+        level = 0;
+    }
+    return level;
+}
+
+function getPreviousLevel(currentLevel, numberOfLevel) {
+    var level = currentLevel - 1;
+    if(level < 0) {
+        level = numberOfLevel - 1;
+    }
+    return level;
+}
 /**
  * Return the filename of the audio voices file for the passed letters
  * (or a number) @p c
