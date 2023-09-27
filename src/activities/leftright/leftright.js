@@ -59,7 +59,6 @@ var levels = [
 
 
 var currentImageId;
-var currentLevel
 var items
 
 function start(items_) {
