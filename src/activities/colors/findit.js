@@ -11,7 +11,6 @@
 
 var url = "qrc:/gcompris/src/activities/colors/resource/"
 
-var currentLevel
 var numberOfLevel
 var items
 var dataset
