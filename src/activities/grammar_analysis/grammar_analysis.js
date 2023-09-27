@@ -22,7 +22,6 @@ const defaultLevelsFile = "en";
 var dataSetUrl = ""
 var syntaxList = []
 
-var currentLevel
 var numberOfLevel
 var grammarMode
 var translationMode
