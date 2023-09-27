@@ -20,7 +20,6 @@ var defaultLevelsFile = ":/gcompris/src/activities/click_on_letter/resource/leve
 var maxLettersPerLine = 6;
 
 var levels;
-var currentLevel
 var numberOfLevel;
 var currentSubLevel;
 var currentLetter;
