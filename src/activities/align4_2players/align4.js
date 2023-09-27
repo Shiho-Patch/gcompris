@@ -34,7 +34,6 @@ function start(items_, twoPlayer_) {
     items = items_;
     twoPlayer = twoPlayer_;
     numberOfLevel = twoPlayer ? 1 : weight.length;
-    print(numberOfLevel)
     items.currentLevel = Core.getInitialLevel(numberOfLevel);
     initLevel();
 }
