@@ -17,7 +17,6 @@ var url2 = "qrc:/gcompris/src/activities/algorithm/resource/";
 var items;
 var maxSubLevel;
 var dataset;
-var currentLevel
 var currentSubLevel;
 var numberOfLevel;
 var numberOfItemType;
