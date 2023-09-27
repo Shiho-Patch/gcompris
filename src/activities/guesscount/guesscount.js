@@ -20,7 +20,6 @@ var baseUrl = "qrc:/gcompris/src/activities/guesscount/resource";
 var builtinFile = baseUrl + "/levels-default.json";
 var dataset = []
 
-var currentLevel
 var numberOfLevel = Data.levelSchema.length
 var items
 var dataItems
