@@ -59,7 +59,6 @@ var blockImages = [
     url + "transparent_square_green.svg"
 ]
 
-var currentLevel
 var currentImage
 var main
 var items
