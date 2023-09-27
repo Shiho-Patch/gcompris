@@ -14,7 +14,6 @@
 
 var url = "qrc:/gcompris/src/activities/braille_alphabets/resource/"
 
-var currentLevel
 var numberOfLevel
 var items
 var dataset
