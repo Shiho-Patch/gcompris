@@ -12,7 +12,6 @@
 .import "qrc:/gcompris/src/core/core.js" as Core
 
 
-var currentLevel
 var numberOfLevel;
 var items;
 var position;
