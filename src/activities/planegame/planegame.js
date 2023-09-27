@@ -17,7 +17,6 @@
 var url = "qrc:/gcompris/src/activities/planegame/"
 
 var max_velocity = 500 * GCompris.ApplicationInfo.ratio
-var currentLevel
 var numberOfLevel
 var currentSubLevel
 var numberOfSubLevels
