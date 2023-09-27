@@ -15,7 +15,6 @@
 .import "qrc:/gcompris/src/core/core.js" as Core
 .import "qrc:/gcompris/src/activities/lang/lang_api.js" as Lang
 
-var currentLevel
 var currentSubLevel
 var numberOfLevel
 var maxSubLevel
