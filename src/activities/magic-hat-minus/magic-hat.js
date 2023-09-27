@@ -13,7 +13,6 @@
 
 var url = "qrc:/gcompris/src/activities/magic-hat-minus/resource/"
 
-var currentLevel
 var numberOfLevel
 var numberOfUserStars
 var items;
