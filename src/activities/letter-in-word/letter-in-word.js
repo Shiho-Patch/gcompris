@@ -22,7 +22,6 @@ var url = "qrc:/gcompris/src/activities/letter-in-word/resource/"
 var resUrl = "qrc:/gcompris/src/activities/braille_fun/resource/"
 
 var levels;
-var currentLevel
 var maxLevel;
 var currentSubLevel;
 var currentLetter;
