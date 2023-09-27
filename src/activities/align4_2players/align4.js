@@ -12,7 +12,6 @@
 .import QtQuick 2.12 as Quick
 .import "qrc:/gcompris/src/core/core.js" as Core
 
-var currentLevel
 var numberOfLevel;
 var items;
 var url = "qrc:/gcompris/src/activities/align4_2players/resource/";
@@ -34,7 +33,6 @@ function start(items_, twoPlayer_) {
     items = items_;
     twoPlayer = twoPlayer_;
     numberOfLevel = twoPlayer ? 1 : weight.length;
-    print(numberOfLevel)
     items.currentLevel = Core.getInitialLevel(numberOfLevel);
     initLevel();
 }
