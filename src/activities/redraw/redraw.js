@@ -34,7 +34,6 @@ var colors = {
 
 
 var dataset
-var currentLevel
 var numberOfLevel
 var items
 
