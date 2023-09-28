@@ -383,13 +383,11 @@ function incrementLevel() {
 
     if(items.score.currentSubLevel > items.score.numberOfSubLevels) {
         // Try the next level
-        items.score.currentSubLevel = 1;
-        items.currentLevel ++;
+        nextLevel();
     }
-    if(items.currentLevel >= numberOfLevel) {
-        items.currentLevel = Core.getInitialLevel(numberOfLevel);
+    else {
+        initLevel();
     }
-    initLevel();
 }
 
 function clickOn(caseX, caseY) {
