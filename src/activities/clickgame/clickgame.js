@@ -240,9 +240,8 @@ function initLevel() {
         return;
 
     destroyFishes();
-    bar.level = items.currentLevel + 1
     background.source = "qrc:/gcompris/src/activities/clickgame/resource/sea" +
-            bar.level + ".webp"
+            (items.currentLevel + 1) + ".webp"
     var nbFish = levelProperty[items.currentLevel].nbFish
     createdFishes = new Array(nbFish)
     for(var i = 0;  i < nbFish; ++i) {
