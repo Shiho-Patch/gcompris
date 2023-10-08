@@ -21,6 +21,18 @@
 #include <QQmlEngine>
 #include <QJSEngine>
 
+namespace GCompris {
+    Q_NAMESPACE
+    enum ResourceType {
+        NONE,
+        VOICES,
+        WORDSET,
+        BACKGROUND_MUSIC,
+        FULL
+    };
+    Q_ENUM_NS(ResourceType);
+}
+
 /**
  * @class DownloadManager
  * @short A singleton class responsible for downloading, updating and
@@ -84,6 +96,9 @@ private:
         QMap<QString, QString> contents; ///< checksum map for download verification
         QList<QUrl> knownContentsUrls; ///< store already tried upstream Contents files (for infinite loop protection)
 
+        GCompris::ResourceType resourceType = GCompris::ResourceType::NONE;
+        QVariantMap extraInfos = {};
+
         qint64 bytesReceived;
         qint64 bytesTotal;
         bool downloadFinished;
@@ -95,12 +110,15 @@ private:
             bytesTotal(0),
             downloadFinished(false),
             downloadResult(0) { }
+        explicit DownloadJob(const GCompris::ResourceType rt, const QVariantMap &extra = {}) :
+            resourceType(rt), extraInfos(extra) { }
     } DownloadJob;
 
     QList<DownloadJob *> activeJobs; ///< track active jobs to allow for parallel downloads
     QMutex jobsMutex; ///< not sure if we need to expect concurrent access, better lockit!
 
     static const QString contentsFilename;
+    static const QString localFolderForData;
     static const QCryptographicHash::Algorithm hashMethod = QCryptographicHash::Md5;
 
     QList<QString> registeredResources;
@@ -108,6 +126,8 @@ private:
 
     QNetworkAccessManager accessManager;
     QUrl serverUrl;
+
+    QMap<QString, QString> localeToVoiceFilenames; ///< locale to filename
 
     /**
      * Get the platform-specific path storing downloaded resources.
@@ -233,6 +253,8 @@ public:
      */
     Q_INVOKABLE QString getVoicesResourceForLocale(const QString &locale) const;
 
+    Q_INVOKABLE QString getResourcePath(/*const GCompris::ResourceType &*/ int rt, const QVariantMap &data) const;
+
     // @returns A relative background music resource path.
     Q_INVOKABLE QString getBackgroundMusicResources() const;
     /**
@@ -242,6 +264,7 @@ public:
      */
     Q_INVOKABLE bool haveLocalResource(const QString &path) const;
 
+    Q_INVOKABLE void initializeVoices();
     /**
      * Whether any download is currently running.
      */
@@ -302,6 +325,7 @@ public Q_SLOTS:
      * @returns success
      */
     Q_INVOKABLE bool updateResource(const QString &path);
+    Q_INVOKABLE bool updateResource(const GCompris::ResourceType &rt);
 
     /**
      * Download a resource specified by the relative resource @p path and
@@ -316,6 +340,7 @@ public Q_SLOTS:
      * @returns success
      */
     Q_INVOKABLE bool downloadResource(const QString &path);
+    Q_INVOKABLE bool downloadResource(int rt, const QVariantMap &extra = {});
 
     /**
      * Shutdown DownloadManager instance.

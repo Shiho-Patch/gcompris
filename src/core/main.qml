@@ -215,21 +215,24 @@ Window {
 
     function checkWordset() {
         var wordset = ApplicationSettings.wordset
-        if(wordset === '')
+        if(wordset === '' || wordset == 'data3/words/words-webp.rcc')
             // Maybe the wordset has been bundled or copied manually
             // we have to register it if we find it.
-            wordset = 'data2/words/words-webp.rcc'
+            wordset = DownloadManager.getResourcePath(GCompris.WORDSET, {})
 
         // check for words-webp.rcc:
         if (DownloadManager.isDataRegistered("words-webp")) {
+            print("DownloadManager.isDataRegistered(words-webp)")
             // words-webp.rcc is already registered -> nothing to do
         } else if(DownloadManager.haveLocalResource(wordset)) {
+            print("DownloadManager.haveLocalResource(wordset)")
             // words-webp.rcc is there -> register old file first
             // then try to update in the background
             if(DownloadManager.updateResource(wordset)) {
                 ApplicationSettings.wordset = wordset
             }
         } else if(ApplicationSettings.useWordset) { // Only if external wordset is enabled
+            print("ApplicationSettings.useWordset")
             // words-webp.rcc has not been downloaded yet -> ask for download
             wordSetDownloaded = false;
         }
@@ -285,11 +288,11 @@ Window {
                 qsTr("Yes"),
                 function() {
                     if(!voicesDownloaded)
-                        DownloadManager.downloadResource(DownloadManager.getVoicesResourceForLocale(ApplicationSettings.locale));
+                        DownloadManager.downloadResource(GCompris.VOICES, {"locale": ApplicationInfo.getVoicesLocale(ApplicationSettings.locale)});
                     if(!wordSetDownloaded)
-                        DownloadManager.downloadResource('data2/words/words-webp.rcc');
+                        DownloadManager.downloadResource(GCompris.WORDSET);
                     if(!musicDownloaded)
-                        DownloadManager.downloadResource(DownloadManager.getBackgroundMusicResources());
+                        DownloadManager.downloadResource(GCompris.BACKGROUND_MUSIC);
                     var downloadDialog = Core.showDownloadDialog(pageView.currentItem, {});
                 },
                 qsTr("No"), null,
@@ -335,6 +338,7 @@ Window {
              );
         }
         else {
+            DownloadManager.initializeVoices();
             // Register voices-resources for current locale, updates/downloads only if
             // not prohibited by the settings
             if(!DownloadManager.areVoicesRegistered()) {
@@ -344,8 +348,8 @@ Window {
 
             checkWordset();
 
-            if(ApplicationSettings.useWordset && DownloadManager.updateResource('data2/words/words-webp.rcc')) {
-                ApplicationSettings.wordset = 'data2/words/words-webp.rcc'
+            if(ApplicationSettings.useWordset && DownloadManager.updateResource(GCompris.WORDS)) {
+                ApplicationSettings.wordset = 'data3/words/words-webp.rcc'
             }
 
             checkBackgroundMusic();

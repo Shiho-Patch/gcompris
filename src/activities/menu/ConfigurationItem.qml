@@ -144,7 +144,8 @@ Item {
 
                 onClicked: {
                     if (DownloadManager.downloadResource(
-                            DownloadManager.getVoicesResourceForLocale(dialogConfig.languages[languageBox.currentIndex].locale)))
+                            GCompris.VOICES,
+                           {"locale": ApplicationInfo.getVoicesLocale(dialogConfig.languages[languageBox.currentIndex].locale)}))
                     {
                         var downloadDialog = Core.showDownloadDialog(pageView.currentItem, {});
                     }
@@ -198,7 +199,8 @@ Item {
             text: qsTr("Download background music")
 
             onClicked: {
-                if(DownloadManager.downloadResource(DownloadManager.getBackgroundMusicResources()))
+                print("click bgmusic");
+                if(DownloadManager.downloadResource(GCompris.BACKGROUND_MUSIC))
                     var downloadDialog = Core.showDownloadDialog(pageView.currentItem, {});
             }
         }
@@ -315,7 +317,7 @@ Item {
             text: qsTr("Download full word image set")
 
             onClicked: {
-                if(DownloadManager.downloadResource("data2/words/words-webp.rcc"))
+                if(DownloadManager.downloadResource(GCompris.WORDSET))
                     var downloadDialog = Core.showDownloadDialog(pageView.currentItem, {});
             }
         }
