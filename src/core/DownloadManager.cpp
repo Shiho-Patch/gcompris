@@ -21,9 +21,10 @@
 #include <QDirIterator>
 #include <QCoreApplication>
 
-const QString DownloadManager::contentsFilename = QStringLiteral("Contents");
+const QString DownloadManager::contentsFilename = QLatin1String("Contents");
 DownloadManager *DownloadManager::_instance = nullptr;
 
+const QString DownloadManager::localFolderForData = QLatin1String("data3/");
 /* Public interface: */
 
 DownloadManager::DownloadManager() :
@@ -113,15 +114,48 @@ void DownloadManager::abortDownloads()
     }
 }
 
+void DownloadManager::initializeVoices() {
+    const QStringList files = {
+            localFolderForData+QLatin1String("voices-" COMPRESSED_AUDIO "/Contents"),
+            localFolderForData+QLatin1String("backgroundMusic/Contents"),
+            localFolderForData+QLatin1String("words/Contents")
+    };
+    for(const QString &contentsFolder: files) {
+        QFileInfo fi(QString(getSystemDownloadPath() + '/' + contentsFolder));
+        qDebug() << fi.filePath();
+        if(fi.exists()) {
+            DownloadJob *job = new DownloadJob(QUrl{});
+            job->file.setFileName(fi.filePath());
+            parseContents(job);
+        }
+        else {
+            qDebug() << fi.filePath() << "does not exist, cannot parse Contents";
+        }
+    }
+    /*for(const QString &contentsFilePath: {
+            localFolderForData+QLatin1String("voices-" COMPRESSED_AUDIO "/Contents"),
+            localFolderForData+QLatin1String("backgroundMusic/Contents"),
+            localFolderForData+QLatin1String("words/Contents")
+        }) {
+        QUrl url(serverUrl.toString() + '/' + contentsFilePath);
+        DownloadJob *job = new DownloadJob(url);
+        qDebug() << "Download" << contentsFilePath;
+        //job->file.setFileName(contentsFilePath);
+        download(job);
+        parseContents(job);
+    }*/
+}
+
 QString DownloadManager::getVoicesResourceForLocale(const QString &locale) const
 {
-    return QString("data2/voices-" COMPRESSED_AUDIO "/voices-%1.rcc")
-        .arg(ApplicationInfo::getInstance()->getVoicesLocale(locale));
+    const QString localeName = ApplicationInfo::getInstance()->getVoicesLocale(locale);
+    qDebug() << "Get voices for " << locale << ", " << localeName;
+    return localFolderForData + QString("voices-" COMPRESSED_AUDIO "/%1").arg(localeToVoiceFilenames[localeName]);
 }
 
 QString DownloadManager::getBackgroundMusicResources() const
 {
-    return QString("data2/backgroundMusic/backgroundMusic-" COMPRESSED_AUDIO ".rcc");
+    return getResourcePath(GCompris::ResourceType::BACKGROUND_MUSIC, {});
 }
 
 inline QString DownloadManager::getAbsoluteResourcePath(const QString &path) const
@@ -152,36 +186,55 @@ bool DownloadManager::haveLocalResource(const QString &path) const
     return (!getAbsoluteResourcePath(path).isEmpty());
 }
 
-bool DownloadManager::updateResource(const QString &path)
-{
-    if (checkDownloadRestriction())
-        return downloadResource(path); // check for updates and register
+QString DownloadManager::getResourcePath(/*const GCompris::ResourceType &rt*/ int rt, const QVariantMap &data) const {
+    // qDebug() << "getResourcePath" << GCompris::ResourceType(rt) << localeToVoiceFilenames << data["locale"].toString();
+    switch(rt) {
+    case GCompris::ResourceType::WORDSET:
+        return localFolderForData + "words/" + localeToVoiceFilenames["words"];
+        break;
+    case GCompris::ResourceType::BACKGROUND_MUSIC:
+        return localFolderForData + "backgroundMusic/" + localeToVoiceFilenames["backgroundMusic-" COMPRESSED_AUDIO];
+        break;
+    case GCompris::ResourceType::VOICES:
+        return localFolderForData + "voices-" + COMPRESSED_AUDIO + '/' + localeToVoiceFilenames[data["locale"].toString()];
+        break;
+    }
+    return QString();
+}
 
-    QString absPath = getAbsoluteResourcePath(path);
+bool DownloadManager::updateResource(/*const GCompris::ResourceType &*/int rt, const QVariantMap &extra) {
+    qDebug() << "updateResource" << GCompris::ResourceType(rt) << extra;
+
+    if (checkDownloadRestriction())
+        return downloadResource(rt, extra); // check for updates and register
+
+    QString resourcePath = getResourcePath(rt, extra);
+    QString absPath = getAbsoluteResourcePath(getResourcePath(rt, extra));
     // automatic download prohibited -> register if available
     if (!absPath.isEmpty())
         return registerResourceAbsolute(absPath);
 
     qDebug() << "No such local resource and download prohibited: "
-             << path;
+             << absPath;
     return false;
 }
 
-bool DownloadManager::downloadResource(const QString &path)
+bool DownloadManager::downloadResource(int rt, const QVariantMap &extra)
 {
+    qDebug() << "downloadResource" << GCompris::ResourceType(rt) << extra;
     DownloadJob *job = nullptr;
     {
-        QMutexLocker locker(&jobsMutex);
+        /*TODO Check if necessary
+          QMutexLocker locker(&jobsMutex);
         QUrl url(serverUrl.toString() + '/' + path);
         if (getJobByUrl_locked(url) != nullptr) {
             qDebug() << "Download of" << url << "is already running, skipping second attempt.";
             return false;
-        }
-        job = new DownloadJob(url);
+        }*/
+        job = new DownloadJob(GCompris::ResourceType(rt), extra);
         activeJobs.append(job);
     }
 
-    qDebug() << "Downloading resource file" << path;
     if (!download(job)) {
         QMutexLocker locker(&jobsMutex);
         activeJobs.removeOne(job);
@@ -209,16 +262,34 @@ bool DownloadManager::download(DownloadJob *job)
     QNetworkRequest request;
 
     // First download Contents file for verification if not yet done:
-    if (!job->contents.contains(job->url.fileName())) {
-        int len = job->url.fileName().length();
-        QUrl contentsUrl = QUrl(job->url.toString().remove(job->url.toString().length() - len, len)
-                                + contentsFilename);
+    if (!job->contents.contains(job->url.fileName()) /*|| job->url.fileName().contains("Contents")*/) {
+        QUrl contentsUrl;
+        if(!job->url.isEmpty()) {
+            int len = job->url.fileName().length();
+            contentsUrl = QUrl(job->url.toString().remove(job->url.toString().length() - len, len)
+                               + contentsFilename);
+        }
+        else {
+            switch(job->resourceType) {
+            case GCompris::ResourceType::BACKGROUND_MUSIC:
+                contentsUrl = QUrl(serverUrl.toString() + '/' + localFolderForData + "backgroundMusic/" + contentsFilename);
+                break;
+            case GCompris::ResourceType::VOICES:
+                contentsUrl = QUrl(serverUrl.toString() + '/' + localFolderForData + "voices-" COMPRESSED_AUDIO + '/' + contentsFilename);
+                break;
+            case GCompris::ResourceType::WORDSET:
+                contentsUrl = QUrl(serverUrl.toString() + '/' + localFolderForData + "words/" + contentsFilename);
+                break;
+            }
+        }
+        qDebug() << "knownContents" << job->knownContentsUrls;
+        qDebug() << "Contents url:" << contentsUrl;
         if (!job->knownContentsUrls.contains(contentsUrl)) {
             // Note: need to track already tried Contents files or we can end
             // up in an infinite loop if corresponding Contents file does not
             // exist upstream
             job->knownContentsUrls.append(contentsUrl);
-            // qDebug() << "Postponing rcc download, first fetching Contents" << contentsUrl;
+            qDebug() << "Postponing rcc download, first fetching Contents" << contentsUrl;
             job->queue.prepend(job->url);
             job->url = contentsUrl;
         }
@@ -242,7 +313,7 @@ bool DownloadManager::download(DownloadJob *job)
 
     // start download:
     request.setUrl(job->url);
-    // qDebug() << "Now downloading" << job->url << "to" << fi.filePath() << "...";
+    qDebug() << "Now downloading" << job->url << "to" << fi.filePath() << "...";
     QNetworkReply *reply = accessManager.get(request);
     job->reply = reply;
     connect(reply, SIGNAL(finished()), this, SLOT(finishDownload()));
@@ -373,6 +444,26 @@ bool DownloadManager::parseContents(DownloadJob *job)
             return false;
         }
         job->contents[parts[1]] = parts[0];
+        if(parts[1].startsWith(QLatin1String("voices"))) {
+            QString locale = parts[1];
+            locale.remove(0, locale.indexOf('-')+1); // Remove "voices-" prefix
+            locale = locale.left(locale.indexOf('-')); // Remove the date and ".rcc" suffix
+            // Retrieve locale from filename
+            localeToVoiceFilenames[locale] = parts[1];
+            qDebug() << "Contents: " << locale << " -> " << parts[1];
+        }
+        else if(parts[1].startsWith(QLatin1String("words"))) {
+            QString type = parts[1];
+            type = type.left(type.indexOf('-'));
+            localeToVoiceFilenames[type] = parts[1];
+            qDebug() << "Contents: " << type << " -> " << parts[1];
+        }
+        else {
+            QString type = parts[1];
+            type = type.section('-', 0, 1); // keep backgroundMusic-$CA
+            localeToVoiceFilenames[type] = parts[1];
+            qDebug() << "Contents: " << type << " -> " << parts[1];
+        }
         // qDebug() << "Contents: " << parts[1] << " -> " << parts[0];
     }
     job->file.close();
@@ -582,7 +673,11 @@ void DownloadManager::finishDownload()
     // try next:
     while (!job->queue.isEmpty()) {
         job->url = job->queue.takeFirst();
-        QString relPath = getRelativeResourcePath(getFilenameForUrl(job->url));
+        qDebug() << "Next download" << job->url;
+        if(job->url.isEmpty() && job->resourceType != GCompris::ResourceType::NONE) {
+           job->url = QUrl(serverUrl.toString() + '/' + getResourcePath(job->resourceType, job->extraInfos));
+        }
+       QString relPath = getRelativeResourcePath(getFilenameForUrl(job->url));
         // check in each resource-path for an up2date rcc file:
         for (const QString &base: getSystemResourcePaths()) {
             QString filename = base + '/' + relPath;

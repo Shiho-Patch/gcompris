@@ -120,6 +120,7 @@ function applyImgPrefix(dataset) {
  * Helper to load a dataset
  */
 function loadDataset(parser, resourceUrl, locale) {
+    print("LOAD", GCompris.ApplicationSettings.useExternalWordset())
     var wordset = GCompris.ApplicationSettings.useExternalWordset() ? "words.json" : "words_sample.json";
 
     var dataset = load(parser, resourceUrl, wordset,
