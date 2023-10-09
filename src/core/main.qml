@@ -220,20 +220,17 @@ Window {
             // we have to register it if we find it.
             wordset = DownloadManager.getResourcePath(GCompris.WORDSET, {})
 
-        print("wordset", wordset)
         // check for words-webp.rcc:
         if (DownloadManager.isDataRegistered("words-webp")) {
             print("DownloadManager.isDataRegistered(words-webp)")
             // words-webp.rcc is already registered -> nothing to do
         } else if(DownloadManager.haveLocalResource(wordset)) {
-            print("DownloadManager.haveLocalResource(wordset)")
             // words-webp.rcc is there -> register old file first
             // then try to update in the background
             if(DownloadManager.updateResource(GCompris.WORDSET, {})) {
                 ApplicationSettings.wordset = wordset
             }
         } else if(ApplicationSettings.useWordset) { // Only if external wordset is enabled
-            print("ApplicationSettings.useWordset")
             // words-webp.rcc has not been downloaded yet -> ask for download
             wordSetDownloaded = false;
         }

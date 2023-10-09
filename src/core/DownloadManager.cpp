@@ -137,7 +137,7 @@ QString DownloadManager::getVoicesResourceForLocale(const QString &locale) const
 {
     const QString localeName = ApplicationInfo::getInstance()->getVoicesLocale(locale);
     qDebug() << "Get voices for " << locale << ", " << localeName;
-    return localFolderForData + QString("voices-" COMPRESSED_AUDIO "/%1").arg(contentsToLocalResourcePath[localeName]);
+    return localFolderForData + QString("voices-" COMPRESSED_AUDIO "/%1").arg(resourceTypeToLocalFileName[localeName]);
 }
 
 QString DownloadManager::getBackgroundMusicResources() const
@@ -174,16 +174,16 @@ bool DownloadManager::haveLocalResource(const QString &path) const
 }
 
 QString DownloadManager::getResourcePath(/*const GCompris::ResourceType &rt*/ int rt, const QVariantMap &data) const {
-    // qDebug() << "getResourcePath" << GCompris::ResourceType(rt) << contentsToLocalResourcePath << data["locale"].toString();
+    // qDebug() << "getResourcePath" << GCompris::ResourceType(rt) << resourceTypeToLocalFileName << data["locale"].toString();
     switch(rt) {
     case GCompris::ResourceType::WORDSET:
-        return localFolderForData + "words/" + contentsToLocalResourcePath["words"];
+        return localFolderForData + "words/" + resourceTypeToLocalFileName["words"];
         break;
     case GCompris::ResourceType::BACKGROUND_MUSIC:
-        return localFolderForData + "backgroundMusic/" + contentsToLocalResourcePath["backgroundMusic-" COMPRESSED_AUDIO];
+        return localFolderForData + "backgroundMusic/" + resourceTypeToLocalFileName["backgroundMusic-" COMPRESSED_AUDIO];
         break;
     case GCompris::ResourceType::VOICES:
-        return localFolderForData + "voices-" + COMPRESSED_AUDIO + '/' + contentsToLocalResourcePath[data["locale"].toString()];
+        return localFolderForData + "voices-" + COMPRESSED_AUDIO + '/' + resourceTypeToLocalFileName[data["locale"].toString()];
         break;
     }
     return QString();
@@ -433,19 +433,19 @@ bool DownloadManager::parseContents(DownloadJob *job)
             locale.remove(0, locale.indexOf('-')+1); // Remove "voices-" prefix
             locale = locale.left(locale.indexOf('-')); // Remove the date and ".rcc" suffix
             // Retrieve locale from filename
-            contentsToLocalResourcePath[locale] = parts[1];
+            resourceTypeToLocalFileName[locale] = parts[1];
             qDebug() << "Contents: " << locale << " -> " << parts[1];
         }
         else if(parts[1].startsWith(QLatin1String("words"))) {
             QString type = parts[1];
             type = type.left(type.indexOf('-'));
-            contentsToLocalResourcePath[type] = parts[1];
+            resourceTypeToLocalFileName[type] = parts[1];
             qDebug() << "Contents: " << type << " -> " << parts[1];
         }
         else {
             QString type = parts[1];
             type = type.section('-', 0, 1); // keep backgroundMusic-$CA
-            contentsToLocalResourcePath[type] = parts[1];
+            resourceTypeToLocalFileName[type] = parts[1];
             qDebug() << "Contents: " << type << " -> " << parts[1];
         }
         // qDebug() << "Contents: " << parts[1] << " -> " << parts[0];

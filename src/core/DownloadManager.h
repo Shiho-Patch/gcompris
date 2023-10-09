@@ -121,7 +121,7 @@ private:
     QNetworkAccessManager accessManager;
     QUrl serverUrl;
 
-    QMap<QString, QString> contentsToLocalResourcePath; ///< Key constructed from Contents file, values are the filenames in local
+    QMap<QString, QString> resourceTypeToLocalFileName; ///< Key constructed from Contents file, values are the filenames in local
 
     /**
      * Get the platform-specific path storing downloaded resources.
