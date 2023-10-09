@@ -205,7 +205,7 @@ function checkAnswer() {
     answerKeys = [];
 
     if(invalidCircuit){
-        if(items.currentLevel === 2) {
+        if(items.currentLevel === 1) {
         //special case for level 2 to teach voltage source loop
             items.bonus.good('gnu');
             processingAnswer = false;
