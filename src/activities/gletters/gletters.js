@@ -103,7 +103,7 @@ function start(items_, uppercaseOnly_,  _mode, speedSetting_) {
     // If wordlist is empty, we try to load from short locale and if not present again, we switch to default one
     var localeUnderscoreIndex = locale.indexOf('_')
     // probably exist a better way to see if the list is empty
-    if(items.wordlist.numberOfLevel == 0) {
+    if(items.wordlist.maxLevel == 0) {
         var localeShort;
         // We will first look again for locale xx (without _XX if exist)
         if(localeUnderscoreIndex > 0) {
