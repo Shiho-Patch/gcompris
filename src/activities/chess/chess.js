@@ -15,7 +15,6 @@
 
 var url = "qrc:/gcompris/src/activities/chess/resource/"
 
-var currentLevel
 var numberOfLevel
 var items
 var state
