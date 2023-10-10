@@ -197,7 +197,7 @@ ActivityBase {
             searchTextField.focus = false
 
             pageView.pushElement(activityLoader.item)
-            ActivityInfoTree.startingLevel = 0
+            ActivityInfoTree.startingLevel = -1
         }
 
         Loader {

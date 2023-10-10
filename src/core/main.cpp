@@ -309,12 +309,12 @@ int main(int argc, char *argv[])
     // Start on specific activity
     if (parser.isSet(clStartOnActivity)) {
         QString startingActivity = parser.value(clStartOnActivity);
-        int startingLevel = 1;
+        int startingLevel = 0;
         if(parser.isSet(clStartOnLevel)) {
             bool isNumber = false;
             startingLevel = parser.value(clStartOnLevel).toInt(&isNumber);
-            if(!isNumber || startingLevel < 1) {
-                startingLevel = 1;
+            if(!isNumber || startingLevel < 0) {
+                startingLevel = 0;
             }
         }
         // internally, levels start at 0

@@ -41,7 +41,7 @@ function shuffle(o) {
  */
 function getInitialLevel(numberOfLevel) {
     var level = 0;
-    if(GCompris.ActivityInfoTree.startingLevel < numberOfLevel) {
+    if(GCompris.ActivityInfoTree.startingLevel > 0 && GCompris.ActivityInfoTree.startingLevel < numberOfLevel) {
         level = GCompris.ActivityInfoTree.startingLevel;
     }
     return level;
