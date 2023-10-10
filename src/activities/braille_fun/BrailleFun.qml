@@ -160,7 +160,7 @@ ActivityBase {
                                 onBrailleCharChanged: {
                                     inner.brailleChar = ins.brailleChar
                                     var answerString = "" ;
-                                    for(var i = 0 ; i < Activity.currentLevel + 1 ; i++ ) {
+                                    for(var i = 0 ; i < items.currentLevel + 1 ; i++ ) {
                                         answerString = answerString + cardRepeater.itemAt(i).brailleChar;
                                     }
                                     if(answerString === items.question) {
