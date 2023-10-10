@@ -14,7 +14,6 @@
 
 var url = "qrc:/gcompris/src/activities/checkers/resource/"
 
-var currentLevel
 var numberOfLevel = 5
 var items
 var state
