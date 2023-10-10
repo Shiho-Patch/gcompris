@@ -122,7 +122,9 @@ function start(items_) {
     }
     numberOfLevel = dataset.length;
 
-    items.currentLevel = Core.getInitialLevel(numberOfLevel);
+    if(GCompris.ActivityInfoTree.startingLevel != -1) {
+        items.currentLevel = Core.getInitialLevel(numberOfLevel);
+    }
 
     reconfigureScene();
 }
