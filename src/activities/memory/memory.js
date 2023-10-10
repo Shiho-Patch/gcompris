@@ -16,7 +16,6 @@
 var url = "qrc:/gcompris/src/activities/memory/resource/"
 
 var items
-var currentLevel
 var numberOfLevel
 var nbOfPair
 var cardLeft
