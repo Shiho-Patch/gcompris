@@ -160,6 +160,10 @@ ActivityBase {
                                 onBrailleCharChanged: {
                                     inner.brailleChar = ins.brailleChar
                                     var answerString = "" ;
+                                    if(brailleChar == "") {
+                                        // fix TypeError on level change
+                                        return
+                                    }
                                     for(var i = 0 ; i < items.currentLevel + 1 ; i++ ) {
                                         answerString = answerString + cardRepeater.itemAt(i).brailleChar;
                                     }
