@@ -18,7 +18,6 @@ var url = "qrc:/gcompris/src/activities/money/resource/"
 // We create 3 prices categories to make the game more realistic.
 // List of images to use in the game (cheap objects)
 
-var currentLevel
 var numberOfLevel
 var dataset
 var items
