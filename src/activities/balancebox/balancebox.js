@@ -94,8 +94,10 @@ function start(items_) {
             }
         }
         var levelsFile;
-        if (items.levelSet === "user" && items.file.exists(items.filePath))
+        if (items.levelSet === "user" && items.file.exists(items.filePath)) {
             levelsFile = items.filePath;
+            items.currentLevel = 0
+        }
         else {
             if(items.levelSet === "user") {
                 Core.showMessageDialog(items.background,
