@@ -346,9 +346,7 @@ Window {
             DownloadManager.initializeVoices();
             // Register voices-resources for current locale, updates/downloads only if
             // not prohibited by the settings
-            if(!DownloadManager.areVoicesRegistered(ApplicationSettings.locale)) {
-                DownloadManager.updateResource(GCompris.VOICES, {"locale": ApplicationInfo.getVoicesLocale(ApplicationSettings.locale)});
-            }
+            DownloadManager.updateResource(GCompris.VOICES, {"locale": ApplicationInfo.getVoicesLocale(ApplicationSettings.locale)});
 
             checkWordset();
 
