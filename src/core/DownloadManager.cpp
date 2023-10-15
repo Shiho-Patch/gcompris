@@ -121,7 +121,7 @@ void DownloadManager::initializeVoices() {
             localFolderForData+QLatin1String("words/Contents")
     };
     for(const QString &contentsFolder: files) {
-        QFileInfo fi(QString(getSystemDownloadPath() + '/' + contentsFolder));
+        QFileInfo fi(getAbsoluteResourcePath(contentsFolder));
         if(fi.exists()) {
             DownloadJob *job = new DownloadJob(GCompris::ResourceType::NONE);
             job->file.setFileName(fi.filePath());
@@ -177,32 +177,36 @@ QString DownloadManager::getResourcePath(/*const GCompris::ResourceType &rt*/ in
     // qDebug() << "getResourcePath" << GCompris::ResourceType(rt) << resourceTypeToLocalFileName << data["locale"].toString();
     switch(rt) {
     case GCompris::ResourceType::WORDSET:
-        return localFolderForData + "words/" + resourceTypeToLocalFileName["words"];
+        if(resourceTypeToLocalFileName.contains("words")) {
+            return localFolderForData + "words/" + resourceTypeToLocalFileName["words"];
+        }
         break;
     case GCompris::ResourceType::BACKGROUND_MUSIC:
-        return localFolderForData + "backgroundMusic/" + resourceTypeToLocalFileName["backgroundMusic-" COMPRESSED_AUDIO];
+        if(resourceTypeToLocalFileName.contains("backgroundMusic-" COMPRESSED_AUDIO)) {
+            return localFolderForData + "backgroundMusic/" + resourceTypeToLocalFileName["backgroundMusic-" COMPRESSED_AUDIO];
+        }
         break;
     case GCompris::ResourceType::VOICES:
-        return localFolderForData + "voices-" + COMPRESSED_AUDIO + '/' + resourceTypeToLocalFileName[data["locale"].toString()];
+        if(resourceTypeToLocalFileName.contains(data["locale"].toString())) {
+            return localFolderForData + "voices-" + COMPRESSED_AUDIO + '/' + resourceTypeToLocalFileName[data["locale"].toString()];
+        }
         break;
     }
     return QString();
 }
 
 bool DownloadManager::updateResource(/*const GCompris::ResourceType &*/int rt, const QVariantMap &extra) {
-    qDebug() << "updateResource" << GCompris::ResourceType(rt) << extra;
-
     if (checkDownloadRestriction())
         return downloadResource(rt, extra); // check for updates and register
 
     QString resourcePath = getResourcePath(rt, extra);
     QString absPath = getAbsoluteResourcePath(getResourcePath(rt, extra));
     // automatic download prohibited -> register if available
-    if (!absPath.isEmpty())
+    if (!resourcePath.isEmpty())
         return registerResourceAbsolute(absPath);
 
     qDebug() << "No such local resource and download prohibited: "
-             << absPath;
+             << GCompris::ResourceType(rt) << extra;
     return false;
 }
 
@@ -265,6 +269,8 @@ bool DownloadManager::download(DownloadJob *job)
                 break;
             case GCompris::ResourceType::WORDSET:
                 contentsUrl = QUrl(serverUrl.toString() + '/' + localFolderForData + "words/" + contentsFilename);
+                break;
+            default:
                 break;
             }
         }
