@@ -36,14 +36,14 @@ DOWNLOAD_WORDS = "words" in ALL_ASSETS
 DOWNLOAD_FULL = "full" in ALL_ASSETS
 DOWNLOAD_MUSIC = "music" in ALL_ASSETS
 
-os.makedirs(OUTPUT_FOLDER, exist_ok=True);
+os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 
 if DOWNLOAD_WORDS:
     ALL_ASSETS.remove("words")
     subfolder="words/"
     key="words-webp"
     out=OUTPUT_FOLDER+subfolder
-    os.makedirs(out, exist_ok=True);
+    os.makedirs(out, exist_ok=True)
     CONTENTS_FILE = out+"Contents"
     download_file(DOWNLOAD_PATH+subfolder+"Contents", out)
     rcc_line = ""
@@ -59,7 +59,7 @@ if DOWNLOAD_FULL:
     subfolder=""
     key=AUDIO_FORMAT
     out=OUTPUT_FOLDER+subfolder
-    os.makedirs(out, exist_ok=True);
+    os.makedirs(out, exist_ok=True)
     CONTENTS_FILE = out+"Contents"
     download_file(DOWNLOAD_PATH+subfolder+"Contents", out)
     rcc_line = ""
@@ -75,7 +75,7 @@ if DOWNLOAD_MUSIC:
     subfolder="backgroundMusic/"
     key=AUDIO_FORMAT
     out=OUTPUT_FOLDER+subfolder
-    os.makedirs(out, exist_ok=True);
+    os.makedirs(out, exist_ok=True)
     CONTENTS_FILE = out+"Contents"
     download_file(DOWNLOAD_PATH+subfolder+"Contents", out)
     rcc_line = ""
@@ -87,10 +87,10 @@ if DOWNLOAD_MUSIC:
     download_file(DOWNLOAD_PATH+subfolder+rcc_line, out)
 
 if ALL_ASSETS:
-    download_file(DOWNLOAD_PATH+"voices-"+AUDIO_FORMAT+"/Contents", out)
     subfolder="voices-"+AUDIO_FORMAT+"/"
     out=OUTPUT_FOLDER+subfolder
-    os.makedirs(out, exist_ok=True);
+    download_file(DOWNLOAD_PATH+subfolder+"/Contents", out)
+    os.makedirs(out, exist_ok=True)
     CONTENTS_FILE = out+"Contents"
     with open(CONTENTS_FILE) as f:
         lines = f.readlines()
@@ -100,5 +100,4 @@ if ALL_ASSETS:
             for line in lines:
                 if key in line:
                     rcc_line = line.split()[1]
-            lang_url = DOWNLOAD_PATH+subfolder+rcc_line
-            download_file(lang_url, out)
+            download_file(DOWNLOAD_PATH+subfolder+rcc_line, out)
