@@ -349,7 +349,8 @@ void ActivityInfoTree::registerResources()
     if (!QResource::registerResource(ApplicationInfo::getFilePath("activities.rcc")))
         qDebug() << "Failed to load the resource file activities.rcc";
 
-    if (QResource::registerResource(ApplicationSettings::getInstance()->cachePath() + "/data2/" + QString("full-%1.rcc").arg(COMPRESSED_AUDIO)))
+    // TODO Get the good filename. List + filter on full-$CA and take latest
+    if (QResource::registerResource(ApplicationSettings::getInstance()->cachePath() + "/data3/" + QString("full-%1-2023-10-07-17-29-00.rcc").arg(COMPRESSED_AUDIO)))
         qDebug() << "Registered the pre-download " << QString("full-%1.rcc").arg(COMPRESSED_AUDIO);
 }
 
