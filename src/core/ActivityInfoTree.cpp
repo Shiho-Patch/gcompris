@@ -9,6 +9,7 @@
  */
 #include "ActivityInfoTree.h"
 #include "ApplicationInfo.h"
+#include "DownloadManager.h"
 
 #include <QtDebug>
 #include <QQmlProperty>
@@ -350,8 +351,7 @@ void ActivityInfoTree::registerResources()
         qDebug() << "Failed to load the resource file activities.rcc";
 
     // TODO Get the good filename. List + filter on full-$CA and take latest
-    if (QResource::registerResource(ApplicationSettings::getInstance()->cachePath() + "/data3/" + QString("full-%1-2023-10-07-17-29-00.rcc").arg(COMPRESSED_AUDIO)))
-        qDebug() << "Registered the pre-download " << QString("full-%1.rcc").arg(COMPRESSED_AUDIO);
+    DownloadManager::getInstance()->registerFullRcc();
 }
 
 void ActivityInfoTree::filterBySearch(const QString &text)
