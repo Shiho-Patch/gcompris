@@ -154,7 +154,7 @@ QString DownloadManager::getVoicesResourceForLocale(const QString &locale) const
 {
     const QString localeName = ApplicationInfo::getInstance()->getVoicesLocale(locale);
     qDebug() << "Get voices for " << locale << ", " << localeName;
-    return localFolderForData + QString("voices-" COMPRESSED_AUDIO "/%1").arg(resourceTypeToLocalFileName[localeName]);
+    return getResourcePath(GCompris::ResourceType::VOICES, {{"locale", localeName}});
 }
 
 QString DownloadManager::getBackgroundMusicResources() const
@@ -561,7 +561,14 @@ bool DownloadManager::registerResourceAbsolute(const QString &filename)
  */
 bool DownloadManager::registerResource(const QString &filename)
 {
-    return registerResourceAbsolute(getAbsoluteResourcePath(filename));
+    QString absPath = getAbsoluteResourcePath(filename);
+    if(!absPath.isEmpty()) {
+        return registerResourceAbsolute(getAbsoluteResourcePath(filename));
+    }
+    else {
+        qDebug() << "Error while registering" << filename;
+        return false;
+    }
 }
 
 bool DownloadManager::isDataRegistered(const QString &data) const
@@ -686,9 +693,28 @@ void DownloadManager::finishDownload()
     while (!job->queue.isEmpty()) {
         job->url = job->queue.takeFirst();
         if(job->url.isEmpty() && job->resourceType != GCompris::ResourceType::NONE) {
-           job->url = QUrl(serverUrl.toString() + '/' + getResourcePath(job->resourceType, job->extraInfos));
+            QString nextDownload = getResourcePath(job->resourceType, job->extraInfos);
+            if(!nextDownload.isEmpty()) {
+                job->url = QUrl(serverUrl.toString() + '/' + nextDownload);
+            }
+            else {
+                if(job->resourceType == GCompris::ResourceType::VOICES) {
+                    const QString localeName = job->extraInfos["locale"].toString();
+                    const QLocale locale(localeName);
+                    Q_EMIT error(QNetworkReply::UnknownContentError,
+                                 QObject::tr("No voices found for %1.")
+                                 .arg(locale.nativeLanguageName()));
+                }
+                else {
+                    Q_EMIT error(QNetworkReply::UnknownContentError,
+                                 QObject::tr("No data found for %1.")
+                                 .arg(GCompris::ResourceType(job->resourceType)));
+                }
+                code = Error;
+                continue;
+            }
         }
-       QString relPath = getRelativeResourcePath(getFilenameForUrl(job->url));
+        QString relPath = getRelativeResourcePath(getFilenameForUrl(job->url));
         // check in each resource-path for an up2date rcc file:
         for (const QString &base: getSystemResourcePaths()) {
             QString filename = base + '/' + relPath;
