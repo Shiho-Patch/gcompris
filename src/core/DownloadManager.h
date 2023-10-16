@@ -238,6 +238,8 @@ public:
                                             QJSEngine *scriptEngine);
     static DownloadManager *getInstance();
 
+    void registerFullRcc();
+
     /**
      * Generates a relative voices resources file-path for a given @p locale.
      *
