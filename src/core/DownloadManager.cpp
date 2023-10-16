@@ -82,6 +82,23 @@ QObject *DownloadManager::downloadManagerProvider(QQmlEngine *engine,
     return getInstance();
 }
 
+void DownloadManager::registerFullRcc() {
+    QFileInfo fi(getAbsoluteResourcePath(localFolderForData+QLatin1String("Contents")));
+    if(fi.exists()) {
+        DownloadJob job(GCompris::ResourceType::NONE);
+        job.file.setFileName(fi.filePath());
+        parseContents(&job);
+        QString rccFile = getResourcePath(GCompris::ResourceType::FULL, {});
+        if(rccFile.isEmpty()) {
+            return;
+        }
+        fi = QFileInfo(getAbsoluteResourcePath(rccFile));
+        if(fi.exists()) {
+            registerResource(rccFile);
+        }
+    }
+}
+
 bool DownloadManager::downloadIsRunning() const
 {
     return !activeJobs.empty();
@@ -123,9 +140,9 @@ void DownloadManager::initializeVoices() {
     for(const QString &contentsFolder: files) {
         QFileInfo fi(getAbsoluteResourcePath(contentsFolder));
         if(fi.exists()) {
-            DownloadJob *job = new DownloadJob(GCompris::ResourceType::NONE);
-            job->file.setFileName(fi.filePath());
-            parseContents(job);
+            DownloadJob job(GCompris::ResourceType::NONE);
+            job.file.setFileName(fi.filePath());
+            parseContents(&job);
         }
         else {
             qDebug() << fi.filePath() << "does not exist, cannot parse Contents";
@@ -191,6 +208,11 @@ QString DownloadManager::getResourcePath(/*const GCompris::ResourceType &rt*/ in
             return localFolderForData + "voices-" + COMPRESSED_AUDIO + '/' + resourceTypeToLocalFileName[data["locale"].toString()];
         }
         break;
+    case GCompris::ResourceType::FULL:
+        if(resourceTypeToLocalFileName.contains("full-" COMPRESSED_AUDIO)) {
+            return localFolderForData + resourceTypeToLocalFileName["full-" COMPRESSED_AUDIO];
+        }
+        break;
     }
     return QString();
 }
@@ -200,7 +222,7 @@ bool DownloadManager::updateResource(/*const GCompris::ResourceType &*/int rt, c
         return downloadResource(rt, extra); // check for updates and register
 
     QString resourcePath = getResourcePath(rt, extra);
-    QString absPath = getAbsoluteResourcePath(getResourcePath(rt, extra));
+    QString absPath = getAbsoluteResourcePath(resourcePath);
     // automatic download prohibited -> register if available
     if (!resourcePath.isEmpty())
         return registerResourceAbsolute(absPath);
@@ -450,7 +472,7 @@ bool DownloadManager::parseContents(DownloadJob *job)
         }
         else {
             QString type = parts[1];
-            type = type.section('-', 0, 1); // keep backgroundMusic-$CA
+            type = type.section('-', 0, 1); // keep backgroundMusic-$CA or full-$CA
             resourceTypeToLocalFileName[type] = parts[1];
             qDebug() << "Contents: " << type << " -> " << parts[1];
         }
