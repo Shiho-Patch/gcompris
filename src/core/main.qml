@@ -243,20 +243,13 @@ Window {
         if(rccBackgroundMusic === '') {
             rccBackgroundMusic = ApplicationInfo.getBackgroundMusicFromRcc()
         }
-        if(music === '') {
-            music = DownloadManager.getBackgroundMusicResources()
+        if(music === '' || !DownloadManager.haveLocalResource(music)) {
             musicDownloaded = false;
         }
         // We have local music but it is not yet registered
-        else if(!DownloadManager.isDataRegistered("backgroundMusic") && DownloadManager.haveLocalResource(music)) {
+        else if(music !== "") {
             // We have music and automatic download is enabled. Download the music and register it
-            if(DownloadManager.updateResource(GCompris.BACKGROUND_MUSIC, {}) && DownloadManager.downloadIsRunning()) {
-                DownloadManager.registerResource(music)
-                rccBackgroundMusic = Core.shuffle(ApplicationInfo.getBackgroundMusicFromRcc())
-            }
-            else {
-                rccBackgroundMusic = ApplicationInfo.getBackgroundMusicFromRcc()
-            }
+            DownloadManager.updateResource(GCompris.BACKGROUND_MUSIC, {})
         }
         else if(ApplicationSettings.isBackgroundMusicEnabled && !DownloadManager.haveLocalResource(music)) {
             musicDownloaded = false;
@@ -272,21 +265,6 @@ Window {
                 DownloadManager.updateResource(GCompris.VOICES, {"locale": ApplicationSettings.locale});
             }
         }
-/*
-
-        if (DownloadManager.isDataRegistered("words-webp")) {
-            // words-webp.rcc is already registered -> nothing to do
-        } else if(wordset != "" && DownloadManager.haveLocalResource(wordset)) {
-            // words-webp.rcc is there -> register old file first
-            // then try to update in the background
-            if(DownloadManager.updateResource(GCompris.WORDSET, {})) {
-                ApplicationSettings.wordset = wordset
-            }
-        } else if(ApplicationSettings.useWordset) { // Only if external wordset is enabled
-            // words-webp.rcc has not been downloaded yet -> ask for download
-            wordSetDownloaded = false;
-        }
-*/
     }
 
     function initialAssetsDownload() {
@@ -370,6 +348,8 @@ Window {
             }
 
             checkBackgroundMusic();
+            DownloadManager.updateResource(GCompris.BACKGROUND_MUSIC, {});
+
             if(changelog.isNewerVersion(ApplicationSettings.lastGCVersionRan, ApplicationInfo.GCVersionCode)) {
                 lastGCVersionRanCopy = ApplicationSettings.lastGCVersionRan;
 

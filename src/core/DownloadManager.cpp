@@ -145,7 +145,7 @@ void DownloadManager::initializeVoices() {
             parseContents(&job);
         }
         else {
-            qDebug() << fi.filePath() << "does not exist, cannot parse Contents";
+            qDebug() << fi.filePath() << "does not exist, cannot parse Contents for "<< contentsFolder;
         }
     }
 }
