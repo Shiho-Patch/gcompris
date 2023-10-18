@@ -533,7 +533,7 @@ void ApplicationSettings::saveActivityProgress(const QString &activity, int prog
 
 bool ApplicationSettings::useExternalWordset()
 {
-    return !m_wordset.isEmpty() && DownloadManager::getInstance()->isDataRegistered("words-webp");
+    return DownloadManager::getInstance()->isDataRegistered("words-webp");
 }
 
 QObject *ApplicationSettings::applicationSettingsProvider(QQmlEngine *engine,
