@@ -218,12 +218,15 @@ function showDownloadDialog(parent, properties) {
  */
 function checkForVoices(parent)
 {
+    var messageText = qsTr("Missing sound files!") + '\n'
+                + qsTr("This activity uses language sound files, that are not yet installed on your system.")
+                + '\n';
+    if(GCompris.ApplicationInfo.isDownloadAllowed) {
+        messageText += qsTr("For downloading the needed sound files go to the preferences dialog.");
+    }
     if (!GCompris.DownloadManager.areVoicesRegistered()) {
         showMessageDialog(parent,
-                qsTr("Missing sound files!") + '\n'
-                + qsTr("This activity uses language sound files, that are not yet installed on your system.")
-                + '\n'
-                + qsTr("For downloading the needed sound files go to the preferences dialog."),
+                messageText,
                 "", null,
                 "", null,
                 null);
