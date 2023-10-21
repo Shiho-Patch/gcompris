@@ -261,9 +261,6 @@ Window {
     }
 
     function initialAssetsDownload() {
-        checkVoices();
-        checkWordset();
-        checkBackgroundMusic();
         var voicesLine = voicesDownloaded ? "" : ("<br>") + "-" + qsTr("Voices for your language");
         var wordSetLine = wordSetDownloaded ? "" : ("<br>") + "-" + qsTr("Full word image set");
         var musicLine = musicDownloaded ? "" : ("<br>") + "-" + qsTr("Background music");
@@ -305,8 +302,12 @@ Window {
                     + ", userDataPath=" + ApplicationSettings.userDataPath
                     + ")");
         DownloadManager.initializeVoices();
+
         if (ApplicationSettings.exeCount === 1 &&
                 !ApplicationSettings.isKioskMode) {
+            checkVoices();
+            checkWordset();
+            checkBackgroundMusic();
             // first run
             var dialog;
             dialog = Core.showMessageDialog(
