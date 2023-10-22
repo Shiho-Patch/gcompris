@@ -301,7 +301,7 @@ Item {
             id: enableAutomaticDownloadsBox
             width: dialogConfig.contentWidth
             checked: isAutomaticDownloadsEnabled
-            text: qsTr("Enable automatic downloads/updates of sound files")
+            text: qsTr("Enable automatic downloads/updates of external assets")
             visible: ApplicationInfo.isDownloadAllowed
             onCheckedChanged: {
                 isAutomaticDownloadsEnabled = checked;
