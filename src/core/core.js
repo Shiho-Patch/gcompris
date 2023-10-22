@@ -222,7 +222,7 @@ function checkForVoices(parent)
                 + qsTr("This activity uses language sound files, that are not yet installed on your system.")
                 + '\n';
     if(GCompris.ApplicationInfo.isDownloadAllowed) {
-        messageText += qsTr("For downloading the needed sound files go to the preferences dialog.");
+        messageText += qsTr("For downloading the needed sound files go to the Configuration dialog.");
     }
     if (!GCompris.DownloadManager.areVoicesRegistered()) {
         showMessageDialog(parent,
