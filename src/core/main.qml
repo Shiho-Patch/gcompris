@@ -256,7 +256,7 @@ Window {
             voicesDownloaded = false;
         else {
             if(voicesRcc !== "") {
-                DownloadManager.updateResource(GCompris.VOICES, {"locale": ApplicationSettings.locale});
+                DownloadManager.updateResource(GCompris.VOICES, {"locale": ApplicationInfo.getVoicesLocale(ApplicationSettings.locale)});
             }
         }
     }
