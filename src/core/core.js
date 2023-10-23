@@ -224,7 +224,7 @@ function checkForVoices(parent)
     if(GCompris.ApplicationInfo.isDownloadAllowed) {
         messageText += qsTr("For downloading the needed sound files go to the Configuration dialog.");
     }
-    if (!GCompris.DownloadManager.areVoicesRegistered()) {
+    if (!GCompris.DownloadManager.areVoicesRegistered(GCompris.ApplicationSettings.locale)) {
         showMessageDialog(parent,
                 messageText,
                 "", null,
