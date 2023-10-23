@@ -127,9 +127,8 @@ Item {
             property bool haveLocalResource: false
 
             function localeChanged() {
-                var language = dialogConfig.languages[languageBox.currentIndex].text;
-                var voicesRcc = DownloadManager.getVoicesResourceForLocale(dialogConfig.languages[languageBox.currentIndex].locale);
-                voicesRow.haveLocalResource = voicesRcc != "" && DownloadManager.haveLocalResource(voicesRcc)
+                var localeText = dialogConfig.languages[languageBox.currentIndex].locale;
+                voicesRow.haveLocalResource = DownloadManager.areVoicesRegistered(localeText)
             }
 
             Connections {

@@ -150,7 +150,7 @@ Window {
                 // Don't play welcome intro
                 welcomePlayed = true;
             }
-            else if (DownloadManager.areVoicesRegistered()) {
+            else if (DownloadManager.areVoicesRegistered(ApplicationSettings.locale)) {
                 delayedWelcomeTimer.playWelcome();
             }
             else {
