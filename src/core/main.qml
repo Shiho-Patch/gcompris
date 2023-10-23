@@ -276,7 +276,7 @@ Window {
             var dialog;
             dialog = Core.showMessageDialog(
                 pageView.currentItem,
-                qsTr("Do you want to download automaticall download and update the following external assets when starting GCompris?")
+                qsTr("Do you want to automatically download and update the following external assets when starting GCompris?")
                 + ("<br>")
                 + voicesLine
                 + wordSetLine
