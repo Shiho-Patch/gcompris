@@ -225,9 +225,8 @@ Window {
         var wordset = DownloadManager.getResourcePath(GCompris.WORDSET, {})
 
         // check for words-webp.rcc:
-        if (DownloadManager.isDataRegistered("words-webp")) {
-            // words-webp.rcc is already registered -> nothing to do
-        } else if(wordset != "" && DownloadManager.haveLocalResource(wordset)) {
+        if(wordset != "" && DownloadManager.haveLocalResource(wordset)) {
+            print("b")
             // words-webp.rcc is there -> register old file first
             // then try to update in the background
             if(DownloadManager.updateResource(GCompris.WORDSET, {})) {
