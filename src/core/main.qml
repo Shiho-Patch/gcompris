@@ -225,9 +225,8 @@ Window {
         var wordset = DownloadManager.getResourcePath(GCompris.WORDSET, {})
 
         // check for words-webp.rcc:
-        if (DownloadManager.isDataRegistered("words-webp")) {
-            // words-webp.rcc is already registered -> nothing to do
-        } else if(wordset != "" && DownloadManager.haveLocalResource(wordset)) {
+        if(wordset != "" && DownloadManager.haveLocalResource(wordset)) {
+            print("b")
             // words-webp.rcc is there -> register old file first
             // then try to update in the background
             if(DownloadManager.updateResource(GCompris.WORDSET, {})) {
@@ -263,15 +262,12 @@ Window {
             voicesDownloaded = false;
         else {
             if(voicesRcc !== "") {
-                DownloadManager.updateResource(GCompris.VOICES, {"locale": ApplicationSettings.locale});
+                DownloadManager.updateResource(GCompris.VOICES, {"locale": ApplicationInfo.getVoicesLocale(ApplicationSettings.locale)});
             }
         }
     }
 
     function initialAssetsDownload() {
-        checkVoices();
-        checkWordset();
-        checkBackgroundMusic();
         var voicesLine = voicesDownloaded ? "" : ("<br>") + "-" + qsTr("Voices for your language");
         var wordSetLine = wordSetDownloaded ? "" : ("<br>") + "-" + qsTr("Full word image set");
         var musicLine = musicDownloaded ? "" : ("<br>") + "-" + qsTr("Background music");
@@ -316,8 +312,18 @@ Window {
                     + ", userDataPath=" + ApplicationSettings.userDataPath
                     + ")");
         DownloadManager.initializeVoices();
+
+        // Register local full rcc if it exists. We don't try to check if there is one more up to date on the server, we register the one we have
+        var fullRccPath = DownloadManager.getResourcePath(GCompris.FULL, {});
+        if(fullRccPath != "") {
+            DownloadManager.registerResource(fullRccPath);
+        }
+
         if (ApplicationSettings.exeCount === 1 &&
                 !ApplicationSettings.isKioskMode) {
+            checkVoices();
+            checkWordset();
+            checkBackgroundMusic();
             // first run
             var dialog;
             dialog = Core.showMessageDialog(
