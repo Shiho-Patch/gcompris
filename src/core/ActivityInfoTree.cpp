@@ -9,7 +9,6 @@
  */
 #include "ActivityInfoTree.h"
 #include "ApplicationInfo.h"
-#include "DownloadManager.h"
 
 #include <QtDebug>
 #include <QQmlProperty>
@@ -349,9 +348,6 @@ void ActivityInfoTree::registerResources()
 
     if (!QResource::registerResource(ApplicationInfo::getFilePath("activities.rcc")))
         qDebug() << "Failed to load the resource file activities.rcc";
-
-    // TODO Get the good filename. List + filter on full-$CA and take latest
-    DownloadManager::getInstance()->registerFullRcc();
 }
 
 void ActivityInfoTree::filterBySearch(const QString &text)
