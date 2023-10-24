@@ -313,6 +313,12 @@ Window {
                     + ")");
         DownloadManager.initializeVoices();
 
+        // Register local full rcc if it exists. We don't try to check if there is one more up to date on the server, we register the one we have
+        var fullRccPath = DownloadManager.getResourcePath(GCompris.FULL, {});
+        if(fullRccPath != "") {
+            DownloadManager.registerResource(fullRccPath);
+        }
+
         if (ApplicationSettings.exeCount === 1 &&
                 !ApplicationSettings.isKioskMode) {
             checkVoices();
