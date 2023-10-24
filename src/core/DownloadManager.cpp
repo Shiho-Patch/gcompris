@@ -82,23 +82,6 @@ QObject *DownloadManager::downloadManagerProvider(QQmlEngine *engine,
     return getInstance();
 }
 
-void DownloadManager::registerFullRcc() {
-    QFileInfo fi(getAbsoluteResourcePath(localFolderForData+QLatin1String("Contents")));
-    if(fi.exists()) {
-        DownloadJob job(GCompris::ResourceType::NONE);
-        job.file.setFileName(fi.filePath());
-        parseContents(&job);
-        QString rccFile = getResourcePath(GCompris::ResourceType::FULL, {});
-        if(rccFile.isEmpty()) {
-            return;
-        }
-        fi = QFileInfo(getAbsoluteResourcePath(rccFile));
-        if(fi.exists()) {
-            registerResource(rccFile);
-        }
-    }
-}
-
 bool DownloadManager::downloadIsRunning() const
 {
     return !activeJobs.empty();
@@ -133,6 +116,7 @@ void DownloadManager::abortDownloads()
 
 void DownloadManager::initializeVoices() {
     const QStringList files = {
+            localFolderForData+QLatin1String("Contents"),
             localFolderForData+QLatin1String("voices-" COMPRESSED_AUDIO "/Contents"),
             localFolderForData+QLatin1String("backgroundMusic/Contents"),
             localFolderForData+QLatin1String("words/Contents")
