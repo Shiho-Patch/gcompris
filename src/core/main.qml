@@ -308,7 +308,7 @@ Window {
                     + ", dpi=" + Math.round(Screen.pixelDensity*25.4)
                     + ", userDataPath=" + ApplicationSettings.userDataPath
                     + ")");
-        DownloadManager.initializeVoices();
+        DownloadManager.initializeAssets();
 
         // Register local full rcc if it exists. We don't try to check if there is one more up to date on the server, we register the one we have
         var fullRccPath = DownloadManager.getResourcePath(GCompris.FULL, {});
