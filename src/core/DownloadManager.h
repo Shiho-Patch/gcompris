@@ -258,7 +258,11 @@ public:
      */
     Q_INVOKABLE bool haveLocalResource(const QString &path) const;
 
-    Q_INVOKABLE void initializeVoices();
+    /**
+     * For each external dataset type check if there is a Contents file to load
+     * and load its data if there is one
+     */
+    Q_INVOKABLE void initializeAssets();
     /**
      * Whether any download is currently running.
      */

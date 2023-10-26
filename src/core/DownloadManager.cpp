@@ -114,7 +114,7 @@ void DownloadManager::abortDownloads()
     }
 }
 
-void DownloadManager::initializeVoices() {
+void DownloadManager::initializeAssets() {
     const QStringList files = {
             localFolderForData+QLatin1String("Contents"),
             localFolderForData+QLatin1String("voices-" COMPRESSED_AUDIO "/Contents"),
