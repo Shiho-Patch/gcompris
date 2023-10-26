@@ -82,7 +82,8 @@ class DownloadManager : public QObject
 {
     Q_OBJECT
 
-friend class DownloadManagerTest;
+    friend class DownloadManagerTest;
+
 private:
     DownloadManager(); // prohibit external creation, we are a singleton!
     static DownloadManager *_instance; // singleton instance
@@ -258,7 +259,11 @@ public:
      */
     Q_INVOKABLE bool haveLocalResource(const QString &path) const;
 
-    Q_INVOKABLE void initializeVoices();
+    /**
+     * For each external dataset type check if there is a Contents file to load
+     * and load its data if there is one
+     */
+    Q_INVOKABLE void initializeAssets();
     /**
      * Whether any download is currently running.
      */
@@ -318,7 +323,7 @@ public Q_SLOTS:
      *
      * @returns success
      */
-    Q_INVOKABLE bool updateResource(/*const GCompris::ResourceType &*/int rt, const QVariantMap &extra);
+    Q_INVOKABLE bool updateResource(/*const GCompris::ResourceType &*/ int rt, const QVariantMap &extra);
 
     /**
      * Download a resource specified by the relative resource @p path and
