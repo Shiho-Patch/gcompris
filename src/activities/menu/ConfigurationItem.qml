@@ -135,6 +135,7 @@ Item {
                 target: DownloadManager
 
                 onDownloadFinished: voicesRow.localeChanged()
+                onResourceRegistered: voicesRow.localeChanged()
             }
 
             GCDialogCheckBox {

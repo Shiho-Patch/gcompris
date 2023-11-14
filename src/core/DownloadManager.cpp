@@ -799,7 +799,7 @@ outError:
         QUrl nUrl;
         while (!job->queue.isEmpty()) {
             nUrl = job->queue.takeFirst();
-            QString relPath = getRelativeResourcePath(getFilenameForUrl(nUrl));
+            QString relPath = getResourcePath(job->resourceType, job->extraInfos);;
             for (const QString &base: getSystemResourcePaths()) {
                 QString filename = base + '/' + relPath;
                 if (QFile::exists(filename))
