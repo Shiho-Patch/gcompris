@@ -268,33 +268,41 @@ Window {
         var voicesLine = voicesDownloaded ? "" : ("<br>") + "-" + qsTr("Voices for your language");
         var wordSetLine = wordSetDownloaded ? "" : ("<br>") + "-" + qsTr("Full word image set");
         var musicLine = musicDownloaded ? "" : ("<br>") + "-" + qsTr("Background music");
-        if(!voicesDownloaded || !wordSetDownloaded || ! musicDownloaded) {
-            var dialog;
-            dialog = Core.showMessageDialog(
-                pageView.currentItem,
-                qsTr("Do you want to automatically download and update the following external assets when starting GCompris?")
-                + ("<br>")
-                + voicesLine
-                + wordSetLine
-                + musicLine,
-                qsTr("Yes"),
-                function() {
-                    if(!voicesDownloaded)
-                        DownloadManager.downloadResource(GCompris.VOICES, {"locale": ApplicationInfo.getVoicesLocale(ApplicationSettings.locale)});
-                    if(!wordSetDownloaded)
-                        DownloadManager.downloadResource(GCompris.WORDSET);
-                    if(!musicDownloaded)
-                        DownloadManager.downloadResource(GCompris.BACKGROUND_MUSIC);
-                    var downloadDialog = Core.showDownloadDialog(pageView.currentItem, {});
-                },
-                qsTr("No"), 
-                function() {
-                    ApplicationSettings.isAutomaticDownloadsEnabled = false;
-                },
-                null
-            );
 
+        var atLeastOneDownload = !voicesDownloaded || !wordSetDownloaded || ! musicDownloaded;
+        var dialogText;
+        if(atLeastOneDownload) {
+            dialogText = qsTr("Do you want to automatically download and update the following external assets when starting GCompris?")
+            + ("<br>")
+            + voicesLine
+            + wordSetLine
+            + musicLine;
         }
+        else {
+            dialogText = qsTr("Do you want to automatically download and update the external assets when starting GCompris?");
+        }
+        var dialog;
+        dialog = Core.showMessageDialog(
+            pageView.currentItem,
+            dialogText,
+            qsTr("Yes"),
+            function() {
+                if(!voicesDownloaded)
+                    DownloadManager.downloadResource(GCompris.VOICES, {"locale": ApplicationInfo.getVoicesLocale(ApplicationSettings.locale)});
+                if(!wordSetDownloaded)
+                    DownloadManager.downloadResource(GCompris.WORDSET);
+                if(!musicDownloaded)
+                    DownloadManager.downloadResource(GCompris.BACKGROUND_MUSIC);
+                if(!voicesDownloaded || !wordSetDownloaded || ! musicDownloaded) {
+                    var downloadDialog = Core.showDownloadDialog(pageView.currentItem, {});
+                }
+            },
+            qsTr("No"), 
+            function() {
+                ApplicationSettings.isAutomaticDownloadsEnabled = false;
+            },
+            null
+        );
     }
 
     ChangeLog {
