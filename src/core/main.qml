@@ -265,36 +265,30 @@ Window {
     }
 
     function initialAssetsDownload() {
-        var voicesLine = voicesDownloaded ? "" : ("<br>") + "-" + qsTr("Voices for your language");
-        var wordSetLine = wordSetDownloaded ? "" : ("<br>") + "-" + qsTr("Full word image set");
-        var musicLine = musicDownloaded ? "" : ("<br>") + "-" + qsTr("Background music");
-        if(!voicesDownloaded || !wordSetDownloaded || ! musicDownloaded) {
-            var dialog;
-            dialog = Core.showMessageDialog(
-                pageView.currentItem,
-                qsTr("Do you want to automatically download and update the following external assets when starting GCompris?")
-                + ("<br>")
-                + voicesLine
-                + wordSetLine
-                + musicLine,
-                qsTr("Yes"),
-                function() {
-                    if(!voicesDownloaded)
-                        DownloadManager.downloadResource(GCompris.VOICES, {"locale": ApplicationInfo.getVoicesLocale(ApplicationSettings.locale)});
-                    if(!wordSetDownloaded)
-                        DownloadManager.downloadResource(GCompris.WORDSET);
-                    if(!musicDownloaded)
-                        DownloadManager.downloadResource(GCompris.BACKGROUND_MUSIC);
-                    var downloadDialog = Core.showDownloadDialog(pageView.currentItem, {});
-                },
-                qsTr("No"), 
-                function() {
-                    ApplicationSettings.isAutomaticDownloadsEnabled = false;
-                },
-                null
-            );
+        var dialogText;
+        dialogText = qsTr("Do you want to automatically download or update the following external assets when starting GCompris?")
+        + ("<br>")
+        + ("<br>") + "-" + qsTr("Voices for your language")
+        + ("<br>") + "-" + qsTr("Full word image set")
+        + ("<br>") + "-" + qsTr("Background music");
 
-        }
+        var dialog;
+        dialog = Core.showMessageDialog(
+            pageView.currentItem,
+            dialogText,
+            qsTr("Yes"),
+            function() {
+                DownloadManager.downloadResource(GCompris.VOICES, {"locale": ApplicationInfo.getVoicesLocale(ApplicationSettings.locale)});
+                DownloadManager.downloadResource(GCompris.WORDSET);
+                DownloadManager.downloadResource(GCompris.BACKGROUND_MUSIC);
+                var downloadDialog = Core.showDownloadDialog(pageView.currentItem, {});
+            },
+            qsTr("No"), 
+            function() {
+                ApplicationSettings.isAutomaticDownloadsEnabled = false;
+            },
+            null
+        );
     }
 
     ChangeLog {
