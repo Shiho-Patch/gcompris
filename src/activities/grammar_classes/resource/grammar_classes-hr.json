@@ -19,38 +19,44 @@
       "goal": "pr"
     },
     {
-      "objective": "Pronađi usklike.",
+      "objective": "Pronađi broj.",
       "difficulty": "4",
+      "exercise": "dbB",
+      "goal": "br"
+    },
+    {
+      "objective": "Pronađi usklike.",
+      "difficulty": "5",
       "exercise": "dbC",
       "goal": "us"
     },	
     {
       "objective": "Pronađi veznike.",
-      "difficulty": "5",
+      "difficulty": "6",
       "exercise": "dbD",
       "goal": "ve"
     },
     {
       "objective": "Pronađi zamjenice.",
-      "difficulty": "6",
+      "difficulty": "7",
       "exercise": "dbD",
       "goal": "za"
     },
     {
       "objective": "Pronađi priloge.",
-      "difficulty": "7",
+      "difficulty": "8",
       "exercise": "dbE",
       "goal": "pl"
     },
     {
       "objective": "Pronađi prijedloge.",
-      "difficulty": "8",
+      "difficulty": "9",
       "exercise": "dbE",
       "goal": "pj"
     },
     {
       "objective": "Pronađi čestice.",
-      "difficulty": "9",
+      "difficulty": "10",
       "exercise": "dbE",
       "goal": "če"
     }	
@@ -86,23 +92,23 @@
       }
     ],
     "dbB" : [
-	  { "sentence": "Sanja ima lijepe čizmice."
-      , "answer":   "im    gl  pr     im      "
+      { "sentence": "Sanja ima četiri para lijepih čizmica."
+      , "answer":   "im    gl  br     im   pr      im      "
       },
-	  { "sentence": "Ruže su crvene boje."
-      , "answer":   "im   gl pr     im   "
+      { "sentence": "Ove tri ruže su crvene boje."
+      , "answer":   "za  br  ime  gl pr     im   "
       },
-	  { "sentence": "Melisa ima žuti kišobran."
-      , "answer":   "im     gl  pr   im       "
+      { "sentence": "Melisa ima dva žuta kišobrana."
+      , "answer":   "im     gl  br  pr   im       "
       },
-	  { "sentence": "Mali bijeli zeko trči šumom."
-      , "answer":   "pr   pr     im   gl   im    "
+      { "sentence": "Jedan mali bijeli zeko trči šumom."
+      , "answer":   "br    pr   pr     im   gl   im    "
       },
-	  { "sentence": "Kući imam veliki crveni balon."
-      , "answer":   "im   gl   pr     pr     im    "
+      { "sentence": "Kući imam dva velika crvena balona."
+      , "answer":   "im   gl   br  pr     pr     im    "
       },	
-	  { "sentence": "Mali smeđi puž sporo ide kući."
-      , "answer":   "pr   pr    im  pl    gl  im   "
+      { "sentence": "Jedan mali smeđi puž sporo ide kući."
+      , "answer":   "br    pr   pr    im  pl    gl  im   "
       }	  
     ],
     "dbC" : [
