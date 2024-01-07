@@ -660,22 +660,25 @@ void DownloadManager::finishDownload()
     }
     else {
         // active target file
-        QString targetFilename = filenameForTempFilename(job->file.fileName());
+        QString tempFilename = job->file.fileName();
+        QString targetFilename = filenameForTempFilename(tempFilename);
         bool targetFileExists = QFile::exists(targetFilename);
 
         if (job->url.fileName() == contentsFilename) {
             // we keep the old Contents file, until the corresponding data file is downloaded
-            // Swap contents of targetFileName and job->file->fileName()
-            QString tempFilename = tempFilenameForFilename(job->file.fileName());
 
-            if (targetFileExists && !QFile::rename(targetFilename, tempFilename))
-                qWarning() << "Could not rename old file to" << targetFilename;
+            // filename for holding temporary contents while swapping data
+            QString standbyFilename = tempFilenameForFilename(tempFilename);
+
+            // Swap contents of targetFileName and tempFilename
+            if (targetFileExists && !QFile::rename(targetFilename, standbyFilename))
+                qWarning() << "Could not rename old file to" << standbyFilename;
 
             if (!job->file.rename(targetFilename))
                 qWarning() << "Could not rename temporary file to" << targetFilename;
 
-            if (targetFileExists && !QFile::rename(tempFilename, filenameForTempFilename(tempFilename)))
-                qWarning() << "Could not rename old file to" << filenameForTempFilename(tempFilename);
+            if (targetFileExists && !QFile::rename(standbyFilename, tempFilename))
+                qWarning() << "Could not rename old file to" << tempFilename;
         }
         else {
             // remove old rcc file and rename the new file
@@ -687,7 +690,7 @@ void DownloadManager::finishDownload()
             QString contentsFilePath = dir.filePath(contentsFilename); // Get the filepath of Contents file
             QString oldContentsFilePath = tempFilenameForFilename(contentsFilePath);
 
-            if (QFile::exists(targetFilename)) {
+            if (targetFileExists) {
                 QFile::remove(targetFilename);
             }
             if (!job->file.rename(targetFilename)) {
