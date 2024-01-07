@@ -101,6 +101,17 @@ void DownloadManager::abortDownloads()
                 if (job->reply->isRunning()) {
                     qDebug() << "Aborting download job:" << job->url << job->resourceType;
                     job->reply->abort();
+
+                    // remove new Contents file before removing the new rcc
+                    QFileInfo fi(job->file.fileName());
+                    QDir dir = fi.dir(); // Get the directory of the file
+                    // Get the filepath of new Contents file
+                    QString newContentsFilePath = tempFilenameForFilename(dir.filePath(contentsFilename));
+                    // remove new Contents file if it exists
+                    if(QFile::exists(newContentsFilePath) && !QFile::remove(newContentsFilePath))
+                        qWarning() << "Error while removing new Contents file" << newContentsFilePath;
+
+                    // close and remove new rcc file
                     job->file.close();
                     job->file.remove();
                 }
@@ -649,6 +660,7 @@ void DownloadManager::finishDownload()
     QNetworkReply *reply = qobject_cast<QNetworkReply *>(sender());
     DownloadFinishedCode code = Success;
     DownloadJob *job = getJobByReply(reply);
+    QString targetFilename = getFilenameForUrl(job->url);
     bool allFinished = false;
     if (job->file.isOpen()) {
         job->file.flush(); // note: important, or checksums might be wrong!
@@ -658,59 +670,33 @@ void DownloadManager::finishDownload()
     if (reply->error() != 0 && job->file.exists()) {
         job->file.remove();
     }
-    else {
-        // active target file
-        QString tempFilename = job->file.fileName();
-        QString targetFilename = filenameForTempFilename(tempFilename);
-        bool targetFileExists = QFile::exists(targetFilename);
+    else if (job->url.fileName() != contentsFilename) {
+        // remove old rcc file and rename the new file
+        // remove old Contents file, rename the new Contents file
 
-        if (job->url.fileName() == contentsFilename) {
-            // we keep the old Contents file, until the corresponding data file is downloaded
+        // get corresponding content filename
+        QFileInfo fi(targetFilename);
+        QDir dir = fi.dir(); // Get the directory of the file
+        QString contentsFilePath = dir.filePath(contentsFilename); // Get the filepath of Contents file
+        QString newContentsFilePath = tempFilenameForFilename(contentsFilePath);
 
-            // filename for holding temporary contents while swapping data
-            QString standbyFilename = tempFilenameForFilename(tempFilename);
-
-            // Swap contents of targetFileName and tempFilename
-            if (targetFileExists && !QFile::rename(targetFilename, standbyFilename))
-                qWarning() << "Could not rename old file to" << standbyFilename;
-
-            if (!job->file.rename(targetFilename))
-                qWarning() << "Could not rename temporary file to" << targetFilename;
-
-            if (targetFileExists && !QFile::rename(standbyFilename, tempFilename))
-                qWarning() << "Could not rename old file to" << tempFilename;
+        if (QFile::exists(targetFilename)) {
+            QFile::remove(targetFilename);
+        }
+        if (!job->file.rename(targetFilename)) {
+            qWarning() << "Could not rename temporary file to" << targetFilename;
+            if (!QFile::remove(newContentsFilePath))
+                qWarning() << "Could not remove new Contents file" << newContentsFilePath;
         }
         else {
-            // remove old rcc file and rename the new file
-            // also remove old content file
-
-            // get corresponding content filename
-            QFileInfo fi(targetFilename);
-            QDir dir = fi.dir(); // Get the directory of the file
-            QString contentsFilePath = dir.filePath(contentsFilename); // Get the filepath of Contents file
-            QString oldContentsFilePath = tempFilenameForFilename(contentsFilePath);
-
-            if (targetFileExists) {
-                QFile::remove(targetFilename);
-            }
-            if (!job->file.rename(targetFilename)) {
-                qWarning() << "Could not rename temporary file to" << targetFilename;
-                if (!QFile::remove(contentsFilePath)) {
-                    qWarning() << "Could not remove Contents file" << contentsFilePath;
-                }
-                if (!QFile::rename(oldContentsFilePath, contentsFilePath)) {
-                    qWarning() << "Could not restore old Contents file" << oldContentsFilePath << "->" << contentsFilePath;
-                }
-            }
-            else {
-                if (QFile::exists(oldContentsFilePath) && !QFile::remove(oldContentsFilePath)) {
-                    qWarning() << "Could not remove old Contents file" << oldContentsFilePath;
-                }
-            }
+            // new rcc placed at the required path, now place new contents file
+            if (QFile::exists(contentsFilePath) && !QFile::remove(contentsFilePath))
+                qWarning() << "Could not remove old Contents file" << contentsFilePath;
+            else if (QFile::rename(newContentsFilePath, contentsFilePath))
+                qWarning() << "Could not rename new Contents file to " << contentsFilePath;
         }
     }
 
-    QString targetFilename = getFilenameForUrl(job->url);
     if (job->url.fileName() == contentsFilename) {
         // Contents
         if (reply->error() != 0) {
@@ -806,7 +792,8 @@ void DownloadManager::finishDownload()
                 break;
             }
         }
-        if (code != NoChange) { // nothing is up2date locally -> download it
+        if (code != NoChange) {
+            // nothing is up2date locally -> download it
             if (download(job))
                 goto outNext;
         }
@@ -816,11 +803,11 @@ void DownloadManager::finishDownload()
             // in this case, as data has not changed, rcc won't be downloaded
             QFileInfo fi(job->file.fileName());
             QDir dir = fi.dir(); // Get the directory of the file
-            QString contentsFilePath = dir.filePath(contentsFilename); // Get the filepath of Contents file
-            QString oldContentsFilePath = tempFilenameForFilename(contentsFilePath);
+            // Get the filepath of new Contents file
+            QString newContentsFilePath = tempFilenameForFilename(dir.filePath(contentsFilename));
 
-            if (!QFile::remove(oldContentsFilePath)) {
-                qWarning() << "Could not remove old Contents file" << contentsFilePath;
+            if (!QFile::remove(newContentsFilePath)) {
+                qWarning() << "Could not remove old Contents file" << newContentsFilePath;
             }
         }
     }
@@ -866,14 +853,11 @@ outError:
         // restore old Contents file
         QFileInfo fi(job->file.fileName());
         QDir dir = fi.dir(); // Get the directory of the file
-        QString contentsFilePath = dir.filePath(contentsFilename); // Get the filepath of Contents file
-        QString oldContentsFilePath = tempFilenameForFilename(contentsFilePath);
+        // Get the filepath of new Contents file
+        QString newContentsFilePath = tempFilenameForFilename(dir.filePath(contentsFilename));
 
-        if (!QFile::remove(contentsFilePath)) {
-            qWarning() << "Could not remove Contents file" << contentsFilePath;
-        }
-        if (!QFile::rename(oldContentsFilePath, contentsFilePath)) {
-            qWarning() << "Could not restore old Contents file" << oldContentsFilePath << "->" << contentsFilePath;
+        if (!QFile::remove(newContentsFilePath)) {
+            qWarning() << "Could not remove new Contents file" << newContentsFilePath;
         }
     }
 
