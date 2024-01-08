@@ -108,7 +108,7 @@ void DownloadManager::abortDownloads()
                     // Get the filepath of new Contents file
                     QString newContentsFilePath = tempFilenameForFilename(dir.filePath(contentsFilename));
                     // remove new Contents file if it exists
-                    if(QFile::exists(newContentsFilePath) && !QFile::remove(newContentsFilePath))
+                    if (QFile::exists(newContentsFilePath) && !QFile::remove(newContentsFilePath))
                         qWarning() << "Error while removing new Contents file" << newContentsFilePath;
 
                     // close and remove new rcc file
@@ -692,7 +692,7 @@ void DownloadManager::finishDownload()
             // new rcc placed at the required path, now place new contents file
             if (QFile::exists(contentsFilePath) && !QFile::remove(contentsFilePath))
                 qWarning() << "Could not remove old Contents file" << contentsFilePath;
-            else if (QFile::rename(newContentsFilePath, contentsFilePath))
+            else if (!QFile::rename(newContentsFilePath, contentsFilePath))
                 qWarning() << "Could not rename new Contents file to " << contentsFilePath;
         }
     }
@@ -841,7 +841,7 @@ outError:
         QUrl nUrl;
         while (!job->queue.isEmpty()) {
             nUrl = job->queue.takeFirst();
-            QString relPath = getResourcePath(job->resourceType, job->extraInfos);;
+            QString relPath = getResourcePath(job->resourceType, job->extraInfos);
             for (const QString &base: getSystemResourcePaths()) {
                 QString filename = base + '/' + relPath;
                 if (QFile::exists(filename))
