@@ -1,0 +1,583 @@
+{
+  "levels": [
+    {
+      "objective": "ابحث عن الأسماء.",
+      "difficulty": "1",
+      "exercise": "small",
+      "goal": "nou"
+    },
+    {
+      "objective": "ابحث عن الأفعال.",
+      "difficulty": "1",
+      "exercise": "small",
+      "goal": "vrb"
+    },
+    {
+      "objective": "ابحث عن الحروف.",
+      "difficulty": "1",
+      "exercise": "small",
+      "goal": "tool"
+    },
+    {
+      "objective": "ابحث عن حروف الجر.",
+      "difficulty": "2",
+      "exercise": "medium",
+      "goal": "jar"
+    },
+    {
+      "objective": "ابحث عن الفاعل.",
+      "difficulty": "2",
+      "exercise": "medium",
+      "goal": "sbj"
+    },
+    {
+      "objective": "ابحث عن المفعول به.",
+      "difficulty": "3",
+      "exercise": "medium",
+      "goal": "obj"
+    },
+    {
+      "objective": "ابحث عن الاسم المجرور.",
+      "difficulty": "4",
+      "exercise": "medium",
+      "goal": "mjror"
+    }
+  ],
+  "dataset" : {
+ "small":[
+      {
+         "sentence":"البستان جميل. ",
+         "answer":"nou nou"
+      },
+      {
+         "sentence":"الْحَديقَةُ جميلةٌ. ",
+         "answer":"nou nou"
+      },
+      {
+         "sentence":"السَّماءُ مُمْطرَةٌ. ",
+         "answer":"nou nou"
+      },
+      {
+         "sentence":"الشمس طالعة. ",
+         "answer":"nou nou"
+      },
+      {
+         "sentence":"الطَّائرُ فَوْقَ الشَّجرَةِ. ",
+         "answer":"nou tool nou"
+      },
+      {
+         "sentence":"الْمِدادُ في الدَّوَاةِ. ",
+         "answer":"nou tool nou"
+      },
+      {
+         "sentence":"الْبُسْتانيُّ يَجْمَعُ الأَزهارَ. ",
+         "answer":"nou vrb nou"
+      },
+      {
+         "sentence":"الثَّعْلَبُ يأْكلُ الدَّجاجَ. ",
+         "answer":"nou vrb nou"
+      },
+      {
+         "sentence":"الثَّوْرُ يَحْرُثُ الأَرْضَ. ",
+         "answer":"nou vrb nou"
+      },
+      {
+         "sentence":"عليٌّ يرْكَبُ الحِمَارَ. ",
+         "answer":"nou vrb nou"
+      },
+      {
+         "sentence":"التمر يتَساقطُ عَلى الأَرضِ. ",
+         "answer":"nou vrb tool nou"
+      },
+      {
+         "sentence":"الحَديدُ يَذوبُ في النار. ",
+         "answer":"nou vrb tool nou"
+      },
+      {
+         "sentence":"العُصْفورُ يُغَرِّدُ عَلَى الشجرَةِ.",
+         "answer":"nou vrb tool nou"
+      },
+      {
+         "sentence":"الْكلْبُ يَنامُ في البستان. ",
+         "answer":"nou vrb tool nou"
+      },
+      {
+         "sentence":"فَريدٌ يجْرِي في الشارع. ",
+         "answer":"nou vrb tool nou"
+      },
+      {
+         "sentence":"يَدْخُلُ الهواءُ في الحجرة. ",
+         "answer":"vrb nou tool nou"
+      },
+      {
+         "sentence":"يَذْهَبُ العُمَّالُ إلى المصْنَع. ",
+         "answer":"vrb nou tool nou"
+      },
+      {
+         "sentence":"يَسْبَحُ الأَوْلادُ في البحر. ",
+         "answer":"vrb nou tool nou"
+      },
+      {
+         "sentence":"هل تحب السفر؟ ",
+         "answer":"tool vrb nou"
+      },
+      {
+         "sentence":"سمعت النصيحة. ",
+         "answer":"vrb nou"
+      },
+      {
+         "sentence":"يحترق الحطب. ",
+         "answer":"vrb nou"
+      },
+      {
+         "sentence":"تجِفُّ الأَرْضُ. ",
+         "answer":"vrb nou "
+      },
+      {
+         "sentence":"تَطْلُعُ الشَّمْسُ. ",
+         "answer":"vrb nou "
+      },
+      {
+         "sentence":"يسِيرُ السَّحابُ. ",
+         "answer":"vrb nou "
+      },
+      {
+         "sentence":"يَنقطِعُ المطرُ. ",
+         "answer":"vrb nou "
+      },
+      {
+         "sentence":"افتَرَس الذِّئْبُ كبْشاً.",
+         "answer":"vrb nou nou"
+      },
+      {
+         "sentence":"ركب إبراهيم الحصان. ",
+         "answer":"vrb nou nou"
+      },
+      {
+         "sentence":"شم عليٌّ وردة. ",
+         "answer":"vrb nou nou"
+      },
+      {
+         "sentence":"قطف محمد زهرة. ",
+         "answer":"vrb nou nou"
+      },
+      {
+         "sentence":"يَتَسَلَّقُ الْغِلْمَانُ الْجَبَل. ",
+         "answer":"vrb nou nou"
+      },
+      {
+         "sentence":"يُحِبُّ الْوَلدُ الْبُرْتُقالَ. ",
+         "answer":"vrb nou nou"
+      },
+      {
+         "sentence":"يحصد الفلاح القمح. ",
+         "answer":"vrb nou nou"
+      },
+      {
+         "sentence":"يداعب إسماعيل القط. ",
+         "answer":"vrb nou nou"
+      },
+      {
+         "sentence":"يزْرَعُ الْفلاحُ الْقَصَبَ. ",
+         "answer":"vrb nou nou"
+      },
+      {
+         "sentence":"يَشْترِي التاجرُ الْقُطنَ. ",
+         "answer":"vrb nou nou"
+      },
+      {
+         "sentence":"يَفْتَحُ محمدٌ الْبابَ. ",
+         "answer":"vrb nou nou"
+      },
+      {
+         "sentence":"يَقْرأُ سَعيدٌ الكتَابَ. ",
+         "answer":"vrb nou nou"
+      },
+      {
+         "sentence":"يقطِفُ علِيٌّ الأَزهارَ. ",
+         "answer":"vrb nou nou"
+      },
+      {
+         "sentence":"يَلْعبُ الْغِلْمانُ بالكُرةِ. ",
+         "answer":"vrb nou nou"
+      },
+      {
+         "sentence":"تأكل الشاة فولا و شعيرا. ",
+         "answer":"vrb nou nou tool nou"
+      },
+      {
+         "sentence":"تجري السفينة على الماء. ",
+         "answer":"vrb nou tool nou"
+      },
+      {
+         "sentence":"تسير السفن في الْبحارِ. ",
+         "answer":"vrb nou tool nou"
+      },
+      {
+         "sentence":"تصنع الأحذية من الجِلْدِ. ",
+         "answer":"vrb nou tool nou"
+      },
+      {
+         "sentence":"يستطع النور في الحجرة. ",
+         "answer":"vrb nou tool nou"
+      },
+      {
+         "sentence":"يَشْتَدُّ الْبَرْدُ فَوْقَ الجبالِ. ",
+         "answer":"vrb nou tool nou"
+      },
+      {
+         "sentence":"يعيش السمك في الماء. ",
+         "answer":"vrb nou tool nou"
+      },
+      {
+         "sentence":"يكثر النخيل في مصر",
+         "answer":"vrb nou tool nou"
+      },
+      {
+         "sentence":"ينزل المطر من السماء. ",
+         "answer":"vrb nou tool nou"
+      },
+      {
+         "sentence":"لم يتغذَّ الغلام.",
+         "answer":"tool vrb nou"
+      },
+      {
+         "sentence":"لم أخشَ البرد.",
+         "answer":"tool vrb nou"
+      },
+      {
+         "sentence":"لا تنسَ وعدك.",
+         "answer":"tool vrb nou"
+      },
+      {
+         "sentence":"لا تدنُ من الكبش.",
+         "answer":"tool vrb tool nou"
+      },
+      {
+         "sentence":"لم يصفُ الجو.",
+         "answer":"tool vrb nou"
+      },
+      {
+         "sentence":"لم يعدُ الحصان.",
+         "answer":"tool vrb nou"
+      },
+      {
+         "sentence":"لم أشتهِ الطعام.",
+         "answer":"tool vrb nou"
+      },
+      {
+         "sentence":"لم يجرِ الماء.",
+         "answer":"tool vrb nou"
+      },
+      {
+         "sentence":"لم يعوِ الذئب. ",
+         "answer":"tool vrb nou"
+      },
+      {
+         "sentence":"يستمع النصيحة.",
+         "answer":"vrb nou"
+      },
+      {
+         "sentence":"يطبخ الطَعام.",
+         "answer":"vrb nou"
+      },
+      {
+         "sentence":"يُعلّم الأطفال.",
+         "answer":"vrb nou"
+      },
+      {
+         "sentence":"يفتح الشبابيك.",
+         "answer":"vrb nou"
+      },
+      {
+         "sentence":"يُغلِق الأبواب.",
+         "answer":"vrb nou"
+      },
+      {
+         "sentence":"يَفرش البسط.",
+         "answer":"vrb nou"
+      },
+      {
+         "sentence":"يشعل المصابيح. ",
+         "answer":"vrb nou"
+      }
+   ],
+   "medium":[
+      {
+         "sentence":"البستان جميل. ",
+         "answer":"mbtd khbr"
+      },
+      {
+         "sentence":"الْحَديقَةُ جميلةٌ. ",
+         "answer":"mbtd khbr"
+      },
+      {
+         "sentence":"السَّماءُ مُمْطرَةٌ. ",
+         "answer":"mbtd khbr"
+      },
+      {
+         "sentence":"الشمس طالعة. ",
+         "answer":"mbtd khbr"
+      },
+      {
+         "sentence":"الطَّائرُ فَوْقَ الشَّجرَةِ. ",
+         "answer":""
+      },
+      {
+         "sentence":"الْمِدادُ في الدَّوَاةِ. ",
+         "answer":"mbtd jar mjror"
+      },
+      {
+         "sentence":"الْبُسْتانيُّ يَجْمَعُ الأَزهارَ. ",
+         "answer":"mbtd vrb obj"
+      },
+      {
+         "sentence":"الثَّعْلَبُ يأْكلُ الدَّجاجَ. ",
+         "answer":"mbtd vrb obj"
+      },
+      {
+         "sentence":"الثَّوْرُ يَحْرُثُ الأَرْضَ. ",
+         "answer":"mbtd vrb obj"
+      },
+      {
+         "sentence":"عليٌّ يرْكَبُ الحِمَارَ. ",
+         "answer":"mbtd vrb obj"
+      },
+      {
+         "sentence":"التمر يتَساقطُ عَلى الأَرضِ. ",
+         "answer":"mbtd vrb jar mjror"
+      },
+      {
+         "sentence":"الحَديدُ يَذوبُ في النار. ",
+         "answer":"mbtd vrb jar mjror"
+      },
+      {
+         "sentence":"العُصْفورُ يُغَرِّدُ عَلَى الشجرَةِ.",
+         "answer":"mbtd vrb jar mjror"
+      },
+      {
+         "sentence":"الْكلْبُ يَنامُ في البستان. ",
+         "answer":"mbtd vrb jar mjror"
+      },
+      {
+         "sentence":"فَريدٌ يجْرِي في الشارع. ",
+         "answer":"mbtd vrb jar mjror"
+      },
+      {
+         "sentence":"يَدْخُلُ الهواءُ في الحجرة. ",
+         "answer":"vrb sbj jar mjror"
+      },
+      {
+         "sentence":"يَذْهَبُ العُمَّالُ إلى المصْنَع. ",
+         "answer":"vrb sbj jar mjror"
+      },
+      {
+         "sentence":"يَسْبَحُ الأَوْلادُ في البحر. ",
+         "answer":"vrb sbj jar mjror"
+      },
+      {
+         "sentence":"سمعت النصيحة. ",
+         "answer":"vrb obj"
+      },
+      {
+         "sentence":"يحترق الحطب. ",
+         "answer":"vrb sbj"
+      },
+      {
+         "sentence":"تجِفُّ الأَرْضُ. ",
+         "answer":"vrb sbj"
+      },
+      {
+         "sentence":"تَطْلُعُ الشَّمْسُ. ",
+         "answer":"vrb sbj"
+      },
+      {
+         "sentence":"يسِيرُ السَّحابُ. ",
+         "answer":"vrb sbj"
+      },
+      {
+         "sentence":"يَنقطِعُ المطرُ. ",
+         "answer":"vrb sbj"
+      },
+      {
+         "sentence":"افتَرَس الذِّئْبُ كبْشاً.",
+         "answer":"vrb sbj obj"
+      },
+      {
+         "sentence":"ركب إبراهيم الحصان. ",
+         "answer":"vrb sbj obj"
+      },
+      {
+         "sentence":"شم عليٌّ وردة. ",
+         "answer":"vrb sbj obj"
+      },
+      {
+         "sentence":"قطف محمد زهرة. ",
+         "answer":"vrb sbj obj"
+      },
+      {
+         "sentence":"يَتَسَلَّقُ الْغِلْمَانُ الْجَبَل. ",
+         "answer":"vrb sbj obj"
+      },
+      {
+         "sentence":"يُحِبُّ الْوَلدُ الْبُرْتُقالَ. ",
+         "answer":"vrb sbj obj"
+      },
+      {
+         "sentence":"يحصد الفلاح القمح. ",
+         "answer":"vrb sbj obj"
+      },
+      {
+         "sentence":"يداعب إسماعيل القط. ",
+         "answer":"vrb sbj obj"
+      },
+      {
+         "sentence":"يزْرَعُ الْفلاحُ الْقَصَبَ. ",
+         "answer":"vrb sbj obj"
+      },
+      {
+         "sentence":"يَشْترِي التاجرُ الْقُطنَ. ",
+         "answer":"vrb sbj obj"
+      },
+      {
+         "sentence":"يَفْتَحُ محمدٌ الْبابَ. ",
+         "answer":"vrb sbj obj"
+      },
+      {
+         "sentence":"يَقْرأُ سَعيدٌ الكتَابَ. ",
+         "answer":"vrb sbj obj"
+      },
+      {
+         "sentence":"يقطِفُ علِيٌّ الأَزهارَ. ",
+         "answer":"vrb sbj obj"
+      },
+      {
+         "sentence":"يَلْعبُ الْغِلْمانُ بالكُرةِ. ",
+         "answer":"vrb sbj jar mjror"
+      },
+      {
+         "sentence":"تجري السفينة على الماء. ",
+         "answer":"vrb sbj jar mjror"
+      },
+      {
+         "sentence":"تسير السفن في الْبحارِ. ",
+         "answer":"vrb sbj jar mjror"
+      },
+      {
+         "sentence":"تصنع الأحذية من الجِلْدِ. ",
+         "answer":"vrb sbj jar mjror"
+      },
+      {
+         "sentence":"يستطع النور في الحجرة. ",
+         "answer":"vrb sbj jar mjror"
+      },
+      {
+         "sentence":"يَشْتَدُّ الْبَرْدُ فَوْقَ الجبالِ. ",
+         "answer":"vrb sbj jar mjror"
+      },
+      {
+         "sentence":"يعيش السمك في الماء. ",
+         "answer":"vrb sbj jar mjror"
+      },
+      {
+         "sentence":"يكثر النخيل في مصر",
+         "answer":"vrb sbj jar mjror"
+      },
+      {
+         "sentence":"ينزل المطر من السماء. ",
+         "answer":"vrb sbj jar mjror"
+      },
+      {
+         "sentence":"يستمع النصيحة.",
+         "answer":"vrb obj"
+      },
+      {
+         "sentence":"يطبخ الطَعام.",
+         "answer":"vrb obj"
+      },
+      {
+         "sentence":"يُعلّم الأطفال.",
+         "answer":"vrb obj"
+      },
+      {
+         "sentence":"يفتح الشبابيك.",
+         "answer":"vrb obj"
+      },
+      {
+         "sentence":"يُغلِق الأبواب.",
+         "answer":"vrb obj"
+      },
+      {
+         "sentence":"يَفرش البسط.",
+         "answer":"vrb obj"
+      },
+      {
+         "sentence":"يشعل المصابيح. ",
+         "answer":"vrb obj"
+      }
+   ],
+    "large" : [
+      { "sentence": "يعمل والداي من المنزل في مكتبهما."
+      , "answer":   "verb nou  jar  mjror  jar  mjror"
+      }
+    ]
+  },
+  "syntax" : [
+    {
+      "code": "nou",
+      "wordClass": "اسم",
+      "image": "1.svg"
+    },
+    {
+      "code": "vrb",
+      "wordClass": "فعل",
+      "image": "2.svg"
+    },
+    {
+      "code": "tool",
+      "wordClass": "حرف",
+      "image": "3.svg"
+    },
+    {
+      "code": "mbtd",
+      "wordClass": "مبتدأ",
+      "image": "4.svg"
+    },
+    {
+      "code": "khbr",
+      "wordClass": "خبر",
+      "image": "5.svg"
+    },
+    {
+      "code": "jar",
+      "wordClass": "حرف جر",
+      "image": "6.svg"
+    },
+    {
+      "code": "conj",
+      "wordClass": "حرف عطف",
+      "image": "7.svg"
+    },
+    
+    {
+      "code": "mjror",
+      "wordClass": "اسم مجرور",
+      "image": "8.svg"
+    },
+    {
+      "code": "obj",
+      "wordClass": "مفعول به",
+      "image": "9.svg"
+    },    
+    {
+      "code": "sbj",
+      "wordClass": "فاعل",
+      "image": "10.svg"
+    },
+    {
+      "code": "conjd",
+      "wordClass": "معطوف",
+      "image": "11.svg"
+    }
+  ]
+}
