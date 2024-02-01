@@ -1,10 +1,16 @@
 {
   "levels": [
     {
-      "objective": "Troba paraules.",
+      "objective": "Troba noms.",
       "difficulty": "1",
       "exercise": "small",
       "goal": "nou"
+    },
+    {
+      "objective": "Troba verbs.",
+      "difficulty": "2",
+      "exercise": "small",
+      "goal": "vrb"
     },
     {
       "objective": "Troba verbs.",
@@ -20,52 +26,64 @@
     },
     {
       "objective": "Troba adjectius.",
+      "difficulty": "2",
+      "exercise": "medium",
+      "goal": "adj"
+    },
+    {
+      "objective": "Troba adjectius.",
       "difficulty": "3",
       "exercise": "large",
       "goal": "adj"
     },
     {
-      "objective": "Troba adverbis.",
+      "objective": "Troba preposicions.",
       "difficulty": "4",
       "exercise": "large",
-      "goal": "adv"
+      "goal": "ppt"
+    },
+    {
+      "objective": "Troba conjuncions.",
+      "difficulty": "5",
+      "exercise": "large",
+      "goal": "cjt"
     }
   ],
   "dataset" : {
     "small" : [
-      { "sentence": "The flower is very pretty."
-      , "answer":   "dtm nou vrb adv adj"
+      { "sentence": "Aquesta herba és molt verda."
+      , "answer":   "dtm     nou  vrb adv  adj"
       },
-      { "sentence": "The cat makes its toilet."
-      , "answer":   "dtm nou vrb  dtm nou"
+      { "sentence": "El gos persegueix un ocellet."
+      , "answer":   "dtm nou vrb      dtm nou"
       },
-      { "sentence": "(Ding dong)! The doorbell rings."
-      , "answer":   "    itj      dtm nou      vrb"
+      { "sentence": "Els núvols són grisos."
+      , "answer":   "dtm nou    vrb  adj  "
       }
     ],
     "medium" : [
-      { "sentence": "This vanilla cream smells very good."
-      , "answer":   "dtm nou nou vrb adv adj"
+      { "sentence": "Aquestes maduixes grans fan molt bona olor."
+      , "answer":   "dtm         nou    adj  vrb adv  adj  nou"
       },
-      { "sentence": "The entrance to the college is inaccessible until further notice."
-      , "answer":   "dtm nou     ppt dtm nou     vrb adj         ppt   adj     nou"
+      { "sentence": "El castell antic del poble (està restaurat) (des de) fa temps."
+      , "answer":   "dtm nou    adj ppt+dtm nou      vrb           ppt   vrb  nou"
       },
-      { "sentence": "The dog and the cat (are watching) the fish swim."
-      , "answer":   "dtm nou cjt dtm nou  vrb           dtm nou  vrb"
+      { "sentence": "Els dos germans caminen junts (fins a) la casa vermella."
+      , "answer":   "dtm adj  nou      vrb    adv     ppt   dtm nou  adj"
       },
-      { "sentence": "The magpie wanders on the balcony."
-      , "answer":   "dtm nou    vrb    ppt dtm nou"
+      { "sentence": "La meva àvia rega les plantes del balcó principal."
+      , "answer":   "dtm prn  nou  vrb dtm  nou  ppt+dtm nou   adj"
       }
     ],
     "large" : [
-      { "sentence": "My parents work from home every day in their office."
-      , "answer":   "dtm nou    vrb  ppt  nou  dtm   nou ppt prn nou"
+      { "sentence": "Aquest cap de setmana em posaré les meves botes noves i aniré a fer excursions per la muntanya."
+      , "answer":   "dtm    nou ppt nou    prn  vrb  dtm  prn   nou   adj cjt vrb ppt vrb nou       ppt dtm nou"
       },
-      { "sentence": "Now the children do their homework as a family in the (dining room)."
-      , "answer":   "adv dtm nou      vrb prn  nou      ppt ppt nou ppt dtm nou"
+      { "sentence": "Avui per esmorzar menjaré la poma vermella i una infusió calenta."
+      , "answer":   "adv  ppt  nou       vrb   dtm nou   adj   cjt dtm   nou    adj"
       },
-      { "sentence": "This dance (is called) the tango, grandma and grandpa often dance it at home."
-      , "answer":   "dtm nou      vrb       dtm nou    nou     cjt nou     adv   vrb  prn ppt nou"
+      { "sentence": "Aquesta autocarava nova té espai suficient (per a) quatre persones i dues bicicletes."
+      , "answer":   "dtm     nou        adj  vrb  nou adj         ppt    adj     nou   cjt adj    nou "
       }
     ]
   },

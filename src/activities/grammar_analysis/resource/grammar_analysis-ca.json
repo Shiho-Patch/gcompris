@@ -21,39 +21,39 @@
   ],
   "dataset" : {
     "small" : [
-      { "sentence": "The flower is very pretty."
+      { "sentence": "La flor és molt bonica."
       , "answer":   "dtm nou vrb adv adj"
       },
-      { "sentence": "The cat makes its toilet."
-      , "answer":   "dtm nou vrb  dtm nou"
+      { "sentence": "El gat dorm a la cuina."
+      , "answer":   "dtm nou vrb ppt dtm nou"
       },
-      { "sentence": "(Ding dong)! The doorbell rings."
-      , "answer":   "    itj      dtm nou      vrb"
+      { "sentence": "El sol fa molta llum."
+      , "answer":   "dtm nou vrb adv nou"
       }
     ],
     "medium" : [
-      { "sentence": "This vanilla cream smells very good."
-      , "answer":   "dtm nou nou vrb adv adj"
+      { "sentence": "Aquest gelat de vainilla és molt bo."
+      , "answer":   "dtm    nou   ppt  nou   vrb adv adj"
       },
-      { "sentence": "The entrance to the college is inaccessible until further notice."
-      , "answer":   "dtm nou     ppt dtm nou     vrb adj         ppt   adj     nou"
+      { "sentence": "El carrer del mercat (està tallat) al trànsit."
+      , "answer":   "dtm nou ppt+dtm nou       vrb    ppt+dtm nou"
       },
-      { "sentence": "The dog and the cat (are watching) the fish swim."
-      , "answer":   "dtm nou cjt dtm nou  vrb           dtm nou  vrb"
+      { "sentence": "El gos i el gat sovint juguen junts."
+      , "answer":   "dtm nou cjt dtm nou adv vrb   adv"
       },
-      { "sentence": "The magpie wanders on the balcony."
-      , "answer":   "dtm nou    vrb    ppt dtm nou"
+      { "sentence": "Els núvols no (deixen veure) la lluna."
+      , "answer":   "dtm nou    adv    vrb        dtm nou"
       }
     ],
     "large" : [
-      { "sentence": "My parents work from home every day in their office."
-      , "answer":   "dtm nou    vrb  ppt  nou  dtm   nou ppt prn nou"
+      { "sentence": "Tota la família anem al cinema una vegada al mes."
+      , "answer":   "adv  dtm nou    vrb ppt+dtm nou dtm adv ppt+dtm nou"
       },
-      { "sentence": "Now the children do their homework as a family in the (dining room)."
-      , "answer":   "adv dtm nou      vrb prn  nou      ppt ppt nou ppt dtm nou"
+      { "sentence": "Ara els infants fan els seus deures junts en el menjador."
+      , "answer":   "adv dtm nou     vrb dtm  prn  nou    adv ppt dtm nou"
       },
-      { "sentence": "This dance (is called) the tango, grandma and grandpa often dance it at home."
-      , "answer":   "dtm nou      vrb       dtm nou    nou     cjt nou     adv   vrb  prn ppt nou"
+      { "sentence": "Aquest ball (es diu) tango, la cosina i el cosí sovint el ballen a casa."
+      , "answer":   "dtm    nou     vrb       nou  dtm  nou  cjt dtm nou adv  prn vrb  ppt nou"
       }
     ]
   },
