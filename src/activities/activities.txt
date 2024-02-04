@@ -12,11 +12,11 @@ align4_2players
 alphabet-sequence
 analog_electricity
 baby_keyboard
-babymatch
 baby_mouse
-babyshapes
 baby_tangram
 baby_wordprocessor
+babymatch
+babyshapes
 balancebox
 ballcatch
 bargame
@@ -34,10 +34,10 @@ chess
 chess_2players
 chess_partyend
 chronos
-clickanddraw
-clickgame
 click_on_letter
 click_on_letter_up
+clickanddraw
+clickgame
 clockgame
 color_mix
 color_mix_light
@@ -97,8 +97,8 @@ learn_decimals_subtractions
 learn_digits
 learn_quantities
 learn_subtractions
-leftright
 left_right_click
+leftright
 letter-in-word
 lightsoff
 louis-braille
