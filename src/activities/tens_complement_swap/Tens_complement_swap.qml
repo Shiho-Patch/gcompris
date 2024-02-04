@@ -129,7 +129,7 @@ ActivityBase {
             id: numPad
             maxDigit: 2
             visible: activity.mode === "input" && ApplicationSettings.isVirtualKeyboard
-            enableInput: (visible && items.previousSelectedCard && items.previousSelectedCard.type === "inputCard") ? true : false
+            enableInput: (items.previousSelectedCard && items.previousSelectedCard.type === "inputCard") ? true : false
             onAnswerChanged: {
                 if(items.previousSelectedCard && items.previousSelectedCard.type === "inputCard") {
                     items.equations.get(items.previousSelectedCard.rowNumber).listmodel.get(items.previousSelectedCard.columnNumber).value = answer;
