@@ -1,6 +1,7 @@
 /* GCompris - Card.qml
  *
  * SPDX-FileCopyrightText: 2022 Samarth Raj <mailforsamarth@gmail.com>
+ * SPDX-FileCopyrightText: 2024 Harsh Kumar <hadron43@yahoo.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 import QtQuick 2.12
@@ -37,11 +38,10 @@ Item {
         enabled: selectable && !Activity.items.bonus.isPlaying
         onClicked: {
             selected = true;
-
-            Activity.selectCard({ columnNumber: index, rowNumber: rowNumber, type: type })
+            Activity.selectCard({ columnNumber: index, rowNumber: rowNumber, type: type });
 
             if(type === "inputCard")
-                Activity.items.numPad.answer = value
+                Activity.items.numPad.answer = value;
         }
     }
 }
