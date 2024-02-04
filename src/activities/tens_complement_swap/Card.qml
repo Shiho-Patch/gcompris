@@ -37,11 +37,10 @@ Item {
         enabled: selectable && !Activity.items.bonus.isPlaying
         onClicked: {
             selected = true;
-
-            Activity.selectCard({ columnNumber: index, rowNumber: rowNumber, type: type })
+            Activity.selectCard({ columnNumber: index, rowNumber: rowNumber, type: type });
 
             if(type === "inputCard")
-                Activity.items.numPad.answer = value
+                Activity.items.numPad.answer = value;
         }
     }
 }

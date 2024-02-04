@@ -37,7 +37,7 @@ function initLevel() {
 
     for(var indexOfListModel = 0; indexOfListModel < datasets[items.currentLevel].length; indexOfListModel++) {
         var model = [];
-        var valueArray = getValueArray(datasets[items.currentLevel][indexOfListModel])
+        var valueArray = getValueArray(datasets[items.currentLevel][indexOfListModel]);
         for(var indexOfDisplayArray = 0; indexOfDisplayArray < valueArray.length - 1; indexOfDisplayArray++) {
             var card = {};
             if(!Number.isNaN(parseInt(valueArray[indexOfDisplayArray]))) {
@@ -58,8 +58,10 @@ function initLevel() {
             model.push(card);
         }
 
-        var resultCard = {}
-
+        var resultCard = {
+            "type": "resultCard",
+            "value": valueArray[valueArray.length - 1].toString(),
+        }
         if(items.mode === "input") {
             resultCard = {
                 "type": "inputCard",
@@ -67,12 +69,6 @@ function initLevel() {
                 "rowNumber": indexOfListModel,
                 "selected": false,
                 "selectable": true
-            }
-        }
-        else {
-            resultCard = {
-                "type": "resultCard",
-                "value": valueArray[valueArray.length - 1].toString(),
             }
         }
 

@@ -49,7 +49,6 @@ ActivityBase {
             property alias equations: equations
             readonly property var levels: activity.datasetLoader.data
             property bool isHorizontal: background.width >= background.height
-            property bool buttonsBlocked: bonus.isPlaying
             property alias numPad: numPad
             property var previousSelectedCard: undefined
             readonly property string mode: activity.mode
@@ -62,13 +61,13 @@ ActivityBase {
         Keys.onPressed: {
             if(event.key === Qt.Key_Enter || event.key === Qt.Key_Return) {
                 okButton.clicked();
-            } else if(activity.mode === "input" && !items.buttonsBlocked) {
+            } else if(activity.mode === "input" && !bonus.isPlaying) {
                 numPad.updateAnswer(event.key, true);
             }
         }
 
         Keys.onReleased: {
-            if(activity.mode === "input" && !items.buttonsBlocked)
+            if(activity.mode === "input" && !bonus.isPlaying)
                 numPad.updateAnswer(event.key, false);
         }
 
@@ -130,7 +129,7 @@ ActivityBase {
             id: numPad
             maxDigit: 2
             visible: activity.mode === "input" && ApplicationSettings.isVirtualKeyboard
-            enableInput: (items.previousSelectedCard && items.previousSelectedCard.type === "inputCard") ? true : false
+            enableInput: (visible && items.previousSelectedCard && items.previousSelectedCard.type === "inputCard") ? true : false
             onAnswerChanged: {
                 if(items.previousSelectedCard && items.previousSelectedCard.type === "inputCard") {
                     items.equations.get(items.previousSelectedCard.rowNumber).listmodel.get(items.previousSelectedCard.columnNumber).value = answer;
