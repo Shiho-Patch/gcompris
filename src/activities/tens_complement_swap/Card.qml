@@ -9,13 +9,13 @@ import "tens_complement_swap.js" as Activity
 
 Item {
     Rectangle {
-        color: type == "numberCard" ? "white" : "transparent"
+        color: ["numberCard", "inputCard"].indexOf(type) !== -1 ? "white" : "transparent"
         height: items.isHorizontal ? (selected ? parent.height : parent.height * 0.8) :
-                                (selected || type == "symbolCard" ? parent.height : parent.height * 0.8)
+                                (selected || type === "symbolCard" ? parent.height : parent.height * 0.8)
         width: items.isHorizontal ? (selected ? parent.width : parent.width * 0.9) :
-                                (selected || type == "symbolCard" ? parent.width : parent.width * 0.9)
+                                (selected || type === "symbolCard" ? parent.width : parent.width * 0.9)
         border.width: selected ? 12 : 3
-        border.color: type == "numberCard" ? "#9FB8E3" : "transparent"
+        border.color: ["numberCard", "inputCard"].indexOf(type) !== -1 ? "#9FB8E3" : "transparent"
         radius: 15
         anchors.centerIn: parent
 
@@ -37,8 +37,11 @@ Item {
         enabled: selectable && !Activity.items.bonus.isPlaying
         onClicked: {
             selected = true;
-            Activity.selectCard({ columnNumber: index, rowNumber: rowNumber })
+
+            Activity.selectCard({ columnNumber: index, rowNumber: rowNumber, type: type })
+
+            if(type === "inputCard")
+                Activity.items.numPad.answer = value
         }
     }
 }
-
