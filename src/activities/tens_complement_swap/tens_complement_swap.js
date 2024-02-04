@@ -1,6 +1,7 @@
 /* GCompris - tens_complement_swap.js
  *
  * SPDX-FileCopyrightText: 2022 Samarth Raj <mailforsamarth@gmail.com>
+ * SPDX-FileCopyrightText: 2024 Harsh Kumar <hadron43@yahoo.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
  */
@@ -37,7 +38,7 @@ function initLevel() {
 
     for(var indexOfListModel = 0; indexOfListModel < datasets[items.currentLevel].length; indexOfListModel++) {
         var model = [];
-        var valueArray = getValueArray(datasets[items.currentLevel][indexOfListModel])
+        var valueArray = getValueArray(datasets[items.currentLevel][indexOfListModel]);
         for(var indexOfDisplayArray = 0; indexOfDisplayArray < valueArray.length - 1; indexOfDisplayArray++) {
             var card = {};
             if(!Number.isNaN(parseInt(valueArray[indexOfDisplayArray]))) {
@@ -58,8 +59,10 @@ function initLevel() {
             model.push(card);
         }
 
-        var resultCard = {}
-
+        var resultCard = {
+            "type": "resultCard",
+            "value": valueArray[valueArray.length - 1].toString(),
+        }
         if(items.mode === "input") {
             resultCard = {
                 "type": "inputCard",
@@ -67,12 +70,6 @@ function initLevel() {
                 "rowNumber": indexOfListModel,
                 "selected": false,
                 "selectable": true
-            }
-        }
-        else {
-            resultCard = {
-                "type": "resultCard",
-                "value": valueArray[valueArray.length - 1].toString(),
             }
         }
 
