@@ -1,0 +1,187 @@
+{
+    "levels": [
+        {
+            "objective": "Kav an anvioù.",
+            "difficulty": "3",
+            "exercise": "determiners-nouns",
+            "goal": "nou"
+        },
+        {
+            "objective": "Kav ar verboù.",
+            "difficulty": "3",
+            "exercise": "personal_pronouns-verbs",
+            "goal": "vrb"
+        },
+        {
+            "objective": "Kav an anvioù-gwan.",
+            "difficulty": "3",
+            "exercise": "determiners-nouns-adjectives",
+            "goal": "adj"
+        },
+        {
+            "objective": "Kav an adverboù.",
+            "difficulty": "3",
+            "exercise": "adverbs-verbs",
+            "goal": "adv"
+        },
+        {
+            "objective": "Kav ar gerioù-mell.",
+            "difficulty": "4",
+            "exercise": "determiners-nouns-adjectives",
+            "goal": "dtm "
+        }
+    ],
+    "dataset": {
+        "determiners-nouns": [
+            {
+                "sentence": "Brav eo ar vleunienn.",
+                "answer": "adj vrb dtm nou"
+            },
+            {
+                "sentence": "Fall eo an amzer hiziv.",
+                "answer": "adj vrb dtm nou adv"
+            },
+            {
+                "sentence": "Anna (a zo) ur (plac'h) vras.",
+                "answer": "nou vrb dtm nou adj"
+            },
+            {
+                "sentence": "Ul levr (a lennan).",
+                "answer": "dtm nou vrb"
+            },
+            {
+                "sentence": "Pa vez glav (e chom) ar vugale en ti.",
+                "answer": "cjt vrb nou vrb dtm nou ppt+dtm nou"
+            },
+            {
+                "sentence": "Ar wetur (a zo) dirak an ti.",
+                "answer": "dtm nou vrb ppt dtm nou"
+            }
+        ],
+        "determiners-nouns-adjectives": [
+            {
+                "sentence": "An ti bras (a zo) gwenn ha glas.",
+                "answer": "dtm nou adj vrb adj cjt adj"
+            },
+            {
+                "sentence": "Tomm eo ar soubenn.",
+                "answer": "adj vrb dtm nou"
+            },
+            {
+                "sentence": "Laouen eo ar skoliadez rak un notenn vat (he deus tapet).",
+                "answer": "adj vrb dtm nou cjt dtm nou adj vrb"
+            },
+            {
+                "sentence": "Ul levr hir (a lennan).",
+                "answer": "dtm nou adj vrb"
+            },
+            {
+                "sentence": "Ur vag vihan (o deus) ma mignoned.",
+                "answer": "dtm nou adj vrb dtm nou"
+            },
+            {
+                "sentence": "Ur (c’hazh) buan n’eo ket mat da logota.",
+                "answer": "dtm nou adj adv vrb adv adj ppt vrb"
+            }
+        ],
+        "adverbs-verbs": [
+            {
+                "sentence": "Re vuan (e redez).",
+                "answer": "adv adv vrb"
+            },
+            {
+                "sentence": "Tomm eo (c'hoazh) ar soubenn.",
+                "answer": "adj vrb adv dtm nou"
+            },
+            {
+                "sentence": "Pêrig (a lenn) kalz levrioù.",
+                "answer": "nou vrb adv nou"
+            },
+            {
+                "sentence": "Chomit sioul (e-pad) an abadenn.",
+                "answer": "vrb adv adj dtm nou"
+            },
+            {
+                "sentence": "Ar (plac'h) (a lenn) aketus an destenn hir.",
+                "answer": "dtm nou vrb adv dtm nou adj"
+            },
+            {
+                "sentence": "Katell ne ra ket alies fazioù.",
+                "answer": "nou adv vrb adv adv nou"
+            }
+        ],
+        "personal_pronouns-verbs": [
+            {
+                "sentence": "(Dont a rez) da (c'hoari) kartoù?",
+                "answer": "vrb ppt vrb nou"
+            },
+            {
+                "sentence": "Ni (a gomz) brezhoneg ha (c’hwi) (a gomz) brezhoneg ivez.",
+                "answer": "prn vrb nou cjt prn vrb nou adv"
+            },
+            {
+                "sentence": "Eñ hag hi (a zo) breur ha (c'hoar).",
+                "answer": "prn cjt prn vrb nou cjt nou"
+            },
+            {
+                "sentence": "Piv (a anavez) anezhañ?",
+                "answer": "prn vrb prn"
+            },
+            {
+                "sentence": "Hennezh zo laouen ('ta)!",
+                "answer": "prn vrb adj itj"
+            },
+            {
+                "sentence": "Te (a oar) kalz traoù.",
+                "answer": "prn vrb adv nou"
+            }
+        ]
+    },
+    "syntax": [
+        {
+            "code": "nou",
+            "wordClass": "Anv",
+            "image": "1.svg"
+        },
+        {
+            "code": "dtm",
+            "wordClass": "Ger-mell",
+            "image": "2.svg"
+        },
+        {
+            "code": "adj",
+            "wordClass": "Anv-gwan",
+            "image": "3.svg"
+        },
+        {
+            "code": "prn",
+            "wordClass": "Raganv",
+            "image": "4.svg"
+        },
+        {
+            "code": "vrb",
+            "wordClass": "Verb",
+            "image": "5.svg"
+        },
+        {
+            "code": "cjt",
+            "wordClass": "Stagell",
+            "image": "7.svg"
+        },
+        {
+            "code": "ppt",
+            "wordClass": "Araogenn",
+            "image": "8.svg"
+        },
+        {
+            "code": "itj",
+            "wordClass": "Estlammadell",
+            "image": "9.svg"
+        },
+        {
+            "code": "adv",
+            "wordClass": " Adverb",
+            "image": "10.svg"
+        }
+    ]
+}
