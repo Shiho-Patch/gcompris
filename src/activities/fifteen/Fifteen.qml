@@ -31,7 +31,7 @@ ActivityBase {
         signal start
         signal stop
 
-        Keys.onPressed: Activity.processPressedKey(event)
+        Keys.onPressed: (event) => { Activity.processPressedKey(event) }
 
         Component.onCompleted: {
             activity.start.connect(start)
@@ -138,7 +138,7 @@ ActivityBase {
             y: puzzleArea.y
             width: puzzleArea.width
             height: puzzleArea.height
-            onPressed: checkTouchPoint(touchPoints)
+            onPressed: (touchPoints) => checkTouchPoint(touchPoints)
 
             function checkTouchPoint(touchPoints) {
                 for(var i in touchPoints) {
