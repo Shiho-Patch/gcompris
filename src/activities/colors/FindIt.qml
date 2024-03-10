@@ -11,7 +11,7 @@
  */
 
 import QtQuick 2.12
-import QtGraphicalEffects 1.0
+import Qt5Compat.GraphicalEffects 1.0
 import GCompris 1.0
 
 import "../../core"
@@ -79,12 +79,12 @@ ActivityBase {
         }
         onStop: Activity.stop()
 
-        Keys.onPressed: {
+        Keys.onPressed: (event) => {
             if(event.key === Qt.Key_Space) {
                 container.currentItem.select()
             }
         }
-        Keys.onReleased: {
+        Keys.onReleased: (event) => {
             keyboardMode = true
             event.accepted = false
         }

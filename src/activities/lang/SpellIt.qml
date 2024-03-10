@@ -12,7 +12,7 @@
 */
 import QtQuick 2.12
 import GCompris 1.0
-import QtGraphicalEffects 1.0
+import Qt5Compat.GraphicalEffects 1.0
 
 import "../../core"
 import "lang.js" as Activity
@@ -68,7 +68,7 @@ Item {
 
         JsonParser {
             id: parser
-            onError: console.error("Lang: Error parsing json: " + msg);
+            onError: (msg) => console.error("Lang: Error parsing json: " + msg);
         }
 
         Rectangle {
@@ -285,8 +285,8 @@ Item {
         width: parent.width
         visible: ApplicationSettings.isVirtualKeyboard
 
-        onKeypress: SpellActivity.processKeyPress(text)
-        onError: console.log("VirtualKeyboard error: " + msg);
+        onKeypress: (text) => SpellActivity.processKeyPress(text)
+        onError: (msg) => console.log("VirtualKeyboard error: " + msg);
     }
 
 }
