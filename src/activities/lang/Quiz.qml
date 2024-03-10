@@ -12,7 +12,7 @@
 */
 import QtQuick 2.12
 import GCompris 1.0
-import QtGraphicalEffects 1.0
+import Qt5Compat.GraphicalEffects 1.0
 
 import "../../core"
 import "lang.js" as Activity
@@ -90,7 +90,7 @@ Item {
         Keys.onTabPressed: {
             repeatItem.clicked()
         }
-        Keys.onReleased: {
+        Keys.onReleased: (event) => {
             if (event.key === Qt.Key_Back) {
                 event.accepted = true
                 imageReview.start()
@@ -100,7 +100,7 @@ Item {
         JsonParser {
             id: parser
 
-            onError: console.error("Lang: Error parsing json: " + msg);
+            onError: (msg) => console.error("Lang: Error parsing json: " + msg);
         }
 
         ListModel {

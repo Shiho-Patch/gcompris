@@ -43,6 +43,7 @@ Rectangle {
         wrapMode: Text.WordWrap
         color: "#2e2f2f"
         text: header.headerText
+        fontSizeMode: Text.Fit
     }
 
     Image {
