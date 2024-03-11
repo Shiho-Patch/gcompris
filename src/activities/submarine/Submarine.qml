@@ -11,7 +11,7 @@
 import QtQuick 2.12
 import QtQuick.Particles 2.12
 import Box2D 2.0
-import QtGraphicalEffects 1.0
+import Qt5Compat.GraphicalEffects 1.0
 import GCompris 1.0
 
 import "../../core"
@@ -51,7 +51,7 @@ ActivityBase {
         Keys.forwardTo: tutorial
         
         /* Testing purposes, A / Left Key => Reduces velocity, D / Right Key => Increases velocity */
-        Keys.onPressed: {
+        Keys.onPressed: (event) => {
             if (event.key === Qt.Key_D || event.key === Qt.Key_Right) {
                 submarine.increaseHorizontalVelocity(1)
             }
@@ -449,7 +449,7 @@ ActivityBase {
                         density: 1
                         friction: 0
                         restitution: 0
-                        onBeginContact: {
+                        onBeginContact: (other) => {
                             var collidedObject = other.getBody().target
 
                             if (collidedObject == whale) {
@@ -472,7 +472,7 @@ ActivityBase {
                         density: 1
                         friction: 0
                         restitution: 0
-                        onBeginContact: {
+                        onBeginContact: (other) => {
                             var collidedObject = other.getBody().target
 
                             if (collidedObject === whale) {
