@@ -13,7 +13,7 @@
 import QtQuick 2.12
 import GCompris 1.0
 import Qt5Compat.GraphicalEffects 1.0
-import QtQuick.Controls 2.12
+import QtQuick.Controls.Basic
 
 import "../../core"
 import "lang.js" as Activity
