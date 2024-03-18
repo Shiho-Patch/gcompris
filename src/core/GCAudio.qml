@@ -246,9 +246,14 @@ Item {
                 gcaudio.done()
         }
         onMetaDataChanged: {
-            print("JJ", metaData.keys(), metaData.value(MediaMetaData.FileFormat), MediaMetaData.MediaType, metaData.value(MediaMetaData.Title), metaData.value(MediaMetaData.ContributingArtist), metaData.value(MediaMetaData.Date), metaData.value(MediaMetaData.Copyright))
             if(isBackgroundMusic) {
-                metaDataMusic = [metaData.value(MediaMetaData.Title), metaData.value(MediaMetaData.ContributingArtist), metaData.value(MediaMetaData.Date), metaData.value(MediaMetaData.Copyright)]
+                // In Qt6, Date metadata can't be a single Year value anymore ("Invalid Date" as it expects a QDateTime).
+                // The proposed workaround is to put the Year in the Comment field...
+                // (TODO: update ogg music files and encodeTo.sh in gcompris-data accordingly)
+                metaDataMusic = [audio.audioTracks[audio.activeAudioTrack].value(MediaMetaData.Title),
+                audio.audioTracks[audio.activeAudioTrack].value(MediaMetaData.ContributingArtist),
+                audio.audioTracks[audio.activeAudioTrack].value(MediaMetaData.Comment),
+                audio.audioTracks[audio.activeAudioTrack].value(MediaMetaData.Copyright)]
             }
         }
     }
