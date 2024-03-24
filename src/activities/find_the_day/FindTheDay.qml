@@ -7,7 +7,6 @@
  *
  *   SPDX-License-Identifier: GPL-3.0-or-later
  */
-
 import "../calendar"
 import "find_the_day_dataset.js" as Dataset
 
