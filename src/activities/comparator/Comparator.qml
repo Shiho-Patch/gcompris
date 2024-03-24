@@ -10,7 +10,6 @@
 import QtQuick 2.12
 import GCompris 1.0
 import QtQml.Models 2.12
-import QtQuick.Controls.Basic
 
 import "../../core"
 import "comparator.js" as Activity

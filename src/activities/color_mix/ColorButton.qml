@@ -9,8 +9,6 @@
 */
 import QtQuick 2.12
 
-import "../../core"
-
 Item {
     id: button
     height: parent.height / 4

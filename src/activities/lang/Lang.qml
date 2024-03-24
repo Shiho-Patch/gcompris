@@ -12,11 +12,9 @@
 */
 import QtQuick 2.12
 import GCompris 1.0
-import Qt5Compat.GraphicalEffects 1.0
 
 import "../../core"
 import "lang.js" as Activity
-import "spell_it.js" as SpellActivity
 import "qrc:/gcompris/src/core/core.js" as Core
 
 ActivityBase {

@@ -12,7 +12,6 @@
 */
 import QtQuick 2.12
 import GCompris 1.0
-import Qt5Compat.GraphicalEffects 1.0
 
 import "../../core"
 import "lang.js" as Activity

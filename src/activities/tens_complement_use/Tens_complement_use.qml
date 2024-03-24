@@ -6,7 +6,6 @@
  */
 import QtQuick 2.12
 import QtQml.Models 2.12
-import QtQuick.Controls.Basic
 import GCompris 1.0
 import "../../core"
 import "tens_complement_use.js" as Activity
