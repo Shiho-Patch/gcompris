@@ -12,7 +12,6 @@
 import QtQuick 2.12
 import GCompris 1.0
 
-
 Item {
     id: node
     property int nodeWidth

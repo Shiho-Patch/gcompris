@@ -10,7 +10,6 @@
  */
 import QtQuick 2.12
 
-
 DropArea {
     id: dragTarget
     property string type
