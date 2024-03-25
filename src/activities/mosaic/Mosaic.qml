@@ -477,6 +477,20 @@ ActivityBase {
             onNextLevelClicked: Activity.nextLevel()
             onHomeClicked: activity.home()
         }
+        BarButton {
+            id: okButton
+            anchors {
+                bottom: bar.top
+                right: parent.right
+                rightMargin: 10 * ApplicationInfo.ratio
+                bottomMargin: 10 * ApplicationInfo.ratio
+            }
+            source: "qrc:/gcompris/src/core/resource/bar_ok.svg"
+            width: (background.height - bar.height * 1.2) * 0.15
+            sourceSize.width: width
+            enabled: !bonus.isPlaying
+            onClicked: Activity.verifyanswer()
+        }
 
         Bonus {
             id: bonus

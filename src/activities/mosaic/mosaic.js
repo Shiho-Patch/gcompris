@@ -75,3 +75,13 @@ function answerSelected(index) {
         items.bonus.good("flower")
     }
 }
+
+function verifyanswer(){
+    if(answerModel.toString() === questionModel.toString()) {
+        items.buttonsBlocked = true
+        items.bonus.good("flower")
+    }else{
+        items.bonus.bad("flower");
+        return
+    }
+}
