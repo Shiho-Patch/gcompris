@@ -69,11 +69,6 @@ function answerSelected(index) {
     items.audioEffects.play("qrc:/gcompris/src/activities/redraw/resource/brush.wav")
     answerModel[index] = items.selectedItem
     items.answer.model = answerModel
-
-    if(answerModel.toString() === questionModel.toString()) {
-        items.buttonsBlocked = true
-        items.bonus.good("flower")
-    }
 }
 
 function verifyanswer(){
