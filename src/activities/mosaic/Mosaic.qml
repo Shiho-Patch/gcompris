@@ -304,7 +304,7 @@ ActivityBase {
             Rectangle {
                 id: selectorRectangle
                 height: mainArea.height * 0.33 - mainArea.layoutMargin * 2
-                width: mainArea.width - mainArea.layoutMargin * 2
+                width: mainArea.width - mainArea.layoutMargin * 10
                 anchors.top: answerRectangle.bottom
                 anchors.left: mainArea.left
                 anchors.topMargin: mainArea.layoutMargin
