@@ -157,11 +157,8 @@ if(BUILD_STANDALONE)
     list(APPEND _qt_plugins2 multimedia/${_lib_prefix}androidmediaplugin)
   elseif(WIN32)
     list(APPEND _qt_plugins2 multimedia/${_lib_prefix}windowsmediaplugin)
-  elseif(APPLE) # Probably wrong with Qt6
-    list(APPEND _qt_plugins2 audio/${_lib_prefix}qtaudio_coreaudio
-      mediaservice/${_lib_prefix}qavfmediaplayer
-      mediaservice/${_lib_prefix}qtmedia_audioengine
-      mediaservice/${_lib_prefix}qavfcamera)
+  elseif(APPLE)
+    list(APPEND _qt_plugins2 multimedia/${_lib_prefix}darwinmediaplugin)
   endif()
 
    set(_qml_plugins
