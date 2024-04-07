@@ -60,7 +60,10 @@ private:
     QByteArray        m_buffer;
     QAudioSink       *m_audioSink;
     QMap<int, QTimer *> m_timers;
-    
+#if defined(Q_OS_WIN)
+    QTimer *m_pushTimer = nullptr;
+#endif
+
     Preset PresetCustom;
 };
 
