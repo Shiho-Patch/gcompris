@@ -299,10 +299,10 @@ ActivityBase {
 
             DropArea {
                 id: squareArea
-                x: items.cellSize * (9 - pos % items.numberOfCases) + spacing / 2
-                y: items.cellSize * Math.floor(pos / items.numberOfCases) + spacing / 2
-                width: items.cellSize - spacing
-                height: items.cellSize - spacing
+                x: items.cellSize * (9 - pos % items.numberOfCases) + squareArea.spacing / 2
+                y: items.cellSize * Math.floor(pos / items.numberOfCases) + squareArea.spacing / 2
+                width: items.cellSize - squareArea.spacing
+                height: items.cellSize - squareArea.spacing
                 z: 1
                 keys: acceptMove ? ['acceptMe'] : ['sorryNo']
                 property bool acceptMove: false
