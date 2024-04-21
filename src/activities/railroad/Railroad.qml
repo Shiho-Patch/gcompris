@@ -207,8 +207,9 @@ ActivityBase {
                         name: "wagonHover"
                         when: displayWagonMouseArea.containsMouse && (items.memoryMode === true)
                         PropertyChanges {
-                            target: wagon
-                            scale: 1.1
+                            wagon {
+                                scale: 1.1
+                            }
                         }
                     }
                 }
@@ -425,8 +426,9 @@ ActivityBase {
                     name: "carHover"
                     when: mouseArea.containsMouse
                     PropertyChanges {
-                        target: loco
-                        scale: 1.1
+                        loco {
+                            scale: 1.1
+                        }
                     }
                 }
             }
