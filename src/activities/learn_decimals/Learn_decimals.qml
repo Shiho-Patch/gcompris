@@ -241,11 +241,11 @@ ActivityBase {
                         PropertyChanges {
                             answerZone {
                                 cellSize: Math.min(topRectangle.height / 7, topRectangle.width / 11)
-                                cellHeight: cellSize * 1.125
-                                cellWidth: cellSize
-                                width: cellSize * 10
-                                height: cellSize * 6.875
-                                anchors.verticalCenterOffset: cellSize * 0.125
+                                cellHeight: answerZone.cellSize * 1.125
+                                cellWidth: answerZone.cellSize
+                                width: answerZone.cellSize * 10
+                                height: answerZone.cellSize * 6.875
+                                anchors.verticalCenterOffset: answerZone.cellSize * 0.125
                                 anchors.horizontalCenterOffset: 0
                                 flow: GridView.FlowTopToBottom
                             }
@@ -256,12 +256,12 @@ ActivityBase {
                         PropertyChanges {
                             answerZone {
                                 cellSize: Math.min(topRectangle.width / 7, topRectangle.height / 11)
-                                cellHeight: cellSize
-                                cellWidth: cellSize * 1.125
-                                width: cellSize * 6.875
-                                height: cellSize * 10
+                                cellHeight: answerZone.cellSize
+                                cellWidth: answerZone.cellSize * 1.125
+                                width: answerZone.cellSize * 6.875
+                                height: answerZone.cellSize * 10
                                 anchors.verticalCenterOffset: 0
-                                anchors.horizontalCenterOffset: cellSize * 0.125
+                                anchors.horizontalCenterOffset: answerZone.cellSize * 0.125
                                 flow: GridView.FlowLeftToRight
                             }
                         }
