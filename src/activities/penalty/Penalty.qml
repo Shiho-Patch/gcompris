@@ -202,8 +202,8 @@ ActivityBase {
                     PropertyChanges {
                         ball {
                             sourceSize.width: 100 * ApplicationInfo.ratio
-                            x: parent.width/2 - width/2;
-                            y: parent.height*0.77 - height/2
+                            x: ball.parent.width/2 - ball.width/2;
+                            y: ball.parent.height*0.77 - ball.height/2
                         }
                     }
                     PropertyChanges {
