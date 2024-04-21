@@ -136,10 +136,11 @@ ActivityBase {
                     name: "verticalLayout"
                     when: items.isVertical
                     PropertyChanges {
-                        target: layoutArea
-                        width: parent.width
-                        anchors.bottomMargin: bar.height * 0.2
-                        anchors.leftMargin: 0
+                        layoutArea {
+                            width: parent.width
+                            anchors.bottomMargin: bar.height * 0.2
+                            anchors.leftMargin: 0
+                        }
                     }
                     AnchorChanges {
                         target: layoutArea
@@ -151,10 +152,11 @@ ActivityBase {
                     name: "horizontalLayout"
                     when: !items.isVertical
                     PropertyChanges {
-                        target: layoutArea
-                        width: parent.height - bar.height * 1.2
-                        anchors.bottomMargin: 0
-                        anchors.leftMargin: 10 * ApplicationInfo.ratio
+                        layoutArea {
+                            width: parent.height - bar.height * 1.2
+                            anchors.bottomMargin: 0
+                            anchors.leftMargin: 10 * ApplicationInfo.ratio
+                        }
                     }
                     AnchorChanges {
                         target: layoutArea
@@ -218,25 +220,28 @@ ActivityBase {
                 State {
                     name: "tuxboatLeft"
                     PropertyChanges {
-                        target: tuxboat
-                        anchors.leftMargin: 0
-                        opacity: 1
+                        tuxboat {
+                            anchors.leftMargin: 0
+                            opacity: 1
+                        }
                     }
                 },
                 State {
                     name: "tuxboatRight"
                     PropertyChanges {
-                        target: tuxboat
-                        anchors.leftMargin: layoutArea.width - tuxboat.width
-                        opacity: 0
+                        tuxboat {
+                            anchors.leftMargin: layoutArea.width - tuxboat.width
+                            opacity: 0
+                        }
                     }
                 },
                 State {
                     name: "tuxboatRestarted"
                     PropertyChanges {
-                        target: tuxboat
-                        anchors.leftMargin: layoutArea.width - tuxboat.width
-                        opacity: 0
+                        tuxboat {
+                            anchors.leftMargin: layoutArea.width - tuxboat.width
+                            opacity: 0
+                        }
                     }
                 }
             ]
@@ -314,15 +319,17 @@ ActivityBase {
                 State {
                     name: "sunDown"
                     PropertyChanges {
-                        target: sun
-                        anchors.topMargin: layoutArea.height * 0.256
+                        sun {
+                            anchors.topMargin: layoutArea.height * 0.256
+                        }
                     }
                 },
                 State {
                     name: "sunUp"
                     PropertyChanges {
-                        target: sun
-                        anchors.topMargin: layoutArea.height * 0.056
+                        sun {
+                            anchors.topMargin: layoutArea.height * 0.056
+                        }
                     }
                 }
             ]
@@ -368,25 +375,28 @@ ActivityBase {
                 State {
                     name: "vaporDown"
                     PropertyChanges {
-                        target: vapor
-                        opacity: 0
-                        anchors.topMargin: layoutArea.height * 0.28
+                        vapor {
+                            opacity: 0
+                            anchors.topMargin: layoutArea.height * 0.28
+                        }
                     }
                 },
                 State {
                     name: "vaporUp"
                     PropertyChanges {
-                        target: vapor
-                        opacity: 1
-                        anchors.topMargin: layoutArea.height * 0.1
+                        vapor {
+                            opacity: 1
+                            anchors.topMargin: layoutArea.height * 0.1
+                        }
                     }
                 },
                 State {
                     name: "vaporDownRestarted"
                     PropertyChanges {
-                        target: vapor
-                        opacity: 0
-                        anchors.topMargin: layoutArea.height * 0.28
+                        vapor {
+                            opacity: 0
+                            anchors.topMargin: layoutArea.height * 0.28
+                        }
                     }
                 }
             ]
@@ -447,20 +457,22 @@ ActivityBase {
                     name: "cloudIsDown"
                     when: !cloud.isUp
                     PropertyChanges {
-                        target: cloud
-                        opacity: 0
-                        width: 0
-                        anchors.leftMargin: cloud.originMargin
+                        cloud {
+                            opacity: 0
+                            width: 0
+                            anchors.leftMargin: cloud.originMargin
+                        }
                     }
                 },
                 State {
                     name: "cloudIsUp"
                     when: cloud.isUp
                     PropertyChanges {
-                        target: cloud
-                        opacity: 1
-                        width: cloud.sourceSize.width
-                        anchors.leftMargin: cloud.upMargin
+                        cloud {
+                            opacity: 1
+                            width: cloud.sourceSize.width
+                            anchors.leftMargin: cloud.upMargin
+                        }
                     }
                 }
             ]
@@ -866,24 +878,27 @@ ActivityBase {
                     name: "verticalInfo"
                     when: items.isVertical
                     PropertyChanges {
-                        target: info
-                        anchors.leftMargin: 5 * ApplicationInfo.ratio
+                        info {
+                            anchors.leftMargin: 5 * ApplicationInfo.ratio
+                        }
                     }
                 },
                 State {
                     name: "horizontalInfoSide"
                     when: !items.isVertical && items.textOnSide
                     PropertyChanges {
-                        target: info
-                        anchors.leftMargin: layoutArea.width + 15 * ApplicationInfo.ratio
+                        info {
+                            anchors.leftMargin: layoutArea.width + 15 * ApplicationInfo.ratio
+                        }
                     }
                 },
                 State {
                     name: "horizontalInfoOver"
                     when: !items.isVertical && !items.textOnSide
                     PropertyChanges {
-                        target: info
-                        anchors.leftMargin: parent.width * 0.5
+                        info {
+                            anchors.leftMargin: parent.width * 0.5
+                        }
                     }
                 }
             ]
