@@ -364,8 +364,8 @@ ActivityBase {
                     circlesArea {
                         itemWidth: Math.min(circlesBackground.width / (items.circlesModel + 1),
                                         circlesBackground.height * 0.9)
-                        width: itemWidth * items.circlesModel
-                        height: itemWidth
+                        width: circlesArea.itemWidth * items.circlesModel
+                        height: circlesArea.itemWidth
                     }
                 }
                 PropertyChanges {
@@ -411,8 +411,8 @@ ActivityBase {
                     circlesArea {
                         itemWidth: Math.min(circlesBackground.height / (items.circlesModel + 1),
                                         circlesBackground.width * 0.9)
-                        width: itemWidth
-                        height: itemWidth * items.circlesModel
+                        width: circlesArea.itemWidth
+                        height: circlesArea.itemWidth * items.circlesModel
                     }
                 }
                 PropertyChanges {
