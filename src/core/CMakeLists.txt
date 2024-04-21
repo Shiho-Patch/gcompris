@@ -102,7 +102,7 @@ endif()
 
 target_link_libraries(${GCOMPRIS_EXECUTABLE_NAME} ${used_qt_modules})
 
-if(USE_RCC)
+if(WITH_RCC)
   GCOMPRIS_ADD_RCC(core
     QML_FILES
     *.qml

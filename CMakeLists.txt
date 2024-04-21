@@ -147,7 +147,7 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 #    message("${_variableName}=${${_variableName}}")
 #endforeach()
 
-option(USE_RCC "Use rcc for activities instead of qml plugins" ON)
+option(WITH_RCC "Use rcc for activities instead of qml plugins" ON)
 
 option(WITH_DOWNLOAD "Internal download" ON)
 # @FIXME These permissions should be removed if download is disable
@@ -415,7 +415,7 @@ endif()
 
 add_custom_target(binaries)
 add_dependencies(binaries ${GCOMPRIS_EXECUTABLE_NAME} rcc_activities all_activities)
-if(USE_RCC)
+if(WITH_RCC)
   add_dependencies(binaries rcc_menu rcc_core)
 endif()
 
