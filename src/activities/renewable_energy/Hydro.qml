@@ -61,25 +61,28 @@ Item {
             State {
                 name: "tuxboatLeft"
                 PropertyChanges {
-                    target: tuxboat
-                    anchors.leftMargin: 0
-                    opacity: 1
+                    tuxboat {
+                        anchors.leftMargin: 0
+                        opacity: 1
+                    }
                 }
             },
             State {
                 name: "tuxboatRight"
                 PropertyChanges {
-                    target: tuxboat
-                    anchors.leftMargin: layoutArea.width - tuxboat.width
-                    opacity: 0
+                    tuxboat {
+                        anchors.leftMargin: layoutArea.width - tuxboat.width
+                        opacity: 0
+                    }
                 }
             },
             State {
                 name: "tuxboatRestarted"
                 PropertyChanges {
-                    target: tuxboat
-                    anchors.leftMargin: layoutArea.width - tuxboat.width
-                    opacity: 0
+                    tuxboat {
+                        anchors.leftMargin: layoutArea.width - tuxboat.width
+                        opacity: 0
+                    }
                 }
             }
         ]
@@ -161,17 +164,19 @@ Item {
             State {
                 name: "vaporDown"
                 PropertyChanges {
-                    target: vapor
-                    opacity: 0
-                    anchors.topMargin: parent.width * 0.28
+                    vapor {
+                        opacity: 0
+                        anchors.topMargin: parent.width * 0.28
+                    }
                 }
             },
             State {
                 name: "vaporUp"
                 PropertyChanges {
-                    target: vapor
-                    opacity: 1
-                    anchors.topMargin: parent.width * 0.1
+                    vapor {
+                        opacity: 1
+                        anchors.topMargin: parent.width * 0.1
+                    }
                 }
             }
         ]
@@ -240,19 +245,21 @@ Item {
             State {
                 name: "cloudIsDown"
                 PropertyChanges {
-                    target: cloud
-                    opacity: 0
-                    width: 0
-                    anchors.leftMargin: cloud.originMargin
+                    cloud {
+                        opacity: 0
+                        width: 0
+                        anchors.leftMargin: cloud.originMargin
+                    }
                 }
             },
             State {
                 name: "cloudIsUp"
                 PropertyChanges {
-                    target: cloud
-                    opacity: 1
-                    width: cloud.sourceSize.width
-                    anchors.leftMargin: cloud.upMargin
+                    cloud {
+                        opacity: 1
+                        width: cloud.sourceSize.width
+                        anchors.leftMargin: cloud.upMargin
+                    }
                 }
             }
         ]
