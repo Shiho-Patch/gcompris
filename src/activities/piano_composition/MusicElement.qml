@@ -43,7 +43,7 @@ Item {
     /**
      * Calculates and assign the timer interval for a note.
      */
-    function calculateTimerDuration(noteType) {
+    function calculateTimerDuration(noteType: string) {
         noteType = noteType.toLowerCase()
         if(noteType === "whole")
             return 240000 / multipleStaff.bpmValue
