@@ -130,32 +130,36 @@ ActivityBase {
                                         name: "notclicked"
                                         when: !img.iAmSelected && !mouseArea.containsMouse
                                         PropertyChanges {
-                                            target: img
-                                            scale: 0.8
+                                            img {
+                                                scale: 0.8
+                                            }
                                         }
                                     },
                                     State {
                                         name: "clicked"
                                         when: mouseArea.pressed
                                         PropertyChanges {
-                                            target: img
-                                            scale: 0.7
+                                            img {
+                                                scale: 0.7
+                                            }
                                         }
                                     },
                                     State {
                                         name: "hover"
                                         when: mouseArea.containsMouse && !img.iAmSelected
                                         PropertyChanges {
-                                            target: img
-                                            scale: 1
+                                            img {
+                                                scale: 1
+                                            }
                                         }
                                     },
                                     State {
                                         name: "selected"
                                         when: img.iAmSelected
                                         PropertyChanges {
-                                            target: img
-                                            scale: 1.1
+                                            img {
+                                                scale: 1.1
+                                            }
                                         }
                                     }
                                 ]
