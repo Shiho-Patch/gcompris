@@ -48,10 +48,10 @@ Item {
                 when: background.isHorizontalLayout
                 PropertyChanges {
                     view {
-                        width: iconSize
+                        width: view.iconSize
                         height: background.height - 2 * bar.height
                         orientation: ListView.Vertical
-                        iconSize: Math.min((height - (mymodel.count - 1) * spacing) / mymodel.count,
+                        iconSize: Math.min((height - (mymodel.count - 1) * view.spacing) / mymodel.count,
                         100 * ApplicationInfo.ratio)
                     }
                 }
@@ -62,9 +62,9 @@ Item {
                 PropertyChanges {
                     view {
                         width: background.width - background.baseMargins * 2
-                        height: iconSize
+                        height: view.iconSize
                         orientation: ListView.Horizontal
-                        iconSize: Math.min((width - (model.count - 1) * spacing) / mymodel.count,
+                        iconSize: Math.min((width - (model.count - 1) * view.spacing) / mymodel.count,
                         100 * ApplicationInfo.ratio)
                     }
                 }
