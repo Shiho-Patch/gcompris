@@ -132,6 +132,8 @@ else()
     URI core
     RESOURCE_PREFIX /gcompris/src/
     VERSION 1.0
+    SOURCES
+    File.cpp File.h # TODO add others
     QML_FILES
     ${core_qml_files}
     RESOURCES

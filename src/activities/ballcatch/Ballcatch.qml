@@ -38,7 +38,7 @@ ActivityBase {
         property bool isVertical: background.width <= background.height     // To check if in Vertical mode
 
         // Needed to get keyboard focus on IntroMessage
-        Keys.forwardTo: message
+        Keys.forwardTo: [message]
 
         Component.onCompleted: {
             activity.start.connect(start);

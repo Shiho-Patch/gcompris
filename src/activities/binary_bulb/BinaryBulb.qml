@@ -77,7 +77,7 @@ ActivityBase {
         // Tutorial section ends
 
         // Needed to get keyboard focus on Tutorial
-        Keys.forwardTo: tutorialSection
+        Keys.forwardTo: [tutorialSection]
 
         Keys.onPressed: (event) => {
             if(items.buttonsBlocked)

@@ -413,6 +413,7 @@ QVariantList ActivityInfoTree::allCharacters()
         }
     }
     QVariantList keyboardCharacters;
+    keyboardCharacters.reserve(keyboardChars.size());
     for (const QChar &letters: keyboardChars) {
         keyboardCharacters.push_back(letters);
     }

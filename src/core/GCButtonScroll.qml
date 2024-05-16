@@ -36,28 +36,28 @@ Rectangle {
 
     BarButton {
         id: scrollUp
-        width: isHorizontal ? parent.height : parent.width
+        width: scrollButtons.isHorizontal ? parent.height : parent.width
         height: width
         source: "qrc:/gcompris/src/core/resource/scroll_down.svg";
         sourceSize.width: scrollUp.width
         sourceSize.height: scrollUp.height
         rotation: 180
-        anchors.top: isHorizontal ? undefined : parent.top
-        anchors.left: isHorizontal ? parent.left : undefined
-        onClicked: up()
-        visible: upVisible
+        anchors.top: scrollButtons.isHorizontal ? undefined : parent.top
+        anchors.left: scrollButtons.isHorizontal ? parent.left : undefined
+        onClicked: scrollButtons.up()
+        visible: scrollButtons.upVisible
     }
 
     BarButton {
         id: scrollDown
-        width: isHorizontal ? parent.height : parent.width
+        width: scrollButtons.isHorizontal ? parent.height : parent.width
         height: width
         source: "qrc:/gcompris/src/core/resource/scroll_down.svg";
         sourceSize.width: scrollDown.width
         sourceSize.height: scrollDown.height
         anchors.bottom: parent.bottom
-        anchors.right: isHorizontal ? parent.right : undefined
-        onClicked: down()
-        visible: downVisible
+        anchors.right: scrollButtons.isHorizontal ? parent.right : undefined
+        onClicked: scrollButtons.down()
+        visible: scrollButtons.downVisible
     }
 }

@@ -29,11 +29,11 @@ Item {
 
     Rectangle {
         id: cardBg
-        height: selected ? cardSize * 0.9 : cardSize * 0.7
+        height: numberCard.selected ? numberCard.cardSize * 0.9 : numberCard.cardSize * 0.7
         width: height
         color: isSignSymbol || !clickable ? "transparent" : "white"
         border.color: isSignSymbol || !clickable ? "transparent" : "#9FB8E3"
-        border.width: selected ? 12 : 3
+        border.width: numberCard.selected ? 12 : 3
         radius: 15
         anchors.centerIn: parent
     }

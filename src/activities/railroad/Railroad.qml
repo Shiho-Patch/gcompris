@@ -68,7 +68,7 @@ ActivityBase {
         onStart: { Activity.start(items) }
         onStop: { Activity.stop() }
         // Needed to get keyboard focus on IntroMessage
-        Keys.forwardTo: introMessage
+        Keys.forwardTo: [introMessage]
 
         Keys.onPressed: (event) => {
             items.keyNavigationMode = true;

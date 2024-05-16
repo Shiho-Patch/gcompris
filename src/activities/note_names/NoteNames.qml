@@ -42,7 +42,7 @@ ActivityBase {
         }
 
         // Needed to get keyboard focus on IntroMessage
-        Keys.forwardTo: introMessage
+        Keys.forwardTo: [introMessage]
 
         Keys.onPressed: (event) => {
             var keyNoteBindings = {}

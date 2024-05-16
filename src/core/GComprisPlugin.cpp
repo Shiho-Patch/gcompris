@@ -11,8 +11,10 @@
 #include "ApplicationInfo.h"
 #include "ActivityInfoTree.h"
 #include "ApplicationSettings.h"
+#ifdef WITH_RCC
 #include "File.h"
 #include "Directory.h"
+#endif
 #include "DownloadManager.h"
 #include "synth/GSynth.h"
 #include <QQmlComponent>
@@ -27,10 +29,12 @@ GComprisPlugin::GComprisPlugin(QObject *parent) :
 
 void GComprisPlugin::registerTypes(const char *uri)
 {
+#ifdef WITH_RCC
     qmlRegisterType<File>(uri, versionMajor, versionMinor,
                           "File");
     qmlRegisterType<Directory>(uri, versionMajor, versionMinor,
                                "Directory");
+#endif
 
     qmlRegisterSingletonType<ApplicationInfo>(uri, versionMajor, versionMinor,
                                               "ApplicationInfo", ApplicationInfo::applicationInfoProvider);
