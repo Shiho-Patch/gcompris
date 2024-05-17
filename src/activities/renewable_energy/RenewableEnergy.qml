@@ -214,7 +214,7 @@ ActivityBase {
             transitions: [
                 Transition {
                     from: "sunUp"; to: "sunDown";
-                    NumberAnimation { property: "anchors.topMargin"; easing.type: Easing.InOutQuad; duration: 5000 }
+                    NumberAnimation { property: "sun.anchors.topMargin"; easing.type: Easing.InOutQuad; duration: 5000 }
                 },
                 Transition {
                     from: "sunDown"; to: "sunUp";
@@ -225,7 +225,7 @@ ActivityBase {
                             hydro.item.cloudIsUp = true;
                         }
                     }
-                    NumberAnimation { property: "anchors.topMargin"; easing.type: Easing.InOutQuad; duration: 5000 }
+                    NumberAnimation { property: "sun.anchors.topMargin"; easing.type: Easing.InOutQuad; duration: 5000 }
                 }
             ]
         }

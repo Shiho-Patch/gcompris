@@ -92,9 +92,9 @@ Item {
                 from: "tuxboatLeft"; to: "tuxboatRight";
                 SequentialAnimation {
                     ScriptAction { script: items.audioEffects.play("qrc:/gcompris/src/activities/watercycle/resource/harbor1.wav") }
-                    NumberAnimation { property: "anchors.leftMargin"; easing.type: Easing.InOutSine; duration: 15000 }
+                    NumberAnimation { property: "tuxboat.anchors.leftMargin"; easing.type: Easing.InOutSine; duration: 15000 }
                     ScriptAction { script: items.audioEffects.play("qrc:/gcompris/src/activities/watercycle/resource/harbor2.wav") }
-                    NumberAnimation { property: "opacity"; easing.type: Easing.InOutQuad; duration: 200 }
+                    NumberAnimation { property: "tuxboat.opacity"; easing.type: Easing.InOutQuad; duration: 200 }
                     ScriptAction { script: {
                             boatparked.opacity = 1;
                             tux.visible = true;
@@ -104,12 +104,12 @@ Item {
             },
             Transition {
                 from: "tuxboatRight"; to: "tuxboatLeft";
-                PropertyAction { properties: "anchors.leftMargin, opacity" }
+                PropertyAction { properties: "tuxboat.anchors.leftMargin, tuxboat.opacity" }
                 ScriptAction { script: boatparked.opacity = 0 }
             },
             Transition {
                 from: "tuxboatRight, tuxboatLeft"; to: "tuxboatRestarted"
-                PropertyAction { properties: "anchors.leftMargin, opacity" }
+                PropertyAction { properties: "tuxboat.anchors.leftMargin, tuxboat.opacity" }
                 ScriptAction { script: {
                         boatparked.opacity = 1;
                         tux.visible = true;
@@ -185,16 +185,16 @@ Item {
             Transition {
                 from: "vaporDown"; to: "vaporUp";
                 SequentialAnimation {
-                    NumberAnimation { property: "opacity"; duration: 200 }
-                    NumberAnimation { property: "anchors.topMargin"; duration: 5000 }
+                    NumberAnimation { property: "vapor.opacity"; duration: 200 }
+                    NumberAnimation { property: "vapor.anchors.topMargin"; duration: 5000 }
                     ScriptAction { script: vapor.isUp = false }
                 }
             },
             Transition {
                 from: "vaporUp"; to: "vaporDown";
                 SequentialAnimation {
-                    NumberAnimation { property: "opacity"; duration: 200 }
-                    PropertyAction { property: "anchors.topMargin" }
+                    NumberAnimation { property: "vapor.opacity"; duration: 200 }
+                    PropertyAction { property: "vapor.anchors.topMargin" }
                     ScriptAction { script: {
                             if(vapor.animLoop === true) {
                                 vapor.animLoop = false;
@@ -267,12 +267,12 @@ Item {
         transitions: [
             Transition {
                 from: "cloudIsDown"; to: "cloudIsUp";
-                NumberAnimation { property: "opacity"; easing.type: Easing.InOutQuad; duration: 5000 }
-                NumberAnimation { properties: "width, anchors.leftMargin"; easing.type: Easing.InOutQuad; duration: 15000 }
+                NumberAnimation { property: "cloud.opacity"; easing.type: Easing.InOutQuad; duration: 5000 }
+                NumberAnimation { properties: "cloud.width, cloud.anchors.leftMargin"; easing.type: Easing.InOutQuad; duration: 15000 }
             },
             Transition {
                 from: "cloudIsUp"; to: "cloudIsDown";
-                PropertyAction { properties: "opacity, width, anchors.leftMargin" }
+                PropertyAction { properties: "cloud.opacity, cloud.width, cloud.anchors.leftMargin" }
             }
         ]
     }
