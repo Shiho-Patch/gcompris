@@ -251,9 +251,9 @@ ActivityBase {
                     from: "tuxboatLeft"; to: "tuxboatRight";
                     SequentialAnimation {
                         ScriptAction { script: items.audioEffects.play("qrc:/gcompris/src/activities/watercycle/resource/harbor1.wav") }
-                        NumberAnimation { property: "anchors.leftMargin"; easing.type: Easing.InOutSine; duration: 15000 }
+                        NumberAnimation { property: "tuxboat.anchors.leftMargin"; easing.type: Easing.InOutSine; duration: 15000 }
                         ScriptAction { script: items.audioEffects.play("qrc:/gcompris/src/activities/watercycle/resource/harbor2.wav") }
-                        NumberAnimation { property: "opacity"; easing.type: Easing.InOutQuad; duration: 200 }
+                        NumberAnimation { property: "tuxboat.opacity"; easing.type: Easing.InOutQuad; duration: 200 }
                         ScriptAction { script: {
                                 boatparked.opacity = 1;
                                 shower.stop();
@@ -265,12 +265,12 @@ ActivityBase {
                 },
                 Transition {
                     from: "tuxboatRight"; to: "tuxboatLeft";
-                    PropertyAction { properties: "anchors.leftMargin, opacity" }
+                    PropertyAction { properties: "tuxboat.anchors.leftMargin, tuxboat.opacity" }
                     ScriptAction { script: boatparked.opacity = 0 }
                 },
                 Transition {
                     from: "tuxboatRight, tuxboatLeft"; to: "tuxboatRestarted"
-                    PropertyAction { properties: "anchors.leftMargin, opacity" }
+                    PropertyAction { properties: "tuxboat.anchors.leftMargin, tuxboat.opacity" }
                 }
             ]
         }
@@ -337,7 +337,7 @@ ActivityBase {
             transitions: [
                 Transition {
                     from: "sunUp"; to: "sunDown";
-                    NumberAnimation { property: "anchors.topMargin"; easing.type: Easing.InOutQuad; duration: 5000 }
+                    NumberAnimation { property: "sun.anchors.topMargin"; easing.type: Easing.InOutQuad; duration: 5000 }
                 },
                 Transition {
                     from: "sunDown"; to: "sunUp";
@@ -350,7 +350,7 @@ ActivityBase {
                             cloud.isUp = true;
                         }
                     }
-                    NumberAnimation { property: "anchors.topMargin"; easing.type: Easing.InOutQuad; duration: 5000 }
+                    NumberAnimation { property: "sun.anchors.topMargin"; easing.type: Easing.InOutQuad; duration: 5000 }
                 }
             ]
         }
@@ -405,16 +405,16 @@ ActivityBase {
                 Transition {
                     from: "vaporDown, vaporDownRestarted"; to: "vaporUp";
                     SequentialAnimation {
-                        NumberAnimation { property: "opacity"; duration: 200 }
-                        NumberAnimation { property: "anchors.topMargin"; duration: 5000 }
+                        NumberAnimation { property: "vapor.opacity"; duration: 200 }
+                        NumberAnimation { property: "vapor.anchors.topMargin"; duration: 5000 }
                         ScriptAction { script: vapor.state = "vaporDown" }
                     }
                 },
                 Transition {
                     from: "vaporUp"; to: "vaporDown";
                     SequentialAnimation {
-                        NumberAnimation { property: "opacity"; duration: 200 }
-                        PropertyAction { property: "anchors.topMargin" }
+                        NumberAnimation { property: "vapor.opacity"; duration: 200 }
+                        PropertyAction { property: "vapor.anchors.topMargin" }
                         ScriptAction { script: {
                                 if(vapor.animLoop === true) {
                                     vapor.animLoop = false;
@@ -429,7 +429,7 @@ ActivityBase {
                 Transition {
                     from: "vaporUp, vaporDown"; to: "vaporDownRestarted";
                     ScriptAction { script: vapor.animLoop = false }
-                    PropertyAction { properties: "anchors.topMargin, opacity" }
+                    PropertyAction { properties: "vapor.anchors.topMargin, vapor.opacity" }
                 }
             ]
         }
@@ -480,12 +480,12 @@ ActivityBase {
             transitions: [
                 Transition {
                     from: "cloudIsDown"; to: "cloudIsUp";
-                    NumberAnimation { property: "opacity"; easing.type: Easing.InOutQuad; duration: 5000 }
-                    NumberAnimation { properties: "width, anchors.leftMargin"; easing.type: Easing.InOutQuad; duration: 15000 }
+                    NumberAnimation { property: "cloud.opacity"; easing.type: Easing.InOutQuad; duration: 5000 }
+                    NumberAnimation { properties: "cloud.width, cloud.anchors.leftMargin"; easing.type: Easing.InOutQuad; duration: 15000 }
                 },
                 Transition {
                     from: "cloudIsUp"; to: "cloudIsDown";
-                    PropertyAction { properties: "opacity, width, anchors.leftMargin" }
+                    PropertyAction { properties: "cloud.opacity, cloud.width, cloud.anchors.leftMargin" }
                 }
             ]
 
@@ -878,27 +878,21 @@ ActivityBase {
                     name: "verticalInfo"
                     when: items.isVertical
                     PropertyChanges {
-                        info {
-                            anchors.leftMargin: 5 * ApplicationInfo.ratio
-                        }
+                        info.anchors.leftMargin: 5 * ApplicationInfo.ratio
                     }
                 },
                 State {
                     name: "horizontalInfoSide"
                     when: !items.isVertical && items.textOnSide
                     PropertyChanges {
-                        info {
-                            anchors.leftMargin: layoutArea.width + 15 * ApplicationInfo.ratio
-                        }
+                        info.anchors.leftMargin: layoutArea.width + 15 * ApplicationInfo.ratio
                     }
                 },
                 State {
                     name: "horizontalInfoOver"
                     when: !items.isVertical && !items.textOnSide
                     PropertyChanges {
-                        info {
-                            anchors.leftMargin: parent.width * 0.5
-                        }
+                        info.anchors.leftMargin: parent.width * 0.5
                     }
                 }
             ]
