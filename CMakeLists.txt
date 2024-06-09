@@ -100,6 +100,10 @@ set(QT_MAJOR Qt6)
 
 set(QT_COMPONENTS Qml Quick Gui Multimedia Core Svg Network LinguistTools Sensors QuickControls2 QuickTemplates2 Charts Widgets Core5Compat QmlWorkerScript)
 
+if(BUILD_SERVER)
+  set(QT_COMPONENTS ${QT_COMPONENTS} QuickDialogs2)
+endif()
+
 find_package(${QT_MAJOR} ${QT_REQUIRED_VERSION} COMPONENTS
     ${QT_COMPONENTS})
 
@@ -110,7 +114,7 @@ endforeach()
 
 if(UNIX AND NOT ANDROID)
   # It seems to only be present on some Linux distributions, not FreeBSD for example
-find_package(${QT_MAJOR}QuickControls2Basic QUIET)
+#find_package(${QT_MAJOR}QuickControls2Basic QUIET)
 endif()
 
 # Starting C++20, emit() is a function in standard library. To avoid using Qt keywords like signals, slots, emit, we define this variable
