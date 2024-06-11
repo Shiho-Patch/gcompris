@@ -134,6 +134,10 @@ function reload() {
     for(var i = 0 ; i < items.dataModel.count ; ++ i) {
         items.dataModel.itemAt(i).starVisible = false;
     }
+
+    if(items.score.currentSubLevel == 2 && items.hasAudioQuestions) {
+        repeat();
+    }
 }
 
 function repeat() {
