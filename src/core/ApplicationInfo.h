@@ -70,6 +70,13 @@ class ApplicationInfo : public QObject
     Q_PROPERTY(bool isPortraitMode READ isPortraitMode WRITE setIsPortraitMode NOTIFY portraitModeChanged)
 
     /**
+     * Wether audio effects should be temporarily disabled
+     *
+     * Used on Android to mute SoundEffects when hiding the application
+     */
+    Q_PROPERTY(bool soundEffectsTempMuted READ soundEffectsTempMuted WRITE setSoundEffectsTempMuted NOTIFY soundEffectsTempMutedChanged)
+
+    /**
      * Ratio factor used for scaling of sizes on high-dpi devices.
      *
      * Must be used by activities as a scaling factor to all pixel values.
@@ -259,6 +266,8 @@ public:
     Platform platform() const { return m_platform; }
     bool isPortraitMode() const { return m_isPortraitMode; }
     void setIsPortraitMode(const bool newMode);
+    bool soundEffectsTempMuted() const { return m_soundEffectsTempMuted; }
+    void setSoundEffectsTempMuted(const bool newValue);
     bool isMobile() const { return m_isMobile; }
     bool hasShader() const
     {
@@ -427,6 +436,7 @@ protected:
 Q_SIGNALS:
     void applicationWidthChanged();
     void portraitModeChanged();
+    void soundEffectsTempMutedChanged();
     void ratioChanged();
     void fontRatioChanged();
     void applicationSettingsChanged();
@@ -439,6 +449,7 @@ private:
     int m_applicationWidth;
     Platform m_platform;
     bool m_isPortraitMode;
+    bool m_soundEffectsTempMuted;
     bool m_isMobile;
     bool m_useOpenGL;
     bool m_isBox2DInstalled;

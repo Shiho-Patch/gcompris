@@ -23,7 +23,7 @@ import GCompris 1.0
  */
 SoundEffect {
     id: gcSoundEffect
-    muted: !ApplicationSettings.isAudioEffectsEnabled && !isMusicalActivityRunning
+    muted: (!ApplicationSettings.isAudioEffectsEnabled && !isMusicalActivityRunning) || ApplicationInfo.soundEffectsTempMuted
     volume: ApplicationSettings.audioEffectsVolume
 
     /**
