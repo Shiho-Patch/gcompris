@@ -78,6 +78,8 @@ ApplicationInfo::ApplicationInfo(QObject *parent) :
     m_isPortraitMode = m_isMobile ? rect.height() > rect.width() : false;
     m_applicationWidth = m_isMobile ? rect.width() : 1120;
 
+    m_soundEffectsTempMuted = false;
+
     m_useOpenGL = true;
 
     if (m_isMobile)
@@ -202,6 +204,14 @@ void ApplicationInfo::setIsPortraitMode(const bool newMode)
     if (m_isPortraitMode != newMode) {
         m_isPortraitMode = newMode;
         Q_EMIT portraitModeChanged();
+    }
+}
+
+void ApplicationInfo::setSoundEffectsTempMuted(const bool newValue)
+{
+    if (m_soundEffectsTempMuted != newValue) {
+        m_soundEffectsTempMuted = newValue;
+        Q_EMIT soundEffectsTempMutedChanged();
     }
 }
 
