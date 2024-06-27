@@ -69,9 +69,14 @@ function answerSelected(index) {
     items.brushSound.play()
     answerModel[index] = items.selectedItem
     items.answer.model = answerModel
+}
 
+function verifyanswer(){
     if(answerModel.toString() === questionModel.toString()) {
         items.buttonsBlocked = true
         items.bonus.good("flower")
+    }else{
+        items.bonus.bad("flower");
+        return
     }
 }
