@@ -2937,6 +2937,10 @@ Files: src/activities/mosaic/*.svg
 Copyright: 2020 Timothée Giet
 License: CC-BY-SA-4.0
 
+Files: src/activities/multiple_choice_questions/*.svg
+Copyright: 2024 Timothée Giet
+License: CC-BY-SA-4.0
+
 Files: src/activities/note_names/note_names.svg
 Copyright: 2015-2022 Timothée Giet
 License: CC-BY-SA-4.0
