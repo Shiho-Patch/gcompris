@@ -1,0 +1,171 @@
+{
+  "levels": [
+    {
+      "objective": "Atrodi lietvārdus un darbības vārdus.",
+      "difficulty": "1",
+      "exercise": "small",
+      "goal": "lie dar"
+    },
+    {
+      "objective": "Atrodi šādas vārdšķiras.",
+      "difficulty": "2",
+      "exercise": "medium",
+      "goal": "lie dar aps"
+    },
+    {
+      "objective": "Atrodi šādas vārdšķiras.",
+      "difficulty": "3",
+      "exercise": "large",
+      "goal": "lie dar ipa aps sai pri vie"
+    }
+  ],
+  "dataset" : {
+    "small" : [
+      { "sentence": "Sarkanā puķe ir ļoti skaista."
+      , "answer":   "ipa lie dar aps ipa"
+      },
+      { "sentence": "Kaķēnam ir balta ķepiņa."
+      , "answer":   "lie dar ipa lie"
+      },
+      { "sentence": "Dzin! Nozvana skaļais durvju zvans."
+      , "answer":   "izs   dar     ipa    lie lie."
+      },
+      { "sentence": "Ai! Saldās konfektes pazuda."
+      , "answer":   "izs ipa lie dar."
+      },
+      { "sentence": "Pelēkais akmens gaida lietu."
+      , "answer":   "ipa lie dar lie."
+      },
+      { "sentence": "Mammai uzdāvināja baltu galdautu."
+      , "answer":   "lie dar ipa lie."
+      },
+      { "sentence": "Haha! Šis joks ir smieklīgs."
+      , "answer":   "izs vie lie sai dar ipa."
+      },
+      { "sentence": "Viņš bija labs burvis."
+      , "answer":   "vie dar ipa lie."
+      },
+      { "sentence": "Lidmašīnas melnā kaste."
+      , "answer":   "lie ipa lie."
+      },
+      { "sentence": "Dārzā aug zili brīnumi."
+      , "answer":   "lie dar ipa lie."
+      }
+    ],
+    "medium" : [
+      { "sentence": "Vaniļas saldējums smaržo ļoti labi."
+      , "answer":   "lie lie dar aps aps"
+      },
+      { "sentence": "Skolas gaitenī šķībi karājās divi zīmējumi."
+      , "answer":   "lie lie aps dar ska lie"
+      },
+      { "sentence": "Suns un kaķis uzmanīgi vēro zivtiņu."
+      , "answer":   "lie sai lie aps dar lie"
+      },
+      { "sentence": "Piecas žagatas rotaļīgi spēlējas uz balkona."
+      , "answer":   "ska lie aps dar pri lie"
+      },
+      { "sentence": "Man ļoti patīk stāvēt uz galvas."
+      , "answer":   "vie aps dar dar pri lie"
+      },
+      { "sentence": "Garām pašāvās septiņi sarkani automobiļi."
+      , "answer":   "aps dar ska ipa lie"
+      },
+      { "sentence": "Kaķītis rosīgi strādā savās dzirnavās."
+      , "answer":   "lie aps dar vie lie"
+      },
+      { "sentence": "Pavasara saule silti silda un kausē sniegu."
+      , "answer":   "lie lie aps dar sai dar lie"
+      },
+      { "sentence": "Ātras kājas ātri skrien."
+      , "answer":   "ipa lie aps dar"
+      },
+      { "sentence": "Mēs rīt dosimies uz kino."
+      , "answer":   "vie aps dar pri lie"
+      },
+       { "sentence": "Pieci bērni priecīgi spēlējās pagalmā."
+      , "answer":   "ska lie aps dar lie"
+      }
+      
+    ],
+    "large" : [
+      { "sentence": "Katru darba dienu mani vecāki strādā no mājām ."
+      , "answer":   "lie lie lie vie lie dar pri lie"
+      },
+      { "sentence": "Šobrīd bērni savus mājasdarbus pilda viesistabā."
+      , "answer":   "aps lie vie lie dar lie"
+      },
+      { "sentence": "Šo deju sauc par tango, mana vecmāmiņa un vectētiņš to mājās bieži dejo."
+      , "answer":   "vie lie dar pri lie, vie lie sai lie vie lie aps dar"
+      },
+      { "sentence": "Pasaku mežā gudrie dzīvnieki prot runāt un dziedāt."
+      , "answer":   "lie lie ipa lie dar dar sai dar"
+      },
+      { "sentence": "Pūķis bija dusmīgs, tomēr viņš noklausījās meitenes lūgumu un palīdzēja viņai."
+      , "answer":   "lie dar ipa sai vie dar dar dar sai dar vie"
+      },
+      { "sentence": "Meitene devās garā ceļā, lai atrastu noslēpumaino ziedu."
+      , "answer":   "lie dar ipa lie sai dar ipa lie"
+      },
+      { "sentence": "Lai atvērtu dārgumu durvis, tev jāatrod zelta atslēdziņa."
+      , "answer":   "sai dar lie lie vie dar lie lie"
+      },
+      { "sentence": "Mazais ezītis bija ļoti drosmīgs un aizgāja meklēt savu pazudušo māsu."
+      , "answer":   "ipa lie dar aps ipa sai dar dar vie ipa lie"
+      },
+      { "sentence": "Zaķis un lācis bija priecīgs par ilgi gaidīto sniegu."
+      , "answer":   "lie sai lie dar ipa pri aps dar lie"
+      },
+      { "sentence": "Bet jaunā diena vēl ausa, kad gailis jau dziedāja."
+      , "answer":   "sai ipa lie aps dar sai lie aps dar, "
+      }
+    ]
+  },
+  "syntax" : [
+    {
+      "code": "lie",
+      "wordClass": "Lietvārds",
+      "image": "1.svg"
+    },
+    {
+      "code": "dar",
+      "wordClass": "Darbības vārds",
+      "image": "5.svg"
+    },
+    {
+      "code": "ipa",
+      "wordClass": "Īpašības vārds",
+      "image": "3.svg"
+    },
+    {
+      "code": "aps",
+      "wordClass": "Apstākļa vārds",
+      "image": "6.svg"
+    },
+    {
+      "code": "ska",
+      "wordClass": "Skaitļa vārds",
+      "image": "18.svg"
+    },
+    {
+      "code": "vie",
+      "wordClass": "Vietniekvārds",
+      "image": "4.svg"
+    },
+    {
+      "code": "sai",
+      "wordClass": "Saiklis",
+      "image": "7.svg"
+    },
+    {
+      "code": "pri",
+      "wordClass": "Prievārds",
+      "image": "8.svg"
+    },
+    {
+      "code": "izs",
+      "wordClass": "Izsaukuma vārds",
+      "image": "9.svg"
+    }
+  ]
+}
