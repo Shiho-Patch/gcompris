@@ -3262,6 +3262,14 @@ Files: src/activities/simplepaint/*.svg
 Copyright: 2018-2020 Timothée Giet
 License: CC-BY-SA-4.0
 
+Files: src/activities/sketch/*.svg
+Copyright: 2015-2024 Timothée Giet
+License: CC-BY-SA-4.0
+
+Files: src/activities/sketch/resource/*.svg
+Copyright: 2012-2024 Timothée Giet
+License: CC-BY-SA-4.0
+
 Files: src/activities/smallnumbers*/*.svg
 Copyright: 2015 Timothée Giet
 License: CC-BY-SA-4.0
