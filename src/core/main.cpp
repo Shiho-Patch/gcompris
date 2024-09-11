@@ -106,7 +106,7 @@ int main(int argc, char *argv[])
     parser.addOption(clOpenGLRenderer);
 
     QCommandLineOption clRenderer(QStringList() << "renderer",
-                                        QObject::tr("Select renderer (opengl, software, Direct3D11, Direct3D12, Metal)."), "renderer");
+                                  QObject::tr("Select renderer (opengl, software, Direct3D11, Direct3D12, Metal)."), "renderer");
     parser.addOption(clRenderer);
 
     QCommandLineOption clStartOnActivity("launch",
@@ -205,16 +205,26 @@ int main(int argc, char *argv[])
     existingRenderers[QLatin1String("direct3d12")] = QSGRendererInterface::Direct3D12;
 #endif
 #endif
-    if(parser.isSet(clRenderer)) {
+    if (parser.isSet(clRenderer)) {
         QString rendererValue = parser.value(clRenderer);
-        if(!existingRenderers.contains(rendererValue)) {
+        if (!existingRenderers.contains(rendererValue)) {
             qWarning() << "Renderer" << rendererValue << "is not a supported renderer. Supported renderers:" << existingRenderers.keys();
         }
         else {
             ApplicationSettings::getInstance()->setRenderer(rendererValue);
+            ApplicationSettings::getInstance()->sync();
         }
     }
-
+#if defined(Q_OS_WIN)
+    else {
+        // If previous version is lower than 25.0, we force the Windows renderer to direct3d11
+        if (ApplicationSettings::getInstance()->lastGCVersionRan() < ApplicationInfo::getInstance()->GCVersionCode() && ApplicationSettings::getInstance()->lastGCVersionRan() < 250000) {
+            qDebug() << "Defaults renderer to direct3d11 on Windows by default";
+            ApplicationSettings::getInstance()->setRenderer(QStringLiteral("direct3d11"));
+            ApplicationSettings::getInstance()->sync();
+        }
+    }
+#endif
     // Set the renderer used
     const QString &renderer = ApplicationSettings::getInstance()->renderer();
     ApplicationInfo::getInstance()->setUseSoftwareRenderer(renderer == QLatin1String("software"));
