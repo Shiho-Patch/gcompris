@@ -285,12 +285,17 @@ Item {
         property int sizeSliderStepSize: 1
         property real radiusSize: actualBrushSize * 0.5
         property int timerInterval: 33
+        property real density: (items.eraserMode ? eraserDensity : brushDensity) * 0.1
+        property int brushDensity: 1
+        property int defaultBrushDensity: 1
 
         // eraserMode
         property real eraserBrushOpacity: 1
         property real defaultEraserBrushOpacity: 1
         property real eraserBrushSize: 2
         property real defaultEraserBrushSize: 2
+        property int eraserDensity: 10
+        property int defaultEraserDensity: 10
 
         property real actualBrushOpacity: items.eraserMode ? eraserBrushOpacity : brushOpacity
         property real actualBrushSize: (items.eraserMode ? eraserBrushSize : brushSize) / items.devicePixelRatio
@@ -303,7 +308,7 @@ Item {
 
         function start() {
             brushTool.defaultModeStart()
-            tempCanvas.ctx.globalAlpha = actualBrushOpacity
+            tempCanvas.ctx.globalAlpha = density
             connectedPoints.push(brushTool.currentPoint)
             processTimer.restart()
         }
@@ -311,22 +316,21 @@ Item {
         function process() {
             connectedPoints.push(brushTool.savePoint())
 
-            var p1 = connectedPoints[0]
-            var p2 = connectedPoints[1]
+            var p1 = connectedPoints[connectedPoints.length - 1]
+            var p2 = connectedPoints[connectedPoints.length - 2]
 
             if(!p1 || !p2) {
                 return
             }
 
             tempCanvas.ctx.beginPath()
-            tempCanvas.ctx.moveTo(p1.x, p1.y)
-
-            for(var i = 1, len = connectedPoints.length; i < len; i++) {
-                var midPoint = brushTool.midPointBtw(p1, p2)
-                tempCanvas.ctx.quadraticCurveTo(p1.x, p1.y, midPoint.x, midPoint.y)
-                p1 = connectedPoints[i]
-                p2 = connectedPoints[i+1]
-            }
+            // for(var i = 1, len = connectedPoints.length; i < len; i++) {
+            // var midPoint = brushTool.midPointBtw(p1, p2)
+            tempCanvas.ctx.moveTo(p2.x, p2.y)
+            // tempCanvas.ctx.quadraticCurveTo(p1.x, p1.y, midPoint.x, midPoint.y)
+            //     p1 = connectedPoints[i]
+            //     p2 = connectedPoints[i+1]
+            // }
             tempCanvas.ctx.lineTo(p1.x, p1.y)
             tempCanvas.ctx.stroke()
 
