@@ -284,13 +284,18 @@ Item {
         property real maxBrushSize: 10
         property int sizeSliderStepSize: 1
         property real radiusSize: actualBrushSize * 0.5
-        property int timerInterval: 33
+        property int timerInterval: 15
+        property real density: (items.eraserMode ? eraserDensity : brushDensity) * 0.01
+        property int brushDensity: 5
+        property int defaultBrushDensity: 5
 
         // eraserMode
         property real eraserBrushOpacity: 1
         property real defaultEraserBrushOpacity: 1
         property real eraserBrushSize: 2
         property real defaultEraserBrushSize: 2
+        property int eraserDensity: 10
+        property int defaultEraserDensity: 10
 
         property real actualBrushOpacity: items.eraserMode ? eraserBrushOpacity : brushOpacity
         property real actualBrushSize: (items.eraserMode ? eraserBrushSize : brushSize) / items.devicePixelRatio
@@ -298,54 +303,90 @@ Item {
         function modeInit() {
             tempCanvas.ctx.lineWidth = actualBrushSize
             brushTool.defaultModeInit()
+            tempCanvas.ctx.globalAlpha = density
             connectedPoints = []
         }
 
         function start() {
             brushTool.defaultModeStart()
-            tempCanvas.ctx.globalAlpha = actualBrushOpacity
-            connectedPoints.push(brushTool.currentPoint)
+            connectedPoints.push(brushTool.savePoint())
             processTimer.restart()
         }
 
+        /*
+         * Sketch Brush concept based on Harmony project https://github.com/mrdoob/harmony/
+         */
+
         function process() {
+            var newPoint = brushTool.savePoint()
+
+            if(newPoint.x == connectedPoints[connectedPoints.length - 1].x && newPoint.y == connectedPoints[connectedPoints.length - 1].y ) {
+                return
+            }
+
             connectedPoints.push(brushTool.savePoint())
 
-            var p1 = connectedPoints[0]
-            var p2 = connectedPoints[1]
+            var p1 = connectedPoints[connectedPoints.length - 1]
+            var p2 = connectedPoints[connectedPoints.length - 2]
 
             if(!p1 || !p2) {
                 return
             }
 
-            tempCanvas.ctx.beginPath()
-            tempCanvas.ctx.moveTo(p1.x, p1.y)
+            tempCanvas.ctx.beginPath();
+            tempCanvas.ctx.moveTo(p2.x, p2.y);
+            tempCanvas.ctx.lineTo(p1.x, p1.y);
+            tempCanvas.ctx.stroke();
 
-            for(var i = 1, len = connectedPoints.length; i < len; i++) {
-                var midPoint = brushTool.midPointBtw(p1, p2)
-                tempCanvas.ctx.quadraticCurveTo(p1.x, p1.y, midPoint.x, midPoint.y)
-                p1 = connectedPoints[i]
-                p2 = connectedPoints[i+1]
-            }
-            tempCanvas.ctx.lineTo(p1.x, p1.y)
-            tempCanvas.ctx.stroke()
-
-            for(var i = 0; i < connectedPoints.length; i++) {
-                var dx = connectedPoints[i].x - connectedPoints[connectedPoints.length-1].x;
-                var dy = connectedPoints[i].y - connectedPoints[connectedPoints.length-1].y;
+            for (var i = 0; i < connectedPoints.length; i++)
+            {
+                var dx = connectedPoints[i].x - p1.x;
+                var dy = connectedPoints[i].y - p1.y;
                 var d = dx * dx + dy * dy;
 
-                if(d < distance) {
+                if (d < 4000 && Math.random() > (d / 2000))
+                {
                     tempCanvas.ctx.beginPath();
-                    tempCanvas.ctx.moveTo(connectedPoints[connectedPoints.length-1].x + (dx * 0.1),
-                                            connectedPoints[connectedPoints.length-1].y + (dy * 0.1));
-                    tempCanvas.ctx.lineTo(connectedPoints[i].x - (dx * 0.1),
-                                            connectedPoints[i].y - (dy * 0.1));
+                    tempCanvas.ctx.moveTo( p1.x + (dx * 0.3), p1.y + (dy * 0.3));
+                    tempCanvas.ctx.lineTo( connectedPoints[i].x - (dx * 0.3), connectedPoints[i].y - (dy * 0.3));
                     tempCanvas.ctx.stroke();
                 }
             }
+
             tempCanvas.requestPaint()
         }
+
+        // function process() {
+        //     connectedPoints.push(brushTool.savePoint())
+        //
+        //     var p1 = connectedPoints[connectedPoints.length - 1]
+        //     var p2 = connectedPoints[connectedPoints.length - 2]
+        //
+        //     if(!p1 || !p2) {
+        //         return
+        //     }
+        //
+        //     tempCanvas.ctx.beginPath()
+        //     tempCanvas.ctx.moveTo(p2.x, p2.y)
+        //     tempCanvas.ctx.lineTo(p1.x, p1.y)
+        //     tempCanvas.ctx.stroke()
+        //
+        //     for(var i = 0; i < connectedPoints.length; i++) {
+        //         var dx = connectedPoints[i].x - connectedPoints[connectedPoints.length-1].x;
+        //         var dy = connectedPoints[i].y - connectedPoints[connectedPoints.length-1].y;
+        //         var d = dx * dx + dy * dy;
+        //
+        //         if(d < distance) {
+        //             tempCanvas.ctx.beginPath();
+        //             tempCanvas.ctx.moveTo(connectedPoints[connectedPoints.length-1].x + (dx * 0.1),
+        //                                     connectedPoints[connectedPoints.length-1].y + (dy * 0.1));
+        //             tempCanvas.ctx.lineTo(connectedPoints[i].x - (dx * 0.1),
+        //                                     connectedPoints[i].y - (dy * 0.1));
+        //             tempCanvas.ctx.stroke();
+        //         }
+        //     }
+        //     tempCanvas.requestPaint()
+        // }
 
         function stop() {
             connectedPoints = []
