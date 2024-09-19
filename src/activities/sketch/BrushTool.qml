@@ -10,9 +10,6 @@ import QtQuick
 Item {
     id: brushTool
     property Item selectedMode: roundBrush // NOTE init default value on start
-    property var lastPoint
-    property var midPoint
-    property var currentPoint
     property real fullCircle: 2 * Math.PI
 
     property alias roundBrush: roundBrush
@@ -29,10 +26,6 @@ Item {
     }
 
     // functions used in modes
-    function savePoint() {
-        return { x: canvasInput.mouseX, y: canvasInput.mouseY }
-    }
-
     function midPointBtw(p1, p2) {
         return {
             x: (p1.x + p2.x) * 0.5,
@@ -42,16 +35,6 @@ Item {
 
     function getRandomInt(min, max) {
         return Math.floor(Math.random() * (max - min + 1)) + min;
-    }
-
-    // functions for init
-    function resetPoints() {
-        lastPoint = midPoint = currentPoint = { x: -1, y: -1 }
-    }
-
-    function init() {
-        resetPoints()
-        selectedMode.modeInit()
     }
 
     function defaultModeInit() {
@@ -65,31 +48,33 @@ Item {
 
     // default functions used in most modes
     function defaultModeStart() {
-        brushTool.currentPoint = savePoint()
+        canvasInput.currentPoint = canvasInput.savePoint()
         tempCanvas.ctx.beginPath()
-        tempCanvas.ctx.arc(brushTool.currentPoint.x, brushTool.currentPoint.y, selectedMode.radiusSize, 0, brushTool.fullCircle)
+        tempCanvas.ctx.arc(canvasInput.currentPoint.x, canvasInput.currentPoint.y, selectedMode.radiusSize, 0, brushTool.fullCircle)
         tempCanvas.ctx.fill()
         tempCanvas.requestPaint()
-        tempCanvas.ctx.moveTo(brushTool.currentPoint.x, brushTool.currentPoint.y)
+        tempCanvas.ctx.moveTo(canvasInput.currentPoint.x, canvasInput.currentPoint.y)
         tempCanvas.ctx.beginPath()
     }
 
     // Using quadraticCurveTo using midPoint instead of simple lineTo avoids broken/angular curves on fast lines, especially on mobile.
     function defaultModeProcess() {
-        if(canvasInput.brushMoved) {
-            brushTool.lastPoint = brushTool.currentPoint
-            brushTool.currentPoint = savePoint()
-            brushTool.midPoint = midPointBtw(brushTool.lastPoint, brushTool.currentPoint)
-            tempCanvas.ctx.clearRect(0, 0, tempCanvas.width, tempCanvas.height)
-            tempCanvas.ctx.quadraticCurveTo(brushTool.lastPoint.x, brushTool.lastPoint.y, brushTool.midPoint.x, brushTool.midPoint.y)
-            tempCanvas.ctx.stroke()
-            tempCanvas.requestPaint()
+        var newPoint = canvasInput.savePoint()
+        if(canvasInput.currentPoint.x == newPoint.x && canvasInput.currentPoint.y == newPoint.y) {
+            return
         }
+        canvasInput.lastPoint = canvasInput.currentPoint
+        canvasInput.currentPoint = canvasInput.savePoint()
+        canvasInput.midPoint = midPointBtw(canvasInput.lastPoint, canvasInput.currentPoint)
+        tempCanvas.ctx.clearRect(0, 0, tempCanvas.width, tempCanvas.height)
+        tempCanvas.ctx.quadraticCurveTo(canvasInput.lastPoint.x, canvasInput.lastPoint.y, canvasInput.midPoint.x, canvasInput.midPoint.y)
+        tempCanvas.ctx.stroke()
+        tempCanvas.requestPaint()
     }
 
     function defaultModeStop() {
         processTimer.stop()
-        resetPoints()
+        canvasInput.resetPoints()
         tempCanvas.paintActionFinished()
     }
 
@@ -106,9 +91,12 @@ Item {
         property int maxBrushSize: 100
         property int sizeSliderStepSize: 1
         property real radiusSize: actualBrushSize * 0.5
-        property int timerInterval: 33
+        property int timerInterval: 15 * (items.eraserMode ? eraserSmoothing : brushSmoothing)
         property int brushPattern: 0
         property int defaultBrushPattern: 0
+        // TODO for later, try to make a less laggy smoothing method...
+        property int brushSmoothing: 2
+        property int defaultBrushSmoothing: 2
 
         // eraserMode
         property real eraserBrushOpacity: 1
@@ -117,6 +105,9 @@ Item {
         property real defaultEraserBrushSize: 10
         property var eraserPattern: 0
         property int defaultEraserPattern: 0
+        // TODO for later, try to make a less laggy smoothing method...
+        property int eraserSmoothing: 2
+        property int defaultEraserSmoothing: 2
 
         property real actualBrushOpacity: items.eraserMode ? eraserBrushOpacity : brushOpacity
         property real actualBrushSize: (items.eraserMode ? eraserBrushSize : brushSize) / items.devicePixelRatio
@@ -147,7 +138,6 @@ Item {
 
     Item {
         id: fillBrush
-
         property real brushOpacity: 0.5
         property real defaultBrushOpacity: 0.5
         property real brushSize: 1
@@ -156,9 +146,12 @@ Item {
         property real maxBrushSize: 5
         property int sizeSliderStepSize: 1
         property real radiusSize: brushSize * 0.5
-        property int timerInterval: 33
+        property int timerInterval: 15 * (items.eraserMode ? brushSmoothing : eraserSmoothing)
         property int brushPattern: 0
         property int defaultBrushPattern: 0
+        // TODO for later, try to make a less laggy smoothing method...
+        property int brushSmoothing: 2
+        property int defaultBrushSmoothing: 2
 
         // eraserMode
         property real eraserBrushOpacity: 1
@@ -167,6 +160,9 @@ Item {
         property real defaultEraserBrushSize: 1
         property int eraserPattern: 0
         property int defaultEraserPattern: 0
+        // TODO for later, try to make a less laggy smoothing method...
+        property int eraserSmoothing: 2
+        property int defaultEraserSmoothing: 2
 
         property real actualBrushOpacity: items.eraserMode ? eraserBrushOpacity : brushOpacity
         property real actualBrushSize: (items.eraserMode ? eraserBrushSize : brushSize) / items.devicePixelRatio
@@ -215,9 +211,9 @@ Item {
         property real maxBrushSize: 300
         property int sizeSliderStepSize: 10
         property real radiusSize: actualBrushSize * 0.5
-        property int timerInterval: 330 / (items.eraserMode ? eraserSpeed : speed)
-        property int speed: 6
-        property int defaultSpeed: 6
+        property int timerInterval: 300 / (items.eraserMode ? eraserSpeed : speed)
+        property int speed: 10
+        property int defaultSpeed: 10
         property real density: (items.eraserMode ? eraserDensity : brushDensity) * 0.1
         property int brushDensity: 5
         property int defaultBrushDensity: 5
@@ -227,8 +223,8 @@ Item {
         property real defaultEraserBrushOpacity: 1
         property real eraserBrushSize: 150
         property real defaultEraserBrushSize: 150
-        property int eraserSpeed: 6
-        property int defaultEraserSpeed: 6
+        property int eraserSpeed: 10
+        property int defaultEraserSpeed: 10
         property int eraserDensity: 10
         property int defaultEraserDensity: 10
 
@@ -236,18 +232,20 @@ Item {
         property real actualBrushSize: (items.eraserMode ? eraserBrushSize : brushSize) / items.devicePixelRatio
 
         function drawRadialGradient() {
-            brushTool.currentPoint = brushTool.savePoint()
-            var gradient = tempCanvas.ctx.createRadialGradient(brushTool.currentPoint.x, brushTool.currentPoint.y, 1, brushTool.currentPoint.x,                                                                       brushTool.currentPoint.y, radiusSize)
+            var newPoint = canvasInput.savePoint()
+            if(canvasInput.currentPoint.x == newPoint.x && canvasInput.currentPoint.y == newPoint.y) {
+                return
+            }
+            canvasInput.currentPoint = canvasInput.savePoint()
+            var gradient = tempCanvas.ctx.createRadialGradient(canvasInput.currentPoint.x, canvasInput.currentPoint.y, 1, canvasInput.currentPoint.x,                                                                       canvasInput.currentPoint.y, radiusSize)
             gradient.addColorStop(0, items.colorStop1)
             gradient.addColorStop(1, items.colorStop2)
             tempCanvas.ctx.fillStyle = gradient;
-            tempCanvas.ctx.fillRect(brushTool.currentPoint.x - radiusSize, brushTool.currentPoint.y - radiusSize, actualBrushSize, actualBrushSize)
+            tempCanvas.ctx.fillRect(canvasInput.currentPoint.x - radiusSize, canvasInput.currentPoint.y - radiusSize, actualBrushSize, actualBrushSize)
             tempCanvas.requestPaint()
         }
 
         function modeInit() {
-            console.log("airbrush modeInit " + density)
-            // tempCanvas.ctx.lineWidth = brushTool.toolSize
             brushTool.defaultModeInit()
             processTimer.interval = timerInterval
             items.colorStop1 = items.foregroundColor
@@ -309,7 +307,7 @@ Item {
 
         function start() {
             brushTool.defaultModeStart()
-            connectedPoints.push(brushTool.savePoint())
+            connectedPoints.push(canvasInput.savePoint())
             processTimer.restart()
         }
 
@@ -318,13 +316,13 @@ Item {
          */
 
         function process() {
-            var newPoint = brushTool.savePoint()
+            var newPoint = canvasInput.savePoint()
 
             if(newPoint.x == connectedPoints[connectedPoints.length - 1].x && newPoint.y == connectedPoints[connectedPoints.length - 1].y ) {
                 return
             }
 
-            connectedPoints.push(brushTool.savePoint())
+            connectedPoints.push(canvasInput.savePoint())
 
             var p1 = connectedPoints[connectedPoints.length - 1]
             var p2 = connectedPoints[connectedPoints.length - 2]
@@ -356,38 +354,6 @@ Item {
             tempCanvas.requestPaint()
         }
 
-        // function process() {
-        //     connectedPoints.push(brushTool.savePoint())
-        //
-        //     var p1 = connectedPoints[connectedPoints.length - 1]
-        //     var p2 = connectedPoints[connectedPoints.length - 2]
-        //
-        //     if(!p1 || !p2) {
-        //         return
-        //     }
-        //
-        //     tempCanvas.ctx.beginPath()
-        //     tempCanvas.ctx.moveTo(p2.x, p2.y)
-        //     tempCanvas.ctx.lineTo(p1.x, p1.y)
-        //     tempCanvas.ctx.stroke()
-        //
-        //     for(var i = 0; i < connectedPoints.length; i++) {
-        //         var dx = connectedPoints[i].x - connectedPoints[connectedPoints.length-1].x;
-        //         var dy = connectedPoints[i].y - connectedPoints[connectedPoints.length-1].y;
-        //         var d = dx * dx + dy * dy;
-        //
-        //         if(d < distance) {
-        //             tempCanvas.ctx.beginPath();
-        //             tempCanvas.ctx.moveTo(connectedPoints[connectedPoints.length-1].x + (dx * 0.1),
-        //                                     connectedPoints[connectedPoints.length-1].y + (dy * 0.1));
-        //             tempCanvas.ctx.lineTo(connectedPoints[i].x - (dx * 0.1),
-        //                                     connectedPoints[i].y - (dy * 0.1));
-        //             tempCanvas.ctx.stroke();
-        //         }
-        //     }
-        //     tempCanvas.requestPaint()
-        // }
-
         function stop() {
             connectedPoints = []
             brushTool.defaultModeStop()
@@ -406,9 +372,9 @@ Item {
         property real maxBrushSize: 300
         property int sizeSliderStepSize: 10
         property real radiusSize: actualBrushSize * 0.5
-        property int timerInterval: 330 / (items.eraserMode ? eraserSpeed : speed)
-        property int speed: 5
-        property int defaultSpeed: 5
+        property int timerInterval: 300 / (items.eraserMode ? eraserSpeed : speed)
+        property int speed: 3
+        property int defaultSpeed: 3
         property int dotsSize: 3
         property int defaultDotsSize: 3
 
@@ -417,8 +383,8 @@ Item {
         property real defaultEraserBrushOpacity: 1
         property real eraserBrushSize: 150
         property real defaultEraserBrushSize: 150
-        property int eraserSpeed: 5
-        property int defaultEraserSpeed: 5
+        property int eraserSpeed: 3
+        property int defaultEraserSpeed: 3
         property int eraserDotsSize: 3
         property int defaultEraserDotsSize: 3
 
@@ -432,27 +398,27 @@ Item {
         property real toolSizeSquare: Math.pow(actualBrushSize, 2)
 
         function sprayPixels() {
-            brushTool.currentPoint = brushTool.savePoint()
+            canvasInput.currentPoint = canvasInput.savePoint()
             for(var i = numberOfParticles; i--; i > 0) {
                 var radius = actualBrushSize
                 var offsetX = brushTool.getRandomInt(-radius, radius);
                 var offsetY = brushTool.getRandomInt(-radius, radius);
                 if(Math.pow(offsetX, 2) + Math.pow(offsetY, 2) <= toolSizeSquare) {
-                    tempCanvas.ctx.fillRect(brushTool.currentPoint.x + offsetX, brushTool.currentPoint.y + offsetY, pixelSize, pixelSize);
+                    tempCanvas.ctx.fillRect(canvasInput.currentPoint.x + offsetX, canvasInput.currentPoint.y + offsetY, pixelSize, pixelSize);
                 }
             }
             tempCanvas.requestPaint()
         }
 
         function sprayCircles() {
-            brushTool.currentPoint = brushTool.savePoint()
+            canvasInput.currentPoint = canvasInput.savePoint()
             tempCanvas.ctx.beginPath()
             for(var i = numberOfParticles; i--; i > 0) {
                 var radius = actualBrushSize
                 var offsetX = brushTool.getRandomInt(-radius, radius);
                 var offsetY = brushTool.getRandomInt(-radius, radius);
                 if(Math.pow(offsetX, 2) + Math.pow(offsetY, 2) <= toolSizeSquare) {
-                    tempCanvas.ctx.roundedRect(brushTool.currentPoint.x + offsetX, brushTool.currentPoint.y + offsetY, actualDotsSize, actualDotsSize, dotsRadius, dotsRadius);
+                    tempCanvas.ctx.roundedRect(canvasInput.currentPoint.x + offsetX, canvasInput.currentPoint.y + offsetY, actualDotsSize, actualDotsSize, dotsRadius, dotsRadius);
                 }
             }
             tempCanvas.ctx.fill()
@@ -460,7 +426,6 @@ Item {
         }
 
         function modeInit() {
-            // tempCanvas.ctx.lineWidth = actualBrushSize
             brushTool.defaultModeInit()
             processTimer.interval = timerInterval
         }
@@ -494,7 +459,7 @@ Item {
         property int maxBrushSize: 150
         property int sizeSliderStepSize: 5
         property real radiusSize: actualBrushSize * 0.5
-        property int timerInterval: 330 / (items.eraserMode ? eraserSpeed : speed)
+        property int timerInterval: 300 / (items.eraserMode ? eraserSpeed : speed)
         property int speed: 10
         property int defaultSpeed: 10
 
@@ -510,9 +475,9 @@ Item {
         property real actualBrushSize: (items.eraserMode ? eraserBrushSize : brushSize) / items.devicePixelRatio
 
         function drawCircle() {
-            brushTool.currentPoint = brushTool.savePoint()
+            canvasInput.currentPoint = canvasInput.savePoint()
             tempCanvas.ctx.beginPath()
-            tempCanvas.ctx.arc(brushTool.currentPoint.x, brushTool.currentPoint.y, radiusSize, 0, brushTool.fullCircle)
+            tempCanvas.ctx.arc(canvasInput.currentPoint.x, canvasInput.currentPoint.y, radiusSize, 0, brushTool.fullCircle)
             tempCanvas.ctx.fill()
             tempCanvas.ctx.stroke()
             tempCanvas.requestPaint()

@@ -124,6 +124,29 @@ Item {
             brushTool.selectedMode.dotsSize = dotsSizeSlider.value
     }
 
+    // Load smoothing settings from selected brush mode
+    function loadSmoothingSettings() {
+        if(brushTool.selectedMode.brushSmoothing == null) {
+            smoothingSlider.visible = false
+        } else {
+            smoothingSlider.visible = true
+            if(eraserTool)
+                smoothingSlider.value = brushTool.selectedMode.eraserSmoothing
+            else
+                smoothingSlider.value = brushTool.selectedMode.brushSmoothing
+        }
+    }
+
+    // Set dotsSize setting to selected brush mode
+    function setSmoothingSettings() {
+        if(brushTool.selectedMode.brushSmoothing == null)
+            return
+        if(eraserTool)
+            brushTool.selectedMode.eraserSmoothing = smoothingSlider.value
+        else
+            brushTool.selectedMode.brushSmoothing = smoothingSlider.value
+    }
+
     // Load pattern settings from selected brush mode
     function loadPatternSettings() {
         if(brushTool.selectedMode.brushPattern == null) {
@@ -154,6 +177,7 @@ Item {
         loadSpeedSettings()
         loadDensitySettings()
         loadDotsSizeSettings()
+        loadSmoothingSettings()
         loadPatternSettings()
     }
 
@@ -181,6 +205,8 @@ Item {
                 brushTool.selectedMode.eraserDensity = brushTool.selectedMode.defaultEraserDensity
             if(brushTool.selectedMode.eraserDotsSize != null)
                 brushTool.selectedMode.eraserDotsSize = brushTool.selectedMode.defaultEraserDotsSize
+            if(brushTool.selectedMode.eraserSmoothing != null)
+                brushTool.selectedMode.eraserSmoothing = brushTool.selectedMode.defaultEraserSmoothing
             if(brushTool.selectedMode.eraserPattern != null)
                 brushTool.selectedMode.eraserPattern = brushTool.selectedMode.defaultEraserPattern
         } else {
@@ -192,6 +218,8 @@ Item {
                 brushTool.selectedMode.brushDensity = brushTool.selectedMode.defaultBrushDensity
             if(brushTool.selectedMode.dotsSize != null)
                 brushTool.selectedMode.dotsSize = brushTool.selectedMode.defaultDotsSize
+            if(brushTool.selectedMode.brushSmoothing != null)
+                brushTool.selectedMode.brushSmoothing = brushTool.selectedMode.defaultBrushSmoothing
             if(brushTool.selectedMode.brushPattern != null)
                 brushTool.selectedMode.brushPattern = brushTool.selectedMode.defaultBrushPattern
         }
@@ -201,9 +229,9 @@ Item {
     }
 
     // Init selected tool with new settings (called on tool panel closed)
-    function toolModeInit() {
-        brushTool.selectedMode.modeInit()
-    }
+    // function toolModeInit() {
+    //     brushTool.selectedMode.modeInit()
+    // }
 
     GCText {
         id: toolTitle
@@ -361,6 +389,21 @@ Item {
                 value: 0
                 onPatternClicked: {
                     brushToolSettings.setPatternSettings()
+                }
+            }
+
+            SliderSettings {
+                id: smoothingSlider
+                width: brushModeSettingsArea.width
+                height: brushModeSettingsArea.controlsHeight * 2
+                controlsHeight: brushModeSettingsArea.controlsHeight
+                labelText: qsTr("Smoothing")
+                from: 1
+                to: 5
+                stepSize: 1
+                value: 2 // NOTE init default values on start (value; others are fixed anyway)
+                onSliderMoved: {
+                    brushToolSettings.setSmoothingSettings()
                 }
             }
 

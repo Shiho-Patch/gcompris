@@ -49,7 +49,7 @@ function initLevel() {
     resetUndo();
     resetRedo();
     initCanvas();
-    items.selectedTool.init();
+    items.canvasArea.init();
     items.canvasLocked = false;
 }
 

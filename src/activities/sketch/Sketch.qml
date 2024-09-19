@@ -155,6 +155,11 @@ ActivityBase {
 
             property url savePath: "file://" + ApplicationSettings.userDataPath + "/sketch/cache" + items.undoIndex.toString() + ".png"
 
+            function init() {
+                canvasInput.resetPoints()
+                items.selectedTool.selectedMode.modeInit()
+            }
+
             Rectangle {
                 id: canvasColor
                 anchors.fill: parent
@@ -223,6 +228,17 @@ ActivityBase {
                     enabled: true
 
                     property bool brushMoved: false
+                    property var lastPoint
+                    property var midPoint
+                    property var currentPoint
+
+                    function savePoint() {
+                        return { x: mouseX, y: mouseY }
+                    }
+
+                    function resetPoints() {
+                        lastPoint = midPoint = currentPoint = { x: -1, y: -1 }
+                    }
 
                     onPressed: {
                         items.selectedTool.selectedMode.start()
@@ -233,7 +249,9 @@ ActivityBase {
                     }
 
                     onPositionChanged: {
-                        brushMoved = true
+                        if(items.selectedTool.selectedMode.usePositionChanged) {
+                            items.selectedTool.selectedMode.process()
+                        }
                     }
                 }
 
@@ -246,6 +264,14 @@ ActivityBase {
                         items.selectedTool.selectedMode.process()
                     }
                 }
+            }
+
+            Rectangle {
+                id: geometryRectangle
+                x: 0
+                y: 0
+                width: 0
+                height: 0
             }
         }
 

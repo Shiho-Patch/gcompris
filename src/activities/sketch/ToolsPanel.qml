@@ -15,7 +15,7 @@ FoldablePanel {
     icon2Opacity: toolButtonsGrid.selectedButton.toolSettingsPanel.modeIconOpacity
 
     onClose: {
-        toolButtonsGrid.selectedButton.toolSettingsPanel.toolModeInit()
+        canvasArea.init()
     }
 
     Item {
@@ -56,17 +56,18 @@ FoldablePanel {
             property Item selectedButton: brushToolButton // NOTE init default value on start
 
             function selectTool(buttonToSelect, toolToSelect) {
-                if(selectedButton.toolSettingsPanel) // TODO rm when all buttons have a toolSettingsPanel
+                if(selectedButton.toolSettingsPanel) { // TODO rm when all buttons have a toolSettingsPanel
                     selectedButton.toolSettingsPanel.visible = false
-                    scrollSound.play()
-                    selectedButton = buttonToSelect
-                    items.selectedTool = null
-                    items.eraserMode = selectedButton.toolSettingsPanel.eraserTool
-                    items.selectedTool = toolToSelect
-                    if(selectedButton.toolSettingsPanel)  // TODO rm when all buttons have a toolSettingsPanel
-                        selectedButton.toolSettingsPanel.visible = true
-                        selectedButton.toolSettingsPanel.setToolMode()
-                        items.selectedTool.init()
+                }
+                scrollSound.play()
+                selectedButton = buttonToSelect
+                items.selectedTool = null
+                items.eraserMode = selectedButton.toolSettingsPanel.eraserTool
+                items.selectedTool = toolToSelect
+                if(selectedButton.toolSettingsPanel) {  // TODO rm when all buttons have a toolSettingsPanel
+                    selectedButton.toolSettingsPanel.visible = true
+                }
+                selectedButton.toolSettingsPanel.setToolMode()
             }
 
             SelectionButton {
