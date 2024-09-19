@@ -10,6 +10,9 @@
 import QtQuick
 import GCompris 1.0
 
+// for oval shape
+import QtQuick.Shapes
+
 // for StandardPaths
 import QtCore
 
@@ -114,22 +117,23 @@ ActivityBase {
             Activity.stop()
         }
 
-        // TO TEST Blending modes...
-        Keys.onPressed: (event) => {
-            if (event.key === Qt.Key_Right) {
-                selectNextBlendingMode()
-            }
-        }
-        property var blendingModes: ["source-atop", "source-in", "source-out", "source-over", "destination-atop", "destination-in", "destination-out", "destination-over", "lighter", "copy", "xor", "qt-clear", "qt-destination", "qt-multiply", "qt-screen", "qt-overlay", "qt-darken", "qt-lighten", "qt-color-dodge", "qt-color-burn", "qt-hard-light", "qt-soft-light", "qt-difference", "qt-exclusion"]
-        property var selectedBlendingMode: 0
-        function selectNextBlendingMode() {
-            selectedBlendingMode += 1
-            if(selectedBlendingMode >= blendingModes.length) {
-                selectedBlendingMode = 0;
-            }
-            console.log("Blending mode is " + blendingModes[selectedBlendingMode])
-        }
-        ////
+        // // TO TEST Blending modes...
+        // Keys.onPressed: (event) => {
+        //     if (event.key === Qt.Key_Right) {
+        //         selectNextBlendingMode()
+        //     }
+        // }
+        // property var blendingModes: ["source-atop", "source-in", "source-out", "source-over", "destination-atop", "destination-in", "destination-out", "destination-over", "lighter", "copy", "xor", "qt-clear", "qt-destination", "qt-multiply", "qt-screen", "qt-overlay", "qt-darken", "qt-lighten", "qt-color-dodge", "qt-color-burn", "qt-hard-light", "qt-soft-light", "qt-difference", "qt-exclusion"]
+        // property var selectedBlendingMode: 0
+        // function selectNextBlendingMode() {
+        //     selectedBlendingMode += 1
+        //     if(selectedBlendingMode >= blendingModes.length) {
+        //         selectedBlendingMode = 0;
+        //     }
+        //     tempCanvas.ctx.globalCompositeOperation = blendingModes[selectedBlendingMode]
+        //     console.log("Blending mode is " + blendingModes[selectedBlendingMode])
+        // }
+        // //
 
         GCSoundEffect {
             id: scrollSound
@@ -181,6 +185,11 @@ ActivityBase {
                     console.log("source changed")
                     tempCanvas.ctx.clearRect(0, 0, tempCanvas.width, tempCanvas.height)
                     tempCanvas.requestPaint()
+                    geometryShape.visible = false
+                    ovalShape.visible = false
+                    lineShape.visible = false
+                    gradientShape.visible = false
+                    gradientShapePath.fillGradient = null
                 }
             }
 
@@ -211,23 +220,14 @@ ActivityBase {
                         Activity.pushToUndo(undoPath);
                         Activity.resetRedo();
                     }, Qt.size(items.grabWidth, items.grabHeight))
-                    canvasInput.brushMoved = false
                     items.canvasLocked = false
                 }
-
-                // onPainted: {
-                //     if(items.canvasLocked) {
-                //         paintActionFinished();
-                //         items.canvasLocked = false;
-                //     }
-                // }
 
                 MouseArea {
                     id: canvasInput
                     anchors.fill: parent
                     enabled: true
 
-                    property bool brushMoved: false
                     property var lastPoint
                     property var midPoint
                     property var currentPoint
@@ -249,7 +249,7 @@ ActivityBase {
                     }
 
                     onPositionChanged: {
-                        if(items.selectedTool.selectedMode.usePositionChanged) {
+                        if(items.selectedTool.usePositionChanged) {
                             items.selectedTool.selectedMode.process()
                         }
                     }
@@ -257,27 +257,142 @@ ActivityBase {
 
                 Timer {
                     id: processTimer
-                    // ~30 input per second
-                    interval: 33
+                    interval: 30
                     repeat: true
                     onTriggered: {
                         items.selectedTool.selectedMode.process()
                     }
                 }
-            }
 
-            Rectangle {
-                id: geometryRectangle
-                x: 0
-                y: 0
-                width: 0
-                height: 0
+                Rectangle {
+                    id: geometryShape
+                    visible: false
+                    x: 0
+                    y: 0
+                    width: 0
+                    height: 0
+                    color: items.selectedForegroundColor
+                }
+
+                RadialGradient {
+                    id: radialGradientFill
+                    centerX: 0
+                    centerY: 0
+                    focalX: centerX
+                    focalY: centerY
+                    centerRadius: 1
+                    focalRadius: 1
+                    property bool isInverted: false
+                    GradientStop { position: 0; color: radialGradientFill.isInverted ? items.colorStop2 : items.colorStop1 }
+                    GradientStop { position: 1; color: radialGradientFill.isInverted ? items.colorStop1 : items.colorStop2 }
+                }
+
+                LinearGradient {
+                    id: linearGradientFill
+                    x1: 0
+                    y1: 0
+                    x2: 0
+                    y2: 0
+                    GradientStop { position: 0; color: items.colorStop1 }
+                    GradientStop { position: 1; color: items.colorStop2 }
+                }
+
+                Shape {
+                    id: gradientShape
+                    visible: false
+                    z: -1
+                    x: 0
+                    y: 0
+                    width: tempCanvas.width
+                    height: tempCanvas.height
+
+                    ShapePath {
+                        id: gradientShapePath
+                        startX: 0
+                        startY: 0
+                        strokeWidth: -1
+                        fillGradient: null
+                        PathLine { x: gradientShape.width; y: 0 }
+                        PathLine { x: gradientShape.width; y: gradientShape.height }
+                        PathLine { x: 0 ; y: gradientShape.height }
+                        PathLine { x: 0 ; y: 0 }
+                    }
+                }
+
+                Shape {
+                    id: ovalShape
+                    visible: false
+                    x: 0
+                    y: 0
+                    width: 0
+                    height: 0
+                    preferredRendererType: Shape.CurveRenderer
+                    onVisibleChanged: {
+                        if(!visible) {
+                            x = y = width = height =0
+                        }
+                    }
+                    ShapePath {
+                        id: ovalShapePath
+                        fillColor: items.selectedForegroundColor
+                        strokeWidth: -1
+                        startX: ovalShape.width * 0.5
+                        startY: 0
+                        PathArc {
+                            x: ovalShape.width * 0.5
+                            y: ovalShape.height
+                            radiusX: ovalShape.width * 0.5
+                            radiusY: ovalShape.height * 0.5
+                            useLargeArc: true
+                        }
+                        PathArc {
+                            x: ovalShape.width * 0.5
+                            y: 0
+                            radiusX: ovalShape.width * 0.5
+                            radiusY: ovalShape.height * 0.5
+                            useLargeArc: true
+                        }
+                    }
+                }
+
+
+                Shape {
+                    id: lineShape
+                    visible: false
+                    x: 0
+                    y: 0
+                    width: parent.width
+                    height: parent.height
+                    preferredRendererType: Shape.CurveRenderer
+                    ShapePath {
+                        id: lineShapePath
+                        capStyle: ShapePath.RoundCap
+                        strokeWidth: -1
+                        strokeColor: items.selectedForegroundColor
+                        startX: 0
+                        startY: 0
+                        PathLine {
+                            id: lineShapeEnd
+                            x: 0
+                            y: 0
+                        }
+                    }
+                }
+
             }
         }
 
         // All tools, one Item for each
         BrushTool{
             id: brushTool
+        }
+
+        GeometryTool {
+            id: geometryTool
+        }
+
+        GradientTool {
+            id: gradientTool
         }
 
         MouseArea {
@@ -288,6 +403,7 @@ ActivityBase {
             }
         }
 
+        // All 3 foldable panels
         MenuPanel {
             id: menuPanel
         }
