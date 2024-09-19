@@ -10,6 +10,9 @@
 import QtQuick
 import GCompris 1.0
 
+// for oval shape
+import QtQuick.Shapes
+
 // for StandardPaths
 import QtCore
 
@@ -181,6 +184,9 @@ ActivityBase {
                     console.log("source changed")
                     tempCanvas.ctx.clearRect(0, 0, tempCanvas.width, tempCanvas.height)
                     tempCanvas.requestPaint()
+                    geometryShape.visible = false
+                    ovalShape.visible = false
+                    lineShape.visible = false
                 }
             }
 
@@ -211,23 +217,14 @@ ActivityBase {
                         Activity.pushToUndo(undoPath);
                         Activity.resetRedo();
                     }, Qt.size(items.grabWidth, items.grabHeight))
-                    canvasInput.brushMoved = false
                     items.canvasLocked = false
                 }
-
-                // onPainted: {
-                //     if(items.canvasLocked) {
-                //         paintActionFinished();
-                //         items.canvasLocked = false;
-                //     }
-                // }
 
                 MouseArea {
                     id: canvasInput
                     anchors.fill: parent
                     enabled: true
 
-                    property bool brushMoved: false
                     property var lastPoint
                     property var midPoint
                     property var currentPoint
@@ -249,7 +246,7 @@ ActivityBase {
                     }
 
                     onPositionChanged: {
-                        if(items.selectedTool.selectedMode.usePositionChanged) {
+                        if(items.selectedTool.usePositionChanged) {
                             items.selectedTool.selectedMode.process()
                         }
                     }
@@ -258,26 +255,93 @@ ActivityBase {
                 Timer {
                     id: processTimer
                     // ~30 input per second
-                    interval: 33
+                    interval: 30
                     repeat: true
                     onTriggered: {
                         items.selectedTool.selectedMode.process()
                     }
                 }
-            }
 
-            Rectangle {
-                id: geometryRectangle
-                x: 0
-                y: 0
-                width: 0
-                height: 0
+                Rectangle {
+                    id: geometryShape
+                    visible: false
+                    x: 0
+                    y: 0
+                    width: 0
+                    height: 0
+                    color: items.selectedForegroundColor
+                }
+
+                Shape {
+                    id: ovalShape
+                    visible: false
+                    x: 0
+                    y: 0
+                    width: 0
+                    height: 0
+                    preferredRendererType: Shape.CurveRenderer
+                    onVisibleChanged: {
+                        if(!visible) {
+                            x = y = width = height =0
+                        }
+                    }
+                    ShapePath {
+                        id: ovalShapePath
+                        fillColor: items.selectedForegroundColor
+                        strokeWidth: 0
+                        startX: ovalShape.width * 0.5
+                        startY: 0
+                        PathArc {
+                            x: ovalShape.width * 0.5
+                            y: ovalShape.height
+                            radiusX: ovalShape.width * 0.5
+                            radiusY: ovalShape.height * 0.5
+                            useLargeArc: true
+                        }
+                        PathArc {
+                            x: ovalShape.width * 0.5
+                            y: 0
+                            radiusX: ovalShape.width * 0.5
+                            radiusY: ovalShape.height * 0.5
+                            useLargeArc: true
+                        }
+                    }
+                }
+
+
+                Shape {
+                    id: lineShape
+                    visible: true
+                    x: 0
+                    y: 0
+                    width: parent.width
+                    height: parent.height
+                    preferredRendererType: Shape.CurveRenderer
+                    ShapePath {
+                        id: lineShapePath
+                        capStyle: ShapePath.RoundCap
+                        strokeWidth: 0
+                        strokeColor: items.selectedForegroundColor
+                        startX: 0
+                        startY: 0
+                        PathLine {
+                            id: lineShapeEnd
+                            x: 0
+                            y: 0
+                        }
+                    }
+                }
+
             }
         }
 
         // All tools, one Item for each
         BrushTool{
             id: brushTool
+        }
+
+        GeometryTool {
+            id: geometryTool
         }
 
         MouseArea {

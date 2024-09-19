@@ -324,7 +324,6 @@ FoldablePanel {
                     var color = colorsPanel.paletteList[paletteListView.currentIndex][colorButtonsGrid.currentIndex]
                     color.hsvHue = newValue
                     colorsPanel.editSelectedColor(color)
-                    console.log("edited palettes: " + paletteList)
                 }
             }
 
@@ -344,7 +343,6 @@ FoldablePanel {
                     }
                     color.hsvSaturation = newValue
                     colorsPanel.editSelectedColor(color)
-                    console.log("edited palettes: " + paletteList)
                 }
             }
 
@@ -366,7 +364,6 @@ FoldablePanel {
                     }
                     color.hsvValue = newValue
                     colorsPanel.editSelectedColor(color)
-                    console.log("edited palettes: " + paletteList)
                 }
             }
         }

@@ -10,6 +10,7 @@ import QtQuick
 Item {
     id: brushTool
     property Item selectedMode: roundBrush // NOTE init default value on start
+    property bool usePositionChanged: false
     property real fullCircle: 2 * Math.PI
 
     property alias roundBrush: roundBrush
