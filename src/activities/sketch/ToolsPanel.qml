@@ -56,17 +56,13 @@ FoldablePanel {
             property Item selectedButton: brushToolButton // NOTE init default value on start
 
             function selectTool(buttonToSelect, toolToSelect) {
-                if(selectedButton.toolSettingsPanel) { // TODO rm when all buttons have a toolSettingsPanel
-                    selectedButton.toolSettingsPanel.visible = false
-                }
+                selectedButton.toolSettingsPanel.visible = false
                 scrollSound.play()
                 selectedButton = buttonToSelect
                 items.selectedTool = null
                 items.eraserMode = selectedButton.toolSettingsPanel.eraserTool
                 items.selectedTool = toolToSelect
-                if(selectedButton.toolSettingsPanel) {  // TODO rm when all buttons have a toolSettingsPanel
-                    selectedButton.toolSettingsPanel.visible = true
-                }
+                selectedButton.toolSettingsPanel.visible = true
                 selectedButton.toolSettingsPanel.setToolMode()
             }
 
@@ -85,10 +81,10 @@ FoldablePanel {
                 id: geometryToolButton
                 buttonSize: parent.height
                 isButtonSelected: toolButtonsGrid.selectedButton == self
-                iconSource: "qrc:/gcompris/src/activities/sketch/resource/empty.svg"
+                iconSource: "qrc:/gcompris/src/activities/sketch/resource/geometryTools.svg"
+                property alias toolSettingsPanel: geometryToolSettings
                 onButtonClicked: {
-                    // items.selectedTool = geometryTool
-                    console.log("button 2 clicked")
+                    parent.selectTool(self, geometryTool)
                 }
             }
 
@@ -96,10 +92,10 @@ FoldablePanel {
                 id: gradientToolButton
                 buttonSize: parent.height
                 isButtonSelected: toolButtonsGrid.selectedButton == self
-                iconSource: "qrc:/gcompris/src/activities/sketch/resource/empty.svg"
+                iconSource: "qrc:/gcompris/src/activities/sketch/resource/gradientTools.svg"
+                property alias toolSettingsPanel: gradientToolSettings
                 onButtonClicked: {
-                    // items.selectedTool = gradientTool
-                    console.log("button 3 clicked")
+                    parent.selectTool(self, gradientTool)
                 }
             }
 
@@ -152,6 +148,24 @@ FoldablePanel {
     BrushToolSettings {
         id: brushToolSettings
         visible: true // NOTE init default value on start
+        anchors.top: panelVerticalSpacer.bottom
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.margins: items.baseMargins
+    }
+
+    GeometryToolSettings {
+        id: geometryToolSettings
+        anchors.top: panelVerticalSpacer.bottom
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.margins: items.baseMargins
+    }
+
+    GradientToolSettings {
+        id: gradientToolSettings
         anchors.top: panelVerticalSpacer.bottom
         anchors.bottom: parent.bottom
         anchors.left: parent.left
