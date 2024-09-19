@@ -10,6 +10,7 @@ import QtQuick
 Item {
     id: brushTool
     property Item selectedMode: roundBrush // NOTE init default value on start
+    property bool usePositionChanged: false
     property real fullCircle: 2 * Math.PI
 
     property alias roundBrush: roundBrush
@@ -40,7 +41,6 @@ Item {
     function defaultModeInit() {
         processTimer.interval = selectedMode.timerInterval
         tempCanvas.opacity = selectedMode.actualBrushOpacity
-        tempCanvas.ctx.globalCompositeOperation = "source-over"
         tempCanvas.ctx.lineCap = tempCanvas.ctx.lineJoin = "round"
         tempCanvas.ctx.strokeStyle = tempCanvas.ctx.fillStyle = items.foregroundColor
         tempCanvas.ctx.globalAlpha = 1
@@ -283,7 +283,8 @@ Item {
         property int sizeSliderStepSize: 1
         property real radiusSize: actualBrushSize * 0.5
         property int timerInterval: 15
-        property real density: (items.eraserMode ? eraserDensity : brushDensity) * 0.01
+        // NOTE: don't go below 0.05, else it can produce huge color deviations with accumulations...
+        property real density: (items.eraserMode ? eraserDensity : brushDensity) * 0.05
         property int brushDensity: 5
         property int defaultBrushDensity: 5
 
@@ -318,11 +319,17 @@ Item {
         function process() {
             var newPoint = canvasInput.savePoint()
 
+            // make sure there is at least one point in connectedPoints...
+            if(connectedPoints.length == 0) {
+                connectedPoints.push(newPoint)
+                return
+            }
+
             if(newPoint.x == connectedPoints[connectedPoints.length - 1].x && newPoint.y == connectedPoints[connectedPoints.length - 1].y ) {
                 return
             }
 
-            connectedPoints.push(canvasInput.savePoint())
+            connectedPoints.push(newPoint)
 
             var p1 = connectedPoints[connectedPoints.length - 1]
             var p2 = connectedPoints[connectedPoints.length - 2]
@@ -486,7 +493,6 @@ Item {
         function modeInit() {
             tempCanvas.ctx.lineWidth = 1.5 / items.devicePixelRatio
             processTimer.interval = timerInterval
-            tempCanvas.ctx.globalCompositeOperation = "source-over"
             tempCanvas.ctx.lineCap = tempCanvas.ctx.lineJoin = "round"
             tempCanvas.ctx.strokeStyle = Qt.rgba(1,1,1,1)
             tempCanvas.ctx.fillStyle = items.foregroundColor
