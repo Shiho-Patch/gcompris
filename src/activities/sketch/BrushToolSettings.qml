@@ -11,7 +11,6 @@ import "../../core"
 
 Item {
     id: brushToolSettings
-
     visible: false
 
     // used to define if it's the brushToolSettings for the eraser tool
@@ -228,11 +227,6 @@ Item {
         loadModeSettings()
     }
 
-    // Init selected tool with new settings (called on tool panel closed)
-    // function toolModeInit() {
-    //     brushTool.selectedMode.modeInit()
-    // }
-
     GCText {
         id: toolTitle
         text: brushToolSettings.eraserTool ? qsTr("Eraser Tools") : qsTr("Drawing Tools")
@@ -413,7 +407,7 @@ Item {
                 width: brushModeSettingsArea.width
                 height: brushModeSettingsArea.controlsHeight * 2
                 controlsHeight: brushModeSettingsArea.controlsHeight
-                labelText: qsTr("Dots size")
+                labelText: qsTr("Dots Size")
                 from: 1
                 to: 10
                 stepSize: 1
