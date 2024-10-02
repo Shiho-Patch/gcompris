@@ -259,6 +259,7 @@ ActivityBase {
                     property var lastPoint
                     property var midPoint
                     property var currentPoint
+                    property var cursorPoint
 
                     function savePoint() {
                         return { x: mouseX, y: mouseY }
