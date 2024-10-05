@@ -24,31 +24,6 @@
 #include "ActivityInfoTree.h"
 #include "DownloadManager.h"
 
-#include <QPainter>
-
-class SplashScreen: public QSplashScreen {
-public:
-    SplashScreen(const QPixmap &pixmap = QPixmap()) : QSplashScreen(pixmap, Qt::WindowStaysOnTopHint) {
-        QImage bg(logo);
-        bg.fill(Qt::blue);
-        QPixmap background;
-        background.convertFromImage(bg);
-        setPixmap(background);
-    }
-
-    void drawContents(QPainter *painter) {
-        painter->drawImage(0, 0, logo);
-
-        qDebug() << "paint";
-
-        painter->drawPixmap((logo.width() - loading.width()) / 2, 0, loading);
-        QSplashScreen::drawContents(painter);
-    }
-private:
-    QImage logo = QImage(QStringLiteral(":/gcompris/src/core/resource/gcompris-logo-full.svg"));
-    QPixmap loading = QPixmap::fromImage(QImage(QStringLiteral(":/gcompris/src/core/resource/loading.svg")));
-};
-
 int main(int argc, char *argv[])
 {
     // Disable it because we already support HDPI display natively
@@ -157,10 +132,6 @@ int main(int argc, char *argv[])
     GComprisPlugin plugin;
     plugin.registerTypes("GCompris");
     ActivityInfoTree::registerResources();
-
-    SplashScreen splash;
-    //splash.show();
-    //QCoreApplication::processEvents();
 
     // Tell media players to stop playing, it's GCompris time
     ApplicationInfo::getInstance()->requestAudioFocus();
@@ -355,6 +326,8 @@ int main(int argc, char *argv[])
             return -1;
         }
     }
+
+    topLevel->setProperty("startInProgress", false);
 
     return app.exec();
 }
