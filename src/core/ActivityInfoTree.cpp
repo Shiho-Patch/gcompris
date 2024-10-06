@@ -300,7 +300,7 @@ void ActivityInfoTree::initialize(QQmlEngine *engine)
     QString startingActivity = m_startingActivity;
     for (const QString &line: activities) {
         QString url = QString("qrc:/gcompris/src/activities/%1/ActivityInfo.qml").arg(line);
-        qDebug() << "load " << url;
+
 #ifdef WITH_RCC
         if (!QResource::registerResource(
                 ApplicationInfo::getFilePath(line + ".rcc")))
