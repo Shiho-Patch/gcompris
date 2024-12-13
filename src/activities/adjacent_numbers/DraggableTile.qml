@@ -52,7 +52,7 @@ MouseArea {
         id: dragableElement
         width: parent.width
         height: parent.height
-        color: "white"
+        color: items.selectedRow === 1 && items.selectedTileIndex === index ? "white" : "gray" // Highlight when selected
         opacity: 1
         radius: height * 0.1
 
