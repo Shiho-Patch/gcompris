@@ -30,6 +30,11 @@ ActivityBase {
         Component.onCompleted: {
             activity.start.connect(start)
             activity.stop.connect(stop)
+            //intializing deselect array
+            for (let i = 0; i < questionTilesModel.count; i++) {
+                    items.deselectArray[i] = (questionTilesModel.get(i).value === '?') ? 1 : 0;
+                }
+            print("intial values in deselectArray is initialized to ",item.deselectArray);
         }
 
         QtObject {
@@ -46,6 +51,15 @@ ActivityBase {
             property alias proposedTilesModel: proposedTilesModel
             property alias goodAnswerSound: goodAnswerSound
             property alias badAnswerSound: badAnswerSound
+            // Row Selection: 0 for questionTiles, 1 for proposedTiles
+            property int selectedRow: 1
+            property int selectedTileIndex: 0 // Selected tile in the current row
+            property int questionTileCount: questionTilesModel.count
+            property int proposedTileCount: proposedTilesModel.count
+            property var deselectArray: []
+
+
+            signal tileDropped(int row, int index, string value)
 
             // Activity options
             property bool randomSubLevels: true // not presented to the user
@@ -119,7 +133,7 @@ ActivityBase {
                 anchors.centerIn: parent
                 width: questionTilesFlow.childrenRect.width + background.baseMargins
                 height: questionTilesFlow.childrenRect.height + background.baseMargins
-                color: "#80FFFFFF"
+                color: items.selectedRow === 0 ? "#80E0E0E0" : "#80FFFFFF" //original #80FFFFFF changes made here --Ashutosh
                 radius: height * 0.1
             }
 
@@ -137,6 +151,8 @@ ActivityBase {
                     delegate: DroppableTile {
                         width: Math.max(1, questionArea.tileSize)
                         onTileChanged: (newValue) => {
+                            item.deselectArray[index] = (newValue === '?') ? -1 : 0;
+                            print("deselectArray is updated via on tile changed signal");
                             Activity.updatePupilAnswer(index, newValue)
                         }
                     }
@@ -267,14 +283,68 @@ ActivityBase {
             }
         }
 
-        Keys.onReturnPressed: validateKey();
+        Keys.onPressed: {
+            event.accepted = true;
 
+            if (event.key === Qt.Key_Tab) {
+
+                items.selectedRow = (items.selectedRow + 1) % 2;
+                items.selectedTileIndex = 0;
+            } else if (event.key === Qt.Key_Left) {
+
+                const rowCount = items.selectedRow === 0 ? items.questionTileCount : items.proposedTileCount;
+                items.selectedTileIndex = (items.selectedTileIndex - 1 + rowCount) % rowCount;
+            } else if (event.key === Qt.Key_Right) {
+
+                print("current tile index:", items.selectedTileIndex);
+
+                const rowCount = items.selectedRow === 0 ? items.questionTileCount : items.proposedTileCount;
+                items.selectedTileIndex = (items.selectedTileIndex + 1) % rowCount;
+            } else if (event.key === Qt.Key_Space) {
+                // Simulate tile drop using Space key
+                print("Space key pressed. Selected Tile Index:", items.selectedTileIndex);
+
+                if (items.selectedRow === 1) {
+                    const selectedIndex = items.selectedTileIndex;
+                    if (selectedIndex >= 0 && selectedIndex < proposedTilesModel.count) {
+                        const selectedTile = proposedTilesModel.get(selectedIndex);
+                        if (selectedTile) {
+                            for (let i = 0; i < questionTilesModel.count; i++) {
+                                const questionTile = questionTilesModel.get(i);
+                                if (questionTile.value === "?") {
+                                    // Update the '?' tile with the selected tile value
+                                    questionTilesModel.setProperty(i, "value", selectedTile.value);
+                                    print("Updated question tile at index", i, "with value:", selectedTile.value);
+                                    items.tileDropped(0, i, selectedTile.value);
+
+                                    break; // Exit loop after first match
+                                }
+                            }
+                        }
+                    }
+                }
+                else if (items.selectedRow === 0) {  // Only for question tiles
+                           const selectedIndex = items.selectedTileIndex;
+                           const canDrop = questionTilesModel.get(selectedIndex).canDrop;
+
+                           print("Space key pressed. Selected row is 0  with can deselect:", canDrop);
+                           if (canDrop) {
+                               // Deselect by setting value to "?"
+                               questionTilesModel.setProperty(selectedIndex, "value", "?");
+                               //deselectArray[selectedIndex] = 0;  // Update the array to reflect deselection
+                               print("Deselected tile at index", selectedIndex);
+                           }
+                       }
+
+            }
+        }
+
+        Keys.onReturnPressed: validateKey();
         Keys.onEnterPressed: validateKey();
 
         function validateKey() {
-            if(okButton.enabled) {
-                Activity.checkAnswer();
-            }
+            print("validate key is triggered");
+           Activity.checkAnswer();
         }
 
         SequentialAnimation {

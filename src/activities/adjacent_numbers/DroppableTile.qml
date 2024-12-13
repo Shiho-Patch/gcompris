@@ -14,7 +14,7 @@ Rectangle {
     id: orderingElement
     width: 1
     height: width
-    color: value === '?' ? "#80FFFFFF" : "#FFFFFF"
+    color: items.selectedRow === 0 && items.selectedTileIndex === index ? "grey" : (value === '?' ? "#80FFFFFF" : "#FFFFFF") // Highlight when selected
     radius: height * 0.1
     state: tileState
 
