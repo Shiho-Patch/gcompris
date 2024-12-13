@@ -30,11 +30,7 @@ ActivityBase {
         Component.onCompleted: {
             activity.start.connect(start)
             activity.stop.connect(stop)
-            //intializing deselect array
-            for (let i = 0; i < questionTilesModel.count; i++) {
-                    items.deselectArray[i] = (questionTilesModel.get(i).value === '?') ? 1 : 0;
-                }
-            print("intial values in deselectArray is initialized to ",item.deselectArray);
+
         }
 
         QtObject {
@@ -56,8 +52,6 @@ ActivityBase {
             property int selectedTileIndex: 0 // Selected tile in the current row
             property int questionTileCount: questionTilesModel.count
             property int proposedTileCount: proposedTilesModel.count
-            property var deselectArray: []
-
 
             signal tileDropped(int row, int index, string value)
 
