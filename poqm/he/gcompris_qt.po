@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GCompris\n"
 "POT-Creation-Date: 2019-09-04 13:03+0000\n"
-"PO-Revision-Date: 2024-12-09 08:17+0200\n"
+"PO-Revision-Date: 2024-12-24 08:15+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: צוות התרגום של KDE ישראל\n"
 "Language: he\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
 "n % 10 == 0) ? 2 : 3));\n"
-"X-Generator: Lokalize 24.08.3\n"
+"X-Generator: Lokalize 24.12.0\n"
 "X-Qt-Contexts: true\n"
 "X-Poedit-Bookmarks: -1,2919,-1,-1,-1,-1,-1,-1,-1,-1\n"
 
@@ -7630,9 +7630,9 @@ msgid ""
 "It is designated as part of the Roman Monuments, Cathedral of St. Peter and "
 "Church of Our Lady in Trier UNESCO World Heritage Site."
 msgstr ""
-"מרחצאות הקיסר בטריאר הם אוסף גדול של מרחצאות רומאיים בטריאֵר, גרמניה. הם "
-"הוכרזו כחלק מהמבנים הרומאיים, הקתדרלה של סנט פטר והכנסייה של גבירתנו מטריאר ע"
-"\"י אונסקו כאתר מורשת בינלאומי."
+"מרחצאות הקיסר בטריאר הם אוסף גדול של מרחצאות רומיים בטריאֵר, גרמניה. הם "
+"הוכרזו כחלק מהמבנים הרומיים, הקתדרלה של סנט פטר והכנסייה של גבירתנו מטריאר "
+"ע״י אונסקו כאתר מורשת בינלאומי."
 
 #: activities/explore_monuments/resource/board/board4.qml:40
 #: activities/explore_monuments/resource/board/board4.qml:43
@@ -7687,7 +7687,7 @@ msgid ""
 "symbolized the powerful dynasty of its founder, Friedrich Franz II."
 msgstr ""
 "מבצר סיפורי האגדות הרומנטי הזה, על מגדליו הרבים, האולמות והאגפים, משתקף "
-"במימיו של אגם שוֵּרין. הוא הושלם ב1857 ומסמל את השושלת החזקה של מייסדו, "
+"במימיו של אגם שוֵּרין. הוא הושלם ב־1857 ומסמל את השושלת החזקה של מייסדו, "
 "פרידריך פראנץ השני."
 
 #: activities/explore_monuments/resource/board/board4.qml:73
@@ -7704,8 +7704,8 @@ msgid ""
 "built a settlement inside the roofless ruin. In the 12th century, the apse "
 "was converted into a tower to accommodate the Archbishop of Trier."
 msgstr ""
-"מבנה לבנים ארוך וגבה-תקרה זה היה אולם הכתר של הקיסר הקומי עד חורבן העיר על "
-"ידי השבטים הגרמאנים. הפולשים בנו התיישבות בתוך ההריסות חסרות הגג. במאה ה12, "
+"מבנה לבנים ארוך וגבה-תקרה זה היה אולם הכתר של הקיסר הרומי עד חורבן העיר על "
+"ידי השבטים הגרמאנים. הפולשים בנו התיישבות בתוך ההריסות חסרות הגג. במאה ה־12, "
 "האכסדרה המקושתת שונתה למגדל כדי לאכלס את הארכיבישופ של טריאר."
 
 #: activities/explore_monuments/resource/board/board4.qml:84
@@ -7724,7 +7724,7 @@ msgid ""
 msgstr ""
 "קתדרלת וּוֹרמס (וּרמסר דוֹם) הידועה גם כקתדרלה של פטר הקדוש, היא קתדרלה רומנסקית "
 "בעיר הגרמנית וּוֹרמס. מבנה אבן-חול עם מגדלים חרוטיים בולטים, קתדרלת וּוֹרמס "
-"נבנתה לסירוגין במהלך המאה השתים עשר והושלמה ברובה ב1181."
+"נבנתה לסירוגין במהלך המאה השתיים עשרה והושלמה ברובה ב־1181."
 
 #: activities/explore_monuments/resource/board/board4.qml:97
 msgctxt "board4|"
@@ -13789,7 +13789,7 @@ msgstr "כפולות של %1 כולל %2 או %3 אך %4 הוא לא כפולה 
 #, qt-format
 msgctxt "Warning|"
 msgid "Divisors of %1 are: %2"
-msgstr ""
+msgstr "המחלקים של %1 הם: %2"
 
 #: activities/gnumch-equality/Warning.qml:124
 msgctxt "Warning|"
@@ -16328,9 +16328,6 @@ msgstr "ללמוד חיסור עם מספרים קטנים."
 
 #. Help goal
 #: activities/learn_subtractions/ActivityInfo.qml:20
-#, fuzzy
-#| msgctxt "ActivityInfo|"
-#| msgid "Learn subtractions by counting their result."
 msgctxt "ActivityInfo|"
 msgid "Learn subtraction by counting their result."
 msgstr "ללמוד חיסור באמצעות ספירה של התוצאה."
@@ -18929,12 +18926,9 @@ msgstr "להתאמן בשימוש בכסף."
 #. Help goal
 #: activities/money/ActivityInfo.qml:20
 #: activities/money_back/ActivityInfo.qml:20
-#, fuzzy
-#| msgctxt "ActivityInfo|"
-#| msgid "Practice money usage."
 msgctxt "ActivityInfo|"
 msgid "Practice counting and money usage."
-msgstr "להתאמן בשימוש בכסף."
+msgstr "תרגול ספירה ושימוש בכסף."
 
 #. Help prerequisite
 #: activities/money/ActivityInfo.qml:22
@@ -19056,12 +19050,9 @@ msgstr "לתת לטוקס את העודף שלו, כולל אגורות"
 #. Help goal
 #: activities/money_back_cents/ActivityInfo.qml:20
 #: activities/money_cents/ActivityInfo.qml:20
-#, fuzzy
-#| msgctxt "ActivityInfo|"
-#| msgid "Practice money usage including cents."
 msgctxt "ActivityInfo|"
 msgid "Practice counting and money usage, including cents."
-msgstr "שלם את המחיר הנכון, כולל אגורות."
+msgstr "תרגול ספירה ושימוש בכסף, כולל אגורות."
 
 #. Activity title
 #: activities/money_cents/ActivityInfo.qml:15
@@ -19094,26 +19085,16 @@ msgstr "לגלות את קוד מוֹרְס (Morse) הבינלאומי"
 
 #. Help title
 #: activities/morse_code/ActivityInfo.qml:20
-#, fuzzy
-#| msgctxt "ActivityInfo|"
-#| msgid "Learn how to communicate with the International Morse code."
 msgctxt "ActivityInfo|"
 msgid "Communicate with the International Morse code."
-msgstr "ללמוד לתקשר באמצעות קוד מורס הבינלאומי (International Morse)"
+msgstr "לתקשר באמצעות קוד המורס הבינלאומי"
 
 #. Help goal
 #: activities/morse_code/ActivityInfo.qml:23
-#, fuzzy
-#| msgctxt "ActivityInfo|"
-#| msgid ""
-#| "You have to send and receive letters and digits in International Morse "
-#| "code."
 msgctxt "ActivityInfo|"
 msgid ""
 "Learn how to send and receive messages using the International Morse code."
-msgstr ""
-"יש לשלוח ולקבל אותיות (לטיניות) וספרות בקוד מורס בינלאומי (International "
-"Morse)."
+msgstr "מידע על שליחת וקבלת הודעות בעזרת קוד המורס הבינלאומי."
 
 #. Help prerequisite
 #: activities/morse_code/ActivityInfo.qml:25
@@ -21233,12 +21214,9 @@ msgstr "לנגן בפסנתר"
 
 #. Help title
 #: activities/play_piano/ActivityInfo.qml:21
-#, fuzzy
-#| msgctxt "ActivityInfo|"
-#| msgid "Find the correct date and select it on the calendar."
 msgctxt "ActivityInfo|"
 msgid "Read the score, and then play it on the keyboard."
-msgstr "למצוא את התאריך הנכון ולבחור אותו בלוח השנה."
+msgstr "לקרוא את התווים ואז לנגן אותם על הקלידים."
 
 #. Help goal
 #: activities/play_piano/ActivityInfo.qml:24
@@ -22134,7 +22112,7 @@ msgstr "מספרים בערבית"
 #: activities/smallnumbers2/ActivityConfig.qml:22
 msgctxt "ActivityConfig|"
 msgid "Roman numbers"
-msgstr "מספרים רומיים"
+msgstr "ספרות רומיות"
 
 #: activities/reversecount/ActivityConfig.qml:24
 #: activities/smallnumbers2/ActivityConfig.qml:23
@@ -22207,28 +22185,20 @@ msgstr "מספרים בין %1 ו %2."
 #: activities/roman_numerals/ActivityInfo.qml:15
 msgctxt "ActivityInfo|"
 msgid "Roman numerals"
-msgstr "מיספור רומאי"
+msgstr "ספרות רומיות"
 
 #. Help title
 #: activities/roman_numerals/ActivityInfo.qml:17
-#, fuzzy
-#| msgctxt "ActivityInfo|"
-#| msgid "Learn the water cycle."
 msgctxt "ActivityInfo|"
 msgid "Learn to read and write Roman numerals."
-msgstr "ללמוד את מחזור המים."
+msgstr "ללמוד לקרוא ולכתוב ספרות רומיות."
 
 #. Help goal
 #: activities/roman_numerals/ActivityInfo.qml:20
-#, fuzzy
-#| msgctxt "ActivityInfo|"
-#| msgid ""
-#| "Learn how to read roman numerals and do the conversion to and from arabic "
-#| "numerals."
 msgctxt "ActivityInfo|"
 msgid ""
 "Learn to read and write Roman numerals and convert them to Arabic numerals."
-msgstr "ללמוד איך לקרוא ספרות רומיות ולבצע המרה לספרות ערביות."
+msgstr "ללמוד איך לקרוא ספרות רומיות ולהמיר אותן לספרות ערביות."
 
 #. Help manual
 #: activities/roman_numerals/ActivityInfo.qml:23
@@ -22239,9 +22209,9 @@ msgid ""
 "Late Middle Ages. Numbers in this system are represented by combinations of "
 "letters from the Latin alphabet."
 msgstr ""
-"ספרות רומיות הן שיטת מיספור שמקורה ברומא העתיקה והיא נותרה הדרך הרגילה לכתוב "
+"ספרות רומיות הן שיטת מספור שמקורה ברומא העתיקה והיא נותרה הדרך הרגילה לכתוב "
 "מספרים ברחבי אירופה עד ימי הביניים המאוחרים. המספרים מיוצגים על ידי שילוב של "
-"אותיות מהאלף-בית הלטיני."
+"אותיות מהאלפבית הלטיני."
 
 #: activities/roman_numerals/ActivityInfo.qml:24
 msgctxt "ActivityInfo|"
@@ -22260,7 +22230,7 @@ msgstr "ספרות: להקליד ספרות ערביות"
 #: activities/roman_numerals/ActivityInfo.qml:27
 msgctxt "ActivityInfo|"
 msgid "Letters: type roman numerals (with I, V, X, L, C, D and M)"
-msgstr "אותיות: להקליד ספרות רומיות (עם M, I, V, X, L, C, D)"
+msgstr "אותיות: להקליד ספרות רומיות (עם M,‏ I,‏ V,‏ X,‏ L,‏ C,‏ D)"
 
 #: activities/roman_numerals/RomanNumerals.qml:79
 #: activities/roman_numerals/RomanNumerals.qml:85
@@ -22274,12 +22244,12 @@ msgid ""
 " An interesting observation here is that the roman numeric system lacks the "
 "number 0."
 msgstr ""
-"המספרים הרומאיים בנויים כולם מ7 הספרות האלו:\n"
-"I ו V (אחדות, 1 ו 5)\n"
-"X ו L (עשרות, 10 ו 50)\n"
-"C ו D (מאות, 100 ו 500)\n"
-"ו M (1000)\n"
-"נקודה מעניינת היא שבמערכת המספרים הרומאית לא קיים המספר 0."
+"כל הספרות הרומיות מורכבות מ־7 הספרות האלו:\n"
+"I ו־V (אחדות, 1 ו־5)\n"
+"X ו־L (עשרות, 10 ו־50)\n"
+"C ו־D (מאות, 100 ו־500)\n"
+" ו־M (1000).\n"
+" הנקודה המעניינת היא שבמערכת הספרות הרומיות לא קיים המספר 0."
 
 #: activities/roman_numerals/RomanNumerals.qml:80
 #: activities/roman_numerals/RomanNumerals.qml:92
@@ -22289,7 +22259,7 @@ msgstr ""
 #, qt-format
 msgctxt "RomanNumerals|"
 msgid "Convert the roman number %1 to arabic."
-msgstr "הִפכו את המספר הרומאי %1 לספרות ערביות."
+msgstr "להמיר המספר הרומי %1 לספרות ערביות."
 
 #: activities/roman_numerals/RomanNumerals.qml:86
 #: activities/roman_numerals/RomanNumerals.qml:98
@@ -22303,7 +22273,7 @@ msgstr "הִפכו את המספר הרומאי %1 לספרות ערביות."
 #, qt-format
 msgctxt "RomanNumerals|"
 msgid "Convert the arabic number %1 to roman."
-msgstr "הִפכו את המספר הערבי %1 לספרות רומיות."
+msgstr "להמיר את המספר הערבי %1 לספרות רומיות."
 
 #: activities/roman_numerals/RomanNumerals.qml:91
 #: activities/roman_numerals/RomanNumerals.qml:97
@@ -22321,6 +22291,7 @@ msgstr ""
 
 #: activities/roman_numerals/RomanNumerals.qml:103
 #: activities/roman_numerals/RomanNumerals.qml:109
+#, fuzzy
 msgctxt "RomanNumerals|"
 msgid ""
 "All the tens except 40 and 90 are built using sums of X and L:\n"
@@ -22335,6 +22306,7 @@ msgstr ""
 
 #: activities/roman_numerals/RomanNumerals.qml:115
 #: activities/roman_numerals/RomanNumerals.qml:121
+#, fuzzy
 msgctxt "RomanNumerals|"
 msgid ""
 "All the hundreds except 400 and 900 are built using sums of C and D:\n"
@@ -22349,6 +22321,7 @@ msgstr ""
 
 #: activities/roman_numerals/RomanNumerals.qml:127
 #: activities/roman_numerals/RomanNumerals.qml:133
+#, fuzzy
 msgctxt "RomanNumerals|"
 msgid ""
 "Sums of M are used for building thousands: M, MM, MMM.\n"
@@ -25803,39 +25776,27 @@ msgstr ""
 
 #. Activity title
 #: activities/vertical_addition/ActivityInfo.qml:15
-#, fuzzy
-#| msgctxt "ActivityInfo|"
-#| msgid "Practice addition."
 msgctxt "ActivityInfo|"
 msgid "Vertical addition"
-msgstr "לתרגל חיבור."
+msgstr "חיבור אנכי."
 
 #. Help title
 #: activities/vertical_addition/ActivityInfo.qml:17
-#, fuzzy
-#| msgctxt "ActivityInfo|"
-#| msgid "Reproduce the given tower."
 msgctxt "ActivityInfo|"
 msgid "Solve the given addition."
-msgstr "להעתיק את המגדל."
+msgstr "לפתור את החיבור שסופק."
 
 #. Help goal
 #: activities/vertical_addition/ActivityInfo.qml:20
-#, fuzzy
-#| msgctxt "ActivityInfo|"
-#| msgid "Learn to share, practice division."
 msgctxt "ActivityInfo|"
 msgid "Learn to solve vertical additions."
-msgstr "ללמוד לחלוק, לתרגל חילוק."
+msgstr "ללמוד לפתור חיבורים במאונך."
 
 #. Help prerequisite
 #: activities/vertical_addition/ActivityInfo.qml:22
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Addition table of 1."
 msgctxt "ActivityInfo|"
 msgid "Addition tables."
-msgstr "טבלת חיבור של 1."
+msgstr "טבלאות חיבור."
 
 #. Help manual
 #: activities/vertical_addition/ActivityInfo.qml:24
@@ -25918,22 +25879,16 @@ msgstr ""
 
 #. Activity title
 #: activities/vertical_subtraction/ActivityInfo.qml:15
-#, fuzzy
-#| msgctxt "ActivityInfo|"
-#| msgid "Practice subtraction."
 msgctxt "ActivityInfo|"
 msgid "Vertical subtraction"
-msgstr "לתרגל חיסור."
+msgstr "חיסור אנכי"
 
 #. Help title
 #: activities/vertical_subtraction/ActivityInfo.qml:17
 #: activities/vertical_subtraction_compensation/ActivityInfo.qml:17
-#, fuzzy
-#| msgctxt "InstructionArea|"
-#| msgid "Choose the instructions"
 msgctxt "ActivityInfo|"
 msgid "Solve the given subtraction."
-msgstr "לבחור את הפקודות"
+msgstr "לפתור את החיבור הנבחר."
 
 #. Help goal
 #: activities/vertical_subtraction/ActivityInfo.qml:20
@@ -25946,12 +25901,9 @@ msgstr ""
 #. Help prerequisite
 #: activities/vertical_subtraction/ActivityInfo.qml:22
 #: activities/vertical_subtraction_compensation/ActivityInfo.qml:22
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Subtraction table of 1."
 msgctxt "ActivityInfo|"
 msgid "Subtraction tables."
-msgstr "טבלת חיסור של 1."
+msgstr "טבלאות חיסור."
 
 #. Help manual
 #: activities/vertical_subtraction/ActivityInfo.qml:24
@@ -25988,30 +25940,21 @@ msgstr ""
 
 #: activities/vertical_subtraction/resource/10/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/10/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Subtractions with 1, 2 and 3."
 msgctxt "Data|"
 msgid "Solve subtraction, 4 or 5 digits, 3 lines."
-msgstr "חיסור עם 1, 2 ו־3."
+msgstr "לפתור חיסור, 4 או 5 ספרות, 3 שורות."
 
 #: activities/vertical_subtraction/resource/11/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/11/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Subtractions with 1, 2 and 3."
 msgctxt "Data|"
 msgid "Solve subtraction, 4 or 5 digits, 4 lines."
-msgstr "חיסור עם 1, 2 ו־3."
+msgstr "לפתור חיסור, 4 או 5 ספרות, 4 שורות."
 
 #: activities/vertical_subtraction/resource/12/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/12/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Learn subtraction table of 1."
 msgctxt "Data|"
 msgid "Write your own subtraction and solve it."
-msgstr "ללמוד טבלאות חיסור של 1."
+msgstr "לכתוב חיסור משלך ולפתור אותו."
 
 #: activities/vertical_subtraction/resource/2/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/2/Data.qml:12
@@ -26021,66 +25964,45 @@ msgstr ""
 
 #: activities/vertical_subtraction/resource/3/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/3/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Subtractions with 1, 2 and 3."
 msgctxt "Data|"
 msgid "Solve subtraction, 2 or 3 digits, 2 lines."
-msgstr "חיסור עם 1, 2 ו־3."
+msgstr "לפתור חיסור, 2 או 3 ספרות, 2 שורות."
 
 #: activities/vertical_subtraction/resource/4/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/4/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Subtractions with 1, 2 and 3."
 msgctxt "Data|"
 msgid "Write and solve subtraction, 2 or 3 digits, 2 lines."
-msgstr "חיסור עם 1, 2 ו־3."
+msgstr "לכתוב ולפתור חיסור, 2 או 3 ספרות, 2 שורות."
 
 #: activities/vertical_subtraction/resource/5/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/5/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Subtractions with 1, 2 and 3."
 msgctxt "Data|"
 msgid "Write and solve subtraction, 2 or 3 digits, 3 lines."
-msgstr "חיסור עם 1, 2 ו־3."
+msgstr "לכתוב ולפתור חיסור, 2 או 3 ספרות, 3 שורות."
 
 #: activities/vertical_subtraction/resource/6/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/6/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Subtractions with 1, 2 and 3."
 msgctxt "Data|"
 msgid "Solve subtraction, 3 or 4 digits, 2 lines."
-msgstr "חיסור עם 1, 2 ו־3."
+msgstr "לפתור חיסור, 3 או 4 ספרות, 2 שורות."
 
 #: activities/vertical_subtraction/resource/7/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/7/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Subtractions with 1, 2 and 3."
 msgctxt "Data|"
 msgid "Write and solve subtraction, 3 or 4 digits, 2 lines."
-msgstr "חיסור עם 1, 2 ו־3."
+msgstr "לכתוב ולפתור חיסור, 3 או 4 ספרות, 2 שורות."
 
 #: activities/vertical_subtraction/resource/8/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/8/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Subtractions with 1, 2 and 3."
 msgctxt "Data|"
 msgid "Solve subtraction, 3 or 4 digits, 3 lines."
-msgstr "חיסור עם 1, 2 ו־3."
+msgstr "לפתור חיסור, 3 או 4 ספרות, 3 שורות."
 
 #: activities/vertical_subtraction/resource/9/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/9/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Subtractions with 1, 2 and 3."
 msgctxt "Data|"
 msgid "Solve subtraction, 4 or 5 digits, 2 lines."
-msgstr "חיסור עם 1, 2 ו־3."
+msgstr "לפתור חיסור, 2 או 5 ספרות, 4 שורות."
 
 #: activities/vertical_subtraction/subtraction.js:71
 msgctxt "subtraction|"
@@ -26094,20 +26016,15 @@ msgstr ""
 
 #. Solve (= Find the result of): %1 (= the operation to solve)
 #: activities/vertical_subtraction/subtraction.js:166
-#, fuzzy, qt-format
-#| msgctxt "BackgroundMusicList|"
-#| msgid "Title: %1"
+#, qt-format
 msgctxt "subtraction|"
 msgid "Solve: %1"
-msgstr "כותרת: %1"
+msgstr "לפתור: %1"
 
 #: activities/vertical_subtraction/VerticalSubtraction.qml:399
-#, fuzzy
-#| msgctxt "Frieze|"
-#| msgid "I am Ready"
 msgctxt "VerticalSubtraction|"
 msgid "Ready"
-msgstr "אפשר להתחיל"
+msgstr "בהמתנה"
 
 #. Activity title
 #: activities/vertical_subtraction_compensation/ActivityInfo.qml:15
@@ -26311,41 +26228,46 @@ msgctxt "ActivityInfo|"
 msgid "Type the complete word as it falls, before it reaches the ground."
 msgstr "להקליד את המילים לפני שהן מגיעות לקרקע."
 
-#: core/ChangeLog.qml:30 core/ChangeLog.qml:39 core/ChangeLog.qml:45
-#: core/ChangeLog.qml:50 core/ChangeLog.qml:56 core/ChangeLog.qml:85
-#: core/ChangeLog.qml:120 core/ChangeLog.qml:123 core/ChangeLog.qml:129
+#: core/ChangeLog.qml:30
+msgctxt "ChangeLog|"
+msgid "Translation added for Sanskrit"
+msgstr "נוסף תרגום לסנסקריט"
+
+#: core/ChangeLog.qml:31 core/ChangeLog.qml:40 core/ChangeLog.qml:46
+#: core/ChangeLog.qml:51 core/ChangeLog.qml:57 core/ChangeLog.qml:86
+#: core/ChangeLog.qml:121 core/ChangeLog.qml:124 core/ChangeLog.qml:130
 msgctxt "ChangeLog|"
 msgid "Many usability improvements"
 msgstr "הרבה שיפורים בשימושיות"
 
-#: core/ChangeLog.qml:31 core/ChangeLog.qml:57 core/ChangeLog.qml:66
-#: core/ChangeLog.qml:73 core/ChangeLog.qml:86 core/ChangeLog.qml:104
-#: core/ChangeLog.qml:119 core/ChangeLog.qml:124 core/ChangeLog.qml:130
+#: core/ChangeLog.qml:32 core/ChangeLog.qml:58 core/ChangeLog.qml:67
+#: core/ChangeLog.qml:74 core/ChangeLog.qml:87 core/ChangeLog.qml:105
+#: core/ChangeLog.qml:120 core/ChangeLog.qml:125 core/ChangeLog.qml:131
 msgctxt "ChangeLog|"
 msgid "Many new images"
 msgstr "הרבה תמונות חדשות"
 
-#: core/ChangeLog.qml:32 core/ChangeLog.qml:40 core/ChangeLog.qml:46
-#: core/ChangeLog.qml:51 core/ChangeLog.qml:58 core/ChangeLog.qml:67
-#: core/ChangeLog.qml:74 core/ChangeLog.qml:87 core/ChangeLog.qml:125
-#: core/ChangeLog.qml:131
+#: core/ChangeLog.qml:33 core/ChangeLog.qml:41 core/ChangeLog.qml:47
+#: core/ChangeLog.qml:52 core/ChangeLog.qml:59 core/ChangeLog.qml:68
+#: core/ChangeLog.qml:75 core/ChangeLog.qml:88 core/ChangeLog.qml:126
+#: core/ChangeLog.qml:132
 msgctxt "ChangeLog|"
 msgid "Many bug fixes"
 msgstr "הרבה תיקוני שגיאות"
 
-#: core/ChangeLog.qml:33
+#: core/ChangeLog.qml:34
 msgctxt "ChangeLog|"
 msgid ""
 "Automatic application of new language when changing it in the menu (no need "
 "to restart GCompris)"
 msgstr ""
 
-#: core/ChangeLog.qml:34
+#: core/ChangeLog.qml:35
 msgctxt "ChangeLog|"
 msgid "Add splash screen at startup"
 msgstr ""
 
-#: core/ChangeLog.qml:35
+#: core/ChangeLog.qml:36
 #, fuzzy
 #| msgctxt "ChangeLog|"
 #| msgid ""
@@ -26355,17 +26277,17 @@ msgctxt "ChangeLog|"
 msgid "New command-line option to switch the renderer (--renderer renderer)"
 msgstr "אפשרות חדשה בשורת-הפקודה לרשום את כל הפעילויות ולהתחיל באחת ספציפית."
 
-#: core/ChangeLog.qml:44
+#: core/ChangeLog.qml:45
 msgctxt "ChangeLog|"
 msgid "Translation added for Latvian"
 msgstr "נוסף תרגום ללטבית"
 
-#: core/ChangeLog.qml:55
+#: core/ChangeLog.qml:56
 msgctxt "ChangeLog|"
 msgid "Translations added for Bulgarian, Galician and Swahili"
 msgstr "נוספו תרגומים לבולגרית, גליסית וסווהילי"
 
-#: core/ChangeLog.qml:59
+#: core/ChangeLog.qml:60
 #, fuzzy
 #| msgctxt "ChangeLog|"
 #| msgid ""
@@ -26377,114 +26299,111 @@ msgid ""
 "start-level level, to be used with --launch activity)"
 msgstr "אפשרות חדשה בשורת-הפקודה לרשום את כל הפעילויות ולהתחיל באחת ספציפית."
 
-#: core/ChangeLog.qml:64
+#: core/ChangeLog.qml:65
 msgctxt "ChangeLog|"
 msgid "Translations added for Arabic and Esperanto"
 msgstr "נוסף תרגום לערבית ולאספרנטו"
 
-#: core/ChangeLog.qml:65 core/ChangeLog.qml:72
+#: core/ChangeLog.qml:66 core/ChangeLog.qml:73
 msgctxt "ChangeLog|"
 msgid "Many translation updates"
 msgstr "מגוון תרגומים עודכנו"
 
-#: core/ChangeLog.qml:71
-#, fuzzy
-#| msgctxt "ChangeLog|"
-#| msgid ""
-#| "New command-line option to list all the activities and start on a "
-#| "specific one"
+#: core/ChangeLog.qml:72
 msgctxt "ChangeLog|"
 msgid ""
 "New command-line option (--difficulty {value|min-max}) to start GCompris at "
 "specific difficulty"
-msgstr "אפשרות חדשה בשורת-הפקודה לרשום את כל הפעילויות ולהתחיל באחת ספציפית."
+msgstr ""
+"אפשרות חדשה בשורת הפקודה (‎--difficulty {value|min-max}) כדי להפעיל את "
+"ג׳יקומפרי בדרגת קושי מסוימת."
 
-#: core/ChangeLog.qml:78
+#: core/ChangeLog.qml:79
 msgctxt "ChangeLog|"
 msgid "Fix issue in comparator activity"
 msgstr "תוקנה תקלה בפעילות ההשוואות"
 
-#: core/ChangeLog.qml:82
+#: core/ChangeLog.qml:83
 msgctxt "ChangeLog|"
 msgid "Map of Spain added for geography activity"
 msgstr "מפת ספרד נוספה לפעילויות הגאוגרפיה."
 
-#: core/ChangeLog.qml:83
+#: core/ChangeLog.qml:84
 msgctxt "ChangeLog|"
 msgid "Voices added for Ukrainian"
 msgstr "הוספו קולות לתרגום האוקראיני"
 
-#: core/ChangeLog.qml:84
+#: core/ChangeLog.qml:85
 msgctxt "ChangeLog|"
 msgid ""
 "New command-line option to list all the activities and start on a specific "
 "one"
 msgstr "אפשרות חדשה בשורת-הפקודה לרשום את כל הפעילויות ולהתחיל באחת ספציפית."
 
-#: core/ChangeLog.qml:91
+#: core/ChangeLog.qml:92
 msgctxt "ChangeLog|"
 msgid ""
 "Reduce the size of the packages for all platforms and of the external word "
 "images set"
 msgstr "החבילות בכל הפלטפורמות וערכות התמונות החיצוניות הוקטנו"
 
-#: core/ChangeLog.qml:92
+#: core/ChangeLog.qml:93
 msgctxt "ChangeLog|"
 msgid "Improve images quality in several activities"
 msgstr "שופרה איכות התמונה במספר פעילויות"
 
-#: core/ChangeLog.qml:93
+#: core/ChangeLog.qml:94
 msgctxt "ChangeLog|"
 msgid "Fix some transitions in renewable_energy/watercycle on some platforms"
 msgstr "תוקנו מספר מעברים באנרגיה מתחדשת ומחזור המים במספר פלטפורמות"
 
-#: core/ChangeLog.qml:94
+#: core/ChangeLog.qml:95
 msgctxt "ChangeLog|"
 msgid "Fix dead keys ignored on Linux for typing activities"
 msgstr "תוקנו מספר מקשים מתים שמושתקים בלינוקס לפעילויות ההקלדה"
 
-#: core/ChangeLog.qml:95
+#: core/ChangeLog.qml:96
 msgctxt "ChangeLog|"
 msgid "Fix level reset when changing level manually in Logical associations"
 msgstr "תוקן איפוס השלב כשמחליפים שלבים ידנית ב'קישורים לוגים'"
 
-#: core/ChangeLog.qml:99
+#: core/ChangeLog.qml:100
 msgctxt "ChangeLog|"
 msgid ""
 "Fix Alphabet sequence, Even and odd numbers and Numbers in order activities"
 msgstr "תוקנו פעילויות סדר הא-ב, מספרים זוגיים ואי-זוגיים ומספרים לפי הסדר"
 
-#: core/ChangeLog.qml:103 core/ChangeLog.qml:111
+#: core/ChangeLog.qml:104 core/ChangeLog.qml:112
 msgctxt "ChangeLog|"
 msgid "Several bug fixes"
 msgstr "מספר תיקוני שגיאות"
 
-#: core/ChangeLog.qml:105
+#: core/ChangeLog.qml:106
 msgctxt "ChangeLog|"
 msgid "Translation updated for Russian"
 msgstr "עודכן התרגום לרוסית"
 
-#: core/ChangeLog.qml:106
+#: core/ChangeLog.qml:107
 msgctxt "ChangeLog|"
 msgid "New voices for Norwegian Nynorsk"
 msgstr "קולות חדשים לנורווגית נינורסק"
 
-#: core/ChangeLog.qml:110
+#: core/ChangeLog.qml:111
 msgctxt "ChangeLog|"
 msgid "Translations added for Breton, Czech and Macedonian"
 msgstr "נוספו תרגומים לבְּרֶטוֹנית, צ'כית ומקדונית."
 
-#: core/ChangeLog.qml:115
+#: core/ChangeLog.qml:116
 msgctxt "ChangeLog|"
 msgid "Translation added for Azerbaijani"
 msgstr "נוסף תרגום לאזרית! מי היה מאמין."
 
-#: core/ChangeLog.qml:116
+#: core/ChangeLog.qml:117
 msgctxt "ChangeLog|"
 msgid "New maps and update of the maps for geography activities"
 msgstr "מפות חדשות ועידכונים למפות בפעילויות הגאוגרפיה"
 
-#: core/ChangeLog.qml:117
+#: core/ChangeLog.qml:118
 msgctxt "ChangeLog|"
 msgid ""
 "New dataset containing loops operations for programming maze, and make "
@@ -26493,81 +26412,81 @@ msgstr ""
 "ערכת נתונים חדשה המכילה לולאות והליכים למבוך התכנות ותרגום של תמונות הוראות "
 "היצירה"
 
-#: core/ChangeLog.qml:118
+#: core/ChangeLog.qml:119
 msgctxt "ChangeLog|"
 msgid ""
 "Addition of a level to teach voltage source loop in analog electricity "
 "activity"
 msgstr "תוספת של שלב ללימוד לולאה במקור מתח בפעילות חשמל אנלוגי"
 
-#: core/ChangeLog.qml:128
+#: core/ChangeLog.qml:129
 msgctxt "ChangeLog|"
 msgid "New Activity Settings menu, with dataset selection"
 msgstr "תפריט הגדרות פעילות חדש, עם בחירת ערכת נתונים"
 
-#: core/ChangeLog.qml:134
+#: core/ChangeLog.qml:135
 msgctxt "ChangeLog|"
 msgid "New sub-categories to organize activities"
 msgstr "תת-קטגוריה חדשה לאירגון הפעילויות"
 
-#: core/ChangeLog.qml:135
+#: core/ChangeLog.qml:136
 msgctxt "ChangeLog|"
 msgid "Translation added for Macedonian."
 msgstr "נוסף תרגום למקדונית!"
 
-#: core/ChangeLog.qml:136
+#: core/ChangeLog.qml:137
 msgctxt "ChangeLog|"
 msgid "New activities Programming Maze and Baby Tangram"
 msgstr "פעילויות חדשות מבוך תכנות וטנגרם לקטנטנים"
 
-#: core/ChangeLog.qml:137
+#: core/ChangeLog.qml:138
 msgctxt "ChangeLog|"
 msgid "New background music and volume settings."
 msgstr "מוזיקת רגע חדשה והגדרות קול."
 
-#: core/ChangeLog.qml:138
+#: core/ChangeLog.qml:139
 msgctxt "ChangeLog|"
 msgid "New speed setting in several activities."
 msgstr "הגדרות מהירות חדשות במספר פעילויות."
 
-#: core/ChangeLog.qml:139
+#: core/ChangeLog.qml:140
 msgctxt "ChangeLog|"
 msgid "New option in chess to display captured pieces."
 msgstr "אפשרות חדשה בשחמט להצגת כלים שנאכלו."
 
-#: core/ChangeLog.qml:140
+#: core/ChangeLog.qml:141
 msgctxt "ChangeLog|"
 msgid "New images in Colors, Advanced colors and Target game."
 msgstr "תמונות חדשות בצבע, צבעים מתקדמים ומשחק מטרה."
 
-#: core/ChangeLog.qml:141
+#: core/ChangeLog.qml:142
 msgctxt "ChangeLog|"
 msgid "New voices for US English."
 msgstr "קולות חדשים לאנגלית אמריקאית."
 
-#: core/ChangeLog.qml:142 core/ChangeLog.qml:150
+#: core/ChangeLog.qml:143 core/ChangeLog.qml:151
 msgctxt "ChangeLog|"
 msgid "Many little fixes and improvements."
 msgstr "מגוון תיקונים ושיפורים קטנים."
 
-#: core/ChangeLog.qml:143
+#: core/ChangeLog.qml:144
 msgctxt "ChangeLog|"
 msgid ""
 "Translation updated for multiple languages (Breton, Brazilian Portuguese, "
 "Finnish...)."
 msgstr "עודכן התרגום לכמה שפות (ברטונית, פורטוגלית ברזילאית, פינית, עברית…)."
 
-#: core/ChangeLog.qml:144
+#: core/ChangeLog.qml:145
 msgctxt "ChangeLog|"
 msgid "Add Russian dataset for Click on letter activity."
 msgstr "נוספה ערכת נתונים רוסית לפעילות הלחיצה על האותיות."
 
-#: core/ChangeLog.qml:145
+#: core/ChangeLog.qml:146
 msgctxt "ChangeLog|"
 msgid "Lang activity now available in Dutch."
 msgstr "פעילויות שפה זמינות בהולנדית."
 
-#: core/ChangeLog.qml:146
+#: core/ChangeLog.qml:147
 msgctxt "ChangeLog|"
 msgid ""
 "Merge Norwegian counties Nord-Trøndelag and Sør-Trøndelag into Trøndelag in "
@@ -26576,17 +26495,17 @@ msgstr ""
 "המחוזות הנורווגיים Nord-Trøndelag ו־Sør-Trøndelag אוחדו לכדי Trøndelag "
 "בפעילויות גאוגרפיות של ארצות."
 
-#: core/ChangeLog.qml:147
+#: core/ChangeLog.qml:148
 msgctxt "ChangeLog|"
 msgid "Fix in braille activities where the cells start at 1, not 0."
 msgstr "תיקון בפעילויות הברייל כשהתאים מתחילים ב־1 ולא 0."
 
-#: core/ChangeLog.qml:148
+#: core/ChangeLog.qml:149
 msgctxt "ChangeLog|"
 msgid "Translation added for Basque, Hungarian and Malayalam."
 msgstr "נוסף תרגום לבסקית, הונגרית ומלאיאלאם."
 
-#: core/ChangeLog.qml:149
+#: core/ChangeLog.qml:150
 msgctxt "ChangeLog|"
 msgid ""
 "Loading/saving of creations (Baby Wordprocessor, Balance Box and Piano "
@@ -26594,47 +26513,47 @@ msgid ""
 msgstr ""
 "טעינה/שמירה של יצירות (מעבד תמלילים לתינוקות, קופסת איזון והלחנה לפסנתר)."
 
-#: core/ChangeLog.qml:150
+#: core/ChangeLog.qml:151
 msgctxt "ChangeLog|"
 msgid "Translations added for Scottish Gaelic."
 msgstr "נוסף תרגום לגאלית סקוטית."
 
-#: core/ChangeLog.qml:151
+#: core/ChangeLog.qml:152
 msgctxt "ChangeLog|"
 msgid "License page added in configuration."
 msgstr "נוסף דף רישיון בהגדרות."
 
-#: core/ChangeLog.qml:151
+#: core/ChangeLog.qml:152
 msgctxt "ChangeLog|"
 msgid "Multiple changes on layouts to improve the ergonomy."
 msgstr "שינויים רבים בממשק כדי לשפר את הנוחות."
 
-#: core/ChangeLog.qml:152
+#: core/ChangeLog.qml:153
 msgctxt "ChangeLog|"
 msgid "Lang activity now available in Polish, Swedish and Ukrainian."
 msgstr "פעילויות שפה קיימות עכשיו בפולנית, שוודית ואוקראינית."
 
-#: core/ChangeLog.qml:153
+#: core/ChangeLog.qml:154
 msgctxt "ChangeLog|"
 msgid "Search feature."
 msgstr "אפשרויות חיפוש."
 
-#: core/ChangeLog.qml:154
+#: core/ChangeLog.qml:155
 msgctxt "ChangeLog|"
 msgid "A Changelog."
 msgstr "יומן שינויים."
 
-#: core/ChangeLog.qml:155
+#: core/ChangeLog.qml:156
 msgctxt "ChangeLog|"
 msgid "Many little fixes."
 msgstr "שינויים קטנים רבים."
 
-#: core/ChangeLog.qml:155
+#: core/ChangeLog.qml:156
 msgctxt "ChangeLog|"
 msgid "Lang activity now available in French."
 msgstr "פעילויות שפה אפשריות בצרפתית."
 
-#: core/ChangeLog.qml:156
+#: core/ChangeLog.qml:157
 msgctxt "ChangeLog|"
 msgid ""
 "Adding a loading overlay to let the user know that some actions are taking "
@@ -26643,7 +26562,7 @@ msgstr ""
 "הוספת שכבת \"טוען\" כדי לאפשר למשתמש/ת לדעת כשפעולה מתרחשת (טעינה של פעילות "
 "לדוגמא) ועלולה לקחת מספר שניות."
 
-#: core/ChangeLog.qml:156
+#: core/ChangeLog.qml:157
 msgctxt "ChangeLog|"
 msgid ""
 "Translations added for: Catalan (Valencian), Chinese Traditional, Finnish "
@@ -26651,12 +26570,12 @@ msgid ""
 msgstr ""
 "נוסף תרגום לקטלאנית (ולנסית), סינית מסורתית, פינית, רוסית, סלובקית וטורקית."
 
-#: core/ChangeLog.qml:157
+#: core/ChangeLog.qml:158
 msgctxt "ChangeLog|"
 msgid "Translations added for: Slovenian, German, Galician."
 msgstr "נוסף תרגום לסלובנית, גרמנית וגליסית."
 
-#: core/ChangeLog.qml:211
+#: core/ChangeLog.qml:212
 #, qt-format
 msgctxt "ChangeLog|"
 msgid "Version %1:"
@@ -26675,12 +26594,9 @@ msgid ""
 msgstr "פעילות זו עושה שימוש בקובצי קול שאינם מותקנים על המערכת שלך."
 
 #: core/core.js:225
-#, fuzzy
-#| msgctxt "core|"
-#| msgid "For downloading the needed sound files go to the preferences dialog."
 msgctxt "core|"
 msgid "For downloading the needed sound files go to the Configuration dialog."
-msgstr "כדי להוריד את קובצי הקול לגשת לתפריט ההעדפות."
+msgstr "להורדת קובצי הצלילים הנחוצים נא לגשת לחלונית ההגדרות."
 
 #: core/core.js:257
 msgctxt "core|"
@@ -27074,12 +26990,9 @@ msgid "No"
 msgstr "לא"
 
 #: core/GCCreationHandler.qml:222
-#, fuzzy
-#| msgctxt "Chess|"
-#| msgid "Do you really want to undo all the moves?"
 msgctxt "GCCreationHandler|"
 msgid "Do you really want to delete this file?"
-msgstr "לבטל את כל המהלכים?"
+msgstr "למחוק את הקובץ הזה?"
 
 #: core/GCCreationHandler.qml:234
 msgctxt "GCCreationHandler|"

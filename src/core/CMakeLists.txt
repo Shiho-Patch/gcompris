@@ -78,8 +78,14 @@ if(TARGET ${QT_MAJOR}::QuickControls2Basic)
   set(used_qt_modules ${used_qt_modules} ${QT_MAJOR}::QuickControls2Basic ${QT_MAJOR}::QuickControls2BasicPrivate)
   # This should not be needed! But for some reason, on windows it does not find
   # automatically the library so we need to install it manually
-  get_target_property(QuickControls2BasicLibrary ${QT_MAJOR}::QuickControls2Basic IMPORTED_LOCATION)
-  install(FILES ${QuickControls2BasicLibrary} DESTINATION bin)
+  if(WIN32)
+    get_target_property(QuickControls2BasicLibrary ${QT_MAJOR}::QuickControls2Basic IMPORTED_LOCATION)
+    install(FILES ${QuickControls2BasicLibrary} DESTINATION ${CMAKE_INSTALL_BINDIR})
+  endif()
+endif()
+
+if(TARGET ${QT_MAJOR}::WaylandClient)
+    set(used_qt_modules ${used_qt_modules} ${QT_MAJOR}::WaylandClient ${QT_MAJOR}::WaylandClientPrivate)
 endif()
 
 if(ANDROID)
@@ -149,9 +155,9 @@ endif()
 # ============
 
 install(TARGETS ${GCOMPRIS_EXECUTABLE_NAME}
-  ARCHIVE DESTINATION bin
-  RUNTIME DESTINATION bin
-  LIBRARY DESTINATION lib
+  ARCHIVE DESTINATION ${CMAKE_INSTALL_BINDIR}
+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
   BUNDLE DESTINATION .)
 
 if(BUILD_STANDALONE)
@@ -162,6 +168,8 @@ if(BUILD_STANDALONE)
   foreach(_plugin ${QT_MAJOR}::QSvgPlugin ${QT_MAJOR}::QWebpPlugin ${QT_MAJOR}::QICOPlugin ${QT_MAJOR}::QICNSPlugin ${QT_MAJOR}::QGifPlugin ${QT_MAJOR}::QJpegPlugin ${QT_MAJOR}::QWbmpPlugin ${QT_MAJOR}::genericSensorPlugin ${QT_MAJOR}::QtSensorGesturePlugin ${QT_MAJOR}::QShakeSensorGesturePlugin
       # Should be specific plugins used on Linux
       ${QT_MAJOR}::QComposePlatformInputContextPlugin ${QT_MAJOR}::QXcbIntegrationPlugin ${QT_MAJOR}::QXcbEglIntegrationPlugin ${QT_MAJOR}::QXcbGlxIntegrationPlugin ${QT_MAJOR}::QAlsaPlugin ${QT_MAJOR}::QPulseAudioPlugin
+      # Wayland for Linux
+      ${QT_MAJOR}::QWaylandIntegrationPlugin ${QT_MAJOR}::QWaylandXdgShellIntegrationPlugin ${QT_MAJOR}::QWaylandEglPlatformIntegrationPlugin ${QT_MAJOR}::QWaylandEglClientBufferPlugin
       # Should be specific plugins used on MacOS
       ${QT_MAJOR}::QTgaPlugin ${QT_MAJOR}::QTiffPlugin ${QT_MAJOR}::QCocoaIntegrationPlugin
       # Should be specific plugins used on Windows
@@ -189,9 +197,7 @@ if(BUILD_STANDALONE)
   list(APPEND _qt_plugins2 tls/${_lib_prefix}qopensslbackend)
   list(APPEND _qt_plugins2 multimedia/${_lib_prefix}ffmpegmediaplugin)
 
-  if(UNIX AND NOT ANDROID AND NOT APPLE AND NOT UBUNTUTOUCH)
-    list(APPEND _qt_plugins2 multimedia/${_lib_prefix}gstreamermediaplugin)
-  elseif(ANDROID)
+  if(ANDROID)
     list(APPEND _qt_plugins2 multimedia/${_lib_prefix}androidmediaplugin)
   elseif(WIN32)
     list(APPEND _qt_plugins2 multimedia/${_lib_prefix}windowsmediaplugin)
@@ -328,7 +334,7 @@ if(BUILD_STANDALONE AND NOT ANDROID)
 
   # install a startup script for linux bundle
   if(UNIX AND NOT APPLE AND NOT UBUNTUTOUCH)
-    install(PROGRAMS ../../tools/gcompris-qt.sh DESTINATION bin)
+    install(PROGRAMS ../../tools/gcompris-qt.sh DESTINATION ${CMAKE_INSTALL_BINDIR})
   endif()
 endif()
 

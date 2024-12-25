@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-12-11 19:56+0100\n"
+"PO-Revision-Date: 2024-12-16 22:09+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -267,7 +267,7 @@ msgstr ""
 #: activities/submarine/ActivityInfo.qml:25
 msgctxt "ActivityInfo|"
 msgid "<b>Keyboard controls:</b>"
-msgstr "<b>Управление  с клавиатурата:</b>"
+msgstr "<b>Управление с клавиатурата:</b>"
 
 #: activities/advanced_colors/ActivityInfo.qml:26
 #: activities/algorithm/ActivityInfo.qml:24
@@ -943,7 +943,7 @@ msgstr "Научи таблицата за умножение до 10."
 #: activities/algebra_by/resource/11/Data.qml:13
 msgctxt "Data|"
 msgid "Practice multiplication tables from 1 to 10."
-msgstr "Упражняване  на таблиците за умножение от 1 до 10."
+msgstr "Упражняване на таблиците за умножение от 1 до 10."
 
 #: activities/algebra_by/resource/2/Data.qml:13
 msgctxt "Data|"
@@ -2110,7 +2110,7 @@ msgstr "Просто занимание за изучаване на клави�
 #: activities/baby_keyboard/ActivityInfo.qml:20
 msgctxt "ActivityInfo|"
 msgid "Discover the keyboard."
-msgstr "Запознаване с  клавиатурата."
+msgstr "Запознаване с клавиатурата."
 
 #. Help manual
 #: activities/baby_keyboard/ActivityInfo.qml:23
@@ -2125,11 +2125,11 @@ msgid ""
 "    "
 msgstr ""
 "Натисни произволен клавиш на клавиатурата.\n"
-"  Съответните букви, цифри и символи ще се покажат на екрана.\n"
-"    Ако има съответен глас, той ще бъде възпроизведен, в противен случай ще "
-"се възпроизведе звуков сигнал.\n"
-"    Другите клавиши просто ще възпроизведат звук на щракване.\n"
-"    "
+" Съответните букви, цифри и символи ще се покажат на екрана.\n"
+"  Ако има съответен глас, той ще бъде възпроизведен, в противен случай ще се "
+"възпроизведе звуков сигнал.\n"
+"  Другите клавиши просто ще възпроизведат звук на щракване.\n"
+"  "
 
 #. Activity title
 #: activities/baby_mouse/ActivityInfo.qml:14
@@ -2459,7 +2459,7 @@ msgstr "Винсент Ван Гог, Спалня в Арл - 1888"
 #: activities/babyshapes/resource/board/board7_4.qml:14
 msgctxt "board7_4|"
 msgid "Ambrosius Bosschaert the Elder, Flower Still Life - 1614"
-msgstr "Амброзиус Босхарт Стари, Все още  свежи цветя - 1614"
+msgstr "Амброзиус Босхарт Стари, Все още свежи цветя - 1614"
 
 #: activities/balancebox/ActivityConfig.qml:23
 msgctxt "ActivityConfig|"
@@ -2557,7 +2557,7 @@ msgstr ""
 #: activities/balancebox/ActivityInfo.qml:31
 msgctxt "ActivityInfo|"
 msgid "Cross: clear a map cell completely"
-msgstr "Кръст:  напълно изчистване на клетка от картата"
+msgstr "Кръст: напълно изчистване на клетка от картата"
 
 #: activities/balancebox/ActivityInfo.qml:32
 msgctxt "ActivityInfo|"
@@ -2596,7 +2596,7 @@ msgid ""
 "value of the contact button. It is not possible to set a value more than "
 "once on a map."
 msgstr ""
-"Контакт: добавяне/премахване на  контактен бутон. С помощта на въртящото се "
+"Контакт: добавяне/премахване на контактен бутон. С помощта на въртящото се "
 "поле можете да регулирате стойността на контакта. Една и съща стойност не "
 "може да се използва повече от веднъж."
 
@@ -2609,8 +2609,8 @@ msgid ""
 msgstr ""
 "Всички инструменти (с изключение на инструмента за премахване) мигат да "
 "поставят или премахват съответната цел в избраната клетка: Елемент може да "
-"бъде поставен, като кликнете върху празна клетка, При повторно кликване  в "
-"клетката със същия инструмент,  елементът се премахва."
+"бъде поставен, като кликнете върху празна клетка, При повторно кликване в "
+"клетката със същия инструмент, елементът се премахва."
 
 #: activities/balancebox/ActivityInfo.qml:40
 msgctxt "ActivityInfo|"
@@ -2938,7 +2938,7 @@ msgid ""
 "bit 4 → 2³=8 , bit 5 → 2⁴=16 , bit 6 → 2⁵=32 , bit 7 → 2⁶=64 , bit 8 → "
 "2⁷=128."
 msgstr ""
-"Всеки бит добавя прогресивна стойност, съответстваща  на 2 на степен "
+"Всеки бит добавя прогресивна стойност, съответстваща на 2 на степен "
 "битовете, възходящо отдясно наляво: бит 1 → 2⁰ = 1, бит 2 → 2¹ = 2, бит 3 → "
 "2² = 4, бит 4 → 2³ = 8, бит, бит 5 → 2⁴ = 16, бит 6 → 2⁵ = 32, бит 7 → 2⁶ = "
 "64, бит 8 → 2⁷ = 128."
@@ -3025,7 +3025,7 @@ msgstr ""
 #: activities/braille_alphabets/ActivityInfo.qml:26
 msgctxt "ActivityInfo|"
 msgid "Digits: 1 to 6 select/deselect the corresponding dots"
-msgstr "Цифри: 1 до 6  изберете/отменете съответните точки"
+msgstr "Цифри: 1 до 6 изберете/отменете съответните точки"
 
 #: activities/braille_alphabets/ActivityInfo.qml:27
 #: activities/braille_fun/ActivityInfo.qml:26
@@ -3399,12 +3399,12 @@ msgstr "Кой ден от седмицата е 4 -ти от дадения м�
 #: activities/calendar/calendar_dataset.js:79
 msgctxt "calendar_dataset|"
 msgid "Which day of the week is the 12th of the given month?"
-msgstr "Кой ден от седмицата е 12 -ият  ден от дадения месец?"
+msgstr "Кой ден от седмицата е 12 -ият ден от дадения месец?"
 
 #: activities/calendar/calendar_dataset.js:83
 msgctxt "calendar_dataset|"
 msgid "Which day of the week is the 20th of the given month?"
-msgstr "Кой ден от седмицата е 20 -ият  ден от дадения месец?"
+msgstr "Кой ден от седмицата е 20 -ият ден от дадения месец?"
 
 #: activities/calendar/calendar_dataset.js:87
 msgctxt "calendar_dataset|"
@@ -4428,13 +4428,13 @@ msgstr ""
 "помага на децата да разберат, как се движат фигурите. \n"
 "\n"
 " Можете да постигнете матпо-бързо, ако следвате тези прости правила: \n"
-"    Да закарате царят на на противника в ъглите.\n"
+"  Да закарате царят на на противника в ъглите.\n"
 " <b> Обяснение </b>: По този начин царят на опонента вище има само 3 посоки "
 "за преместване вместо 8 от по -добрата позиция. \n"
-"    „Залагане на капан“. Използвайте пешките си като примамки. \n"
+"  „Залагане на капан“. Използвайте пешките си като примамки. \n"
 "<b>Обяснение </b>: По този начин можете да примамите противника си от "
 "неговата „зона на комфорт“. \n"
-"    Бъдете достатъчно търпеливи. \\ n <b> Обяснение </b>: Не прибързайте, "
+"  Бъдете достатъчно търпеливи. \\ n <b> Обяснение </b>: Не прибързайте, "
 "бъдете търпеливи. Помислете малко и се опитайте да предскажете бъдещите "
 "ходове на противника си,за да можете да го хванете или да защитите фигурите "
 "си от атаките му."
@@ -4546,13 +4546,13 @@ msgstr ""
 "коетопомага на децата да разберат, как се движат фигурите. \n"
 "\n"
 " Можете да постигнете матпо-бързо, ако следвате тези прости правила: \n"
-"    Да закарате царят на на противника в ъглите.\n"
+"  Да закарате царят на на противника в ъглите.\n"
 " <b> Обяснение </b>: По този начин царят на опонента вище има само 3 посоки "
 "за преместване вместо 8 от по -добрата позиция. \n"
-"    „Залагане на капан“. Използвайте пешките си като примамки. \n"
+"  „Залагане на капан“. Използвайте пешките си като примамки. \n"
 "<b>Обяснение </b>: По този начин можете да примамите противника си от "
 "неговата „зона на комфорт“. \n"
-"    Бъдете достатъчно търпеливи. \\ n <b> Обяснение </b>: Не прибързайте, "
+"  Бъдете достатъчно търпеливи. \\ n <b> Обяснение </b>: Не прибързайте, "
 "бъдете търпеливи. Помислете малко и се опитайте да предскажете бъдещите "
 "ходове на противника си,за да можете да го хванете или да защитите фигурите "
 "си от атаките му."
@@ -4600,13 +4600,13 @@ msgstr ""
 "което помага на децата да разберат, как се движат фигурите. \n"
 "\n"
 " Можете да постигнете мат по-бързо, ако следвате тези прости правила: \n"
-"    Да закарате царят на на противника в ъглите.\n"
+"  Да закарате царят на на противника в ъглите.\n"
 " <b> Обяснение </b>: По този начин царят на опонента вище има само 3 посоки "
 "за преместване вместо 8 от по -добрата позиция. \n"
-"    „Залагане на капан“. Използвайте пешките си като примамки. \n"
+"  „Залагане на капан“. Използвайте пешките си като примамки. \n"
 "<b>Обяснение </b>: По този начин можете да примамите противника си от "
 "неговата „зона на комфорт“. \n"
-"    Бъдете достатъчно търпеливи. \\ n <b> Обяснение </b>: Не прибързайте, "
+"  Бъдете достатъчно търпеливи. \\ n <b> Обяснение </b>: Не прибързайте, "
 "бъдете търпеливи. Помислете малко и се опитайте да предскажете бъдещите "
 "ходове на противника си,за да можете да го хванете или да защитите фигурите "
 "си от атаките му."
@@ -4988,7 +4988,7 @@ msgid ""
 "listen to the letter again by clicking on the mouth icon."
 msgstr ""
 "Изговарят се букви. Кликни върху съответната буква в основната област. Можеш "
-"да чуеш отново буквата, като щракнеш  иконата с устните."
+"да чуеш отново буквата, като щракнеш иконата с устните."
 
 #: activities/click_on_letter/ActivityInfo.qml:27
 #: activities/click_on_letter_up/ActivityInfo.qml:27
@@ -5067,19 +5067,16 @@ msgstr "Може да движи мишката и да кликне точно 
 
 #. Help manual
 #: activities/clickanddraw/ActivityInfo.qml:24
-#, fuzzy
-#| msgctxt "ActivityInfo|"
-#| msgid ""
-#| "Draw the picture by clicking on each point in sequence. Each time a point "
-#| "is selected the next blue one appears."
 msgctxt "ActivityInfo|"
 msgid ""
 "Draw the picture by clicking on each point in sequence. Each time a point is "
 "selected the next blue one appears. You can click and drag from one point to "
 "the next ones, or click on each point one after the other."
 msgstr ""
-"Начертай снимката, като кликнеш върху точките в определена последователност. "
-"Всеки път, след като е избрана точка, се появява следващата."
+"Нарисувай картината, като щракнеш върху всяка точка последователно. Всеки "
+"път, когато избереш точка, се появява следващата синя точка. Можеш да "
+"щракнеш върху една точка и да завлачиш към следващите точки или да щракнеш "
+"върху всяка следваща последователна точка."
 
 #. Activity title
 #: activities/clickgame/ActivityInfo.qml:15
@@ -6020,7 +6017,7 @@ msgid ""
 "input is equal to 0 the result is 0. The output for a 2 inputs AND gate is:"
 msgstr ""
 "Един AND-гейт извежда 1 само ако всички негови входове са равни на 1. Щом "
-"един от входовете е равен на 0, резултатът е 0. Изходът за  AND-гейт с 2 "
+"един от входовете е равен на 0, резултатът е 0. Изходът за AND-гейт с 2 "
 "входа е:"
 
 #: activities/digital_electricity/components/AndGate.qml:24
@@ -6048,7 +6045,7 @@ msgstr ""
 "Конверторът ДКД към 7 сегмента приема 4 двоични входа и дава 7 двоични "
 "изхода, които позволяват да се осветяват ДКД сегменти (двоично кодирани "
 "десетични дроби) за показване на числа между 0 и 9. Изходът на конвертора "
-"ДКД  към 7 сегмента е:"
+"ДКД към 7 сегмента е:"
 
 #: activities/digital_electricity/components/Comparator.qml:22
 msgctxt "Comparator|"
@@ -6578,7 +6575,7 @@ msgstr ""
 #: activities/digital_electricity/TutorialDataset.qml:525
 msgctxt "TutorialDataset|"
 msgid "The component in the middle is a BCD to seven segment converter."
-msgstr "Компонентът в средата е конвертор на  ДКД към 7 сегмент."
+msgstr "Компонентът в средата е конвертор на ДКД към 7 сегмент."
 
 #: activities/digital_electricity/TutorialDataset.qml:526
 msgctxt "TutorialDataset|"
@@ -6587,7 +6584,7 @@ msgid ""
 "format and converts the BCD number into a seven segment code."
 msgstr ""
 "Той приема като вход 4 бита, представени в двоично кодиран десетичен формат "
-"(ДКД), и го преобразува  в седемсегментен код."
+"(ДКД), и го преобразува в седемсегментен код."
 
 #: activities/digital_electricity/TutorialDataset.qml:527
 msgctxt "TutorialDataset|"
@@ -6670,6 +6667,9 @@ msgid ""
 "and drag from one point to the next ones, or click on each point one after "
 "the other."
 msgstr ""
+"Начертай буквите, като свържеш точките в правилния ред. Можеш да щракнеш "
+"върху една точка и да завлачиш към следващите точки или да щракнеш върху "
+"всяка следваща последователна точка."
 
 #. Activity title
 #: activities/drawnumbers/ActivityInfo.qml:15
@@ -6697,6 +6697,9 @@ msgid ""
 "and drag from one point to the next ones, or click on each point one after "
 "the other."
 msgstr ""
+"Начертай числата, като свържеш точките в правилния ред. Можеш да щракнеш "
+"върху една точка и да завлачиш към следващите точки или да щракнеш върху "
+"всяка следваща последователна точка"
 
 #. Activity title
 #: activities/enumerate/ActivityInfo.qml:15
@@ -6756,7 +6759,7 @@ msgid ""
 "button')"
 msgstr ""
 "Enter: Потвърждаване на отговора (ако настройката „Потвърждаване на "
-"отговорите  е зададена на „ОК бутон“)"
+"отговорите е зададена на „ОК бутон“)"
 
 #: activities/enumerate/resource/1/Data.qml:13
 #: activities/enumerate/resource/1/Data.qml:29
@@ -7168,7 +7171,7 @@ msgstr "Кликни върху животните във фермата, за �
 #: activities/explore_farm_animals/resource/board/board1.qml:134
 msgctxt "board1|"
 msgid "Click on the farm animal that makes the sound you hear."
-msgstr "Щракни върху  животното във фермата, което издава звука, който чуваш."
+msgstr "Щракни върху животното във фермата, което издава звука, който чуваш."
 
 #: activities/explore_farm_animals/resource/board/board1.qml:137
 msgctxt "board1|"
@@ -7338,7 +7341,7 @@ msgid ""
 "visited tourist attraction."
 msgstr ""
 "Петра е исторически и археологически град в южната част на йорданското "
-"губернаторство Маан, което е известно със своята изваяна в скалите  "
+"губернаторство Маан, което е известно със своята изваяна в скалите "
 "архитектура и водоснабдителна система. Създадена е вероятно още през 312 г. "
 "преди новата ера. Той е символ на Йордания и най-посещаваната туристическа "
 "атракция на страната."
@@ -7358,7 +7361,7 @@ msgid ""
 msgstr ""
 "Тадж Махал е мавзолей от бял мрамор, разположен на южния бряг на река Ямуна "
 "в индийския град Агра. Той е поръчан през 1632 г. от императора на Могол Шах "
-"Джахан, за да приюти  тленните останки на най-любимата си от трите съпруги - "
+"Джахан, за да приюти тленните останки на най-любимата си от трите съпруги - "
 "Мумтаз Махал."
 
 #: activities/explore_monuments/resource/board/board1.qml:88
@@ -7391,7 +7394,7 @@ msgid ""
 "religions to worship God equally."
 msgstr ""
 "Шри Харимандир Сахиб, известен като Златния храм в Амритсар, е едно от най-"
-"почитаните свещени места на сикхизма. Храмът е  бил предназначен като място "
+"почитаните свещени места на сикхизма. Храмът е бил предназначен като място "
 "за поклонение за мъже и жени от всички социални слоеве и религии."
 
 #: activities/explore_monuments/resource/board/board2.qml:29
@@ -7434,10 +7437,10 @@ msgid ""
 "for visitors who arrive in India for the first time."
 msgstr ""
 "Портата на Индия е една от най-уникалните забележителности в Индия, намираща "
-"се  в град Мумбай. Колосалната структура е построена през 1924 г. "
-"Разположена в горния край на Аполо Бундер, портата е с изглед към "
-"пристанището на Мумбай, граничещо с Арабско море в района Колаба. Портата на "
-"Индия е паметник, който маркира главните пристанища на Индия и е основна "
+"се в град Мумбай. Колосалната структура е построена през 1924 г. Разположена "
+"в горния край на Аполо Бундер, портата е с изглед към пристанището на "
+"Мумбай, граничещо с Арабско море в района Колаба. Портата на Индия е "
+"паметник, който маркира главните пристанища на Индия и е основна "
 "туристическа атракция за посетителите, които пристигат в Индия за първи път."
 
 #: activities/explore_monuments/resource/board/board2.qml:51
@@ -8162,7 +8165,7 @@ msgstr ""
 "северозападната част на територията на народа навахо в северната част на "
 "Аризона, който е създаден, за да съхрани три добре запазени скални жилища на "
 "предците на пуеблоаните: Кит Сил (Счупена керамика), Бетатакин (Къщата на "
-"ръба)  и Къщата с надписите (Tsʼah Biiʼ Kin). Паметникът се намира високо на "
+"ръба) и Къщата с надписите (Tsʼah Biiʼ Kin). Паметникът се намира високо на "
 "платото Шонто, с изглед към системата от каньони Цеги, западно от Кайента, "
 "Аризона. Той разполага с посетителски център с музей, три кратки пътеки за "
 "самостоятелно посещение, два малки къмпинга и зона за пикник."
@@ -8546,9 +8549,9 @@ msgid ""
 "to reach branches up to 4 meters!"
 msgstr ""
 "Лосът е най-големият от всички елени. Той изяжда до 25 кг храна на ден. Това "
-"обаче не е лесно,  защото понякога храната на ниското не стига и лосът "
-"трябва да се изправя на задните си крака, за да достигне клони с височина до "
-"4 метра!"
+"обаче не е лесно, защото понякога храната на ниското не стига и лосът трябва "
+"да се изправя на задните си крака, за да достигне клони с височина до 4 "
+"метра!"
 
 #: activities/explore_world_animals/resource/board/board2.qml:76
 msgctxt "board2|"
@@ -8771,7 +8774,7 @@ msgid ""
 "to scare enemies in battle. It is very loud, and performances are very "
 "exciting with crowds cheering and performers yelling!"
 msgstr ""
-"Барабаните тайко идват от Япония. Първоначално този  вид барабани се е "
+"Барабаните тайко идват от Япония. Първоначално този вид барабани се е "
 "използвал за сплашване на враговете в битка. Те вдигат страшен шум и "
 "музикалните изпълнения са много вълнуващи, като изпълнителите крещят, а "
 "публиката възторжено аплодира!"
@@ -8838,7 +8841,7 @@ msgid ""
 "and violins. These bands play for many occasions, including weddings and "
 "parties."
 msgstr ""
-"Мариачи е известен  вид мексиканска фолклорна музика. В оркестрите, "
+"Мариачи е известен вид мексиканска фолклорна музика. В оркестрите, "
 "изпълняващи мариачи, се включват китари, тромпети и цигулки. Тези оркестри "
 "свирят за много поводи, включително по сватби и партита."
 
@@ -14124,7 +14127,7 @@ msgid ""
 "Guide the Number Muncher to all the factors of the number at the bottom of "
 "the screen."
 msgstr ""
-"Насочвай  Гнумчо цифрояда към всички множители на числото в долната част на "
+"Насочвай Гнумчо цифрояда към всички множители на числото в долната част на "
 "екрана."
 
 #. Help goal
@@ -14275,7 +14278,7 @@ msgstr ""
 "просто число, но 4 не е (защото 4 се дели на 2). Можеш да мислиш за простите "
 "числа като за много малки семейства: в тях винаги има само двама души! Само "
 "те самите и 1. В тях не могат да се поберат никакви други числа, без да "
-"остане нещо. 5 е едно от тези самотни числа (само 5 × 1 = 5), но можеш да  "
+"остане нещо. 5 е едно от тези самотни числа (само 5 × 1 = 5), но можеш да "
 "видиш, че 6 също има 2 и 3 в своето семейство (6 × 1 = 6, 2 × 3 = 6). Така "
 "че 6 не е просто число."
 
@@ -15797,12 +15800,11 @@ msgid ""
 "the lower red area it's lower, and on the blue baseline in the yellow middle "
 "area the two forces cancel each other out."
 msgstr ""
-"Уредът за измерване на ускорението (акселерометър) от  дясната страна "
-"показва цялостното вертикално ускорение на ракетата, включително "
-"гравитационната сила. В горната зелена зона на акселерометъра твоето "
-"ускорение е по-високо от гравитационната сила, в долната червена зона е по-"
-"ниско, а на синята базова линия в жълтата средна зона двете сили се "
-"уравновесяват взаимно."
+"Уредът за измерване на ускорението (акселерометър) от дясната страна показва "
+"цялостното вертикално ускорение на ракетата, включително гравитационната "
+"сила. В горната зелена зона на акселерометъра твоето ускорение е по-високо "
+"от гравитационната сила, в долната червена зона е по-ниско, а на синята "
+"базова линия в жълтата средна зона двете сили се уравновесяват взаимно."
 
 #: activities/land_safe/ActivityInfo.qml:29
 msgctxt "ActivityInfo|"
@@ -15920,7 +15922,7 @@ msgid ""
 "and left keys now control the rotation of the ship.<br/>To move the ship in "
 "horizontal direction you must first rotate and then accelerate."
 msgstr ""
-"Клавишите със стрелки  нагоре и надолу контролират тягата на задния двигател."
+"Клавишите със стрелки нагоре и надолу контролират тягата на задния двигател."
 "<br/>Дясната и лявата стрелка сега контролират въртенето на кораба.<br/>За "
 "да преместиш кораба в хоризонтална посока, първо трябва да го завъртиш и "
 "след това да се ускори."
@@ -16895,7 +16897,7 @@ msgid ""
 "Lights Off game: &lt;https://en.wikipedia.org/wiki/Lights_Out_(game)&gt;"
 msgstr ""
 "Алгоритъмът за решаване на задачите е описан в Уикипедия. За да научиш "
-"повече за играта \"Изгаси светлините\" посети  &lt;https://en.wikipedia.org/"
+"повече за играта \"Изгаси светлините\" посети &lt;https://en.wikipedia.org/"
 "wiki/Lights_Out_(game)&gt;"
 
 #: activities/lightsoff/resource/1/Data.qml:13
@@ -17294,7 +17296,7 @@ msgid ""
 "In first levels, Tux walks comfortably, one step on each move request, "
 "through the maze."
 msgstr ""
-"В първите нива Тъкс се движи удобно  през лабиринта, с по една стъпка при "
+"В първите нива Тъкс се движи удобно през лабиринта, с по една стъпка при "
 "всяка команда."
 
 #: activities/maze/ActivityInfo.qml:25
@@ -17308,7 +17310,7 @@ msgid ""
 msgstr ""
 "За по-големи лабиринти има специален режим на ходене, наречен \"режим на "
 "бързо бягане\". Ако този режим е активиран, Тъкс ще тича автоматично докрай, "
-"докато стигне до разклонение и ти трябва да  решиш, по кой път да продължи."
+"докато стигне до разклонение и ти трябва да решиш, по кой път да продължи."
 
 #: activities/maze/ActivityInfo.qml:26
 msgctxt "ActivityInfo|"
@@ -17334,7 +17336,7 @@ msgstr ""
 "На по-високи нива режимът за бързо бягане ще се активира автоматично. Ако "
 "искаш да използваш тази функция на по-ранните нива или искаш да я "
 "деактивиращ на по-високите нива, щракни върху иконата \"бос/спортни обувки\" "
-"в горния ляв ъгъл на екрана, за да  превключиш режима.\t"
+"в горния ляв ъгъл на екрана, за да превключиш режима.\t"
 
 #: activities/maze/Maze.qml:319
 msgctxt "Maze|"
@@ -17375,8 +17377,8 @@ msgid ""
 "move Tux in visible mode."
 msgstr ""
 "Използвай клавишите със стрелки или плъзни екрана, за да придвижиш Тъкс до "
-"вратата.  Използвай иконата на лабиринта или интервала, за да  превключваш "
-"между невидим и  видим режими. Видимият режим просто ти показва твоето "
+"вратата. Използвай иконата на лабиринта или интервала, за да превключваш "
+"между невидим и видим режими. Видимият режим просто ти показва твоето "
 "положение, подобно на карта. Не можеш да движиш Тъкс във видим режим."
 
 #: activities/mazeinvisible/ActivityInfo.qml:24
@@ -17386,7 +17388,7 @@ msgid ""
 "At the first levels, Tux walks comfortably, one step on each move request, "
 "through the maze."
 msgstr ""
-"В първите нива Тъкс се движи удобно  през лабиринта, с по една стъпка при "
+"В първите нива Тъкс се движи удобно през лабиринта, с по една стъпка при "
 "всяка команда."
 
 #: activities/mazeinvisible/ActivityInfo.qml:26
@@ -17929,7 +17931,7 @@ msgid ""
 "Each card is hiding either an addition, or a result. You have to match the "
 "additions with their result."
 msgstr ""
-"Всяка карта крие или събиране или резултат. Трябва да съпоставиш  събирането "
+"Всяка карта крие или събиране или резултат. Трябва да съпоставиш събирането "
 "със неговия резултат."
 
 #: activities/memory-math-add-tux/resource/1/Data.qml:15
@@ -19240,7 +19242,7 @@ msgstr "Сега отдалечи камерата и се опитай да н�
 #: activities/mining/Mining.qml:490
 msgctxt "Mining|"
 msgid "Continue to unzoom until you see the sparkle."
-msgstr "Отдалечавай  камерата, докато не се появи отблясък."
+msgstr "Отдалечавай камерата, докато не се появи отблясък."
 
 #: activities/mining/Mining.qml:498
 msgctxt "Mining|"
@@ -19913,7 +19915,7 @@ msgid ""
 "you have already learned.<br>Reference notes are colored in red and will "
 "help you to read the notes placed around them."
 msgstr ""
-"Това занимание ще те научи да четеш нотите от F1 в басов ключ  до D6 в "
+"Това занимание ще те научи да четеш нотите от F1 в басов ключ до D6 в "
 "виолинов ключ. <br> На всяко ниво ще се научават нови ноти и ще се "
 "практикуват вече научените.<br> Червените ноти са подсказки, които ти "
 "помагат да разчиташ нотите около тях."
@@ -19944,19 +19946,15 @@ msgstr "Научаване на последователността на чис
 
 #. Help manual
 #: activities/number_sequence/ActivityInfo.qml:23
-#, fuzzy
-#| msgctxt "ActivityInfo|"
-#| msgid ""
-#| "Draw the picture by clicking on each point in sequence. Each time a point "
-#| "is selected the next blue one appears."
 msgctxt "ActivityInfo|"
 msgid ""
 "Draw the picture by clicking on the points in the numerical sequence order. "
 "You can click and drag from one point to the next ones, or click on each "
 "point one after the other."
 msgstr ""
-"Начертай снимката, като кликнеш върху точките в определена последователност. "
-"Всеки път, след като е избрана точка, се появява следващата."
+"Начертай фигурата, като свържеш точките в правилния ред. Можеш да щракнеш "
+"върху една точка и да завлачиш към следващите точки или да щракнеш върху "
+"всяка следваща последователна точка."
 
 #. Activity title
 #: activities/numbers-odd-even/ActivityInfo.qml:15
@@ -20592,7 +20590,7 @@ msgstr "Кацушика Хокуса, Макове - 1833-1834"
 #: activities/paintings/resource/board/board12_0.qml:14
 msgctxt "board12_0|"
 msgid "Katsushika Hokusai, Kazusa sea Route - 1830."
-msgstr "Кацушика Хокусай,  В морето пред Кацуза- 1830."
+msgstr "Кацушика Хокусай, В морето пред Кацуза- 1830."
 
 #: activities/paintings/resource/board/board13_0.qml:14
 msgctxt "board13_0|"
@@ -20775,7 +20773,7 @@ msgid ""
 "left side of Tux and RIGHT moves to the right side of Tux."
 msgstr ""
 "Това означава, че със стрелката нагоре се движи напред, стрелката надолу се "
-"движи назад, с  лявата стрелка се обръща на лявата страна, а с дясната "
+"движи назад, с лявата стрелка се обръща на лявата страна, а с дясната "
 "стрелка съответно на дясната страна на Тъкс."
 
 #. Activity title
@@ -20917,7 +20915,7 @@ msgctxt "ActivityInfo|"
 msgid ""
 "Learn how the piano keyboard works, and how notes are written on a musical "
 "staff."
-msgstr "Запознаване с клавиатурата на пианото и  записването на нотите."
+msgstr "Запознаване с клавиатурата на пианото и записването на нотите."
 
 #. Help goal
 #: activities/piano_composition/ActivityInfo.qml:21
@@ -21597,10 +21595,10 @@ msgid ""
 "location. To know which number you have to catch you can either remember it "
 "or check the number on the bottom right corner."
 msgstr ""
-"Хвани облаците с  числата в нарастващ ред. С клавиатурата използвай "
-"клавишите със стрелки, за да местиш хеликоптера, а с мишка или сензорен "
-"екран просто кликни или докосни целта. За да разбереш, кое число трябва да "
-"хванеш, можеш да го запомниш или да го видиш в долния десен ъгъл."
+"Хвани облаците с числата в нарастващ ред. С клавиатурата използвай клавишите "
+"със стрелки, за да местиш хеликоптера, а с мишка или сензорен екран просто "
+"кликни или докосни целта. За да разбереш, кое число трябва да хванеш, можеш "
+"да го запомниш или да го видиш в долния десен ъгъл."
 
 #: activities/planegame/Sequence.qml:13
 msgctxt "Sequence|"
@@ -22112,7 +22110,7 @@ msgid ""
 "-Click on any instruction in the <b>instruction area</b> to add it to the "
 "<b>Main Function</b>."
 msgstr ""
-"-Кликни върху всяка инструкция в  <b>зоната за инструкции</b>, за да я "
+"-Кликни върху всяка инструкция в <b>зоната за инструкции</b>, за да я "
 "добавиш към <b>основната функция </b>."
 
 #: activities/programmingMaze/programmingMaze.js:107
@@ -22147,8 +22145,8 @@ msgid ""
 "Function</b> label."
 msgstr ""
 "- за<b>превключване</b>между <b>процедурната зона</b> и <b>зоната на основна "
-"функция</b>  за добавяне на код, кликни  етикета<b>Процедура</b> "
-"или<b>основна функция</b> label."
+"функция</b> за добавяне на код, кликни етикета<b>Процедура</b> или<b>основна "
+"функция</b> label."
 
 #: activities/programmingMaze/programmingMaze.js:123
 msgctxt "programmingMaze|"
@@ -22172,7 +22170,7 @@ msgid ""
 "label."
 msgstr ""
 "- за<b>превключване</b>между <b>зоната на цикъл</b> и <b>зоната на основна "
-"функция</b>  за добавяне на код, кликни  етикета<b>Цикъл</b> или<b>основна "
+"функция</b> за добавяне на код, кликни етикета<b>Цикъл</b> или<b>основна "
 "функция</b> label."
 
 #: activities/programmingMaze/ProgrammingMaze.qml:203
@@ -22525,7 +22523,7 @@ msgid ""
 "him. To win you must switch on all the consumers while all the producers are "
 "up."
 msgstr ""
-"Когато системата се възстанови и Тъкс е в дома си, включи  светлината за "
+"Когато системата се възстанови и Тъкс е в дома си, включи светлината за "
 "него. За да спечелиш, трябва да включиш всички потребители, докато всички "
 "енергийни източници са включени."
 
@@ -22749,7 +22747,7 @@ msgstr ""
 "Всички единици с изключение на 4 и 9 са изградени с помощта на суми от I и "
 "V: \n"
 "I, II, III, V, VI, VII, VIII.\n"
-"  4 и 9 -те единици са изградени с помощта на разлики: \n"
+" 4 и 9 -те единици са изградени с помощта на разлики: \n"
 "IV (5 - 1) и IX (10 - 1)."
 
 #: activities/roman_numerals/RomanNumerals.qml:103
@@ -25417,7 +25415,7 @@ msgid ""
 msgstr ""
 "Трябва да изкараш над 90%, за да станеш експерт по слънчева система! "
 "<br>Тествай отново уменията си или да тренирай в нормален режим, за да "
-"подобриш знанията си  за Слънчевата система."
+"подобриш знанията си за Слънчевата система."
 
 #: activities/solar_system/QuizScreen.qml:291
 msgctxt "QuizScreen|"
@@ -25438,7 +25436,7 @@ msgid ""
 "knowledge about the Solar System."
 msgstr ""
 "Режим: <font color=\"#3bb0de\">%1 </font><br><br> Има два режима в "
-"заниманието, които можеш да  избираш от прозореца за настройки: <br><b> 1. "
+"заниманието, които можеш да избираш от прозореца за настройки: <br><b> 1. "
 "Режим на обучение </b> - В този режим можеш да играеш и да научиш за "
 "слънчевата система. <br><b> 2. Режим оценка на знанията </b> - В този режим "
 "можеш да тестваш знанията си за Слънчевата система."
@@ -25472,9 +25470,9 @@ msgid ""
 "you can click on it to get a hint to find the answer."
 msgstr ""
 "След щракване на планетата, в долния десен ъгъл на екрана се появява "
-"индикатор на точността на избрания отговор. Най-малко  правилния отговор се "
+"индикатор на точността на избрания отговор. Най-малко правилния отговор се "
 "представя с 1%. Опитай отново, докато стигнеш до 100% точност, като следваш "
-"индикатора. Ако бутонът за подсказка е  видим, можеш да щракнеш върху него, "
+"индикатора. Ако бутонът за подсказка е видим, можеш да щракнеш върху него, "
 "за да получиш подсказка за отговора."
 
 #: activities/solar_system/SolarSystem.qml:170
@@ -25896,7 +25894,7 @@ msgstr ""
 "нива 4 и 8 един елемент може да бъде скрит няколко пъти. <br/> Можеш да "
 "използваш десния бутон на мишката, за да завъртиш елементите в обратния ред, "
 "или просто щракни върху предмета. Натисни две секунди на елемент, за да "
-"избереш  автоматично последния предмет, избран в тази позиция. Двойно "
+"избереш автоматично последния предмет, избран в тази позиция. Двойно "
 "щракване върху избрания по-рано предмет в историята на предположенията ти го "
 "маркира като „правилен“. Такива маркирани предмети се избират автоматично "
 "във твоите текущи и бъдещи предположения, докато не ги размаркираш, като "
@@ -26517,21 +26515,15 @@ msgstr "Реши изваждане с 2 числа и 2 реда без пре�
 
 #: activities/vertical_subtraction/resource/10/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/10/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Solve subtraction, 4 digits, 3 lines."
 msgctxt "Data|"
 msgid "Solve subtraction, 4 or 5 digits, 3 lines."
-msgstr "Реши изваждане с 4 числа и 3 реда."
+msgstr "Реши изваждане с 4 или 5 числа и 3 реда."
 
 #: activities/vertical_subtraction/resource/11/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/11/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Solve subtraction, 4 digits, 4 lines."
 msgctxt "Data|"
 msgid "Solve subtraction, 4 or 5 digits, 4 lines."
-msgstr "Реши изваждане с 4 числа и 4 реда."
+msgstr "Реши изваждане с 4 или 5 числа и 4 реда."
 
 #: activities/vertical_subtraction/resource/12/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/12/Data.qml:12
@@ -26547,66 +26539,45 @@ msgstr "Запиши и реши изваждане с 2 числа и два р
 
 #: activities/vertical_subtraction/resource/3/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/3/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Solve subtraction, 3 digits, 2 lines."
 msgctxt "Data|"
 msgid "Solve subtraction, 2 or 3 digits, 2 lines."
-msgstr "Реши изваждане с три числа и два реда."
+msgstr "Реши изваждане с 2 или 3 числа и два реда."
 
 #: activities/vertical_subtraction/resource/4/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/4/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Write and solve subtraction, 3 digits, 2 lines."
 msgctxt "Data|"
 msgid "Write and solve subtraction, 2 or 3 digits, 2 lines."
-msgstr "Запиши и реши изваждане с 3 числа и два реда."
+msgstr "Запиши и реши изваждане с 2 или 3 числа и два реда."
 
 #: activities/vertical_subtraction/resource/5/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/5/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Write and solve subtraction, 2 digits, 3 lines."
 msgctxt "Data|"
 msgid "Write and solve subtraction, 2 or 3 digits, 3 lines."
-msgstr "Запиши и реши изваждане с 2 числа и 3 реда."
+msgstr "Запиши и реши изваждане с 2 или 3 числа и 3 реда."
 
 #: activities/vertical_subtraction/resource/6/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/6/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Solve subtraction, 3 digits, 2 lines."
 msgctxt "Data|"
 msgid "Solve subtraction, 3 or 4 digits, 2 lines."
-msgstr "Реши изваждане с три числа и два реда."
+msgstr "Реши изваждане с 3 или 4 числа и два реда."
 
 #: activities/vertical_subtraction/resource/7/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/7/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Write and solve subtraction, 3 digits, 2 lines."
 msgctxt "Data|"
 msgid "Write and solve subtraction, 3 or 4 digits, 2 lines."
-msgstr "Запиши и реши изваждане с 3 числа и два реда."
+msgstr "Запиши и реши изваждане с 3 или 4 числа и два реда."
 
 #: activities/vertical_subtraction/resource/8/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/8/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Solve subtraction, 4 digits, 3 lines."
 msgctxt "Data|"
 msgid "Solve subtraction, 3 or 4 digits, 3 lines."
-msgstr "Реши изваждане с 4 числа и 3 реда."
+msgstr "Реши изваждане с 3 или 4 числа и 3 реда."
 
 #: activities/vertical_subtraction/resource/9/Data.qml:12
 #: activities/vertical_subtraction_compensation/resource/9/Data.qml:12
-#, fuzzy
-#| msgctxt "Data|"
-#| msgid "Solve subtraction, 4 digits, 2 lines."
 msgctxt "Data|"
 msgid "Solve subtraction, 4 or 5 digits, 2 lines."
-msgstr "Реши изваждане с четири числа и два реда."
+msgstr "Реши изваждане с 4 или 5 числа и 2 реда."
 
 #: activities/vertical_subtraction/subtraction.js:71
 msgctxt "subtraction|"
@@ -26817,8 +26788,7 @@ msgid ""
 "the seas via rivers."
 msgstr ""
 "Част от водата се задържа между скални или глинени пластове като подземни "
-"води. По-голямата част от водата обаче изтича в реките и  се връща в "
-"моретата."
+"води. По-голямата част от водата обаче изтича в реките и се връща в моретата."
 
 #: activities/watercycle/Watercycle.qml:155
 msgctxt "Watercycle|"
@@ -26864,63 +26834,64 @@ msgctxt "ActivityInfo|"
 msgid "Type the complete word as it falls, before it reaches the ground."
 msgstr "Напиши цялата дума, докато пада, преди да достигне земята."
 
-#: core/ChangeLog.qml:30 core/ChangeLog.qml:39 core/ChangeLog.qml:45
-#: core/ChangeLog.qml:50 core/ChangeLog.qml:56 core/ChangeLog.qml:85
-#: core/ChangeLog.qml:120 core/ChangeLog.qml:123 core/ChangeLog.qml:129
+#: core/ChangeLog.qml:30
+msgctxt "ChangeLog|"
+msgid "Translation added for Sanskrit"
+msgstr "Добавен е превод на санскрит"
+
+#: core/ChangeLog.qml:31 core/ChangeLog.qml:40 core/ChangeLog.qml:46
+#: core/ChangeLog.qml:51 core/ChangeLog.qml:57 core/ChangeLog.qml:86
+#: core/ChangeLog.qml:121 core/ChangeLog.qml:124 core/ChangeLog.qml:130
 msgctxt "ChangeLog|"
 msgid "Many usability improvements"
 msgstr "Много подобрения в използваемостта"
 
-#: core/ChangeLog.qml:31 core/ChangeLog.qml:57 core/ChangeLog.qml:66
-#: core/ChangeLog.qml:73 core/ChangeLog.qml:86 core/ChangeLog.qml:104
-#: core/ChangeLog.qml:119 core/ChangeLog.qml:124 core/ChangeLog.qml:130
+#: core/ChangeLog.qml:32 core/ChangeLog.qml:58 core/ChangeLog.qml:67
+#: core/ChangeLog.qml:74 core/ChangeLog.qml:87 core/ChangeLog.qml:105
+#: core/ChangeLog.qml:120 core/ChangeLog.qml:125 core/ChangeLog.qml:131
 msgctxt "ChangeLog|"
 msgid "Many new images"
 msgstr "Много нови картинки"
 
-#: core/ChangeLog.qml:32 core/ChangeLog.qml:40 core/ChangeLog.qml:46
-#: core/ChangeLog.qml:51 core/ChangeLog.qml:58 core/ChangeLog.qml:67
-#: core/ChangeLog.qml:74 core/ChangeLog.qml:87 core/ChangeLog.qml:125
-#: core/ChangeLog.qml:131
+#: core/ChangeLog.qml:33 core/ChangeLog.qml:41 core/ChangeLog.qml:47
+#: core/ChangeLog.qml:52 core/ChangeLog.qml:59 core/ChangeLog.qml:68
+#: core/ChangeLog.qml:75 core/ChangeLog.qml:88 core/ChangeLog.qml:126
+#: core/ChangeLog.qml:132
 msgctxt "ChangeLog|"
 msgid "Many bug fixes"
 msgstr "Много поправки на грешки"
 
-#: core/ChangeLog.qml:33
+#: core/ChangeLog.qml:34
 msgctxt "ChangeLog|"
 msgid ""
 "Automatic application of new language when changing it in the menu (no need "
 "to restart GCompris)"
 msgstr ""
-
-#: core/ChangeLog.qml:34
-msgctxt "ChangeLog|"
-msgid "Add splash screen at startup"
-msgstr ""
+"Автоматично прилагане на новия език при промяна в менюто (не е необходимо да "
+"се рестартира GCompris)"
 
 #: core/ChangeLog.qml:35
-#, fuzzy
-#| msgctxt "ChangeLog|"
-#| msgid ""
-#| "New command-line option to list all the activities and start on a "
-#| "specific one"
+msgctxt "ChangeLog|"
+msgid "Add splash screen at startup"
+msgstr "Добавяне на начален екран при стартиране"
+
+#: core/ChangeLog.qml:36
 msgctxt "ChangeLog|"
 msgid "New command-line option to switch the renderer (--renderer renderer)"
 msgstr ""
-"Нова опция на командния ред за изготвяне на списък с всички занимания и "
-"стартиране на избраното"
+"Нова опция на командния ред за превключване на рендера (--renderer renderer)"
 
-#: core/ChangeLog.qml:44
+#: core/ChangeLog.qml:45
 msgctxt "ChangeLog|"
 msgid "Translation added for Latvian"
 msgstr "Добавен е превод на латвийски"
 
-#: core/ChangeLog.qml:55
+#: core/ChangeLog.qml:56
 msgctxt "ChangeLog|"
 msgid "Translations added for Bulgarian, Galician and Swahili"
 msgstr "Добавени са преводи за: български, галисийски и суахили."
 
-#: core/ChangeLog.qml:59
+#: core/ChangeLog.qml:60
 msgctxt "ChangeLog|"
 msgid ""
 "New command-line option to directly start an activity at a specific level (--"
@@ -26929,17 +26900,17 @@ msgstr ""
 "Нова опция на командния ред за директно стартиране на дейност на определено "
 "ниво (--start-level level, да се използва с --launch activity)"
 
-#: core/ChangeLog.qml:64
+#: core/ChangeLog.qml:65
 msgctxt "ChangeLog|"
 msgid "Translations added for Arabic and Esperanto"
 msgstr "Добавени са преводи за арабски и есперанто"
 
-#: core/ChangeLog.qml:65 core/ChangeLog.qml:72
+#: core/ChangeLog.qml:66 core/ChangeLog.qml:73
 msgctxt "ChangeLog|"
 msgid "Many translation updates"
 msgstr "Много актуализации на превода"
 
-#: core/ChangeLog.qml:71
+#: core/ChangeLog.qml:72
 msgctxt "ChangeLog|"
 msgid ""
 "New command-line option (--difficulty {value|min-max}) to start GCompris at "
@@ -26948,22 +26919,22 @@ msgstr ""
 "Нова опция на командния ред (--difficulty {value|min-max}) за стартиране на "
 "GCompris при определена трудност"
 
-#: core/ChangeLog.qml:78
+#: core/ChangeLog.qml:79
 msgctxt "ChangeLog|"
 msgid "Fix issue in comparator activity"
 msgstr "Отстраняване на проблем в заниманията със сравняване"
 
-#: core/ChangeLog.qml:82
+#: core/ChangeLog.qml:83
 msgctxt "ChangeLog|"
 msgid "Map of Spain added for geography activity"
 msgstr "Добавена е карта на Испания за занимание по география"
 
-#: core/ChangeLog.qml:83
+#: core/ChangeLog.qml:84
 msgctxt "ChangeLog|"
 msgid "Voices added for Ukrainian"
 msgstr "Добавени гласове за украински език"
 
-#: core/ChangeLog.qml:84
+#: core/ChangeLog.qml:85
 msgctxt "ChangeLog|"
 msgid ""
 "New command-line option to list all the activities and start on a specific "
@@ -26972,7 +26943,7 @@ msgstr ""
 "Нова опция на командния ред за изготвяне на списък с всички занимания и "
 "стартиране на избраното"
 
-#: core/ChangeLog.qml:91
+#: core/ChangeLog.qml:92
 msgctxt "ChangeLog|"
 msgid ""
 "Reduce the size of the packages for all platforms and of the external word "
@@ -26981,30 +26952,30 @@ msgstr ""
 "Намаляване на размера на пакетите за всички платформи и на външните колекции "
 "от картинки с думи"
 
-#: core/ChangeLog.qml:92
+#: core/ChangeLog.qml:93
 msgctxt "ChangeLog|"
 msgid "Improve images quality in several activities"
 msgstr "Подобряване на качеството на изображенията в няколко занимания"
 
-#: core/ChangeLog.qml:93
+#: core/ChangeLog.qml:94
 msgctxt "ChangeLog|"
 msgid "Fix some transitions in renewable_energy/watercycle on some platforms"
 msgstr "Поправяне на преходи в renewable_energy/watercycle за някои платформи"
 
-#: core/ChangeLog.qml:94
+#: core/ChangeLog.qml:95
 msgctxt "ChangeLog|"
 msgid "Fix dead keys ignored on Linux for typing activities"
 msgstr ""
 "Поправяне на игнорирането на мъртви клавиши в Linux за заниманията с писане"
 
-#: core/ChangeLog.qml:95
+#: core/ChangeLog.qml:96
 msgctxt "ChangeLog|"
 msgid "Fix level reset when changing level manually in Logical associations"
 msgstr ""
 "Поправяне на нулирането на нивото при ръчна промяна на нивото в логическите "
 "асоциации"
 
-#: core/ChangeLog.qml:99
+#: core/ChangeLog.qml:100
 msgctxt "ChangeLog|"
 msgid ""
 "Fix Alphabet sequence, Even and odd numbers and Numbers in order activities"
@@ -27012,37 +26983,37 @@ msgstr ""
 "Поправяне на грешки в заниманията \"Последователност на азбуката\", \"Четни "
 "и нечетни числа\" и \"Числа по ред\""
 
-#: core/ChangeLog.qml:103 core/ChangeLog.qml:111
+#: core/ChangeLog.qml:104 core/ChangeLog.qml:112
 msgctxt "ChangeLog|"
 msgid "Several bug fixes"
 msgstr "Няколко поправки на грешки"
 
-#: core/ChangeLog.qml:105
+#: core/ChangeLog.qml:106
 msgctxt "ChangeLog|"
 msgid "Translation updated for Russian"
 msgstr "Преводът е актуализиран за руски език"
 
-#: core/ChangeLog.qml:106
+#: core/ChangeLog.qml:107
 msgctxt "ChangeLog|"
 msgid "New voices for Norwegian Nynorsk"
 msgstr "Нови гласове за норвежки нинорск"
 
-#: core/ChangeLog.qml:110
+#: core/ChangeLog.qml:111
 msgctxt "ChangeLog|"
 msgid "Translations added for Breton, Czech and Macedonian"
 msgstr "Добавени са преводи за бретонски, чешки и македонски език"
 
-#: core/ChangeLog.qml:115
+#: core/ChangeLog.qml:116
 msgctxt "ChangeLog|"
 msgid "Translation added for Azerbaijani"
 msgstr "Добавен е превод за азербайджански език"
 
-#: core/ChangeLog.qml:116
+#: core/ChangeLog.qml:117
 msgctxt "ChangeLog|"
 msgid "New maps and update of the maps for geography activities"
 msgstr "Нови карти и актуализация на картите за заниманията по география"
 
-#: core/ChangeLog.qml:117
+#: core/ChangeLog.qml:118
 msgctxt "ChangeLog|"
 msgid ""
 "New dataset containing loops operations for programming maze, and make "
@@ -27051,7 +27022,7 @@ msgstr ""
 "Нов набор от данни, съдържащ операции с цикли за Лабиринта на програмиста и "
 "превод на изображенията от учебника"
 
-#: core/ChangeLog.qml:118
+#: core/ChangeLog.qml:119
 msgctxt "ChangeLog|"
 msgid ""
 "Addition of a level to teach voltage source loop in analog electricity "
@@ -27060,59 +27031,59 @@ msgstr ""
 "Добавено е ново ниво за преподаване на затворени електрически схеми в "
 "заниманието за аналогова електроника"
 
-#: core/ChangeLog.qml:128
+#: core/ChangeLog.qml:129
 msgctxt "ChangeLog|"
 msgid "New Activity Settings menu, with dataset selection"
 msgstr "Ново меню с настройки на заниманията, с избор на набор от данни"
 
-#: core/ChangeLog.qml:134
+#: core/ChangeLog.qml:135
 msgctxt "ChangeLog|"
 msgid "New sub-categories to organize activities"
 msgstr "Нови подкатегории за организиране на заниманията"
 
-#: core/ChangeLog.qml:135
+#: core/ChangeLog.qml:136
 msgctxt "ChangeLog|"
 msgid "Translation added for Macedonian."
 msgstr "Добавен е превод за македонски език."
 
-#: core/ChangeLog.qml:136
+#: core/ChangeLog.qml:137
 msgctxt "ChangeLog|"
 msgid "New activities Programming Maze and Baby Tangram"
 msgstr "Нови занимания Лабиринта на програмиста и Бебешки танграм"
 
-#: core/ChangeLog.qml:137
+#: core/ChangeLog.qml:138
 msgctxt "ChangeLog|"
 msgid "New background music and volume settings."
 msgstr "Нови настройки на фоновата музика и силата на звука."
 
-#: core/ChangeLog.qml:138
+#: core/ChangeLog.qml:139
 msgctxt "ChangeLog|"
 msgid "New speed setting in several activities."
 msgstr "Нова настройка на скоростта в няколко занимания."
 
-#: core/ChangeLog.qml:139
+#: core/ChangeLog.qml:140
 msgctxt "ChangeLog|"
 msgid "New option in chess to display captured pieces."
 msgstr "Нова опция в шаха за показване на пленени фигури."
 
-#: core/ChangeLog.qml:140
+#: core/ChangeLog.qml:141
 msgctxt "ChangeLog|"
 msgid "New images in Colors, Advanced colors and Target game."
 msgstr ""
 "Нови изображения в рубриките \"Цветове\", \"Сложни цветове\" и \"Игра със "
 "стрелички\"."
 
-#: core/ChangeLog.qml:141
+#: core/ChangeLog.qml:142
 msgctxt "ChangeLog|"
 msgid "New voices for US English."
 msgstr "Нови гласове за американски английски."
 
-#: core/ChangeLog.qml:142 core/ChangeLog.qml:150
+#: core/ChangeLog.qml:143 core/ChangeLog.qml:151
 msgctxt "ChangeLog|"
 msgid "Many little fixes and improvements."
 msgstr "Много малки поправки и подобрения."
 
-#: core/ChangeLog.qml:143
+#: core/ChangeLog.qml:144
 msgctxt "ChangeLog|"
 msgid ""
 "Translation updated for multiple languages (Breton, Brazilian Portuguese, "
@@ -27121,18 +27092,18 @@ msgstr ""
 "Актуализиран е преводът за множество езици (бретонски, бразилски "
 "португалски, финландски...)."
 
-#: core/ChangeLog.qml:144
+#: core/ChangeLog.qml:145
 msgctxt "ChangeLog|"
 msgid "Add Russian dataset for Click on letter activity."
 msgstr ""
 "Добавяне на руски набор от данни за заданието \"Кликни върху буквата\"."
 
-#: core/ChangeLog.qml:145
+#: core/ChangeLog.qml:146
 msgctxt "ChangeLog|"
 msgid "Lang activity now available in Dutch."
 msgstr "Езиковите занимания вече са налични и на нидерландски език."
 
-#: core/ChangeLog.qml:146
+#: core/ChangeLog.qml:147
 msgctxt "ChangeLog|"
 msgid ""
 "Merge Norwegian counties Nord-Trøndelag and Sør-Trøndelag into Trøndelag in "
@@ -27141,19 +27112,19 @@ msgstr ""
 "Сливане на норвежките окръзи Норд-Трьонделаг и Сьор-Трьонделаг в Трьонделаг "
 "в заниманието по география за държави."
 
-#: core/ChangeLog.qml:147
+#: core/ChangeLog.qml:148
 msgctxt "ChangeLog|"
 msgid "Fix in braille activities where the cells start at 1, not 0."
 msgstr ""
 "Поправяне на грешка в заниманията па брайлово писмо, където клетките "
 "започват от 1, а не от 0."
 
-#: core/ChangeLog.qml:148
+#: core/ChangeLog.qml:149
 msgctxt "ChangeLog|"
 msgid "Translation added for Basque, Hungarian and Malayalam."
 msgstr "Добавен е превод за баски, унгарски и малаялам."
 
-#: core/ChangeLog.qml:149
+#: core/ChangeLog.qml:150
 msgctxt "ChangeLog|"
 msgid ""
 "Loading/saving of creations (Baby Wordprocessor, Balance Box and Piano "
@@ -27162,49 +27133,49 @@ msgstr ""
 "Зареждане/запазване на творенията в \"Бебешки текстов редактор\", \"Кутия за "
 "баланс\" и \"Свирене на пиано\")."
 
-#: core/ChangeLog.qml:150
+#: core/ChangeLog.qml:151
 msgctxt "ChangeLog|"
 msgid "Translations added for Scottish Gaelic."
 msgstr "Добавени са преводи за шотландски галски език."
 
-#: core/ChangeLog.qml:151
+#: core/ChangeLog.qml:152
 msgctxt "ChangeLog|"
 msgid "License page added in configuration."
 msgstr "Добавена е страница за лиценз в конфигурацията."
 
-#: core/ChangeLog.qml:151
+#: core/ChangeLog.qml:152
 msgctxt "ChangeLog|"
 msgid "Multiple changes on layouts to improve the ergonomy."
 msgstr ""
 "Множество промени по оформлението с цел подобряване на ергономичността."
 
-#: core/ChangeLog.qml:152
+#: core/ChangeLog.qml:153
 msgctxt "ChangeLog|"
 msgid "Lang activity now available in Polish, Swedish and Ukrainian."
 msgstr ""
 "Езиковите занимания вече са налични и на полски, шведски и украински език."
 
-#: core/ChangeLog.qml:153
+#: core/ChangeLog.qml:154
 msgctxt "ChangeLog|"
 msgid "Search feature."
 msgstr "Функция за търсене."
 
-#: core/ChangeLog.qml:154
+#: core/ChangeLog.qml:155
 msgctxt "ChangeLog|"
 msgid "A Changelog."
 msgstr "Списък на промените."
 
-#: core/ChangeLog.qml:155
+#: core/ChangeLog.qml:156
 msgctxt "ChangeLog|"
 msgid "Many little fixes."
 msgstr "Много малки поправки."
 
-#: core/ChangeLog.qml:155
+#: core/ChangeLog.qml:156
 msgctxt "ChangeLog|"
 msgid "Lang activity now available in French."
 msgstr "Езиковите занимания вече са налични и на френски език."
 
-#: core/ChangeLog.qml:156
+#: core/ChangeLog.qml:157
 msgctxt "ChangeLog|"
 msgid ""
 "Adding a loading overlay to let the user know that some actions are taking "
@@ -27214,7 +27185,7 @@ msgstr ""
 "процеси (например зареждане на занимание), които могат да отнемат няколко "
 "секунди."
 
-#: core/ChangeLog.qml:156
+#: core/ChangeLog.qml:157
 msgctxt "ChangeLog|"
 msgid ""
 "Translations added for: Catalan (Valencian), Chinese Traditional, Finnish "
@@ -27224,12 +27195,12 @@ msgstr ""
 "финландски (92% преведени), руски (98% преведени), словашки (92% преведени), "
 "турски."
 
-#: core/ChangeLog.qml:157
+#: core/ChangeLog.qml:158
 msgctxt "ChangeLog|"
 msgid "Translations added for: Slovenian, German, Galician."
 msgstr "Добавени са преводи за: словенски, немски, галисийски."
 
-#: core/ChangeLog.qml:211
+#: core/ChangeLog.qml:212
 #, qt-format
 msgctxt "ChangeLog|"
 msgid "Version %1:"
@@ -27354,11 +27325,11 @@ msgid ""
 msgstr ""
 "<b>KDE</b> е световна мрежа от софтуерни инженери, художници, писатели, "
 "преводачи и координатори, които са ангажирани с разработка на <a "
-"href=„%1“>свободен софтуер </a>  Тази общност е създала стотици безплатни "
+"href=„%1“>свободен софтуер </a> Тази общност е създала стотици безплатни "
 "софтуерни приложения като част от KDE фреймуърк, работни пространства и "
 "програми. <br /> KDE е колективна инициатива и не се контролира от една "
-"група, компания  или организация. Всички са поканени да допринесат за KDE. "
-"Всеки е добре дошъл да  се присъедини и допринесе за KDE, включително и вие. "
+"група, компания или организация. Всички са поканени да допринесат за KDE. "
+"Всеки е добре дошъл да се присъедини и допринесе за KDE, включително и вие. "
 "<br /> <br /> Посетете <a href=„%2“>%2 </a> за повече информация за "
 "общността на KDE и софтуера, който правим."
 
@@ -27380,7 +27351,7 @@ msgstr ""
 "KDE има система за проследяване на грешки. Посетете. <a href=„%1“>%1 </a> За "
 "да съобщите за грешка. <br /> Ако имате предложение за подобрение, тогава "
 "сте добре дошли да използвате система за проследяване на грешки, за да "
-"регистрирате желанието си. Уверете се, че използвате тежестта, наречена  "
+"регистрирате желанието си. Уверете се, че използвате тежестта, наречена "
 "\"Списък с желания \"."
 
 #: core/DialogAbout.qml:105
@@ -27420,15 +27391,15 @@ msgid ""
 msgstr ""
 "За да подкрепи развитието, общността на KDE създаде KDE E.V., организация с "
 "нестопанска цел, законно основана в Германия. KDE E.V. представлява "
-"общността на KDE по правни и финансови въпроси. Вижте  <a href=„%1“>%1</a> "
-"За информация относно KDE E.V. <br /> <br /> KDE се възползва от много "
-"видове приноси, включително финансови. Ние използваме средствата за "
-"възстановяване на разходите, които членовете или други лица са извършили в "
-"процеса на допринасянето. Допълнително средства се използват за правна "
-"подкрепа и организиране конференции и срещи. <br /> <br /> Бихме искали да "
-"ви насърчим да подкрепите усилията ни с финансово дарение, използвайки един "
-"от начините, описани на<a href=„%2“>%2</a>.<br /><br /> Благодарим ви много "
-"предварително за вашата подкрепа."
+"общността на KDE по правни и финансови въпроси. Вижте <a href=„%1“>%1</a> За "
+"информация относно KDE E.V. <br /> <br /> KDE се възползва от много видове "
+"приноси, включително финансови. Ние използваме средствата за възстановяване "
+"на разходите, които членовете или други лица са извършили в процеса на "
+"допринасянето. Допълнително средства се използват за правна подкрепа и "
+"организиране конференции и срещи. <br /> <br /> Бихме искали да ви насърчим "
+"да подкрепите усилията ни с финансово дарение, използвайки един от начините, "
+"описани на<a href=„%2“>%2</a>.<br /><br /> Благодарим ви много предварително "
+"за вашата подкрепа."
 
 #: core/DialogAbout.qml:139
 #, qt-format
