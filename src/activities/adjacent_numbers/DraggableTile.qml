@@ -33,6 +33,7 @@ MouseArea {
         z = 100
         draggableMouseArea.beginDragPosition = Qt.point(dragableElement.x, dragableElement.y)
         mouseHeld = true
+
         // Activity.targetColorReset()
     }
     onReleased: {
@@ -46,13 +47,14 @@ MouseArea {
             dragableElement.x = beginDragPosition.x
             dragableElement.y = beginDragPosition.y
         }
+
     }
 
     Rectangle {
         id: dragableElement
         width: parent.width
         height: parent.height
-        color: items.selectedRow === 1 && items.selectedTileIndex === index ? "white" : "gray" // Highlight when selected
+        color: items.selectedRow === proposedTilesArea && items.selectedTileIndex === index ? "white" : "white" // Highlight when selected
         opacity: 1
         radius: height * 0.1
 
@@ -62,6 +64,16 @@ MouseArea {
         Drag.hotSpot.y: height/2
 
         property string valueText: dragableValueText.text
+        Rectangle {
+                   id: selectionBorder
+                   anchors.centerIn: parent
+                   width: parent.width + 10
+                   height: parent.height + 10
+                   color: "transparent"
+                   border.color: items.selectedRow === proposedTilesArea && items.selectedTileIndex === index ? "white" : "transparent"
+                   border.width: 2
+                   radius: parent.radius + 5
+               }
 
         GCText {
             id: dragableValueText

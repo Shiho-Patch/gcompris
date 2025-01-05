@@ -48,12 +48,13 @@ ActivityBase {
             property alias goodAnswerSound: goodAnswerSound
             property alias badAnswerSound: badAnswerSound
             // Row Selection: 0 for questionTiles, 1 for proposedTiles
-            property int selectedRow: 1
-            property int selectedTileIndex: 0 // Selected tile in the current row
+            property Item selectedRow: questionArea // Default to questionArea
+
+            property int selectedTileIndex: -1 // Selected tile in the current row
             property int questionTileCount: questionTilesModel.count
             property int proposedTileCount: proposedTilesModel.count
-
-            signal tileDropped(int row, int index, string value)
+            property alias questionArea: questionTilesFlow
+            property alias proposedTilesArea: proposedTilesFlow
 
             // Activity options
             property bool randomSubLevels: true // not presented to the user
@@ -127,7 +128,7 @@ ActivityBase {
                 anchors.centerIn: parent
                 width: questionTilesFlow.childrenRect.width + background.baseMargins
                 height: questionTilesFlow.childrenRect.height + background.baseMargins
-                color: items.selectedRow === 0 ? "#80E0E0E0" : "#80FFFFFF" //original #80FFFFFF changes made here --Ashutosh
+                color: items.selectedRow === 0 ? "#80D0C8B8" : "#80FFFFFF"
                 radius: height * 0.1
             }
 
@@ -145,9 +146,8 @@ ActivityBase {
                     delegate: DroppableTile {
                         width: Math.max(1, questionArea.tileSize)
                         onTileChanged: (newValue) => {
-                            item.deselectArray[index] = (newValue === '?') ? -1 : 0;
-                            print("deselectArray is updated via on tile changed signal");
                             Activity.updatePupilAnswer(index, newValue)
+
                         }
                     }
                 }
@@ -241,7 +241,10 @@ ActivityBase {
                 displayDialog(dialogHelp)
             }
             onPreviousLevelClicked: Activity.previousLevel()
-            onNextLevelClicked: Activity.nextLevel()
+            onNextLevelClicked: {
+                    Activity.nextLevel();
+                }
+
             onHomeClicked: activity.home()
             onActivityConfigClicked: {
                 displayDialog(dialogActivityConfig)
@@ -278,68 +281,73 @@ ActivityBase {
         }
 
         Keys.onPressed: {
-            event.accepted = true;
+            switch (event.key) {
+                case Qt.Key_Tab:
+                    items.selectedRow =  (items.selectedRow === questionArea) ? proposedTilesArea : questionArea;
+                    items.selectedTileIndex = 0;
+                    break;
+                case Qt.Key_Left:
+                case Qt.Key_Right:
+                    const rowCount = items.selectedRow ===questionArea ? items.questionTileCount : items.proposedTileCount;
+                    items.selectedTileIndex = (items.selectedTileIndex + (event.key === Qt.Key_Left ? -1 : 1) + rowCount) % rowCount;
+                    break;
+                case Qt.Key_Space:
+                    handleTileAction();
 
-            if (event.key === Qt.Key_Tab) {
-
-                items.selectedRow = (items.selectedRow + 1) % 2;
-                items.selectedTileIndex = 0;
-            } else if (event.key === Qt.Key_Left) {
-
-                const rowCount = items.selectedRow === 0 ? items.questionTileCount : items.proposedTileCount;
-                items.selectedTileIndex = (items.selectedTileIndex - 1 + rowCount) % rowCount;
-            } else if (event.key === Qt.Key_Right) {
-
-                print("current tile index:", items.selectedTileIndex);
-
-                const rowCount = items.selectedRow === 0 ? items.questionTileCount : items.proposedTileCount;
-                items.selectedTileIndex = (items.selectedTileIndex + 1) % rowCount;
-            } else if (event.key === Qt.Key_Space) {
-                // Simulate tile drop using Space key
-                print("Space key pressed. Selected Tile Index:", items.selectedTileIndex);
-
-                if (items.selectedRow === 1) {
-                    const selectedIndex = items.selectedTileIndex;
-                    if (selectedIndex >= 0 && selectedIndex < proposedTilesModel.count) {
-                        const selectedTile = proposedTilesModel.get(selectedIndex);
-                        if (selectedTile) {
-                            for (let i = 0; i < questionTilesModel.count; i++) {
-                                const questionTile = questionTilesModel.get(i);
-                                if (questionTile.value === "?") {
-                                    // Update the '?' tile with the selected tile value
-                                    questionTilesModel.setProperty(i, "value", selectedTile.value);
-                                    print("Updated question tile at index", i, "with value:", selectedTile.value);
-                                    items.tileDropped(0, i, selectedTile.value);
-
-                                    break; // Exit loop after first match
-                                }
-                            }
-                        }
-                    }
-                }
-                else if (items.selectedRow === 0) {  // Only for question tiles
-                           const selectedIndex = items.selectedTileIndex;
-                           const canDrop = questionTilesModel.get(selectedIndex).canDrop;
-
-                           print("Space key pressed. Selected row is 0  with can deselect:", canDrop);
-                           if (canDrop) {
-                               // Deselect by setting value to "?"
-                               questionTilesModel.setProperty(selectedIndex, "value", "?");
-                               //deselectArray[selectedIndex] = 0;  // Update the array to reflect deselection
-                               print("Deselected tile at index", selectedIndex);
-                           }
-                       }
-
+                    break;
+                case Qt.Key_Return:
+                case Qt.Key_Enter:
+                    validateKey();
+                    break;
             }
         }
 
-        Keys.onReturnPressed: validateKey();
-        Keys.onEnterPressed: validateKey();
+        function handleTileAction() {
+            const selectedIndex = items.selectedTileIndex;
+
+            if (items.selectedRow === proposedTilesArea && selectedIndex >= 0 && selectedIndex < proposedTilesModel.count) {
+                const selectedTile = proposedTilesModel.get(selectedIndex);
+                if (selectedTile) {
+                    for (let i = 0; i < questionTilesModel.count; i++) {
+                        const questionTile = questionTilesModel.get(i);
+                        if (questionTile.value === "?") {
+                            questionTilesModel.setProperty(i, "value", selectedTile.value);
+                            updateOkButtonState();
+
+                            break;
+                        }
+                    }
+                }
+            } else if (items.selectedRow === questionArea) {
+                const canDrop = questionTilesModel.get(selectedIndex).canDrop;
+                if (canDrop) {
+                    questionTilesModel.setProperty(selectedIndex, "value", "?");
+                    updateOkButtonState();
+
+                }
+            }
+        }
 
         function validateKey() {
-            print("validate key is triggered");
-           Activity.checkAnswer();
+            if (okButton.enabled) {
+
+                Activity.checkAnswer();
+            }
         }
+
+        function updateOkButtonState() {
+            let allTilesFilled = true;
+            for (let i = 0; i < questionTilesModel.count; i++) {
+                if (questionTilesModel.get(i).value === "?") {
+                    allTilesFilled = false;
+                    break;
+                }
+            }
+            okButton.enabled = allTilesFilled;
+
+
+        }
+
 
         SequentialAnimation {
             id: okButtonAnimation
