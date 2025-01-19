@@ -110,12 +110,20 @@ add_definitions(
 )
 
 if(UNIX AND NOT APPLE AND NOT ANDROID)
-    find_package(${QT_MAJOR} ${QT_REQUIRED_VERSION} OPTIONAL_COMPONENTS WaylandClient)
+  find_package(${QT_MAJOR} ${QT_REQUIRED_VERSION} OPTIONAL_COMPONENTS WaylandClient)
+endif()
+
+# For systems where ICU is not packaged with Qt installer
+# And we want to package it from system
+option(SHIP_SYSTEM_ICU "Ship system ICU in packages and not the one packaged by Qt" OFF)
+if(SHIP_SYSTEM_ICU)
+  find_package(ICU COMPONENTS data uc i18n)
+  set_package_properties(ICU PROPERTIES TYPE REQUIRED)
 endif()
 
 if((UNIX AND NOT APPLE AND NOT ANDROID) OR WIN32)
-    find_package(OpenSSL)
-    set_package_properties(OpenSSL PROPERTIES TYPE REQUIRED)
+  find_package(OpenSSL)
+  set_package_properties(OpenSSL PROPERTIES TYPE REQUIRED)
 endif()
 
 option(COMPILE_DOC "Enable compilation of GCompris docbook" OFF)
@@ -253,7 +261,7 @@ if(NOT SKIP_TRANSLATIONS)
       # Convert the po into ts
       COMMAND ${QT_MAJOR}::lconvert -if po -of ts -i ${OutTsFile} -o ${OutTsFile}
       # Convert the ts in qm removing non finished translations
-      COMMAND ${QT_MAJOR}::lrelease -removeidentical -nounfinished ${OutTsFile} -qm ${GCOMPRIS_TRANSLATIONS_DIR}/${QmOutput} -verbose
+      COMMAND ${QT_MAJOR}::lrelease -removeidentical -nounfinished ${OutTsFile} -qm ${GCOMPRIS_TRANSLATIONS_DIR}/${QmOutput}
       )
     list(APPEND QM_FILES ${QmOutput})
   endforeach()
@@ -280,6 +288,11 @@ if(UNIX AND NOT ANDROID AND NOT APPLE)
   option(BUILD_STANDALONE "Build a standalone package when typing 'make package'" OFF)
 else()
   option(BUILD_STANDALONE "Build a standalone package when typing 'make package'" ON)
+endif()
+
+# Default to Release if we build a package
+if(BUILD_STANDALONE)
+  set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Choose the type of build." FORCE)
 endif()
 
 option(WITH_KIOSK_MODE "Set the kiosk mode by default" OFF)

@@ -2680,13 +2680,13 @@ msgstr ""
 "वामदक्षिणबाणकीलौ एकस्मिन् समये नुदन्तु, कन्दुकं ऋजुरेखायां गन्तुं कर्तुं । स्पर्शपटले भवन्तः एकस्मिन् "
 "समये हस्तद्वयं स्पृशितुं अर्हन्ति ।"
 
-#: activities/ballcatch/Ballcatch.qml:228
+#: activities/ballcatch/Ballcatch.qml:226
 msgctxt "Ballcatch|"
 msgid ""
 "Tap both hands at the same time, to make the ball go in a straight line."
 msgstr "एकस्मिन् समये हस्तद्वयं ट्याप् कुर्वन्तु, कन्दुकं ऋजुरेखायां गन्तुं कर्तुं।"
 
-#: activities/ballcatch/Ballcatch.qml:230
+#: activities/ballcatch/Ballcatch.qml:228
 msgctxt "Ballcatch|"
 msgid ""
 "Press left and right arrow keys at the same time, to make the ball go in a "
@@ -5133,67 +5133,67 @@ msgstr ""
 "वर्णाः निर्मातुं शक्नुमः । रङ्गस्य/मसिस्य प्राथमिकवर्णाः सियान (नीलस्य विशेषछाया), मैजेन्टा "
 "(गुलाबीविशेषछाया), पीतवर्णः च सन्ति ।"
 
-#: activities/color_mix/ColorMix.qml:93
+#: activities/color_mix/ColorMix.qml:91
 msgctxt "ColorMix|"
 msgid "Match the color"
 msgstr "वर्णस्य मेलनं कुरुत"
 
-#: activities/color_mix/ColorMix.qml:206
+#: activities/color_mix/ColorMix.qml:223
 msgctxt "ColorMix|"
 msgid "Not enough red"
 msgstr "न पर्याप्तं रक्तम्"
 
-#: activities/color_mix/ColorMix.qml:208
+#: activities/color_mix/ColorMix.qml:225
 msgctxt "ColorMix|"
 msgid "Too much red"
 msgstr "अत्यधिकं रक्तम्"
 
-#: activities/color_mix/ColorMix.qml:211
+#: activities/color_mix/ColorMix.qml:228
 msgctxt "ColorMix|"
 msgid "Not enough green"
 msgstr "न पर्याप्तं हरितं"
 
-#: activities/color_mix/ColorMix.qml:213
+#: activities/color_mix/ColorMix.qml:230
 msgctxt "ColorMix|"
 msgid "Too much green"
 msgstr "अतिशयेन हरित"
 
-#: activities/color_mix/ColorMix.qml:216
+#: activities/color_mix/ColorMix.qml:233
 msgctxt "ColorMix|"
 msgid "Not enough blue"
 msgstr "न पर्याप्तं नीलवर्णम्"
 
-#: activities/color_mix/ColorMix.qml:218
+#: activities/color_mix/ColorMix.qml:235
 msgctxt "ColorMix|"
 msgid "Too much blue"
 msgstr "अतिशयेन नीलवर्णः"
 
-#: activities/color_mix/ColorMix.qml:222
+#: activities/color_mix/ColorMix.qml:239
 msgctxt "ColorMix|"
 msgid "Not enough magenta"
 msgstr "न पर्याप्तं मैजेन्टा"
 
-#: activities/color_mix/ColorMix.qml:224
+#: activities/color_mix/ColorMix.qml:241
 msgctxt "ColorMix|"
 msgid "Too much magenta"
 msgstr "अत्यधिकं मैजेन्टा"
 
-#: activities/color_mix/ColorMix.qml:227
+#: activities/color_mix/ColorMix.qml:244
 msgctxt "ColorMix|"
 msgid "Not enough yellow"
 msgstr "न पर्याप्तं पीतं"
 
-#: activities/color_mix/ColorMix.qml:229
+#: activities/color_mix/ColorMix.qml:246
 msgctxt "ColorMix|"
 msgid "Too much yellow"
 msgstr "अत्यधिकं पीतं भवति"
 
-#: activities/color_mix/ColorMix.qml:232
+#: activities/color_mix/ColorMix.qml:249
 msgctxt "ColorMix|"
 msgid "Not enough cyan"
 msgstr "न पर्याप्तं सियान"
 
-#: activities/color_mix/ColorMix.qml:234
+#: activities/color_mix/ColorMix.qml:251
 msgctxt "ColorMix|"
 msgid "Too much cyan"
 msgstr "अतिशयेन सियान"
@@ -6747,7 +6747,7 @@ msgstr ""
 "तृतीयस्तरस्य मध्ये यादृच्छिकपाठप्रॉम्प्ट् प्रदर्श्यते तथा च पाठेन सह मेलनं कुर्वन्तं पशुं भवद्भिः "
 "क्लिक् कर्तव्यम् ।"
 
-#: activities/explore_farm_animals/ExploreLevels.qml:345
+#: activities/explore_farm_animals/ExploreLevels.qml:331
 msgctxt "ExploreLevels|"
 msgid ""
 "This activity requires sound, so it will play some sounds even if the audio "
@@ -6756,12 +6756,12 @@ msgstr ""
 "अस्याः क्रियायाः कृते ध्वनिः आवश्यकः अस्ति, अतः मुख्यविन्यासे श्रव्यस्वरः अथवा प्रभावाः "
 "निष्क्रियाः सन्ति चेदपि एतत् केचन ध्वनयः वादयिष्यति ।"
 
-#: activities/explore_farm_animals/ExploreLevels.qml:346
+#: activities/explore_farm_animals/ExploreLevels.qml:332
 msgctxt "ExploreLevels|"
 msgid "Quit"
 msgstr "परिजहातु"
 
-#: activities/explore_farm_animals/ExploreLevels.qml:347
+#: activities/explore_farm_animals/ExploreLevels.qml:333
 msgctxt "ExploreLevels|"
 msgid "Continue"
 msgstr "अनुवर्तते"
@@ -14390,7 +14390,7 @@ msgctxt "ActivityInfo|"
 msgid "Left and Right arrows: move the spaceship"
 msgstr "वामः दक्षिणः च बाणाः : अन्तरिक्षयानं चालयन्तु"
 
-#: activities/gravity/Gravity.qml:216
+#: activities/gravity/Gravity.qml:219
 msgctxt "Gravity|"
 msgid ""
 "Gravity is universal and Newton's law of universal gravitation extends "
@@ -14402,7 +14402,7 @@ msgstr ""
 "पृथिव्याः परं विस्तारयति । इदं गुरुत्वाकर्षणबलं प्रत्यक्षतया उभयवस्तूनाम् द्रव्यमानेन आश्रितं "
 "भवति, तेषां केन्द्रान्तरस्य वर्गस्य च विपरीतरूपेण आनुपातिकं भवति"
 
-#: activities/gravity/Gravity.qml:220
+#: activities/gravity/Gravity.qml:223
 msgctxt "Gravity|"
 msgid ""
 "Since the gravitational force is directly proportional to the mass of both "
@@ -14412,7 +14412,7 @@ msgstr ""
 "गुरुत्वाकर्षणबलं द्वयोः परस्परक्रियाशीलवस्तूनाम् द्रव्यमानस्य साक्षात् आनुपातिकत्वात् "
 "अधिकविशालवस्तूनि अधिकेन गुरुत्वाकर्षणबलेन परस्परं आकर्षयिष्यन्ति"
 
-#: activities/gravity/Gravity.qml:223
+#: activities/gravity/Gravity.qml:226
 msgctxt "Gravity|"
 msgid ""
 "But as this force is inversely proportional to the square of the distance "
@@ -14422,7 +14422,7 @@ msgstr ""
 "परन्तु यतः एतत् बलं द्वयोः परस्परक्रियाशीलवस्तूनाम् अन्तरस्य वर्गस्य विपरीतरूपेण आनुपातिकं "
 "भवति, तस्मात् अधिकं दूरं दुर्बलतरं गुरुत्वाकर्षणबलं भविष्यति"
 
-#: activities/gravity/Gravity.qml:226
+#: activities/gravity/Gravity.qml:229
 msgctxt "Gravity|"
 msgid ""
 "Your goal is to move the spaceship and avoid hitting the planets until you "
@@ -14432,7 +14432,7 @@ msgstr ""
 "भवतः लक्ष्यं अस्ति यत् अन्तरिक्षयानं चालयितुं यावत् भवन्तः अन्तरिक्षस्थानकं न प्राप्नुवन्ति तावत् "
 "ग्रहाणां प्रहारं परिहरन्तु । बाणः भवतः पोते गुरुत्वाकर्षणस्य दिशां तीव्रता च सूचयति ।"
 
-#: activities/gravity/Gravity.qml:229
+#: activities/gravity/Gravity.qml:232
 msgctxt "Gravity|"
 msgid ""
 "Try to stay near the center of the screen, and anticipate by looking at the "
@@ -16930,7 +16930,7 @@ msgstr ""
 "उपयोक्तुं इच्छति अथवा उन्नतस्तरयोः अक्षमीकरणं कर्तुम् इच्छति तर्हि run-fast-mode इत्यस्य "
 "टॉगलं कर्तुं स्क्रीनस्य उपरि वामकोणे \"barefoot / sportshoe\" इति चिह्नं नुदतु\t"
 
-#: activities/maze/Maze.qml:319
+#: activities/maze/Maze.qml:339
 msgctxt "Maze|"
 msgid ""
 "Look at your position, then switch back to invisible mode to continue your "
@@ -18646,7 +18646,7 @@ msgctxt "Menu|"
 msgid "Vocabulary"
 msgstr "शब्दकोश"
 
-#: activities/menu/Menu.qml:369
+#: activities/menu/Menu.qml:376
 msgctxt "Menu|"
 msgid ""
 "Put your favorite activities here by clicking on the sun at the top right of "
@@ -18654,12 +18654,12 @@ msgid ""
 msgstr ""
 "तस्य क्रियाकलापस्य उपरि दक्षिणभागे सूर्यं क्लिक् कृत्वा भवतः प्रियं क्रियाकलापं अत्र स्थापयतु ।"
 
-#: activities/menu/Menu.qml:789
+#: activities/menu/Menu.qml:792
 msgctxt "Menu|"
 msgid "Search specific activities"
 msgstr "विशिष्टानि क्रियाकलापाः अन्वेष्टुम्"
 
-#: activities/menu/Menu.qml:816
+#: activities/menu/Menu.qml:819
 msgctxt "Menu|"
 msgid "Activity Settings"
 msgstr "गतिविधिसेटिंग्स्"
@@ -20538,7 +20538,7 @@ msgid ""
 msgstr "संश्लेषकस्य मूलसङ्केतः https://github.com/vsr83/miniSynth इत्यस्मात् अस्ति"
 
 #. BPM is the abbreviation for Beats Per Minute.
-#: activities/piano_composition/BpmMeter.qml:48
+#: activities/piano_composition/BpmMeter.qml:47
 #, qt-format
 msgctxt "BpmMeter|"
 msgid "%1 BPM"
@@ -20849,37 +20849,37 @@ msgctxt "piano_composition|"
 msgid "Melody saved to your file (%1)"
 msgstr "रागः भवतः सञ्चिकायां रक्षितः (%1)"
 
-#: activities/piano_composition/Piano_composition.qml:359
+#: activities/piano_composition/Piano_composition.qml:361
 msgctxt "Piano_composition|"
 msgid "You have not selected any note. Do you want to erase all the notes?"
 msgstr "भवता किमपि टिप्पणीं न चिनोति। सर्वाणि टिप्पण्यानि मेटयितुम् इच्छसि वा ?"
 
-#: activities/piano_composition/Piano_composition.qml:360
+#: activities/piano_composition/Piano_composition.qml:362
 msgctxt "Piano_composition|"
 msgid "Yes"
 msgstr "आम्‌"
 
-#: activities/piano_composition/Piano_composition.qml:366
+#: activities/piano_composition/Piano_composition.qml:368
 msgctxt "Piano_composition|"
 msgid "No"
 msgstr "नहि"
 
-#: activities/piano_composition/Piano_composition.qml:416
+#: activities/piano_composition/Piano_composition.qml:418
 msgctxt "Piano_composition|"
 msgid "Select the type of melody to load."
 msgstr "लोड् कर्तुं रागस्य प्रकारं चिनोतु।"
 
-#: activities/piano_composition/Piano_composition.qml:421
+#: activities/piano_composition/Piano_composition.qml:423
 msgctxt "Piano_composition|"
 msgid "Pre-defined melodies"
 msgstr "पूर्वनिर्धारिताः रागाः"
 
-#: activities/piano_composition/Piano_composition.qml:439
+#: activities/piano_composition/Piano_composition.qml:441
 msgctxt "Piano_composition|"
 msgid "Your saved melodies"
 msgstr "भवतः रक्षिताः रागाः"
 
-#: activities/piano_composition/Piano_composition.qml:553
+#: activities/piano_composition/Piano_composition.qml:555
 msgctxt "Piano_composition|"
 msgid ""
 "This activity requires sound, so it will play some sounds even if the audio "
@@ -20888,12 +20888,12 @@ msgstr ""
 "अस्याः क्रियायाः कृते ध्वनिः आवश्यकः अस्ति, अतः मुख्यविन्यासे श्रव्यस्वरः अथवा प्रभावाः "
 "निष्क्रियाः सन्ति चेदपि एतत् केचन ध्वनयः वादयिष्यति ।"
 
-#: activities/piano_composition/Piano_composition.qml:554
+#: activities/piano_composition/Piano_composition.qml:556
 msgctxt "Piano_composition|"
 msgid "Quit"
 msgstr "परिजहातु"
 
-#: activities/piano_composition/Piano_composition.qml:555
+#: activities/piano_composition/Piano_composition.qml:557
 msgctxt "Piano_composition|"
 msgid "Continue"
 msgstr "अनुवर्तते"
@@ -21158,12 +21158,12 @@ msgctxt "ActivityInfo|"
 msgid "Backspace or Delete: undo"
 msgstr "Backspace अथवा Delete: पूर्ववत"
 
-#: activities/play_piano/PlayPiano.qml:198
+#: activities/play_piano/PlayPiano.qml:197
 msgctxt "PlayPiano|"
 msgid "Click on the piano keys that match the given notes."
 msgstr "दत्तानां स्वराणां मेलनं कुर्वन्ति पियानो कीलानि नुदन्तु ।"
 
-#: activities/play_piano/PlayPiano.qml:311
+#: activities/play_piano/PlayPiano.qml:310
 msgctxt "PlayPiano|"
 msgid ""
 "This activity requires sound, so it will play some sounds even if the audio "
@@ -21172,12 +21172,12 @@ msgstr ""
 "अस्याः क्रियायाः कृते ध्वनिः आवश्यकः अस्ति, अतः मुख्यविन्यासे श्रव्यस्वरः अथवा प्रभावाः "
 "निष्क्रियाः सन्ति चेदपि एतत् केचन ध्वनयः वादयिष्यति ।"
 
-#: activities/play_piano/PlayPiano.qml:312
+#: activities/play_piano/PlayPiano.qml:311
 msgctxt "PlayPiano|"
 msgid "Quit"
 msgstr "परिजहातु"
 
-#: activities/play_piano/PlayPiano.qml:313
+#: activities/play_piano/PlayPiano.qml:312
 msgctxt "PlayPiano|"
 msgid "Continue"
 msgstr "अनुवर्तते"
@@ -21262,14 +21262,14 @@ msgctxt "ActivityInfo|"
 msgid "Tab: Start or stop the metronome if it is visible"
 msgstr "ट्याब्: यदि मेट्रोनोम् दृश्यते तर्हि आरभत वा स्थगयन्तु वा"
 
-#: activities/play_rhythm/PlayRhythm.qml:133
+#: activities/play_rhythm/PlayRhythm.qml:135
 msgctxt "PlayRhythm|"
 msgid ""
 "Use the metronome to estimate the time intervals and play the rhythm "
 "correctly."
 msgstr "समयान्तराणां अनुमानं कर्तुं लयं सम्यक् वादयितुं मेट्रोनोमस्य उपयोगं कुर्वन्तु ।"
 
-#: activities/play_rhythm/PlayRhythm.qml:134
+#: activities/play_rhythm/PlayRhythm.qml:136
 msgctxt "PlayRhythm|"
 msgid ""
 "Follow the vertical line and click on the drum or press space key to play "
@@ -22238,13 +22238,13 @@ msgid ""
 "Now you know the rules, you can read and write numbers in roman numerals."
 msgstr "इदानीं भवन्तः नियमाः जानन्ति, रोमनसङ्ख्यासु संख्याः पठितुं लिखितुं च शक्नुवन्ति।"
 
-#: activities/roman_numerals/RomanNumerals.qml:388
+#: activities/roman_numerals/RomanNumerals.qml:386
 #, qt-format
 msgctxt "RomanNumerals|"
 msgid "Roman value: %1"
 msgstr "रोमन मूल्यम् : %1"
 
-#: activities/roman_numerals/RomanNumerals.qml:389
+#: activities/roman_numerals/RomanNumerals.qml:387
 #, qt-format
 msgctxt "RomanNumerals|"
 msgid "Arabic value: %1"
@@ -23403,41 +23403,41 @@ msgctxt "BrushToolPanel|"
 msgid "Drawing Tools"
 msgstr "चित्रकलासाधनम्"
 
-#: activities/sketch/ColorSelector.qml:75
+#: activities/sketch/ColorSelector.qml:76
 msgctxt "ColorSelector|"
 msgid "Palette Colors"
 msgstr "पैलेट रङ्ग"
 
-#: activities/sketch/ColorSelector.qml:159
+#: activities/sketch/ColorSelector.qml:160
 msgctxt "ColorSelector|"
 msgid "Reset palette"
 msgstr "पैलेट् पुनः सेट् कुर्वन्तु"
 
-#: activities/sketch/ColorSelector.qml:210
+#: activities/sketch/ColorSelector.qml:211
 msgctxt "ColorSelector|"
 msgid "Selected Color"
 msgstr "चयनितः वर्णः"
 
 #. Color hue
-#: activities/sketch/ColorSelector.qml:234
+#: activities/sketch/ColorSelector.qml:235
 msgctxt "ColorSelector|color hue"
 msgid "Hue"
 msgstr "हुए"
 
 #. Color saturation
-#: activities/sketch/ColorSelector.qml:261
+#: activities/sketch/ColorSelector.qml:262
 msgctxt "ColorSelector|color saturation"
 msgid "Saturation"
 msgstr "संतृप्ति"
 
 #. Color lightness
-#: activities/sketch/ColorSelector.qml:286
+#: activities/sketch/ColorSelector.qml:287
 msgctxt "ColorSelector|color lightness"
 msgid "Lightness"
 msgstr "लाघवम्"
 
 #. Reload default color for selected slot
-#: activities/sketch/ColorSelector.qml:323
+#: activities/sketch/ColorSelector.qml:324
 msgctxt "ColorSelector|"
 msgid "Reset Color"
 msgstr "Reset Color"
@@ -24787,26 +24787,26 @@ msgctxt "Dataset|"
 msgid "How large is Neptune compared to other planets in the Solar System?"
 msgstr "सौरमण्डले अन्यग्रहाणाम् तुलने नेपच्यूनः कियत् विशालः अस्ति ?"
 
-#: activities/solar_system/QuizScreen.qml:216
+#: activities/solar_system/QuizScreen.qml:214
 #, qt-format
 msgctxt "QuizScreen|"
 msgid "Accuracy: %1%"
 msgstr "सटीकता : %1% ."
 
-#: activities/solar_system/QuizScreen.qml:256
+#: activities/solar_system/QuizScreen.qml:253
 #, qt-format
 msgctxt "QuizScreen|"
 msgid "%1%"
 msgstr "%1%"
 
-#: activities/solar_system/QuizScreen.qml:291
+#: activities/solar_system/QuizScreen.qml:288
 #, qt-format
 msgctxt "QuizScreen|"
 msgid "Your final score is: <font color=\"#3bb0de\">%1%</font>.<br><br>%2"
 msgstr ""
 "भवतः अन्तिमः स्कोरः अस्ति: <font color=\"#3bb0de\">%1%</font> ।<br><br> %2"
 
-#: activities/solar_system/QuizScreen.qml:291
+#: activities/solar_system/QuizScreen.qml:288
 msgctxt "QuizScreen|"
 msgid ""
 "You should score above 90% to become a Solar System expert!<br>Retry to test "
@@ -24817,7 +24817,7 @@ msgstr ""
 "परीक्षणार्थं पुनः प्रयासं कुर्वन्तु अथवा सौरमण्डलस्य विषये अधिकं ज्ञातुं सामान्यविधाने प्रशिक्षणं "
 "कुर्वन्तु।"
 
-#: activities/solar_system/QuizScreen.qml:291
+#: activities/solar_system/QuizScreen.qml:288
 msgctxt "QuizScreen|"
 msgid ""
 "Great! You can replay the assessment to test your knowledge on more "
@@ -25272,12 +25272,12 @@ msgstr ""
 "एतादृशानि चिह्नितानि वस्तूनि स्वयमेव भवतः वर्तमान-भविष्य-अनुमानयोः चयनितानि भवन्ति "
 "यावत् भवन्तः तान् अ-चिह्निताः न कुर्वन्ति, पुनः तेषु द्विवारं क्लिक् कृत्वा ।"
 
-#: activities/superbrain/Superbrain.qml:146
+#: activities/superbrain/Superbrain.qml:151
 msgctxt "Superbrain|"
 msgid "This item is well placed."
 msgstr "एतत् द्रव्यं सुस्थापितम् अस्ति।"
 
-#: activities/superbrain/Superbrain.qml:148
+#: activities/superbrain/Superbrain.qml:153
 msgctxt "Superbrain|"
 msgid "This item is misplaced."
 msgstr "एतत् द्रव्यं दुर्स्थापितम् अस्ति।"
@@ -26733,17 +26733,17 @@ msgctxt "DialogChooseLevel|"
 msgid "Options"
 msgstr "विकल्पाः"
 
-#: core/DialogChooseLevel.qml:344
+#: core/DialogChooseLevel.qml:345
 msgctxt "DialogChooseLevel|"
 msgid "Cancel"
 msgstr "निरसयतु"
 
-#: core/DialogChooseLevel.qml:352
+#: core/DialogChooseLevel.qml:353
 msgctxt "DialogChooseLevel|"
 msgid "Save"
 msgstr "रक्ष्"
 
-#: core/DialogChooseLevel.qml:366
+#: core/DialogChooseLevel.qml:367
 msgctxt "DialogChooseLevel|"
 msgid "Save and start"
 msgstr "रक्षित्वा आरभत"

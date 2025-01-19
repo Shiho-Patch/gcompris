@@ -164,19 +164,19 @@ if(BUILD_STANDALONE)
   # Qt plugins to install
   set(_qt_plugins "")
 
+  set(default_plugins ${QT_MAJOR}::QSvgPlugin ${QT_MAJOR}::QWebpPlugin ${QT_MAJOR}::QGifPlugin ${QT_MAJOR}::genericSensorPlugin ${QT_MAJOR}::QtSensorGesturePlugin ${QT_MAJOR}::QShakeSensorGesturePlugin)
+  if(WIN32)
+    set(default_plugins ${default_plugins} ${QT_MAJOR}::QICOPlugin ${QT_MAJOR}::QWindowsIntegrationPlugin ${QT_MAJOR}::QWindowsAudioPlugin ${QT_MAJOR}::AudioCaptureServicePlugin ${QT_MAJOR}::DSServicePlugin)
+  elseif(ANDROID)
+    set(default_plugins ${default_plugins} ${QT_MAJOR}::QAndroidIntegrationPlugin)
+  elseif(APPLE)
+    set(default_plugins ${default_plugins} ${QT_MAJOR}::QICNSPlugin ${QT_MAJOR}::QTgaPlugin ${QT_MAJOR}::QTiffPlugin ${QT_MAJOR}::QCocoaIntegrationPlugin)
+  else()
+    set(default_plugins ${default_plugins} ${QT_MAJOR}::QComposePlatformInputContextPlugin ${QT_MAJOR}::QXcbIntegrationPlugin ${QT_MAJOR}::QXcbEglIntegrationPlugin ${QT_MAJOR}::QXcbGlxIntegrationPlugin ${QT_MAJOR}::QAlsaPlugin ${QT_MAJOR}::QPulseAudioPlugin ${QT_MAJOR}::QWaylandIntegrationPlugin ${QT_MAJOR}::QWaylandXdgShellIntegrationPlugin ${QT_MAJOR}::QWaylandEglPlatformIntegrationPlugin ${QT_MAJOR}::QWaylandEglClientBufferPlugin)
+  endif()
+
   # First plugins should be used on all platforms
-  foreach(_plugin ${QT_MAJOR}::QSvgPlugin ${QT_MAJOR}::QWebpPlugin ${QT_MAJOR}::QICOPlugin ${QT_MAJOR}::QICNSPlugin ${QT_MAJOR}::QGifPlugin ${QT_MAJOR}::QJpegPlugin ${QT_MAJOR}::QWbmpPlugin ${QT_MAJOR}::genericSensorPlugin ${QT_MAJOR}::QtSensorGesturePlugin ${QT_MAJOR}::QShakeSensorGesturePlugin
-      # Should be specific plugins used on Linux
-      ${QT_MAJOR}::QComposePlatformInputContextPlugin ${QT_MAJOR}::QXcbIntegrationPlugin ${QT_MAJOR}::QXcbEglIntegrationPlugin ${QT_MAJOR}::QXcbGlxIntegrationPlugin ${QT_MAJOR}::QAlsaPlugin ${QT_MAJOR}::QPulseAudioPlugin
-      # Wayland for Linux
-      ${QT_MAJOR}::QWaylandIntegrationPlugin ${QT_MAJOR}::QWaylandXdgShellIntegrationPlugin ${QT_MAJOR}::QWaylandEglPlatformIntegrationPlugin ${QT_MAJOR}::QWaylandEglClientBufferPlugin
-      # Should be specific plugins used on MacOS
-      ${QT_MAJOR}::QTgaPlugin ${QT_MAJOR}::QTiffPlugin ${QT_MAJOR}::QCocoaIntegrationPlugin
-      # Should be specific plugins used on Windows
-      ${QT_MAJOR}::QWindowsIntegrationPlugin ${QT_MAJOR}::QWindowsAudioPlugin ${QT_MAJOR}::AudioCaptureServicePlugin ${QT_MAJOR}::DSServicePlugin
-      # Should be specific plugins used on Android
-      ${QT_MAJOR}::QAndroidIntegrationPlugin
-      )
+  foreach(_plugin ${default_plugins})
     if(TARGET ${_plugin})
       message(STATUS "${_plugin} will be included in the package")
       list(APPEND _qt_plugins ${_plugin})
@@ -210,6 +210,7 @@ if(BUILD_STANDALONE)
      QtQml/WorkerScript/${_lib_prefix}workerscriptplugin
      QtCore/${_lib_prefix}qtqmlcoreplugin
      QtQuick/Controls/Basic/impl/${_lib_prefix}qtquickcontrols2basicstyleimplplugin
+     QtQuick/Controls/Basic/${_lib_prefix}qtquickcontrols2basicstyleplugin
      QtQuick/Controls/impl/${_lib_prefix}qtquickcontrols2implplugin
      QtQuick/Effects/${_lib_prefix}effectsplugin
      QtQuick/Window/${_lib_prefix}quickwindowplugin
@@ -280,28 +281,21 @@ if(BUILD_STANDALONE)
     list(APPEND GCOMPRIS_OTHER_LIBS ${_lib})
   endforeach()
 
-  # Fix for Linux 'make package' that fails to link with libicu; also package OpenSSL libs from system
   if(UNIX AND NOT APPLE AND NOT ANDROID)
-    add_library( libicudata SHARED IMPORTED )
-    file(GLOB LIBICUDATA_SO "${Qt6_DIR}/../../libicudata.so.[0-9][0-9]")
-    if("${LIBICUDATA_SO}" STREQUAL "")
-      file(GLOB LIBICUDATA_SO "/usr/lib/*/libicudata.so.[0-9][0-9]")
+    if(SHIP_SYSTEM_ICU)
+      file(GLOB ICU_DATA_LIBRARY "${ICU_DATA_LIBRARY_RELEASE}.[0-9][0-9]")
+      file(GLOB ICU_I18N_LIBRARY "${ICU_I18N_LIBRARY_RELEASE}.[0-9][0-9]")
+      file(GLOB ICU_UC_LIBRARY "${ICU_UC_LIBRARY_RELEASE}.[0-9][0-9]")
+      install(FILES "${ICU_DATA_LIBRARY}" DESTINATION bin)
+      install(FILES "${ICU_DATA_LIBRARY}.1" DESTINATION bin)
+      install(FILES "${ICU_I18N_LIBRARY}" DESTINATION bin)
+      install(FILES "${ICU_I18N_LIBRARY}.1" DESTINATION bin)
+      install(FILES "${ICU_UC_LIBRARY}" DESTINATION bin)
+      install(FILES "${ICU_UC_LIBRARY}.1" DESTINATION bin)
+      target_link_libraries(${GCOMPRIS_EXECUTABLE_NAME} ${ICU_LIBRARIES})
     endif()
-    set_target_properties( libicudata PROPERTIES IMPORTED_LOCATION ${LIBICUDATA_SO} )
-    add_library( libicui18n SHARED IMPORTED )
-    file(GLOB LIBICUI18N_SO "${Qt6_DIR}/../../libicui18n.so.[0-9][0-9]")
-    if("${LIBICUI18N_SO}" STREQUAL "")
-      file(GLOB LIBICUI18N_SO "/usr/lib/*/libicui18n.so.[0-9][0-9]")
-    endif()
-    set_target_properties( libicui18n PROPERTIES IMPORTED_LOCATION ${LIBICUI18N_SO} )
-    add_library( libicuuc SHARED IMPORTED )
-    file(GLOB LIBICUUC_SO "${Qt6_DIR}/../../libicuuc.so.[0-9][0-9]")
-    if("${LIBICUUC_SO}" STREQUAL "")
-      file(GLOB LIBICUUC_SO "/usr/lib/*/libicuuc.so.[0-9][0-9]")
-    endif()
-    set_target_properties( libicuuc PROPERTIES IMPORTED_LOCATION ${LIBICUUC_SO} )
-    target_link_libraries(${GCOMPRIS_EXECUTABLE_NAME} libicudata libicui18n libicuuc)
-    # package installed OpenSSL libraries
+
+    # package OpenSSL libs from system
     install(FILES "${OPENSSL_SSL_LIBRARY}" DESTINATION bin)
     install(FILES "${OPENSSL_CRYPTO_LIBRARY}" DESTINATION bin)
     install(FILES "${OPENSSL_SSL_LIBRARY}.3" DESTINATION bin)

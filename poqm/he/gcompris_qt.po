@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GCompris\n"
 "POT-Creation-Date: 2019-09-04 13:03+0000\n"
-"PO-Revision-Date: 2025-01-01 07:09+0200\n"
+"PO-Revision-Date: 2025-01-18 22:20+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: צוות התרגום של KDE ישראל\n"
 "Language: he\n"
@@ -350,7 +350,7 @@ msgstr "עליך למצוא את הפרפר בצבע אלמוג (קורל)"
 #: activities/advanced_colors/advanced_colors.js:849
 msgctxt "advanced_colors|"
 msgid "Find the claret butterfly"
-msgstr "עליך למצוא את הפרפר בצבע קלרט"
+msgstr "עליך למצוא את הפרפר בצבע בורדו"
 
 #. Color #000080
 #: activities/advanced_colors/advanced_colors.js:25
@@ -419,13 +419,13 @@ msgstr "עליך למצוא את הפרפר בצבע אודם"
 #: activities/advanced_colors/advanced_colors.js:824
 msgctxt "advanced_colors|"
 msgid "Find the sienna butterfly"
-msgstr "עליך למצוא את הפרפר בצבע סִייְנה"
+msgstr "עליך למצוא את הפרפר בצבע חום-אדמדם"
 
 #. Color #BCB88A
 #: activities/advanced_colors/advanced_colors.js:104
 msgctxt "advanced_colors|"
 msgid "Find the sage butterfly"
-msgstr "עליך למצוא את הפרפר בצבע מרווה רפואית"
+msgstr "עליך למצוא את הפרפר בצבע ירוק מרווה"
 
 #. Color #FF8C69
 #: activities/advanced_colors/advanced_colors.js:109
@@ -433,7 +433,7 @@ msgstr "עליך למצוא את הפרפר בצבע מרווה רפואית"
 #: activities/advanced_colors/advanced_colors.js:703
 msgctxt "advanced_colors|"
 msgid "Find the salmon butterfly"
-msgstr "מיצאי את הפרפר בצבע סלומון (אִלְתִּית)"
+msgstr "מיצאי את הפרפר בצבע ורוד סלמון (אִלְתִּית)"
 
 #. Color #704214
 #: activities/advanced_colors/advanced_colors.js:114
@@ -441,7 +441,7 @@ msgstr "מיצאי את הפרפר בצבע סלומון (אִלְתִּית)"
 #: activities/advanced_colors/advanced_colors.js:787
 msgctxt "advanced_colors|"
 msgid "Find the sepia butterfly"
-msgstr "עליך למצוא את הפרפר בצבע ספיה"
+msgstr "עליך למצוא את הפרפר בצבע אפור-חומחומי"
 
 #. Color #E4BB25
 #: activities/advanced_colors/advanced_colors.js:119
@@ -472,7 +472,7 @@ msgstr "עליך למצוא את הפרפר בצבע טורקיז"
 #: activities/advanced_colors/advanced_colors.js:141
 msgctxt "advanced_colors|"
 msgid "Find the absinthe butterfly"
-msgstr "מיצאי את הפרפר בצבע אבסינט'"
+msgstr "מיצאי את הפרפר בצבע אבסינת"
 
 #. Color #C04000
 #: activities/advanced_colors/advanced_colors.js:146
@@ -499,7 +499,7 @@ msgstr "עליך למצוא את הפרפר בצבע בהט (alabaster)"
 #: activities/advanced_colors/advanced_colors.js:708
 msgctxt "advanced_colors|"
 msgid "Find the amber butterfly"
-msgstr "עליך למצוא את הפרפר בצבע עינבר"
+msgstr "עליך למצוא את הפרפר בצבע ענבר"
 
 #. Color #9966CC
 #: activities/advanced_colors/advanced_colors.js:166
@@ -1609,8 +1609,8 @@ msgid ""
 "supplied voltage. It will be broken if there is a power greater than a "
 "certain limit."
 msgstr ""
-"נורה דולקת כאשר יש מספיק כח. העוצמה שלה יחסית לזרם שמסופק לה. היא תישבר אם "
-"הזרם עובר גבול מסויים."
+"נורה דולקת כאשר יש מספיק כוח. העוצמה שלה יחסית לזרם שמסופק לה. היא תיהרס אם "
+"הזרם עובר גבול מסוים."
 
 #. 1st V for Voltage, 2nd V for Volt
 #: activities/analog_electricity/components/Bulb.qml:21
@@ -1640,7 +1640,7 @@ msgid ""
 "than a certain limit can break it."
 msgstr ""
 "נורת לד אדומה ממירה אנרגיה חשמלית לאנרגיית אור אדום. אנרגיה חשמלית מעל גבול "
-"מסויים עלולה לקלקל אותה."
+"מסוים עלולה לקלקל אותה."
 
 #: activities/analog_electricity/components/Resistor.qml:19
 msgctxt "Resistor|"
@@ -1722,7 +1722,7 @@ msgstr "מחבר פשוט"
 #: activities/analog_electricity/TutorialDataset.qml:64
 msgctxt "TutorialDataset|"
 msgid "Rheostat"
-msgstr "נגד-מישתנה"
+msgstr "נגד משתנה"
 
 #: activities/analog_electricity/TutorialDataset.qml:73
 msgctxt "TutorialDataset|"
@@ -1979,7 +1979,7 @@ msgctxt "TutorialDataset|"
 msgid ""
 " A red LED converts electrical energy into red light energy under particular "
 "conditions."
-msgstr " נורת לֶד אדומה ממירה אנרגיה חשמלית לאור אדום בתנאים מסויימים."
+msgstr " נורת לֶד אדומה ממירה אנרגיה חשמלית לאור אדום בתנאים מסוימים."
 
 #: activities/analog_electricity/TutorialDataset.qml:252
 msgctxt "TutorialDataset|"
@@ -2000,7 +2000,7 @@ msgid ""
 "activity, you can click on the broken red LED after disconnecting from the "
 "circuit to repair it."
 msgstr ""
-"אנרגיה חשמלית בעוצמה חזקה מגבול מסויים יכולה לקלקל לד. בפעילות זו אפשר להקיש "
+"אנרגיה חשמלית בעוצמה חזקה מגבול מסוים יכולה להרוס לד. בפעילות זו אפשר להקיש "
 "על נורת הלד המקולקלת, אחרי ניתוק שלה מהמעגל, כדי לתקן אותה."
 
 #: activities/analog_electricity/TutorialDataset.qml:254
@@ -2348,7 +2348,7 @@ msgstr "להשלים את הפאזל באמצעות גרירה של כל חתי�
 #: activities/babyshapes/ActivityInfo.qml:28
 msgctxt "ActivityInfo|"
 msgid "The dog is provided by Andre Connes and released under the GPL"
-msgstr "הכלב של אנדרה קונס ומופץ תחת רשיון GPL"
+msgstr "הכלב סופק על ידי אנדרה קונס וכפוף לרשיון GPL"
 
 #: activities/babyshapes/resource/board/board1_0.qml:14
 msgctxt "board1_0|"
@@ -2664,13 +2664,13 @@ msgstr ""
 "ללחוץ על החץ ימינה ועל החץ שמאלה באותו זמן כדי לגרום לכדור להתגלגל בקו ישר. "
 "במסך מגע צריך לגעת בשתי הידיים באותו זמן."
 
-#: activities/ballcatch/Ballcatch.qml:228
+#: activities/ballcatch/Ballcatch.qml:226
 msgctxt "Ballcatch|"
 msgid ""
 "Tap both hands at the same time, to make the ball go in a straight line."
 msgstr "ללחוץ על שתי הידיים באותו זמן כדי לגלגל את הכדור בקו ישר."
 
-#: activities/ballcatch/Ballcatch.qml:230
+#: activities/ballcatch/Ballcatch.qml:228
 msgctxt "Ballcatch|"
 msgid ""
 "Press left and right arrow keys at the same time, to make the ball go in a "
@@ -3178,8 +3178,8 @@ msgid ""
 "In some levels, you need to find the day of the week for a given date. In "
 "this case, click on the corresponding day of the week in the list."
 msgstr ""
-"בשלבים מסויימים צריך למצוא את היום בשבוע לתאריך נתון. במקרה כזה ללחוץ על "
-"היום המתאים בשבוע מהרשימה הזו."
+"בשלבים מסוימים צריך למצוא את היום בשבוע לתאריך נתון. במקרה כזה ללחוץ על היום "
+"המתאים בשבוע מהרשימה הזו."
 
 #: activities/calendar/ActivityInfo.qml:26
 #: activities/find_the_day/ActivityInfo.qml:26
@@ -4648,7 +4648,7 @@ msgstr "1783 בלון האוויר החם של האחים מונטגולפייה
 #: activities/chronos/resource/board/board5_1.qml:47
 msgctxt "board5_1|"
 msgid "1890 Clement Ader's Eole"
-msgstr "1890 האיל של קלמנט אדר"
+msgstr "1890 האֵוֹל של קלמנט אדר"
 
 #: activities/chronos/resource/board/board5_1.qml:55
 msgctxt "board5_1|"
@@ -4668,7 +4668,7 @@ msgstr "1769 הפרדייה של קוניו"
 #: activities/chronos/resource/board/board5_2.qml:40
 msgctxt "board5_2|"
 msgid "1890 Clement Ader's Eole"
-msgstr "1890 האיל של קלמנט אדר"
+msgstr "1890 האֵוֹל של קלמנט אדר"
 
 #: activities/chronos/resource/board/board5_3.qml:15
 msgctxt "board5_3|"
@@ -4698,7 +4698,7 @@ msgstr "1829 קטר הקיטור ‚רוקט’ של סטיבנסון"
 #: activities/chronos/resource/board/board5_4.qml:47
 msgctxt "board5_4|"
 msgid "1890 Clement Ader's Eole"
-msgstr "1890 האיל של קלמנט אדר"
+msgstr "1890 האֵוֹל של קלמנט אדר"
 
 #: activities/chronos/resource/board/board5_4.qml:55
 msgctxt "board5_4|"
@@ -4713,7 +4713,7 @@ msgstr "תעופה"
 #: activities/chronos/resource/board/board6_0.qml:40
 msgctxt "board6_0|"
 msgid "1890 Clement Ader's Eole"
-msgstr "1890 האיל של קלמנט אדר"
+msgstr "1890 האֵוֹל של קלמנט אדר"
 
 #: activities/chronos/resource/board/board6_0.qml:48
 msgctxt "board6_0|"
@@ -5141,69 +5141,69 @@ msgstr ""
 "צבע ודיו בולעים צבעים שונים מתוך האור שפוגע בהם ומפחיתים אותם ממה שרואים. "
 "ככל שמוסיפים יותר דיו, הוא בולע יותר אור והצבע שנוצר נעשה כהה יותר. נוכל "
 "לערבב שלושה צבעי בסיס בלבד כדי ליצור צבעים חדשים רבים. צבעי הבסיס לדיו הם "
-"ציאן (גוון מסויים של כחול), מג'נטה (גוון מסויים של ורוד), וצהוב."
+"ציאן (גוון מסוים של כחול), מג׳נטה (גוון מסוים של ורוד), וצהוב."
 
-#: activities/color_mix/ColorMix.qml:93
+#: activities/color_mix/ColorMix.qml:91
 msgctxt "ColorMix|"
 msgid "Match the color"
 msgstr "להתאים את הצבע"
 
-#: activities/color_mix/ColorMix.qml:206
+#: activities/color_mix/ColorMix.qml:223
 msgctxt "ColorMix|"
 msgid "Not enough red"
 msgstr "לא מספיק אדום"
 
-#: activities/color_mix/ColorMix.qml:208
+#: activities/color_mix/ColorMix.qml:225
 msgctxt "ColorMix|"
 msgid "Too much red"
 msgstr "יותר מדי אדום"
 
-#: activities/color_mix/ColorMix.qml:211
+#: activities/color_mix/ColorMix.qml:228
 msgctxt "ColorMix|"
 msgid "Not enough green"
 msgstr "לא מספיק ירוק"
 
-#: activities/color_mix/ColorMix.qml:213
+#: activities/color_mix/ColorMix.qml:230
 msgctxt "ColorMix|"
 msgid "Too much green"
 msgstr "יותר מדי ירוק"
 
-#: activities/color_mix/ColorMix.qml:216
+#: activities/color_mix/ColorMix.qml:233
 msgctxt "ColorMix|"
 msgid "Not enough blue"
 msgstr "לא מספיק כחול"
 
-#: activities/color_mix/ColorMix.qml:218
+#: activities/color_mix/ColorMix.qml:235
 msgctxt "ColorMix|"
 msgid "Too much blue"
 msgstr "יותר מדי כחול"
 
-#: activities/color_mix/ColorMix.qml:222
+#: activities/color_mix/ColorMix.qml:239
 msgctxt "ColorMix|"
 msgid "Not enough magenta"
 msgstr "לא מספיק מגנטה"
 
-#: activities/color_mix/ColorMix.qml:224
+#: activities/color_mix/ColorMix.qml:241
 msgctxt "ColorMix|"
 msgid "Too much magenta"
 msgstr "יותר מדי מגנטה"
 
-#: activities/color_mix/ColorMix.qml:227
+#: activities/color_mix/ColorMix.qml:244
 msgctxt "ColorMix|"
 msgid "Not enough yellow"
 msgstr "לא מספיק צהוב"
 
-#: activities/color_mix/ColorMix.qml:229
+#: activities/color_mix/ColorMix.qml:246
 msgctxt "ColorMix|"
 msgid "Too much yellow"
 msgstr "יותר מדי צהוב"
 
-#: activities/color_mix/ColorMix.qml:232
+#: activities/color_mix/ColorMix.qml:249
 msgctxt "ColorMix|"
 msgid "Not enough cyan"
 msgstr "לא מספיק ציאן"
 
-#: activities/color_mix/ColorMix.qml:234
+#: activities/color_mix/ColorMix.qml:251
 msgctxt "ColorMix|"
 msgid "Too much cyan"
 msgstr "יותר מדי ציאן"
@@ -5830,7 +5830,7 @@ msgid ""
 "You can read information about the selected component using the info button "
 "(i icon) from the tool menu."
 msgstr ""
-"אפשר לקרוא מידע אודות הרכיב הנבחר באמצעות תפריט המידע (סמל הi) מתפריט הכלים."
+"אפשר לקרוא מידע על הרכיב הנבחר באמצעות תפריט המידע (סמל ה־i) מתפריט הכלים."
 
 #: activities/digital_electricity/ActivityInfo.qml:33
 msgctxt "ActivityInfo|"
@@ -5838,8 +5838,8 @@ msgid ""
 "You can zoom in or out the working area using the + and - keys, using the "
 "zoom buttons from the tool menu, or using pinch gestures on a touchscreen."
 msgstr ""
-"אפשר להתמקד פנימה והחוצה על אזור העבודה באמצעות מקשי ה+ וה- או באמצעות "
-"כפתורי המיקוד מתפריט הכלים או באמצעות צביטה במסך מגע."
+"אפשר להתמקד פנימה והחוצה על אזור העבודה באמצעות מקשי + ו־- או באמצעות כפתורי "
+"המיקוד מתפריט הכלים או בצביטה במסך מגע."
 
 #: activities/digital_electricity/ActivityInfo.qml:34
 msgctxt "ActivityInfo|"
@@ -6008,7 +6008,7 @@ msgstr ""
 #, qt-format
 msgctxt "SignalGenerator|"
 msgid "%1 s"
-msgstr "%1 ש'"
+msgstr "%1 שנ׳"
 
 #: activities/digital_electricity/components/Switch.qml:21
 msgctxt "Switch|"
@@ -6771,7 +6771,7 @@ msgid ""
 "animal that matches the text."
 msgstr "בשלב השלישי, כיתוב אקראי מוצג ועליך להקיש על החיה שמתאימה לכיתוב."
 
-#: activities/explore_farm_animals/ExploreLevels.qml:345
+#: activities/explore_farm_animals/ExploreLevels.qml:331
 msgctxt "ExploreLevels|"
 msgid ""
 "This activity requires sound, so it will play some sounds even if the audio "
@@ -6780,12 +6780,12 @@ msgstr ""
 "פעילות זו דורשת צלילים, היא תנגן צלילים אפילו אם הגדרות הקול או האפקטים "
 "מבוטלות בהגדרות המרכזיות."
 
-#: activities/explore_farm_animals/ExploreLevels.qml:346
+#: activities/explore_farm_animals/ExploreLevels.qml:332
 msgctxt "ExploreLevels|"
 msgid "Quit"
 msgstr "לצאת"
 
-#: activities/explore_farm_animals/ExploreLevels.qml:347
+#: activities/explore_farm_animals/ExploreLevels.qml:333
 msgctxt "ExploreLevels|"
 msgid "Continue"
 msgstr "להמשיך"
@@ -6931,6 +6931,7 @@ msgid "Dog"
 msgstr "כלב"
 
 #: activities/explore_farm_animals/resource/board/board1.qml:106
+#, fuzzy
 msgctxt "board1|"
 msgid ""
 "The dog goes 'woof'. Dogs are probably the oldest domesticated species. They "
@@ -7882,7 +7883,7 @@ msgstr ""
 "הר רשמור ניצב כמקדש לדמוקרטיה, אנדרטה ואתר הנצחה לג'ורג' וושינגטון, לידתה של "
 "האומה, צמיחתה והעקרונות שלה. הר רשמור מסמל את גדולתה של האומה דרך גדולתם של "
 "מנהיגיה. הפסל העצום של הר רשמור מציג את פניהם של ארבעה נשיאים אמריקאים "
-"יוצאים מהכלל המייצגים את ההיסטוריה העשירה של האומה האמריקאית, ההחלטה הנחושה "
+"יוצאים מהכלל המייצגים את ההיסטוריה העשירה של האומה האמריקאית, נחישותה האיתנה "
 "וההישגים שלה."
 
 #: activities/explore_monuments/resource/board/board5.qml:95
@@ -8033,7 +8034,7 @@ msgstr ""
 "8 קילומטרים דרומית לסָקארה במצרים עומדות הפירמידות המסתוריות ודמויות המגדל של "
 "מידום שכיום דומות באופן מרוחק בלבד לפירמידות. הפירמידות נבנו ככל הנראה בזמן "
 "שליטתה של שושלת הפרעונים הרביעית סנֵפֵרוּ למרות שיש שמאמינים שהפירמידה נוסדה על "
-"ידי יורשו של סנֵפֵרוּ- חוּני. בשלב מסויים בזמן הבניה מדרגות הפרמידה מולאו באבן "
+"ידי יורשו של סנֵפֵרוּ- חוּני. בשלב מסוים בזמן הבניה מדרגות הפרמידה מולאו באבן "
 "גיר המכילות סימונים לנסיונות בניה של פירמידה אמיתית על ידי המצרים הקדמונים."
 
 #: activities/explore_monuments/resource/board/board6.qml:50
@@ -8472,7 +8473,7 @@ msgid ""
 "played to call worshipers to prayer. The lute is an instrument invented "
 "thousands of years ago and still in use today."
 msgstr ""
-"המוזיקה היא חלק חשוב מהתרבות במזרח התיכון. שירים מסויימים מושמעים כדי לקרוא "
+"המוזיקה היא חלק חשוב מהתרבות במזרח התיכון. שירים מסוימים מושמעים כדי לקרוא "
 "למתפללים לתפילה. הלאוּטָה היא כלי שהומצא לפני אלפי שנים ועדיין נמצא בשימוש "
 "היום."
 
@@ -14189,13 +14190,13 @@ msgstr "זיהוי מחלקות לשוניות של המשפטים שמוצעי�
 #: activities/grammar_classes/ActivityInfo.qml:23
 msgctxt "ActivityInfo|"
 msgid "Learn to identify grammatical classes."
-msgstr ""
+msgstr "למידה איך לזהות יחסות דקדוקיות."
 
 #. Help manual
 #: activities/grammar_analysis/ActivityInfo.qml:26
 msgctxt "ActivityInfo|"
 msgid "Assign the requested grammatical classes to the corresponding words."
-msgstr ""
+msgstr "להקצות את היחסות הדקדוקיות המבוקשות למילים המתאימות."
 
 #: activities/grammar_analysis/ActivityInfo.qml:27
 msgctxt "ActivityInfo|"
@@ -14203,17 +14204,19 @@ msgid ""
 "Select a grammatical class from the list, then select the box under a word "
 "and assign it the class."
 msgstr ""
+"נא לבחור יחסה דקדוקית מהרשימה ואז לבחור את התיבה שמתחת למילה ולהקצות לה את "
+"היחסה."
 
 #: activities/grammar_analysis/ActivityInfo.qml:28
 msgctxt "ActivityInfo|"
 msgid "Leave the box blank if no class matches."
-msgstr ""
+msgstr "יש להשאיר את התיבה ריקה אם אין אף יחסה מתאימה."
 
 #: activities/grammar_analysis/ActivityInfo.qml:30
 #: activities/grammar_classes/ActivityInfo.qml:30
 msgctxt "ActivityInfo|"
 msgid "Up and down arrows or tabulation: switch between classes and words"
-msgstr ""
+msgstr "חצים למעלה/למטה או טאב: מעבר בין יחסות ומילים"
 
 #: activities/grammar_analysis/ActivityInfo.qml:31
 #: activities/grammar_classes/ActivityInfo.qml:31
@@ -14227,7 +14230,7 @@ msgctxt "ActivityInfo|"
 msgid ""
 "Space: assign the selected class to the selected word and then select the "
 "next word"
-msgstr ""
+msgstr "רווח: הקצאת היחסה הנבחרת מילה הנבחרת ואז לבחור את המילה הבאה"
 
 #: activities/grammar_analysis/ActivityInfo.qml:33
 #: activities/grammar_classes/ActivityInfo.qml:33
@@ -14244,12 +14247,12 @@ msgstr "ניתוח דקדוקי"
 #: activities/grammar_analysis/grammar_analysis.js:48
 msgctxt "grammar_analysis|"
 msgid "Learn to identify grammatical classes."
-msgstr ""
+msgstr "למידה איך לזהות יחסות דקדוקיות."
 
 #: activities/grammar_analysis/grammar_analysis.js:39
 msgctxt "grammar_analysis|"
 msgid "Find all the words corresponding to the requested grammatical classes."
-msgstr ""
+msgstr "לאתר את כל המילים שמתאימות ליחסות הדקדוקיות המבוקשות."
 
 #: activities/grammar_analysis/grammar_analysis.js:40
 msgctxt "grammar_analysis|"
@@ -14257,21 +14260,23 @@ msgid ""
 "Select a grammatical class from the list, then select the box under a word "
 "and assign it the class."
 msgstr ""
+"נא לבחור יחסה דקדוקית מהרשימה ואז לבחור את התיבה שמתחת למילה ולהקצות לה את "
+"היחסה."
 
 #: activities/grammar_analysis/grammar_analysis.js:41
 msgctxt "grammar_analysis|"
 msgid "Leave the box blank if no class matches."
-msgstr ""
+msgstr "יש להשאיר את התיבה ריקה אם אין אף יחסה מתאימה."
 
 #: activities/grammar_analysis/grammar_analysis.js:47
 msgctxt "grammar_analysis|"
 msgid "Grammatical classes"
-msgstr ""
+msgstr "יחסות דקדוקיות"
 
 #: activities/grammar_analysis/grammar_analysis.js:49
 msgctxt "grammar_analysis|"
 msgid "Find all the words corresponding to the requested grammatical class."
-msgstr ""
+msgstr "איתור כל המילים שמתאימות ליחסה הדקדוקית המבוקשת."
 
 #: activities/grammar_analysis/grammar_analysis.js:50
 msgctxt "grammar_analysis|"
@@ -14279,11 +14284,13 @@ msgid ""
 "Select the grammatical class from the list, then select the box under a word "
 "and assign it the class."
 msgstr ""
+"נא לבחור יחסה דקדוקית מהרשימה ואז לבחור את התיבה שמתחת למילה ולהקצות לה את "
+"היחסה."
 
 #: activities/grammar_analysis/grammar_analysis.js:51
 msgctxt "grammar_analysis|"
 msgid "Leave the box blank if the class doesn't match."
-msgstr ""
+msgstr "יש להשאיר את הריבוע ריק אם היחסה לא תואמת."
 
 #: activities/grammar_analysis/grammar_analysis.js:421
 msgctxt "grammar_analysis|"
@@ -14294,13 +14301,13 @@ msgstr "ריק"
 #: activities/grammar_classes/ActivityInfo.qml:18
 msgctxt "ActivityInfo|"
 msgid "Grammatical classes"
-msgstr ""
+msgstr "יחסות דקדוקיות"
 
 #. Help manual
 #: activities/grammar_classes/ActivityInfo.qml:26
 msgctxt "ActivityInfo|"
 msgid "Assign the requested grammatical class to the corresponding words."
-msgstr ""
+msgstr "להקצות את היחסה הדקדוקית המבוקשת למילים המתאימות."
 
 #: activities/grammar_classes/ActivityInfo.qml:27
 msgctxt "ActivityInfo|"
@@ -14308,11 +14315,13 @@ msgid ""
 "Select the grammatical class from the list, then select the box under a word "
 "and assign it the class."
 msgstr ""
+"נא לבחור יחסה דקדוקית מהרשימה ואז לבחור את התיבה שמתחת למילה ולהקצות לה את "
+"היחסה."
 
 #: activities/grammar_classes/ActivityInfo.qml:28
 msgctxt "ActivityInfo|"
 msgid "Leave the box blank if the class doesn't match."
-msgstr ""
+msgstr "יש להשאיר את הריבוע ריק אם היחסה לא תואמת."
 
 #: activities/graph-coloring/ActivityConfig.qml:21
 #: activities/superbrain/ActivityConfig.qml:21
@@ -14406,7 +14415,7 @@ msgctxt "ActivityInfo|"
 msgid "Left and Right arrows: move the spaceship"
 msgstr "חיצים שמאלה וימינה: להזיז את החללית"
 
-#: activities/gravity/Gravity.qml:216
+#: activities/gravity/Gravity.qml:219
 msgctxt "Gravity|"
 msgid ""
 "Gravity is universal and Newton's law of universal gravitation extends "
@@ -14418,7 +14427,7 @@ msgstr ""
 "המשיכה מעבר לכדור הארץ. הכח הזה של משיכת כבידה קשור באופן ישיר למאסה של שני "
 "הגופים וביחס הפוך לריבוע המרחק בין המרכזים שלהם."
 
-#: activities/gravity/Gravity.qml:220
+#: activities/gravity/Gravity.qml:223
 msgctxt "Gravity|"
 msgid ""
 "Since the gravitational force is directly proportional to the mass of both "
@@ -14428,7 +14437,7 @@ msgstr ""
 "מכיון שכח המשיכה נמצא ביחס ישר למאסה של שני גופים שנמצאים באינטראקציה, גופים "
 "בעלי מאסה גדולה יותר ימשכו זה את זה בכח גדול יותר."
 
-#: activities/gravity/Gravity.qml:223
+#: activities/gravity/Gravity.qml:226
 msgctxt "Gravity|"
 msgid ""
 "But as this force is inversely proportional to the square of the distance "
@@ -14438,7 +14447,7 @@ msgstr ""
 "אבל הכח הזה נמצא ביחס הפוך לריבוע המרחק בין שני העצמים המעורבים, מרחק גדול "
 "יותר יגרום לכח משיכה חלש יותר."
 
-#: activities/gravity/Gravity.qml:226
+#: activities/gravity/Gravity.qml:229
 msgctxt "Gravity|"
 msgid ""
 "Your goal is to move the spaceship and avoid hitting the planets until you "
@@ -14448,7 +14457,7 @@ msgstr ""
 "המטרה היא להזיז את החללית ולהימנע מפגיעה בכוכבים עד שתגיעי לתחנת החלל.החץ "
 "מצביע על כיוון ועוצמת כח המשיכה שמופעל  על החללית שלך."
 
-#: activities/gravity/Gravity.qml:229
+#: activities/gravity/Gravity.qml:232
 msgctxt "Gravity|"
 msgid ""
 "Try to stay near the center of the screen, and anticipate by looking at the "
@@ -16993,7 +17002,7 @@ msgstr ""
 "מוקדמים יותר או כדי לבטל אותו בשלבים מתקדמים, ללחוץ על סמל \"יחף/נעלי-ספורט"
 "\" בפינה השמאלית העליונה של המסך להחליף \"מצב-רוץ-מהר\".\t"
 
-#: activities/maze/Maze.qml:319
+#: activities/maze/Maze.qml:339
 msgctxt "Maze|"
 msgid ""
 "Look at your position, then switch back to invisible mode to continue your "
@@ -18703,7 +18712,7 @@ msgctxt "Menu|"
 msgid "Vocabulary"
 msgstr "אוצר מילים"
 
-#: activities/menu/Menu.qml:369
+#: activities/menu/Menu.qml:376
 msgctxt "Menu|"
 msgid ""
 "Put your favorite activities here by clicking on the sun at the top right of "
@@ -18712,12 +18721,12 @@ msgstr ""
 "אפשר להציב את הפעילויות האהובות ביותר כאן על ידי לחיצה על השמש בצד הימני "
 "העליון של הפעילות הזו."
 
-#: activities/menu/Menu.qml:789
+#: activities/menu/Menu.qml:792
 msgctxt "Menu|"
 msgid "Search specific activities"
 msgstr "לחפש פעילות מסוימת"
 
-#: activities/menu/Menu.qml:816
+#: activities/menu/Menu.qml:819
 msgctxt "Menu|"
 msgid "Activity Settings"
 msgstr "הגדרות הפעילות"
@@ -19369,7 +19378,7 @@ msgid ""
 "If you are left with 3 pieces, they gain the ability to 'fly' and can be "
 "moved to any vacant spot on the board."
 msgstr ""
-"אם נותרת עם 3 כלים, הכלים שלכה יקבלו את היכולת 'לעוף' ואפשר להזיז אותם לכל "
+"אם נותרת עם 3 כלים, הכלים שלך יקבלו את היכולת ‚לרחף’ ואפשר להזיז אותם לכל "
 "נקודה ריקה על הלוח."
 
 #: activities/nine_men_morris/nine_men_morris.js:45
@@ -20637,7 +20646,7 @@ msgid ""
 msgstr "קוד המקור של הסינטיסייזר נמצא ב:  https://github.com/vsr83/miniSynth"
 
 #. BPM is the abbreviation for Beats Per Minute.
-#: activities/piano_composition/BpmMeter.qml:48
+#: activities/piano_composition/BpmMeter.qml:47
 #, qt-format
 msgctxt "BpmMeter|"
 msgid "%1 BPM"
@@ -20948,37 +20957,37 @@ msgctxt "piano_composition|"
 msgid "Melody saved to your file (%1)"
 msgstr "המנגינה נשמרה לקובץ שלך (%1)"
 
-#: activities/piano_composition/Piano_composition.qml:359
+#: activities/piano_composition/Piano_composition.qml:361
 msgctxt "Piano_composition|"
 msgid "You have not selected any note. Do you want to erase all the notes?"
 msgstr "לא נבחרו תווים. האם למחוק את כל התווים?"
 
-#: activities/piano_composition/Piano_composition.qml:360
+#: activities/piano_composition/Piano_composition.qml:362
 msgctxt "Piano_composition|"
 msgid "Yes"
 msgstr "כן"
 
-#: activities/piano_composition/Piano_composition.qml:366
+#: activities/piano_composition/Piano_composition.qml:368
 msgctxt "Piano_composition|"
 msgid "No"
 msgstr "לא"
 
-#: activities/piano_composition/Piano_composition.qml:416
+#: activities/piano_composition/Piano_composition.qml:418
 msgctxt "Piano_composition|"
 msgid "Select the type of melody to load."
 msgstr "לבחור את סוג המנגינה לטעינה."
 
-#: activities/piano_composition/Piano_composition.qml:421
+#: activities/piano_composition/Piano_composition.qml:423
 msgctxt "Piano_composition|"
 msgid "Pre-defined melodies"
 msgstr "מנגינות מוגדרות ראש"
 
-#: activities/piano_composition/Piano_composition.qml:439
+#: activities/piano_composition/Piano_composition.qml:441
 msgctxt "Piano_composition|"
 msgid "Your saved melodies"
 msgstr "המנגינות השמורות שלך"
 
-#: activities/piano_composition/Piano_composition.qml:553
+#: activities/piano_composition/Piano_composition.qml:555
 msgctxt "Piano_composition|"
 msgid ""
 "This activity requires sound, so it will play some sounds even if the audio "
@@ -20987,12 +20996,12 @@ msgstr ""
 "פעילות זו דורשת צלילים, היא תנגן צלילים אפילו אם הגדרות הקול או האפקטים "
 "מבוטלות בהגדרות המרכזיות."
 
-#: activities/piano_composition/Piano_composition.qml:554
+#: activities/piano_composition/Piano_composition.qml:556
 msgctxt "Piano_composition|"
 msgid "Quit"
 msgstr "לצאת"
 
-#: activities/piano_composition/Piano_composition.qml:555
+#: activities/piano_composition/Piano_composition.qml:557
 msgctxt "Piano_composition|"
 msgid "Continue"
 msgstr "להמשיך"
@@ -21256,12 +21265,12 @@ msgctxt "ActivityInfo|"
 msgid "Backspace or Delete: undo"
 msgstr "בקספייס (מחיקה אחורה) או דליט: לבטל פעולה אחרונה"
 
-#: activities/play_piano/PlayPiano.qml:198
+#: activities/play_piano/PlayPiano.qml:197
 msgctxt "PlayPiano|"
 msgid "Click on the piano keys that match the given notes."
 msgstr "ללחוץ על קלידי הפסנתר שמתאימים לתווים הנתונים."
 
-#: activities/play_piano/PlayPiano.qml:311
+#: activities/play_piano/PlayPiano.qml:310
 msgctxt "PlayPiano|"
 msgid ""
 "This activity requires sound, so it will play some sounds even if the audio "
@@ -21270,12 +21279,12 @@ msgstr ""
 "פעילות זו דורשת צלילים, היא תנגן צלילים אפילו אם הגדרות הקול או האפקטים "
 "מבוטלות בהגדרות המרכזיות."
 
-#: activities/play_piano/PlayPiano.qml:312
+#: activities/play_piano/PlayPiano.qml:311
 msgctxt "PlayPiano|"
 msgid "Quit"
 msgstr "לצאת"
 
-#: activities/play_piano/PlayPiano.qml:313
+#: activities/play_piano/PlayPiano.qml:312
 msgctxt "PlayPiano|"
 msgid "Continue"
 msgstr "להמשיך"
@@ -21360,14 +21369,14 @@ msgctxt "ActivityInfo|"
 msgid "Tab: Start or stop the metronome if it is visible"
 msgstr "טאב: להתחיל או להפסיק את המטרונות אם הוא מופיע"
 
-#: activities/play_rhythm/PlayRhythm.qml:133
+#: activities/play_rhythm/PlayRhythm.qml:135
 msgctxt "PlayRhythm|"
 msgid ""
 "Use the metronome to estimate the time intervals and play the rhythm "
 "correctly."
 msgstr "להשתמש במטרונום ( פַּעֲמָן) כדי להעריך את משכי הזמן ולנגן את הקצב נכון."
 
-#: activities/play_rhythm/PlayRhythm.qml:134
+#: activities/play_rhythm/PlayRhythm.qml:136
 msgctxt "PlayRhythm|"
 msgid ""
 "Follow the vertical line and click on the drum or press space key to play "
@@ -21853,7 +21862,7 @@ msgstr "זהה את המילה"
 #: activities/readingh/ActivityInfo.qml:17
 msgctxt "ActivityInfo|"
 msgid "Read a list of words and say if a given word is in it."
-msgstr "לקרוא רשימת מילים ולהגיד אם מילה מסויימת נמצאת בה."
+msgstr "לקרוא רשימת מילים ולהגיד אם מילה מסוימת נמצאת בה."
 
 #. Help goal
 #: activities/readingh/ActivityInfo.qml:20
@@ -21902,7 +21911,7 @@ msgstr "אימון קריאה אנכית"
 #: activities/readingv/ActivityInfo.qml:17
 msgctxt "ActivityInfo|"
 msgid "Read a vertical list of words and say if a given word is in it."
-msgstr "לקרוא רשימה אנכית של מילים ולהגיד אם מילה מסויימת מופיעה בה."
+msgstr "לקרוא רשימה אנכית של מילים ולהגיד אם מילה מסוימת מופיעה בה."
 
 #. Help manual
 #: activities/readingv/ActivityInfo.qml:24
@@ -22342,13 +22351,13 @@ msgid ""
 "Now you know the rules, you can read and write numbers in roman numerals."
 msgstr "עכשיו כשיודעים את החוקים, אפשר לקרוא ולכתוב ספרות רומיות."
 
-#: activities/roman_numerals/RomanNumerals.qml:388
+#: activities/roman_numerals/RomanNumerals.qml:386
 #, qt-format
 msgctxt "RomanNumerals|"
 msgid "Roman value: %1"
 msgstr "ערך רומי: %1"
 
-#: activities/roman_numerals/RomanNumerals.qml:389
+#: activities/roman_numerals/RomanNumerals.qml:387
 #, qt-format
 msgctxt "RomanNumerals|"
 msgid "Arabic value: %1"
@@ -22613,7 +22622,7 @@ msgstr "לאזן עד 5 גרם."
 #, qt-format
 msgctxt "Data|"
 msgid "%1 g"
-msgstr "%1 ג'"
+msgstr "%1 ג׳"
 
 #: activities/scalesboard_weight/resource/1/Data.qml:26
 msgctxt "Data|"
@@ -22682,7 +22691,7 @@ msgstr "לאזן עד 10 קילוגרם."
 #, qt-format
 msgctxt "Data|"
 msgid "%1 kg"
-msgstr "%1 ק\"ג"
+msgstr "%1 ק״ג"
 
 #: activities/scalesboard_weight/resource/4/Data.qml:30
 msgctxt "Data|"
@@ -23489,41 +23498,41 @@ msgctxt "BrushToolPanel|"
 msgid "Drawing Tools"
 msgstr "כלי ציור"
 
-#: activities/sketch/ColorSelector.qml:75
+#: activities/sketch/ColorSelector.qml:76
 msgctxt "ColorSelector|"
 msgid "Palette Colors"
 msgstr "צבעי לוח צבעים"
 
-#: activities/sketch/ColorSelector.qml:159
+#: activities/sketch/ColorSelector.qml:160
 msgctxt "ColorSelector|"
 msgid "Reset palette"
 msgstr "איפוס לוח צבעים"
 
-#: activities/sketch/ColorSelector.qml:210
+#: activities/sketch/ColorSelector.qml:211
 msgctxt "ColorSelector|"
 msgid "Selected Color"
 msgstr "צבע נבחר"
 
 #. Color hue
-#: activities/sketch/ColorSelector.qml:234
+#: activities/sketch/ColorSelector.qml:235
 msgctxt "ColorSelector|color hue"
 msgid "Hue"
 msgstr "גוון"
 
 #. Color saturation
-#: activities/sketch/ColorSelector.qml:261
+#: activities/sketch/ColorSelector.qml:262
 msgctxt "ColorSelector|color saturation"
 msgid "Saturation"
 msgstr "רוויה"
 
 #. Color lightness
-#: activities/sketch/ColorSelector.qml:286
+#: activities/sketch/ColorSelector.qml:287
 msgctxt "ColorSelector|color lightness"
 msgid "Lightness"
 msgstr "בהירות"
 
 #. Reload default color for selected slot
-#: activities/sketch/ColorSelector.qml:323
+#: activities/sketch/ColorSelector.qml:324
 msgctxt "ColorSelector|"
 msgid "Reset Color"
 msgstr "איפוס צבע"
@@ -24873,25 +24882,25 @@ msgctxt "Dataset|"
 msgid "How large is Neptune compared to other planets in the Solar System?"
 msgstr "כמה גדול הוא נפטון בהשוואה לכוכבי לכת אחרים במערכת השמש?"
 
-#: activities/solar_system/QuizScreen.qml:216
+#: activities/solar_system/QuizScreen.qml:214
 #, qt-format
 msgctxt "QuizScreen|"
 msgid "Accuracy: %1%"
 msgstr "דיוק: %1%"
 
-#: activities/solar_system/QuizScreen.qml:256
+#: activities/solar_system/QuizScreen.qml:253
 #, qt-format
 msgctxt "QuizScreen|"
 msgid "%1%"
 msgstr "%1%"
 
-#: activities/solar_system/QuizScreen.qml:291
+#: activities/solar_system/QuizScreen.qml:288
 #, qt-format
 msgctxt "QuizScreen|"
 msgid "Your final score is: <font color=\"#3bb0de\">%1%</font>.<br><br>%2"
 msgstr "הציון הסופי שלך הוא: <font color=\"#3bb0de\">%1%</font>.<br><br>%2"
 
-#: activities/solar_system/QuizScreen.qml:291
+#: activities/solar_system/QuizScreen.qml:288
 msgctxt "QuizScreen|"
 msgid ""
 "You should score above 90% to become a Solar System expert!<br>Retry to test "
@@ -24901,7 +24910,7 @@ msgstr ""
 "עליך להשיג ציון גבוה מ90% כדי להפוך למומחה במערכת השמש!<br>לנסות לבחון שוב "
 "את היכולות או להתאמן במצב רגיל כדי ללמוד עוד על מערכת השמש."
 
-#: activities/solar_system/QuizScreen.qml:291
+#: activities/solar_system/QuizScreen.qml:288
 msgctxt "QuizScreen|"
 msgid ""
 "Great! You can replay the assessment to test your knowledge on more "
@@ -25267,7 +25276,7 @@ msgctxt "ActivityInfo|"
 msgid ""
 "Develop some skills in logical thinking (data linking, deduction) and "
 "spatial visualization."
-msgstr ""
+msgstr "פיתוח מיומנויות חשיבה לוגית (קישור נתונים, הסקת מסקנות) והמחשה מרחבית."
 
 #. Help prerequisite
 #: activities/sudoku/ActivityInfo.qml:22
@@ -25356,12 +25365,12 @@ msgstr ""
 "ובניחושים עתידיים שלך עד שמסירים את הסימון שלהם, שוב, באמצעות הקשה כפולה או "
 "לחיצה."
 
-#: activities/superbrain/Superbrain.qml:146
+#: activities/superbrain/Superbrain.qml:151
 msgctxt "Superbrain|"
 msgid "This item is well placed."
 msgstr "פריט זה ממוקם נכון."
 
-#: activities/superbrain/Superbrain.qml:148
+#: activities/superbrain/Superbrain.qml:153
 msgctxt "Superbrain|"
 msgid "This item is misplaced."
 msgstr "פריט זה ממוקם לא נכון."
@@ -25825,22 +25834,23 @@ msgstr ""
 #: activities/vertical_addition/resource/10/Data.qml:12
 msgctxt "Data|"
 msgid "Solve addition, 4 digits, 3 lines."
-msgstr ""
+msgstr "לפתור חיבור, 4 ספרות, 3 שורות."
 
 #: activities/vertical_addition/resource/11/Data.qml:12
 msgctxt "Data|"
 msgid "Solve addition, 4 digits, 4 lines."
-msgstr ""
+msgstr "לפתור חיבור, 4 ספרות, 4 שורות."
 
 #: activities/vertical_addition/resource/12/Data.qml:12
 msgctxt "Data|"
 msgid "Write your own addition and solve it."
-msgstr ""
+msgstr "לכתוב תרגיל חיבור משלך ולפתור אותו."
 
 #: activities/vertical_addition/resource/2/Data.qml:12
+#, fuzzy
 msgctxt "Data|"
 msgid "Write and solve addition, 2 digits, 2 lines, without carry."
-msgstr ""
+msgstr "לכתוב לפתור חיבור, 2 ספרות, 2 שורות, בלי ."
 
 #: activities/vertical_addition/resource/3/Data.qml:12
 msgctxt "Data|"
@@ -26262,7 +26272,7 @@ msgstr ""
 #: core/ChangeLog.qml:35
 msgctxt "ChangeLog|"
 msgid "Add splash screen at startup"
-msgstr ""
+msgstr "הוספת מסך פתיחה עם העלייה"
 
 #: core/ChangeLog.qml:36
 #, fuzzy
@@ -26802,17 +26812,17 @@ msgctxt "DialogChooseLevel|"
 msgid "Options"
 msgstr "אפשרויות"
 
-#: core/DialogChooseLevel.qml:344
+#: core/DialogChooseLevel.qml:345
 msgctxt "DialogChooseLevel|"
 msgid "Cancel"
 msgstr "לבטל"
 
-#: core/DialogChooseLevel.qml:352
+#: core/DialogChooseLevel.qml:353
 msgctxt "DialogChooseLevel|"
 msgid "Save"
 msgstr "לשמור"
 
-#: core/DialogChooseLevel.qml:366
+#: core/DialogChooseLevel.qml:367
 msgctxt "DialogChooseLevel|"
 msgid "Save and start"
 msgstr "לשמור ולהתחיל"
