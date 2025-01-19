@@ -10,7 +10,6 @@
 import QtQuick 2.15
 import QtQuick.Controls.Basic
 import QtQuick.Layouts 1.15
-import "."
 import "../singletons"
 
 Column {
@@ -178,26 +177,21 @@ Column {
                         }
 
                         // Externals delegates
-                        Component {
+                        CheckSimpleDelegate {       // Basic checkbox
                             id: checkSimpleDelegate
-                            CheckSimpleDelegate {}      // Basic checkbox
                         }
 
-                        Component {
+                        CheckActivityDelegate {     // Need to pick up the activity's title in allActivities
                             id: checkActivityDelegate
-                            CheckActivityDelegate {}    // Need to pick up the activity's title in allActivities
                         }
 
-                        Component {
+                        CheckUserStatusDelegate {   // Add user's connection status
                             id: checkUserStatusDelegate
-                            CheckUserStatusDelegate {}  // Add user's connection status
                         }
 
-                        Component {
+                        CheckUserEditDelegate {   // Add user's connection status
                             id: checkUserEditDelegate
-                            CheckUserEditDelegate {}    // Add user's connection status
                         }
-
                     }
                 }
             }

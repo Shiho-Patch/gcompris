@@ -10,7 +10,6 @@
 import QtQuick 2.15
 import QtQuick.Controls.Basic
 import QtQuick.Layouts 1.15
-import "."
 import "../singletons"
 import "../dialogs"
 
@@ -157,29 +156,24 @@ Column {
                         }
 
                         // Externals delegates
-                        Component {
+                        RadioSimpleDelegate {       // Basic radio button
                             id: radioSimpleDelegate
-                            RadioSimpleDelegate {}      // Basic radio button
                         }
 
-                        Component {
+                        RadioActivityDelegate {     // Need to pick up the activity's title in allActivities
                             id: radioActivityDelegate
-                            RadioActivityDelegate {}    // Need to pick up the activity's title in allActivities
                         }
 
-                        Component {
+                        RadioGroupEditDelegate {    // Editions buttons for groups
                             id: radioGroupEditDelegate
-                            RadioGroupEditDelegate {}   // Editions buttons for groups
                         }
 
-                        Component {
+                        CheckUserStatusDelegate {   // Add user's connection status
                             id: checkUserStatusDelegate
-                            CheckUserStatusDelegate {}  // Add user's connection status
                         }
 
-                        Component {
+                        CheckUserEditDelegate {     // Add user's connection status
                             id: checkUserEditDelegate
-                            CheckUserEditDelegate {}    // Add user's connection status
                         }
                     }
                 }
