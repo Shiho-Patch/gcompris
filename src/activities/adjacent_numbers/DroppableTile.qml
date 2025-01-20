@@ -14,9 +14,20 @@ Rectangle {
     id: orderingElement
     width: 1
     height: width
-    color: value === '?' ? "#80FFFFFF" : "#FFFFFF"
+    color: items.selectedRow === questionArea && items.selectedTileIndex === index ? "white" : (value === '?' ? "#80FFFFFF" : "#FFFFFF") // Highlight when selected
     radius: height * 0.1
     state: tileState
+    // Border to indicate selection
+        Rectangle {
+            id: selectionBorder
+            anchors.centerIn: parent
+            width: parent.width + 10
+            height: parent.height + 10
+            color: "transparent"
+            border.color: items.selectedRow === questionArea && items.selectedTileIndex === index ? "white" : "transparent"
+            border.width: 2
+            radius: parent.radius + 5
+        }
 
     GCText {
         id: valueText
@@ -37,6 +48,7 @@ Rectangle {
             if (canDrop && value !== '?') {
                 tileChanged('?')
             }
+
         }
     }
 
@@ -52,6 +64,7 @@ Rectangle {
         onDropped: {
             tileState = "NONE" // Force reset of the transition animation
             tileChanged(drag.source.valueText) // Will put the appropriate state back
+
         }
     }
 

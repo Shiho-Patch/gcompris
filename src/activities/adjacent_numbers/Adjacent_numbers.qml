@@ -30,6 +30,7 @@ ActivityBase {
         Component.onCompleted: {
             activity.start.connect(start)
             activity.stop.connect(stop)
+
         }
 
         QtObject {
@@ -46,6 +47,14 @@ ActivityBase {
             property alias proposedTilesModel: proposedTilesModel
             property alias goodAnswerSound: goodAnswerSound
             property alias badAnswerSound: badAnswerSound
+            // Row Selection: 0 for questionTiles, 1 for proposedTiles
+            property Item selectedRow: questionArea // Default to questionArea
+
+            property int selectedTileIndex: -1 // Selected tile in the current row
+            property int questionTileCount: questionTilesModel.count
+            property int proposedTileCount: proposedTilesModel.count
+            property alias questionArea: questionTilesFlow
+            property alias proposedTilesArea: proposedTilesFlow
 
             // Activity options
             property bool randomSubLevels: true // not presented to the user
@@ -119,7 +128,7 @@ ActivityBase {
                 anchors.centerIn: parent
                 width: questionTilesFlow.childrenRect.width + background.baseMargins
                 height: questionTilesFlow.childrenRect.height + background.baseMargins
-                color: "#80FFFFFF"
+                color: items.selectedRow === 0 ? "#80D0C8B8" : "#80FFFFFF"
                 radius: height * 0.1
             }
 
@@ -138,6 +147,7 @@ ActivityBase {
                         width: Math.max(1, questionArea.tileSize)
                         onTileChanged: (newValue) => {
                             Activity.updatePupilAnswer(index, newValue)
+
                         }
                     }
                 }
@@ -231,7 +241,10 @@ ActivityBase {
                 displayDialog(dialogHelp)
             }
             onPreviousLevelClicked: Activity.previousLevel()
-            onNextLevelClicked: Activity.nextLevel()
+            onNextLevelClicked: {
+                    Activity.nextLevel();
+                }
+
             onHomeClicked: activity.home()
             onActivityConfigClicked: {
                 displayDialog(dialogActivityConfig)
@@ -267,15 +280,74 @@ ActivityBase {
             }
         }
 
-        Keys.onReturnPressed: validateKey();
+        Keys.onPressed: {
+            switch (event.key) {
+                case Qt.Key_Tab:
+                    items.selectedRow =  (items.selectedRow === questionArea) ? proposedTilesArea : questionArea;
+                    items.selectedTileIndex = 0;
+                    break;
+                case Qt.Key_Left:
+                case Qt.Key_Right:
+                    const rowCount = items.selectedRow ===questionArea ? items.questionTileCount : items.proposedTileCount;
+                    items.selectedTileIndex = (items.selectedTileIndex + (event.key === Qt.Key_Left ? -1 : 1) + rowCount) % rowCount;
+                    break;
+                case Qt.Key_Space:
+                    handleTileAction();
 
-        Keys.onEnterPressed: validateKey();
+                    break;
+                case Qt.Key_Return:
+                case Qt.Key_Enter:
+                    validateKey();
+                    break;
+            }
+        }
+
+        function handleTileAction() {
+            const selectedIndex = items.selectedTileIndex;
+
+            if (items.selectedRow === proposedTilesArea && selectedIndex >= 0 && selectedIndex < proposedTilesModel.count) {
+                const selectedTile = proposedTilesModel.get(selectedIndex);
+                if (selectedTile) {
+                    for (let i = 0; i < questionTilesModel.count; i++) {
+                        const questionTile = questionTilesModel.get(i);
+                        if (questionTile.value === "?") {
+                            questionTilesModel.setProperty(i, "value", selectedTile.value);
+                            updateOkButtonState();
+
+                            break;
+                        }
+                    }
+                }
+            } else if (items.selectedRow === questionArea) {
+                const canDrop = questionTilesModel.get(selectedIndex).canDrop;
+                if (canDrop) {
+                    questionTilesModel.setProperty(selectedIndex, "value", "?");
+                    updateOkButtonState();
+
+                }
+            }
+        }
 
         function validateKey() {
-            if(okButton.enabled) {
+            if (okButton.enabled) {
+
                 Activity.checkAnswer();
             }
         }
+
+        function updateOkButtonState() {
+            let allTilesFilled = true;
+            for (let i = 0; i < questionTilesModel.count; i++) {
+                if (questionTilesModel.get(i).value === "?") {
+                    allTilesFilled = false;
+                    break;
+                }
+            }
+            okButton.enabled = allTilesFilled;
+
+
+        }
+
 
         SequentialAnimation {
             id: okButtonAnimation
