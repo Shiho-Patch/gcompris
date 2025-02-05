@@ -324,7 +324,7 @@ or make it show real car images instead of filled rectangles (traffic).</para>
 </row>
 <row>
 <entry>--renderer={renderer}</entry>
-<entry>Specify which graphical renderer to use. On all platforms, OpenGL and software are available. On Windows, you can use Direct3D 11 or Direct3D 12 (if it was compiled with Qt ≥ 6.6). On &macOS;, you can use Metal.</entry>
+<entry>Specify which graphical renderer to use. On all platforms, “opengl” and software are available. On Windows, you can use “direct3d11” or “direct3d12” (if it was compiled with Qt ≥ 6.6). On &macOS;, you can use “metal”.</entry>
 </row>
 <row>
 <entry>--software-renderer</entry>
