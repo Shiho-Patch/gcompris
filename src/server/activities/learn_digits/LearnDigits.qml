@@ -7,16 +7,14 @@
  *
  *   SPDX-License-Identifier: GPL-3.0-or-later
  */
+pragma ComponentBehavior: Bound
 import QtQuick 2.15
-import QtQuick.Layouts 1.2
-import QtQuick.Controls.Basic
 
-import "../../singletons"
 import "../../components"
-import "../../panels"
 
 Item {
-    property var jsonData: (typeof result_data !== 'undefined') ? JSON.parse(result_data) : ({})
+    id: lineView
+    required property var jsonData
     property int labelWidth: 130        // used by InformationLine
     height: details.height
 
@@ -24,12 +22,12 @@ Item {
         id: details
         InformationLine {
             label: qsTr("Question")
-            info: jsonData.questionText
+            info: lineView.jsonData.question
         }
         InformationLine {
             label: qsTr("Proposal")
-            info: jsonData.answer
-            textColor: (jsonData.question === jsonData.answer) ? "green" : "red"
+            info: lineView.jsonData.answer
+            textColor: (lineView.jsonData.question === lineView.jsonData.answer) ? "green" : "red"
             infoText.font.bold: true
         }
     }
