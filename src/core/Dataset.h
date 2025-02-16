@@ -33,7 +33,7 @@ class Dataset : public QObject
 {
     Q_OBJECT
 #ifndef WITH_RCC
-    QML_ELEMENT
+    QML_NAMED_ELEMENT(Data)
 #endif
     /**
      * Objective of this dataset.
