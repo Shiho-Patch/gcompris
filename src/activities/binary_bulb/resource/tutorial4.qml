@@ -48,6 +48,8 @@ Rectangle {
         Repeater {
             model: ["", "", "", "", "", "", "", ""]
             Item {
+                id: valueInRow
+                required property string modelData
                 width: parent.width / 8
                 height: parent.height
                 anchors.verticalCenter: parent.verticalCenter
@@ -57,7 +59,7 @@ Rectangle {
                         verticalCenter: parent.verticalCenter
                         horizontalCenter: parent.horizontalCenter
                     }
-                    text: modelData
+                    text: valueInRow.modelData
                     fontSizeMode: Text.Fit
                     minimumPixelSize: 15
                     color: "black"
@@ -81,11 +83,13 @@ Rectangle {
         Repeater {
             model: ["off", "off", "off", "off", "off", "off", "off", "off"]
             Item {
+                id: textRow
+                required property string modelData
                 width: parent.width / 8
                 height: parent.height
                 anchors.verticalCenter: parent.verticalCenter
                 Image {
-                    source: "bulb_" + modelData + ".svg"
+                    source: "bulb_" + textRow.modelData + ".svg"
                     fillMode: Image.PreserveAspectFit
                     anchors.fill: parent
                     sourceSize.width: implicitWidth
@@ -103,6 +107,8 @@ Rectangle {
         Repeater {
             model: ["0", "0", "0", "0", "0", "0", "0", "0"]
             Item {
+                id: result
+                required property string modelData
                 width: parent.width / 8
                 height: parent.height
                 anchors.verticalCenter: parent.verticalCenter
@@ -112,7 +118,7 @@ Rectangle {
                         verticalCenter: parent.verticalCenter
                         horizontalCenter: parent.horizontalCenter
                     }
-                    text: modelData
+                    text: result.modelData
                     fontSizeMode: Text.Fit
                     minimumPixelSize: 15
                     color: "black"

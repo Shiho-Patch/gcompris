@@ -48,6 +48,8 @@ Rectangle {
         Repeater {
             model: ["128", "64", "32", "16", "8", "4", "2", "1"]
             Item {
+                id: powerValue
+                required property string modelData
                 width: parent.width / 8
                 height: parent.height
                 anchors.verticalCenter: parent.verticalCenter
@@ -57,7 +59,7 @@ Rectangle {
                         verticalCenter: parent.verticalCenter
                         horizontalCenter: parent.horizontalCenter
                     }
-                    text: modelData
+                    text: powerValue.modelData
                     fontSizeMode: Text.Fit
                     minimumPixelSize: 15
                     color: "black"
@@ -104,11 +106,13 @@ Rectangle {
         Repeater {
             model: ["off", "off", "off", "off", "off", "off", "off", "off"]
             Item {
+                id: bulbInRow
+                required property string modelData
                 width: parent.width / 8
                 height: parent.height
                 anchors.verticalCenter: parent.verticalCenter
                 Image {
-                    source: "bulb_" + modelData + ".svg"
+                    source: "bulb_" + bulbInRow.modelData + ".svg"
                     fillMode: Image.PreserveAspectFit
                     anchors.fill: parent
                     sourceSize.width: implicitWidth
@@ -126,6 +130,8 @@ Rectangle {
         Repeater {
             model: ["0", "0", "0", "0", "0", "0", "0", "0"]
             Item {
+                id: valueInRow
+                required property string modelData
                 width: parent.width / 8
                 height: parent.height
                 anchors.verticalCenter: parent.verticalCenter
@@ -135,7 +141,7 @@ Rectangle {
                         verticalCenter: parent.verticalCenter
                         horizontalCenter: parent.horizontalCenter
                     }
-                    text: modelData
+                    text: valueInRow.modelData
                     fontSizeMode: Text.Fit
                     minimumPixelSize: 15
                     color: "black"

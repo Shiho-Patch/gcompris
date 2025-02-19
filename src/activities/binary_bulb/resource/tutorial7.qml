@@ -48,6 +48,8 @@ Rectangle {
         Repeater {
             model: ["", "", "", "", "", "4", "+", "1"]
             Item {
+                id: valueInRow
+                required property string modelData
                 width: parent.width / 8
                 height: parent.height
                 anchors.verticalCenter: parent.verticalCenter
@@ -57,7 +59,7 @@ Rectangle {
                         verticalCenter: parent.verticalCenter
                         horizontalCenter: parent.horizontalCenter
                     }
-                    text: modelData
+                    text: valueInRow.modelData
                     fontSizeMode: Text.Fit
                     minimumPixelSize: 15
                     color: "black"
@@ -81,11 +83,13 @@ Rectangle {
         Repeater {
             model: ["off", "off", "off", "off", "off", "on", "off", "on"]
             Item {
+                id: bulbInBlock
+                required property string modelData
                 width: parent.width / 8
                 height: parent.height
                 anchors.verticalCenter: parent.verticalCenter
                 Image {
-                    source: "bulb_" + modelData + ".svg"
+                    source: "bulb_" + bulbInBlock.modelData + ".svg"
                     fillMode: Image.PreserveAspectFit
                     anchors.fill: parent
                     sourceSize.width: implicitWidth
@@ -95,6 +99,7 @@ Rectangle {
     }
     
     Row {
+        id: lightRow
         width: parent.width * 0.9
         height: parent.height * 0.2
         anchors.top: bulbBlock.bottom
@@ -103,6 +108,8 @@ Rectangle {
         Repeater {
             model: ["0", "0", "0", "0", "0", "1", "0", "1"]
             Item {
+                id: lightInRow
+                required property string modelData
                 width: parent.width / 8
                 height: parent.height
                 anchors.verticalCenter: parent.verticalCenter
@@ -112,7 +119,7 @@ Rectangle {
                         verticalCenter: parent.verticalCenter
                         horizontalCenter: parent.horizontalCenter
                     }
-                    text: modelData
+                    text: lightInRow.modelData
                     fontSizeMode: Text.Fit
                     minimumPixelSize: 15
                     color: "black"
