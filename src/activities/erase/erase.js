@@ -60,7 +60,6 @@ var blockImages = [
 ]
 
 var currentImage
-var main
 var items
 var type
 
@@ -71,8 +70,7 @@ var killedBlocks
 var numberOfLevel = 6
 var imgIndex
 
-function start(main_, items_, type_) {
-    main = main_
+function start(items_, type_) {
     items = items_
     type = type_
     items.currentLevel = Core.getInitialLevel(numberOfLevel)
@@ -96,15 +94,15 @@ function initLevel() {
     items.activityBackground.alignBackground()
     createdBlocks = 0
     killedBlocks = 0
-    var nbx = Math.min((items.currentLevel % 2 * 3) + 5, main.width / (10 * GCompris.ApplicationInfo.ratio));
-    var nby = Math.min((items.currentLevel % 2 * 3) + 5, main.height / (10 * GCompris.ApplicationInfo.ratio));
+    var nbx = Math.min((items.currentLevel % 2 * 3) + 5, items.activityBackground.width / (10 * GCompris.ApplicationInfo.ratio));
+    var nby = Math.min((items.currentLevel % 2 * 3) + 5, items.activityBackground.height / (10 * GCompris.ApplicationInfo.ratio));
     var data
 
         for(var x = 0;  x < nbx; ++x) {
             for(var y = 0;  y < nby; ++y) {
                 data = {
                     'nx': nbx, 'ny': nby, 'a': x, 'b': y,
-                    'op': 1.0, 'MAIN': main, 'BAR': items.bar,
+                    'op': 1.0, 
                     'img': blockImages[imgIndex % blockImages.length]
                 }
                 items.blocks.append(data)
