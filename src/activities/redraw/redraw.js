@@ -84,10 +84,19 @@ function getNumberOfColors(model) {
 function checkModel() {
     for(var i=0; i < items.userModel.count; ++i) {
         if(items.userModel.itemAt(i).color !== items.targetModel.itemAt(i).color)
-            return false
+            return
     }
-    items.buttonsBlocked = true
-    items.bonus.good("flower")
+    return true
+}
+
+function validateAnswer() {
+    if(checkModel()) {
+        items.buttonsBlocked = true
+        items.bonus.good("flower")
+    } else {
+        items.errorRectangle.startAnimation()
+
+    }
 }
 
 // Dump the user drawing in the format we use for drawing definition
