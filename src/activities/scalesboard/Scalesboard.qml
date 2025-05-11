@@ -10,12 +10,13 @@
  *
  *   SPDX-License-Identifier: GPL-3.0-or-later
  */
+pragma ComponentBehavior: Bound
+
 import QtQuick 2.12
 import core 1.0
 
 import "../../core"
 import "scalesboard.js" as Activity
-import "."
 
 ActivityBase {
     id: activity
@@ -47,7 +48,6 @@ ActivityBase {
             property alias activityBackground: activityBackground
             property alias goodAnswerSound: goodAnswerSound
             property alias badAnswerSound: badAnswerSound
-            property alias metalSound: metalSound
             property alias errorRectangle: errorRectangle
             property int currentLevel: activity.currentLevel
             property alias bonus: bonus
@@ -166,9 +166,8 @@ ActivityBase {
             z: -1
             property int angle: - activityBackground.scaleHeight * 0.35
             anchors {
-                horizontalCenter: parent.horizontalCenter
-                verticalCenter: parent.verticalCenter
-                verticalCenterOffset: - parent.paintedHeight * 0.15
+                horizontalCenter: activityBackground.horizontalCenter
+                verticalCenter: activityBackground.verticalCenter
             }
             transform: Rotation {
                 origin.x: needle.width * 0.5
@@ -192,10 +191,8 @@ ActivityBase {
             z: -10
 
             anchors {
-                horizontalCenter: parent.horizontalCenter
-                horizontalCenterOffset: - parent.paintedWidth * 0.3
-                verticalCenter: parent.verticalCenter
-                verticalCenterOffset: - parent.paintedHeight * 0.03 + activityBackground.scaleHeight
+                horizontalCenter: activityBackground.horizontalCenter
+                verticalCenter: activityBackground.verticalCenter
             }
             Behavior on anchors.verticalCenterOffset {
                 NumberAnimation {
@@ -210,14 +207,13 @@ ActivityBase {
                 parent: scaleBoard
                 width: plateLeft.width
                 anchors {
-                    horizontalCenter: parent.horizontalCenter
-                    horizontalCenterOffset: - parent.paintedWidth * 0.3
-                    verticalCenter: parent.verticalCenter
-                    verticalCenterOffset: - parent.paintedHeight * 0.44 + activityBackground.scaleHeight
+                    horizontalCenter: activityBackground.horizontalCenter
+                    verticalCenter: activityBackground.verticalCenter
                 }
                 masseAreaCenter: masseAreaCenter
                 masseAreaLeft: masseAreaLeft
                 masseAreaRight: masseAreaRight
+                metalSound: metalSound
                 nbColumns: 3
 
                 Behavior on anchors.verticalCenterOffset {
@@ -237,10 +233,8 @@ ActivityBase {
             sourceSize.width: parent.width * 0.35
             z: -10
             anchors {
-                horizontalCenter: parent.horizontalCenter
-                horizontalCenterOffset: parent.paintedWidth * 0.3
-                verticalCenter: parent.verticalCenter
-                verticalCenterOffset: - parent.paintedHeight * 0.03 - activityBackground.scaleHeight
+                horizontalCenter: activityBackground.horizontalCenter
+                verticalCenter: activityBackground.verticalCenter
             }
             Behavior on anchors.verticalCenterOffset {
                 NumberAnimation {
@@ -255,14 +249,13 @@ ActivityBase {
                 parent: scaleBoard
                 width: plateRight.width
                 anchors {
-                    horizontalCenter: parent.horizontalCenter
-                    horizontalCenterOffset: parent.paintedWidth * 0.3
-                    verticalCenter: parent.verticalCenter
-                    verticalCenterOffset: - parent.paintedHeight * 0.44 - activityBackground.scaleHeight
+                    horizontalCenter: activityBackground.horizontalCenter
+                    verticalCenter: activityBackground.verticalCenter
                 }
                 masseAreaCenter: masseAreaCenter
                 masseAreaLeft: masseAreaLeft
                 masseAreaRight: masseAreaRight
+                metalSound: metalSound
                 nbColumns: 3
                 dropEnabledForThisLevel: items.rightDrop
 
@@ -285,6 +278,7 @@ ActivityBase {
             masseAreaCenter: masseAreaCenter
             masseAreaLeft: masseAreaLeft
             masseAreaRight: masseAreaRight
+            metalSound: metalSound
             nbColumns: masseModel.count
         }
 
@@ -341,7 +335,7 @@ ActivityBase {
                         target: errorRectangle
                         anchors.left: plateLeft.right
                         anchors.right: plateRight.left
-                        anchors.top: parent.top
+                        anchors.top: activityBackground.top
                         anchors.bottom: undefined
                     }
                 }
@@ -353,14 +347,14 @@ ActivityBase {
             currentActivity: activity.activityInfo
 
             onSaveData: {
-                levelFolder = dialogActivityConfig.chosenLevels
+                activity.levelFolder = dialogActivityConfig.chosenLevels
                 currentActivity.currentLevels = dialogActivityConfig.chosenLevels
                 ApplicationSettings.setCurrentLevels(currentActivity.name, dialogActivityConfig.chosenLevels)
                 // restart activity on saving
                 activityBackground.start()
             }
             onClose: {
-                home()
+                activity.home()
             }
             onStartActivity: {
                 activityBackground.start()
@@ -369,7 +363,7 @@ ActivityBase {
 
         DialogHelp {
             id: dialogHelp
-            onClose: home()
+            onClose: activity.home()
         }
 
         BarButton {
@@ -394,13 +388,13 @@ ActivityBase {
             level: items.currentLevel + 1
             content: BarEnumContent { value: help | home | level | activityConfig }
             onHelpClicked: {
-                displayDialog(dialogHelp)
+                activity.displayDialog(dialogHelp)
             }
             onPreviousLevelClicked: Activity.previousLevel()
             onNextLevelClicked: Activity.nextLevel()
             onHomeClicked: activity.home()
             onActivityConfigClicked: {
-                displayDialog(dialogActivityConfig)
+                activity.displayDialog(dialogActivityConfig)
             }
             onLevelChanged: instructionPanel.textItem.text = items.levels[bar.level - 1].message ? items.levels[bar.level - 1].message : ""
         }
