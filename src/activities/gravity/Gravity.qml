@@ -9,6 +9,8 @@
 *
 *   SPDX-License-Identifier: GPL-3.0-or-later
 */
+pragma ComponentBehavior: Bound
+
 import QtQuick 2.12
 import core 1.0
 
@@ -66,7 +68,7 @@ ActivityBase {
             property alias stationDown: stationDown
             // the center value for the spaceship
             property double spaceshipX
-            property double spaceshipY: parent.height  * 0.5
+            property double spaceshipY: activityBackground.height  * 0.5
             property int borderMargin: spaceship.width * 0.5
             property int rightMargin: activityBackground.width - borderMargin
             property bool onScreenControls: ApplicationInfo.isMobile
@@ -75,7 +77,7 @@ ActivityBase {
 
         onStart: {
             explosion.hide()
-            Activity.start(items,message)
+            Activity.start(items, activity.resourceUrl, message)
         }
         onStop: {
             explosionTimer.stop()
@@ -117,7 +119,7 @@ ActivityBase {
 
         Image {
             id: space1
-            source: Activity.url+"background.svg"
+            source: activity.resourceUrl + "background.svg"
             width: height
             height: Math.max(parent.width, parent.height)
             sourceSize.height: height
@@ -138,7 +140,7 @@ ActivityBase {
 
         Image {
             id: space2
-            source: Activity.url+"background.svg"
+            source: activity.resourceUrl + "background.svg"
             width: space1.height
             height: space1.height
             sourceSize.height: space1.height
@@ -163,7 +165,7 @@ ActivityBase {
             repeat: true
             interval: items.spaceSpeed * 0.5
             onTriggered: {
-                if(rewindSpace1) {
+                if(activityBackground.rewindSpace1) {
                     down.duration = 0
                     space1.y = -space1.height
                     down.duration = items.spaceSpeed
@@ -174,14 +176,14 @@ ActivityBase {
                     down2.duration = items.spaceSpeed
                     space2.startMoving()
                 }
-                rewindSpace1 = !rewindSpace1
+                activityBackground.rewindSpace1 = !activityBackground.rewindSpace1
             }
         }
 
         DialogHelp {
             id: dialogHelp
             onClose: {
-                home()
+                activity.home()
                 Activity.initLevel()
             }
         }
@@ -192,11 +194,11 @@ ActivityBase {
             content: BarEnumContent { value: help | home | level }
             onHelpClicked: {
                 Activity.stop()
-                displayDialog(dialogHelp)
+                activity.displayDialog(dialogHelp)
             }
             onPreviousLevelClicked: if(!bonus.isPlaying) Activity.previousLevel()
             onNextLevelClicked: if(!bonus.isPlaying) Activity.nextLevel()
-            onHomeClicked: home();
+            onHomeClicked: activity.home();
         }
 
         Bonus {
@@ -247,7 +249,7 @@ ActivityBase {
 
         Image {
             id: station
-            source: Activity.url + "space_station.svg"
+            source: activity.resourceUrl + "space_station.svg"
             x: 0
             y: -height
             width: activityBackground.width
@@ -268,7 +270,7 @@ ActivityBase {
 
         Image {
             id: spaceship
-            source: Activity.url + "tux_spaceship.svg"
+            source: activity.resourceUrl + "tux_spaceship.svg"
             sourceSize.width: 120 * ApplicationInfo.ratio
             x: items.spaceshipX - width * 0.5
             y: items.spaceshipY - height * 0.5
@@ -294,7 +296,7 @@ ActivityBase {
             anchors.centerIn: spaceship
             width: spaceship.width
             height: width
-            source: Activity.url + "crash.svg"
+            source: activity.resourceUrl + "crash.svg"
             visible: false
             scale: 0
             opacity: 0
@@ -344,7 +346,7 @@ ActivityBase {
             sourceSize.height: height
             width: Math.abs(items.gravity * 1000 * ApplicationInfo.ratio)
             height: 40 * ApplicationInfo.ratio
-            source: Activity.url + "arrow.svg"
+            source: activity.resourceUrl + "arrow.svg"
             rotation: items.gravity < 0 ? 0 : 180
             Behavior on width {
                 NumberAnimation{ duration: 100 }

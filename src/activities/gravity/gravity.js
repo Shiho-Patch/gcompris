@@ -13,7 +13,7 @@
 .import QtQuick 2.12 as Quick
 .import "qrc:/gcompris/src/core/core.js" as Core
 
-var url = "qrc:/gcompris/src/activities/gravity/resource/"
+var url;
 
 var levels = [
             { // Level 1
@@ -58,9 +58,10 @@ var controlSpeed = 0.2;
 var currentPlanet;
 var planetsCounter = 0;
 
-function start(items_,message_) {
+function start(items_, url_, message_) {
     items = items_;
     items.currentLevel = Core.getInitialLevel(numberOfLevel);
+    url = url_;
     message = message_;
     initLevel();
 }
