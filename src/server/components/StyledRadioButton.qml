@@ -1,0 +1,54 @@
+/* GCompris - StyledRadioButton.qml
+ *
+ * SPDX-FileCopyrightText: 2025 Timothée Giet <animtim@gmail.com>
+ *
+ * Authors:
+ *   Timothée Giet <animtim@gmail.com>
+ *
+ *   SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import QtQuick
+import QtQuick.Controls.Basic
+
+import "../singletons"
+
+RadioButton {
+    id: control
+
+    indicator: Rectangle {
+        implicitWidth: 28
+        implicitHeight: 28
+
+        scale: 0.5
+
+        x: control.text ? (control.mirrored ? control.width - width - control.rightPadding : control.leftPadding) : control.leftPadding + (control.availableWidth - width) / 2
+        y: control.topPadding + (control.availableHeight - height) / 2
+
+        radius: width / 2
+        color: control.down ? Style.selectedPalette.accent : Style.selectedPalette.base
+        border.width: control.visualFocus ? 6 : 4
+        border.color: control.visualFocus ? Style.selectedPalette.highlight :
+                                            Style.selectedPalette.text
+
+        Rectangle {
+            x: (parent.width - width) / 2
+            y: (parent.height - height) / 2
+            width: 20
+            height: 20
+            radius: width / 2
+            color: Style.selectedPalette.text
+            visible: control.checked
+        }
+    }
+
+    contentItem: CheckLabel {
+        leftPadding: control.indicator && !control.mirrored ? control.indicator.width + control.spacing : 0
+        rightPadding: control.indicator && control.mirrored ? control.indicator.width + control.spacing : 0
+
+        text: control.text
+        font: control.font
+        color: Style.selectedPalette.text
+    }
+
+}
