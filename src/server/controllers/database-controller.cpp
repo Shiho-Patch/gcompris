@@ -914,11 +914,11 @@ namespace controllers {
                         }
                         else if (cryptedLists.contains(field)) { // decrypt merged fields
                             QString str = value.toString();
-                            QStringList names = split(value.toString(), COMMA_SEPARATOR, COMMA_CRYPTED_SEPARATOR);
+                            QStringList names =  str.split((QRegularExpression("(?<![=,]),")));
                             for (int i = 0; i < names.size(); ++i) {
                                 names[i] = decryptText(names[i]);
                             }
-                            str = names.join(",");
+                            str = names.join(", ");
                             value = QVariant::fromValue(str);
                         }
                     }
