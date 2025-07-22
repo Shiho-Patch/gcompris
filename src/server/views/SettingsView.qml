@@ -286,7 +286,7 @@ Item {
                         labelWidth: mainColumn.labelWidth
                         infoWidth: mainColumn.infoWidth
                         label: qsTr("Crypted database")
-                        info: (databaseController && !databaseController.isCrypted()) ? qsTr("Yes") : qsTr("No")
+                        info: (databaseController && databaseController.isCrypted) ? qsTr("Yes") : qsTr("No")
                     }
                     InformationLine {
                         labelWidth: mainColumn.labelWidth
