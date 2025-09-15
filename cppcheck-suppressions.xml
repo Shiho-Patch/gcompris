@@ -1,4 +1,9 @@
 <?xml version="1.0"?>
+<!--
+SPDX-FileCopyrightText: 2025 Sune Vuorela
+
+SPDX-License-Identifier: MIT
+-->
 <suppressions>
 <suppress>
 <id>returnByReference</id>
