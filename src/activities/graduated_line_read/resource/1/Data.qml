@@ -22,13 +22,17 @@ Data {
     difficulty: 1
     data: [
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 6,
                 "fitLimits": true,
-                "range": [1,5],
-                "steps": [1],
-                "segments": []
-            }
+                "rangeMin":1,
+                "rangeMax":10,
+                "steps": [3],
+                "displayedRangeLengthMin": 0,
+                "displayedRangeLengthMax":0
+
+            }]
         }
     ]
 }

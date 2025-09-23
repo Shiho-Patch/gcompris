@@ -10,31 +10,40 @@ Data {
     difficulty: 5
     data: [
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 10,
                 "fitLimits": true,
-                "range": [0, 1000000],
+                "rangeMin":0,
+                "rangeMax":1000000,
                 "steps": [50000, 100000],
-                "segments": []
-            }
+                "displayedRangeLengthMin":0,
+                "displayedRangeLengthMax":0
+            }]
         },
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 10,
                 "fitLimits": false,
-                "range": [0, 1000000],
+                "rangeMin":0,
+                "rangeMax":1000000,
                 "steps": [10000, 100000],
-                "segments": [5, 10]
-            }
+                "displayedRangeLengthMin":5,
+                "displayedRangeLengthMax":10
+            }]
         },
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 15,
                 "fitLimits": false,
-                "range": [0, 1000000],
+                "rangeMin":0,
+                "rangeMax":1000000,
                 "steps": [10000, 100000],
-                "segments": [4, 12]
-            }
+                "displayedRangeLengthMin":4,
+                "displayedRangeLengthMax":12
+            }]
         }
     ]
 }
