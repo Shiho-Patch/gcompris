@@ -30,6 +30,8 @@ Item  {
     property var jsonValue: ({})
     property string choiceDefault: ""   // Default value set for choiceInput, comboInput
     property bool readOnly: false       // true for type model. Value is set by aModel.count
+    property bool acceptChange:true
+    signal fieldValueChanged(string fieldName, var newValue, int modelIndex)
 
     Layout.fillWidth: true
     Layout.preferredHeight: 22
@@ -38,9 +40,11 @@ Item  {
     ListModel { id: arrayModel }        // Internal model for choiceInput
     ListModel { id: stringModel }        // Internal model for stringsInput's popup and comboInput popup
 
+
+
     // Returns the appropriate component according to proto.type
     function getComponent() {
-        // console.warn(name, proto.type)
+
         switch (proto.type) {
         case "model":                                           // value is the number of elements of the sub model
             value = Qt.binding(function() { return aModel.get(modelIndex)[proto.name].count }) // Bind to be aware of aModel.count change
@@ -69,6 +73,13 @@ Item  {
             value = proto.def                                   // value contains boolean
             jsonValue = JSON.parse(value)
             return boolInput
+        case "boundedDecimal":
+            value = aModel.get(modelIndex)[proto.name]          // value is a decimal number
+             parseDecimalConfig()
+             return decimalsTextInput
+        case "longString":                                      // Your new case!
+                value = aModel.get(modelIndex)[proto.name]
+                return longTextInput
         case "string":
         case "int":
         default:
@@ -107,6 +118,18 @@ Item  {
             stringModel.append({ "content" : String(i)})
     }
 
+    function parseDecimalConfig() {
+        if (proto.decimalRange) {
+            jsonValue.range = JSON.parse(proto.decimalRange)
+        }
+        if (proto.stepSize) {
+            jsonValue.stepSize = parseInt(proto.stepSize)
+        }
+        if (proto.decimals) {
+            jsonValue.decimals = parseInt(proto.decimals)
+        }
+    }
+
     // Component for string, int and model.count
     Component {
         id: textInput
@@ -119,10 +142,130 @@ Item  {
             clip: true
             readOnlyText: readOnly
             enabled: !readOnly
-            onTextChanged: if (enabled) aModel.setProperty(modelIndex, proto.name, text)
+            onTextChanged: {
+                if (enabled) aModel.setProperty(modelIndex, proto.name, text) }
         }
     }
+    //component for long strings such as questions
+    Component {
+        id: longTextInput
+        Row {
+            property alias text: displayField.text
 
+            SmallButton {
+                height: fieldEdit.height
+                text: "\uf044"
+                ToolTip.text: qsTr("Add instructios..")
+                onClicked: simpleDialog.open()
+            }
+            UnderlinedTextInput {
+                id: displayField
+                width: 350
+                height: fieldEdit.height
+                activeFocusOnTab: true
+                text: (typeof value === "undefined") ? "?" : value
+                clip: true
+                readOnlyText: true
+            }
+
+            Dialog {
+                id: simpleDialog
+                title: "Enter String"
+                width: 420
+                height: 250
+                anchors.centerIn: Overlay.overlay
+                modal: true
+                standardButtons: Dialog.Ok | Dialog.Cancel
+
+                onOpened: {
+                    dialogText.text = displayField.text
+                    dialogText.forceActiveFocus()
+                }
+
+                TextArea {
+                    anchors.fill: parent
+                    anchors.margins: 10
+                    id: dialogText
+                    wrapMode: TextArea.Wrap
+                    selectByMouse: true
+                    font.pixelSize: Style.textSize
+                }
+
+                onAccepted: {
+                    aModel.setProperty(modelIndex, proto.name, dialogText.text)
+                    displayField.text = dialogText.text
+                    console.info("text from the dialog is accepted: " + dialogText.text);
+                    fieldEdit.forceActiveFocus()
+                }
+
+                onRejected: {
+                    fieldEdit.forceActiveFocus()
+                }
+                Keys.onEscapePressed: cancelButton.clicked()
+            }
+        }
+    }
+    Component {
+        id: decimalsTextInput
+        SpinBox {
+            id: spinBox
+            editable: true
+            width: 300
+            height: fieldEdit.height
+            Layout.fillWidth: false
+            Layout.preferredWidth: 300
+            Layout.preferredHeight: fieldEdit.height
+
+            contentItem: TextInput {
+                z: 2
+                text: spinBox.textFromValue(spinBox.value, spinBox.locale)
+                font: spinBox.font
+                color: spinBox.palette.text
+                horizontalAlignment: Qt.AlignHCenter
+                verticalAlignment: Qt.AlignVCenter
+                validator: DoubleValidator {
+                    bottom:  jsonValue.range[0]
+                    top: jsonValue.range[1]
+                    decimals: jsonValue.decimals
+                    notation: DoubleValidator.StandardNotation
+                }
+            }
+
+            property int decimals: jsonValue.decimals   //how many decimals places we want
+            property real realValue: value / Math.pow(10, decimals) // 15-> 1.5
+            readonly property int decimalFactor: Math.pow(10, decimals) // 15/decimal factor -> 1.5
+            property real prevValue: realValue
+            from: jsonValue.range[0] * decimalFactor
+            to:  jsonValue.range[1]  * decimalFactor
+            stepSize: jsonValue.stepSize
+            value: fieldEdit.value ? Math.round(parseFloat(fieldEdit.value) * decimalFactor) : 0
+            textFromValue: function(value, locale) {
+                return Number(value / decimalFactor).toLocaleString(locale, 'f', spinBox.decimals)
+            }
+            valueFromText: function(text, locale) {
+                return Math.round(Number.fromLocaleString(locale, text) * decimalFactor)
+            }
+            onRealValueChanged: {
+                console.info("1. Value of accept change before === "+ acceptChange)
+                if (aModel && typeof modelIndex !== "undefined") {
+                    fieldEdit.fieldValueChanged(proto.name, realValue.toFixed(decimals), modelIndex)
+                    console.info(" 2. value of accept change === " + acceptChange)
+                    //  check if parent accepted the change
+                    if (!fieldEdit.acceptChange) {
+                        // revert to previous value when acceptChange set to false
+                        console.info("3. value of accept change === "+ acceptChange)
+                        value = Math.round(prevValue * decimalFactor)
+                        console.info("6. the value of target number is "+value)
+                        return
+                    }
+
+                    // change accepted ,update model and store new prevValue
+                    aModel.setProperty(modelIndex, proto.name, realValue.toFixed(decimals))
+                    prevValue = realValue
+                }
+            }
+        }
+    }
     // Component for boolean
     Component {
         id: boolInput
@@ -248,7 +391,10 @@ Item  {
                 SmallButton {
                     height: fieldEdit.height
                     text: "\uf067"
-                    enabled: (stringModel.count < 11)
+
+                    property int maxCount: proto.maxItems ? parseInt(proto.maxItems) : 11
+                    enabled: arrayModel.count < maxCount
+                    // (added maxItems constraint in the editor)
                     ToolTip.visible: hovered
                     ToolTip.text: qsTr("Add to end")
                     onClicked: stringModel.append({ "content": "" })
@@ -267,6 +413,7 @@ Item  {
 
                 SmallButton {
                     id: cancelButton
+                    width:60
                     height: fieldEdit.height
                     Layout.preferredWidth: 100
                     text: qsTr("Cancel")
@@ -314,15 +461,13 @@ Item  {
                     }
                 }
             }
-
-            Keys.onReturnPressed: okButton.clicked()
             Keys.onEscapePressed: cancelButton.clicked()
         }
     }
 
     RowLayout {
         Text {      // Display label
-            Layout.preferredWidth: 150
+            Layout.preferredWidth: 200;
             height: fieldEdit.height
             verticalAlignment: Text.AlignBottom
             text: fieldEdit.proto.label

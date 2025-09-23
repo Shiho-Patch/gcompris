@@ -4,37 +4,65 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 import core 1.0
-
 Data {
     objective: qsTr("Number to find between 0 and 20.")
     difficulty: 3
     data: [
-        {   "title": objective,
-            "rules": {
-                "nbOfQuestions": 8,
+        {
+            "title": qsTr("Find the requested number"),
+            "rules": [{
+                "dataType":"random",
+                "nbOfQuestions": 1,
                 "fitLimits": true,
-                "range": [0, 20],
+                "rangeMin": 0,
+                "rangeMax": 20,
                 "steps": [1],
-                "segments": []
-            }
+                "displayedRangeLengthMin": 0,
+                "displayedRangeLengthMax": 0
+            }]
         },
-        {   "title": objective,
-            "rules": {
-                "nbOfQuestions": 8,
-                "fitLimits": true,
-                "range": [0, 20],
-                "steps": [2],
-                "segments": []
-            }
-        },
-        {   "title": objective,
-            "rules": {
-                "nbOfQuestions": 10,
+        {
+            "title": qsTr("Find the requested number"),
+            "rules": [{
+                "dataType":"random",
+                "nbOfQuestions": 1,
                 "fitLimits": false,
-                "range": [0, 20],
-                "steps": [1, 2, 4],
-                "segments": [5, 10]
-            }
+                "rangeMin": 0,
+                "rangeMax": 20,
+                "steps": [1],
+                "displayedRangeLengthMin": 5,
+                "displayedRangeLengthMax": 15
+            }]
+        },
+
+        // fixed format
+        {
+            "title": qsTr("Find  the requested number"),
+            "rules": [{
+                "dataType": "fixed",
+                "nbOfQuestions": 1,
+                "fitLimits": true,
+                "rangeMin": 0,
+                "rangeMax": 20,
+                "steps": [2],
+                "targetNumber": 13,
+                "displayedRangeLengthMin": 0,
+                "displayedRangeLengthMax": 0
+            }]
+        },
+        {
+            "title": qsTr("Find the requested number "),
+            "rules": [{
+                "dataType": "fixed",
+                "nbOfQuestions": 1,
+                "fitLimits": true,
+                "rangeMin": 50,
+                "rangeMax": 100,
+                "steps": [5],
+                "targetNumber": 40,
+                "displayedRangeLengthMin": 0,
+                "displayedRangeLengthMax": 0
+            }]
         }
     ]
 }

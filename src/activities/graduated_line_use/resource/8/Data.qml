@@ -10,40 +10,52 @@ Data {
     difficulty: 4
     data: [
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 10,
                 "fitLimits": true,
-                "range": [0, 10000],
+                "rangeMin":0,
+                "rangeMax":10000,
                 "steps": [500, 1000],
-                "segments": []
-            }
+                "displayedRangeLengthMin":0,
+                "displayedRangeLengthMax":0
+            }]
         },
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 10,
                 "fitLimits": true,
-                "range": [0, 10000],
+                "rangeMin":0,
+                "rangeMax":10000,
                 "steps": [500, 1000, 2000],
-                "segments": []
-            }
+                "displayedRangeLengthMin":0,
+                "displayedRangeLengthMax":0
+            }]
         },
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 10,
                 "fitLimits": false,
-                "range": [0, 10000],
+                "rangeMin":0,
+                "rangeMax":10000,
                 "steps": [100, 1000],
-                "segments": [5, 10]
-            }
+                "displayedRangeLengthMin":5,
+                "displayedRangeLengthMax":10
+            }]
         },
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 15,
                 "fitLimits": false,
-                "range": [0, 10000],
+                "rangeMin":0,
+                "rangeMax":10000,
                 "steps": [100, 1000, 2000],
-                "segments": [4, 12]
-            }
+                "displayedRangeLengthMin":4,
+                "displayedRangeLengthMax":12
+            }]
         }
     ]
 }

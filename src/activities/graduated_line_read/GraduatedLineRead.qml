@@ -62,6 +62,7 @@ ActivityBase {
             property bool buttonsBlocked: false
             property int segmentThickness: GCStyle.thinBorder
             property alias client: client
+            property string title: ""
         }
 
         onStart: { Activity.start(items, activity.activityMode) }
@@ -123,7 +124,10 @@ ActivityBase {
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
             anchors.topMargin: GCStyle.baseMargins
-            textItem.text: activity.instruction
+            textItem.text: items.title/*activity.instruction*/
+            Component.onCompleted:{
+                  console.info("[---DEBUG---] Instruction panel created with text:", textItem.text)
+            }
         }
 
         Item {

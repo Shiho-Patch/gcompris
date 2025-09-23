@@ -10,40 +10,52 @@ Data {
     difficulty: 4
     data: [
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 10,
                 "fitLimits": true,
-                "range": [0, 100],
+                "rangeMin":0,
+                "rangeMax":100,
                 "steps": [10],
-                "segments": []
-            }
+                "displayedRangeLengthMin":0,
+                "displayedRangeLengthMax":0
+            }]
         },
         {   "title": objective,
-            "rules": {
+            "rules":[ {
+                "dataType":"random",
                 "nbOfQuestions": 10,
                 "fitLimits": true,
-                "range": [0, 100],
+                "rangeMin":0,
+                "rangeMax":100,
                 "steps": [5, 10],
-                "segments": []
-            }
+                "displayedRangeLengthMin":0,
+                "displayedRangeLengthMax":0
+            }]
         },
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 10,
                 "fitLimits": false,
-                "range": [0, 100],
+                "rangeMin":0,
+                "rangeMax":100,
                 "steps": [10],
-                "segments": [3, 10]
-            }
+                "displayedRangeLengthMin":3,
+                "displayedRangeLengthMax":10
+            }]
         },
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 15,
                 "fitLimits": false,
-                "range": [0, 100],
+                "rangeMin":0,
+                "rangeMax":100,
                 "steps": [10, 20],
-                "segments": [2, 8]
-            }
+                "displayedRangeLengthMin":2,
+                "displayedRangeLengthMax":8
+            }]
         }
     ]
 }

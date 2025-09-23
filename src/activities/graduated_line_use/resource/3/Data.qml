@@ -10,22 +10,29 @@ Data {
     difficulty: 2
     data: [
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 10,
                 "fitLimits": true,
-                "range": [1, 10],
+                "rangeMin":1,
+                    "rangeMax":10,
                 "steps": [1],
-                "segments": []
-            }
+                "displayedRangeLengthMin":0,
+                "displayedRangeLengthMax":0
+            }]
         },
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 10,
-                "fitLimits": false,
-                "range": [1, 10],
+                "fitLimits": true,
+                "rangeMin":1,
+                "rangeMax":10,
                 "steps": [1],
-                "segments": [5, 9]
-            }
-        }
+                "displayedRangeLengthMin":5,
+                "displayedRangeLengthMax":9
+            }]
+        },
+
     ]
 }

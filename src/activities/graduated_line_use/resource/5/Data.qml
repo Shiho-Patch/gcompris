@@ -10,49 +10,64 @@ Data {
     difficulty: 4
     data: [
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 5,
                 "fitLimits": true,
-                "range": [0, 50],
+                "rangeMin":0,
+                "rangeMax":50,
                 "steps": [10],
-                "segments": []
-            }
+                "displayedRangeLengthMin":0,
+                "displayedRangeLengthMax":0
+            }]
         },
         {   "title": objective,
-            "rules": {
+            "rules":[ {
+                "dataType":"random",
                 "nbOfQuestions": 10,
                 "fitLimits": true,
-                "range": [0, 50],
+                "rangeMin":0,
+                "rangeMax":50,
                 "steps": [5],
-                "segments": []
-            }
+                "displayedRangeLengthMin":0,
+                "displayedRangeLengthMax":0
+            }]
         },
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 10,
                 "fitLimits": true,
-                "range": [0, 50],
+                "rangeMin":0,
+                "rangeMax":50,
                 "steps": [5, 10],
-                "segments": []
-            }
+                "displayedRangeLengthMin":0,
+                "displayedRangeLengthMax":0
+            }]
         },
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 10,
                 "fitLimits": false,
-                "range": [0, 50],
+                "rangeMin":0,
+                "rangeMax":50,
                 "steps": [2,4],
-                "segments": [5, 10]
-            }
+                "displayedRangeLengthMin":5,
+                "displayedRangeLengthMax":10
+            }]
         },
         {   "title": objective,
-            "rules": {
+            "rules": [{
+                "dataType":"random",
                 "nbOfQuestions": 10,
                 "fitLimits": false,
-                "range": [0, 50],
+                "rangeMin":0,
+                "rangeMax":50,
                 "steps": [10],
-                "segments": [5, 15]
-            }
+                "displayedRangeLengthMin":5,
+                "displayedRangeLengthMax":15
+            }]
         }
     ]
 }

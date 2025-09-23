@@ -9,23 +9,30 @@ Data {
     objective: qsTr("Number to find between 1 and 7.")
     difficulty: 2
     data: [
-        {   "title": objective,
-            "rules": {
-                "nbOfQuestions": 10,
+        {
+            "title": objective,
+            "rules": [{
+                "nbOfQuestions": 2,
                 "fitLimits": true,
-                "range": [1, 7],
+                "rangeMin": 1,
+                "rangeMax": 7,
                 "steps": [1],
-                "segments": []
-            }
+                "displayedRangeLengthMin": 0,
+                "displayedRangeLengthMax": 0
+            }]
         },
-        {   "title": objective,
-            "rules": {
-                "nbOfQuestions": 10,
+        {
+            "title": objective,
+            "rules": [{
+                "dataType":"random",
+                "nbOfQuestions": 2,
                 "fitLimits": false,
-                "range": [1,7],
+                "rangeMin": 1,
+                "rangeMax": 7,
                 "steps": [1],
-                "segments": [4, 6]
-            }
+                "displayedRangeLengthMin": 4,
+                "displayedRangeLengthMax": 6
+            }]
         }
     ]
 }
