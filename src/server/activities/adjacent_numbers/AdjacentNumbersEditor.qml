@@ -25,15 +25,14 @@ DatasetEditorBase {
     ListModel {
         id: mainPrototype
         property bool multiple: false
-        // TODO: fix FieldEdit to store int for boundedDecimal entries instead of strings, and add a way to store arrays of int (maybe with new int_array component?)...
         ListElement { name: "randomSubLevels";   label: qsTr("Random start numbers");  type: "boolean";        def: "true" }
         ListElement { name: "numberRandomLevel"; label: qsTr("Sublevels");            type: "boundedDecimal"; def: "5";  decimalRange: '[1,10]';      stepSize: 1; decimals: 0 }
-        ListElement { name: "fixedLevels";       label: qsTr("Start numbers");        type: "string_array";   def: '["0"]' }
+        ListElement { name: "fixedLevels";       label: qsTr("Start numbers");        type: "number_array";   def: '["0"]' }
         ListElement { name: "lowerBound";        label: qsTr("Minimum start number"); type: "boundedDecimal"; def: "0";  decimalRange: '[-10000, 10000]'; stepSize: 1; decimals: 0 }
         ListElement { name: "upperBound";        label: qsTr("Maximum start number"); type: "boundedDecimal"; def: "10"; decimalRange: '[-10000, 10000]'; stepSize: 1; decimals: 0 }
         ListElement { name: "step";              label: qsTr("Step between numbers"); type: "boundedDecimal"; def: "1";  decimalRange: '[1,1000]'; stepSize: 1; decimals: 0 }
         ListElement { name: "numberShown";       label: qsTr("Sequence length");      type: "boundedDecimal"; def: "3";  decimalRange: '[3,6]'; stepSize: 1; decimals: 0 }
-        ListElement { name: "indicesToGuess";    label: qsTr("Position of missing numbers"); type: "string_array"; def: '["0"]' }
+        ListElement { name: "indicesToGuess";    label: qsTr("Position of missing numbers"); type: "number_array"; def: '["0"]' }
         ListElement { name: "numberPropositions"; label: qsTr("Proposed numbers");    type: "boundedDecimal"; def: "3";  decimalRange: '[2,7]'; stepSize: 1; decimals: 0 }
     }
 
