@@ -105,7 +105,6 @@ DatasetEditorBase {
     readonly property string indicesNotInRange: ("<ul><li>") +
         qsTr('"Position of missing numbers" contains invalid numbers.') + ("</li></ul>")
 
-    // TODO: update function when values are proper numbers and arrays instead of strings...
     function validateDataset() {
         var errorMessage = ""
         var currentDataset = editor.mainModel.get(0)
@@ -148,14 +147,14 @@ DatasetEditorBase {
             }
         }
         // Check that "Position of missing numbers" is not greater than "Sequence length" - 2
-        if(indicesToGuess.length > Number(currentDataset.numberShown) - 2) {
+        if(indicesToGuess.length > currentDataset.numberShown - 2) {
             errorMessage += indicesTooLong;
             isValid = false;
         }
         // Check that each index in "Position of missing numbers" is between 0 and ("Sequence length" - 1)
-        var maxIndexValue = Number(currentDataset.numberShown) - 1;
+        var maxIndexValue = currentDataset.numberShown - 1;
         for(var i = 0; i < indicesToGuess.length; i++) {
-            var indiceNumber = Number(indicesToGuess[i]);
+            var indiceNumber = indicesToGuess[i];
             if(indiceNumber < 0 || indiceNumber > maxIndexValue) {
                 errorMessage += indicesNotInRange;
                 isValid = false;
