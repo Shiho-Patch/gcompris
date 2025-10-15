@@ -57,10 +57,12 @@ ActivityBase {
             property alias rulerModel: rulerModel
             property alias leftLimit: leftLimit
             property alias rightLimit: rightLimit
+            property alias boxText: boxText
             property string answer: ""
             property alias errorRectangle: errorRectangle
             property bool buttonsBlocked: false
             property int segmentThickness: GCStyle.thinBorder
+            property int denominator: 1
         }
 
         onStart: { Activity.start(items, activity.activityMode) }
@@ -287,6 +289,16 @@ ActivityBase {
             ListElement { label: "<<";  key: Qt.Key_Backspace }
             ListElement { label: "0";  key: Qt.Key_0 }
             ListElement { label: "C";  key: Qt.Key_Delete }
+
+            Component.onCompleted: {
+                // The decimal point needs to be added separately as we cannot call functions in a ListElement
+                var decimalPoint = Qt.locale(ApplicationInfo.localeShort).decimalPoint;
+                // Arabic has a special decimal point but as we are displaying arabic numbers as Hebrew numbers, we use the . as separator
+                if(ApplicationInfo.localeShort == "ar") {
+                    decimalPoint = ".";
+                }
+                padModel.append({ "label": decimalPoint, "key": Qt.Key_Period })
+            }
         }
 
         Row {
@@ -332,6 +344,7 @@ ActivityBase {
                 anchors.verticalCenter: leftButton.verticalCenter
                 visible: (activity.activityMode === "number2tick")
                 GCText {
+                    id: boxText
                     anchors.centerIn: parent
                     width: parent.width - GCStyle.baseMargins
                     height: parent.height - GCStyle.baseMargins
@@ -339,7 +352,14 @@ ActivityBase {
                     verticalAlignment: Text.AlignVCenter
                     fontSizeMode: Text.Fit
                     fontSize: mediumSize
-                    text: items.answer
+                    text: {
+                        if(items.denominator == 1) {
+                            return items.answer
+                        }
+                        else {
+                            return Activity.longInt(Number(items.answer) / items.denominator)
+                        }
+                    }
                 }
             }
 
