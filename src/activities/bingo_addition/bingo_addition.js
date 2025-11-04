@@ -52,6 +52,12 @@ function askQuestion() {
     case 1:
         buildSubtraction(number)
         break
+    case 2:
+        buildMultiplication(number)
+        break
+    case 3:
+        buildDivision(number)
+        break
     }
 }
 
@@ -65,6 +71,38 @@ function buildSubtraction(num) {
     items.theQuestion = `${remainder + num} - ${remainder} = ?` // ${num}`
 }
 
+function buildMultiplication(num) {
+    var factors = Core.shuffle(primeFactorization(num))
+    var spliceIndex = randRange(1, factors.length - 1)
+    var firsts = factors.splice(1, spliceIndex)     // Split factors in two groups
+    // console.log(firsts, factors)
+    if (firsts.length < 1)                          // firsts can't be empty
+        firsts = [ 1 ]
+    var multiplier = 1
+    var multiplicand = 1
+    while (firsts.length)                           // Multiply all elements of firsts
+        multiplier *= firsts.pop()
+    while (factors.length)                          // Multiply all elements of factors
+        multiplicand *= factors.pop()
+    items.theQuestion = `${multiplier} × ${multiplicand} = ?`   // ${num}`
+}
+
+function buildDivision(num) {
+    var multiplier = randRange(1, 9)
+    items.theQuestion = `${multiplier * num} ÷ ${multiplier} = ?` // ${num}`
+}
+
+function initAddition() {
+    for (var i = 0; i < 25; i++) {
+        items.cellModel.append(
+                    {   value_: randRange(2, 18),
+                        found_: false,
+                        failed_: false
+                    })
+        cellsList.push(i)
+    }
+}
+
 function initSubtraction() {
     for (var i = 0; i < 25; i++) {
         items.cellModel.append(
@@ -76,10 +114,21 @@ function initSubtraction() {
     }
 }
 
-function initAddition() {
+function initMultiplication() {
     for (var i = 0; i < 25; i++) {
         items.cellModel.append(
-                    {   value_: randRange(2, 18),
+                    {   value_: randRange(1, 9) * randRange(1, 9),
+                        found_: false,
+                        failed_: false
+                    })
+        cellsList.push(i)
+    }
+}
+
+function initDivision() {
+    for (var i = 0; i < 25; i++) {
+        items.cellModel.append(
+                    {   value_: randRange(1, 9),
                         found_: false,
                         failed_: false
                     })
@@ -97,5 +146,33 @@ function initGrid() {
     case 1:
         initSubtraction()
         break
+    case 2:
+        initMultiplication()
+        break
+    case 3:
+        initDivision()
+        break
     }
+}
+
+function primeFactorization(n) {
+    if (n < 2) return [];
+
+    const factors = [];
+    let divisor = 2;
+
+    while (divisor * divisor <= n) {
+        if (n % divisor === 0) {
+            factors.push(divisor);
+            n /= divisor;
+        } else {
+            divisor++;
+        }
+    }
+
+    if (n > 1) {
+        factors.push(n);
+    }
+
+    return factors;
 }

@@ -39,7 +39,7 @@ ActivityBase {
             property alias cellModel: cellModel
             property alias theQuestion: theQuestion.text
 
-            property int mode: 0        // 0 addition, 1 subtraction, 2 multiplication, 3 division (not implemented yet)
+            property int mode: 3        // 0 addition, 1 subtraction, 2 multiplication, 3 division
             property real cellSize: (activityBackground.height - bar.height) / 7
             property int currentCell: 0
         }
@@ -86,6 +86,12 @@ ActivityBase {
                                                case 1:
                                                Activity.buildSubtraction(value_)
                                                break
+                                               case 2:
+                                               Activity.buildMultiplication(value_)
+                                               break
+                                               case 3:
+                                               Activity.buildDivision(value_)
+                                               break
                                            }
                                            if (mouse.button === Qt.RightButton)
                                            failed = true
@@ -118,10 +124,11 @@ ActivityBase {
         ComboBox {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            model: [ "Addition", "Subtraction"]
+            model: [ qsTr("Addition"), qsTr("Subtraction"), qsTr("Multiplication"), qsTr("Division")]
+            currentIndex: items.mode
             onCurrentIndexChanged: {
                 items.mode = currentIndex
-                Activity.initLevel()    // Trigger en js error, but wil be removed soon
+                Activity.initLevel()    // Trigger en js error, but will be removed soon
             }
         }
 
