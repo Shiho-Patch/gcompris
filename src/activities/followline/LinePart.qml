@@ -49,7 +49,7 @@ Item {
             enabled: !ApplicationInfo.isMobile
             hoverEnabled: !Activity.items.inputBlocked
             onEntered: {
-                if(Activity.items.currentLock <= part.index && !Activity.movedOut) {
+                if(part.index - Activity.items.currentLock <= 5 && !Activity.movedOut) {
                     Activity.items.currentLock = part.index
                     if(Activity.items.currentLock >= Activity.items.lastLock) {
                         Activity.items.waterSound.play()
