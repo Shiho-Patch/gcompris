@@ -445,6 +445,9 @@ Popup {
                     activeFocusOnTab: true
                     focus: true
                     defaultText: ""
+                    // Prevent specific characters in the filename:
+                    // <, :, ", /, >, |, ?, *, \, ', [, ], + 
+                    validator: RegularExpressionValidator { regularExpression: /^[^<:"\/>|?\*\\'\[\]\+]*/ }
                 }
 
                 UnderlinedTextInput {
