@@ -38,9 +38,11 @@ ActivityBase {
 
             property alias cellModel: cellModel
             property alias theQuestion: theQuestion.text
+            property alias board: board
 
             property int mode: 0        // 0 addition, 1 subtraction, 2 multiplication, 3 division
-            property real cellSize: (activityBackground.height - bar.height) / 7
+            property int boardSize: 5
+            property real cellSize: (activityBackground.height - bar.height) / (boardSize + 2)
             property int indexCellList: 0
         }
 
@@ -57,17 +59,19 @@ ActivityBase {
             Grid {
                 id: board
                 Layout.alignment: Qt.AlignHCenter
-                columns: 5
+                columns: items.boardSize
+                rows: items.boardSize
                 spacing: 2
                 Repeater {
                     model: cellModel
                     Rectangle {
                         property bool found: found_
                         property bool failed: failed_
+                        property bool flash: flash_
                         width: items.cellSize
                         height: items.cellSize
-                        color: found ? "burlywood" : failed ? "lightslategray" : "beige"
-                        radius: 4
+                        color: flash ? "yellow" : failed ? "lightslategray" : found ? "burlywood" :  "beige"
+                        radius: 5
                         GCText {
                             anchors.fill: parent
                             anchors.centerIn: parent
@@ -78,7 +82,7 @@ ActivityBase {
                         MouseArea {
                             anchors.fill: parent
                             acceptedButtons: Qt.LeftButton | Qt.RightButton
-                            enabled: !found_ && !failed_
+                            enabled: !found && !failed && !flash
                             onClicked: Activity.checkAnswer(index, value_)
                         }
                     }
@@ -91,13 +95,18 @@ ActivityBase {
                 Layout.preferredHeight: board.height
                 color: "beige"
                 radius: 5
-                ColumnLayout {
+                Column {
+                    anchors.fill: parent
+                    anchors.centerIn: parent
                     GCText {
+                        width: parent.width
+                        horizontalAlignment: Text.AlignHCenter
                         text: "The question is"
                     }
                     GCText {
                         id: theQuestion
-                        Layout.alignment: Qt.AlignHCenter
+                        width: parent.width
+                        horizontalAlignment: Text.AlignHCenter
                     }
                 }
             }
@@ -114,7 +123,6 @@ ActivityBase {
                 Activity.initLevel()    // Trigger en js error, but will be removed soon
             }
         }
-
 
         DialogHelp {
             id: dialogHelp
@@ -135,7 +143,11 @@ ActivityBase {
 
         Bonus {
             id: bonus
-            Component.onCompleted: win.connect(Activity.nextLevel)
+            interval: 2000
+            Component.onCompleted: {
+                win.connect(Activity.nextLevel)
+                loose.connect(Activity.initLevel)
+            }
         }
     }
 

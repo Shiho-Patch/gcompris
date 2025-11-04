@@ -11,6 +11,7 @@
 var numberOfLevel = 4
 var items
 var cellsList = []  // Array of not found indexes in cellModel
+var impossible = false
 
 function start(items_) {
     items = items_;
@@ -23,6 +24,8 @@ function stop() {
 }
 
 function initLevel() {
+    items.board.enabled = true
+    impossible = false
     initGrid()
     askQuestion()
 }
@@ -61,6 +64,63 @@ function askQuestion() {
     }
 }
 
+function checkCompleted() {
+    var completed = false
+    var diag1OK = true
+    var diag2OK = true
+    var deadRowCount = 0
+    var deadColCount = 0
+    var diag1Dead = false
+    var diag2Dead = false
+    // check if a row or a column is completed
+    for (var row = 0; row < items.boardSize; row++) {
+        var rowDead = false     // a row is dead if one cell failed
+        var colDead = false     // a column is dead if one cell failed
+        var rowOK = true
+        var colOK = true
+        diag1OK = diag1OK && items.cellModel.get(row * items.boardSize + row).found_            // check diagonals on the fly
+        diag2OK = diag2OK && items.cellModel.get((row + 1) * items.boardSize - row - 1).found_
+
+        diag1Dead = diag1Dead || items.cellModel.get(row * items.boardSize + row).failed_
+        diag2Dead = diag2Dead || items.cellModel.get((row + 1) * items.boardSize - row - 1).failed_
+
+        for (var col = 0; col < items.boardSize; col++) {   // check rows and columns together
+            rowOK = rowOK && items.cellModel.get(row * items.boardSize + col).found_
+            colOK = colOK && items.cellModel.get(col * items.boardSize + row).found_
+            rowDead = rowDead || items.cellModel.get(row * items.boardSize + col).failed_
+            colDead = colDead || items.cellModel.get(col * items.boardSize + row).failed_
+        }
+        if (rowDead)
+            deadRowCount++
+        if (colDead)
+            deadColCount++
+        // if a row or a column is completed, flash the numbers
+        for (col = 0; col < items.boardSize; col++) {
+            if (rowOK)
+                items.cellModel.setProperty(row * items.boardSize + col, "flash_", true)
+            if (colOK)
+                items.cellModel.setProperty(col * items.boardSize + row, "flash_", true)
+        }
+        completed = completed || rowOK || colOK
+    }
+    // if a diagonal is completed, flash the numbers
+    if (diag1OK)
+        for (row = 0; row < items.boardSize; row++)
+            items.cellModel.setProperty(row * items.boardSize + row, "flash_", true)
+    if (diag2OK)
+        for (row = 0; row < items.boardSize; row++)
+            items.cellModel.setProperty((row + 1) * items.boardSize - row - 1, "flash_", true)
+
+    console.log(deadRowCount, deadColCount, diag1Dead, diag2Dead)
+    if ((deadRowCount === items.boardSize) && (deadColCount === items.boardSize) && diag1Dead && diag2Dead) {
+        impossible = true
+        return true
+    }
+
+    completed = completed || diag1OK || diag2OK
+    return completed
+}
+
 function checkAnswer(idx, value) {
     var number = items.cellModel.get(cellsList[items.indexCellList]).value_
     if (number === value)
@@ -73,9 +133,18 @@ function checkAnswer(idx, value) {
       cellsList.splice(index, 1)
     }
 
-    // cellsList.splice(idx, 1)
-    console.log(idx, cellsList)
-    askQuestion()
+    // console.log(idx, cellsList)
+    if (checkCompleted()) {
+        items.board.enabled = false
+        if (impossible) {
+            items.bonus.bad("sun")
+            items.board.opacity = 0.5
+        } else {
+            items.bonus.good("sun")
+        }
+    } else {
+        askQuestion()
+    }
 }
 
 function buildAddition(num) {
@@ -110,44 +179,48 @@ function buildDivision(num) {
 }
 
 function initAddition() {
-    for (var i = 0; i < 25; i++) {
+    for (var i = 0; i < items.boardSize * items.boardSize; i++) {
         items.cellModel.append(
                     {   value_: randRange(2, 18),
                         found_: false,
-                        failed_: false
+                        failed_: false,
+                        flash_: false
                     })
         cellsList.push(i)
     }
 }
 
 function initSubtraction() {
-    for (var i = 0; i < 25; i++) {
+    for (var i = 0; i < items.boardSize * items.boardSize; i++) {
         items.cellModel.append(
                     {   value_: randRange(1, 9),
                         found_: false,
-                        failed_: false
+                        failed_: false,
+                        flash_: false
                     })
         cellsList.push(i)
     }
 }
 
 function initMultiplication() {
-    for (var i = 0; i < 25; i++) {
+    for (var i = 0; i < items.boardSize * items.boardSize; i++) {
         items.cellModel.append(
                     {   value_: randRange(1, 9) * randRange(1, 9),
                         found_: false,
-                        failed_: false
+                        failed_: false,
+                        flash_: false
                     })
         cellsList.push(i)
     }
 }
 
 function initDivision() {
-    for (var i = 0; i < 25; i++) {
+    for (var i = 0; i < items.boardSize * items.boardSize; i++) {
         items.cellModel.append(
                     {   value_: randRange(1, 9),
                         found_: false,
-                        failed_: false
+                        failed_: false,
+                        flash_: false
                     })
         cellsList.push(i)
     }
