@@ -39,9 +39,9 @@ ActivityBase {
             property alias cellModel: cellModel
             property alias theQuestion: theQuestion.text
 
-            property int mode: 3        // 0 addition, 1 subtraction, 2 multiplication, 3 division
+            property int mode: 0        // 0 addition, 1 subtraction, 2 multiplication, 3 division
             property real cellSize: (activityBackground.height - bar.height) / 7
-            property int currentCell: 0
+            property int indexCellList: 0
         }
 
         onStart: { Activity.start(items) }
@@ -53,20 +53,20 @@ ActivityBase {
             anchors.fill: parent
             anchors.topMargin: 20
             anchors.bottomMargin:  bar.height + 20
+
             Grid {
                 id: board
                 Layout.alignment: Qt.AlignHCenter
                 columns: 5
                 spacing: 2
                 Repeater {
-                    // model: 25
                     model: cellModel
                     Rectangle {
                         property bool found: found_
                         property bool failed: failed_
                         width: items.cellSize
                         height: items.cellSize
-                        color: found ? "burlywood" : failed ? "black" : "beige"
+                        color: found ? "burlywood" : failed ? "lightslategray" : "beige"
                         radius: 4
                         GCText {
                             anchors.fill: parent
@@ -78,30 +78,13 @@ ActivityBase {
                         MouseArea {
                             anchors.fill: parent
                             acceptedButtons: Qt.LeftButton | Qt.RightButton
-                            onClicked: (mouse) => {
-                                           switch (items.mode) {
-                                               case 0:
-                                               Activity.buildAddition(value_)
-                                               break
-                                               case 1:
-                                               Activity.buildSubtraction(value_)
-                                               break
-                                               case 2:
-                                               Activity.buildMultiplication(value_)
-                                               break
-                                               case 3:
-                                               Activity.buildDivision(value_)
-                                               break
-                                           }
-                                           if (mouse.button === Qt.RightButton)
-                                           failed = true
-                                           else
-                                           found = true
-                                       }
+                            enabled: !found_ && !failed_
+                            onClicked: Activity.checkAnswer(index, value_)
                         }
                     }
                 }
             }
+
             Rectangle {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.preferredWidth: 3 * board.width / 4

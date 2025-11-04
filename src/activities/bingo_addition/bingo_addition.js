@@ -41,10 +41,10 @@ function previousLevel() {
 function randRange(min, max) { return min + Math.floor(Math.random() * (max - min + 1)) }
 
 function askQuestion() {
-    items.currentCell = randRange(0, cellsList.length - 1)
-    items.cellModel.setProperty(items.currentCell, "found_", true)
+    items.indexCellList = randRange(0, cellsList.length - 1)
+    // items.cellModel.setProperty(items.indexCellList, "found_", true)
 
-    var number = items.cellModel.get(items.currentCell).value_
+    var number = items.cellModel.get(cellsList[items.indexCellList]).value_
     switch(items.mode) {
     case 0:
         buildAddition(number)
@@ -59,6 +59,23 @@ function askQuestion() {
         buildDivision(number)
         break
     }
+}
+
+function checkAnswer(idx, value) {
+    var number = items.cellModel.get(cellsList[items.indexCellList]).value_
+    if (number === value)
+        items.cellModel.setProperty(idx, "found_", true)
+    else
+        items.cellModel.setProperty(idx, "failed_", true)
+
+    const index = cellsList.indexOf(idx)
+    if (index > -1) {
+      cellsList.splice(index, 1)
+    }
+
+    // cellsList.splice(idx, 1)
+    console.log(idx, cellsList)
+    askQuestion()
 }
 
 function buildAddition(num) {
@@ -156,23 +173,23 @@ function initGrid() {
 }
 
 function primeFactorization(n) {
-    if (n < 2) return [];
+    if (n < 2) return []
 
-    const factors = [];
-    let divisor = 2;
+    const factors = []
+    let divisor = 2
 
     while (divisor * divisor <= n) {
         if (n % divisor === 0) {
-            factors.push(divisor);
-            n /= divisor;
+            factors.push(divisor)
+            n /= divisor
         } else {
-            divisor++;
+            divisor++
         }
     }
 
     if (n > 1) {
-        factors.push(n);
+        factors.push(n)
     }
 
-    return factors;
+    return factors
 }
