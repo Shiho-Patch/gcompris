@@ -35,10 +35,15 @@ ActivityBase {
             property alias activityBackground: activityBackground
             property int currentLevel: activity.currentLevel
             property alias bonus: bonus
+            property var levels: activity.datasets
+            property int subLevelCount: 0
+            property int currentSubLevel: 0
 
             property alias cellModel: cellModel
             property alias theQuestion: theQuestion.text
             property alias board: board
+            property alias goodAnswerSound: goodAnswerSound
+            property alias badAnswerSound: badAnswerSound
 
             property int mode: 0        // 0 addition, 1 subtraction, 2 multiplication, 3 division
             property int boardSize: 5
@@ -48,6 +53,16 @@ ActivityBase {
 
         onStart: { Activity.start(items) }
         onStop: { Activity.stop() }
+
+        GCSoundEffect {
+            id: goodAnswerSound
+            source: "qrc:/gcompris/src/core/resource/sounds/completetask.wav"
+        }
+
+        GCSoundEffect {
+            id: badAnswerSound
+            source: "qrc:/gcompris/src/core/resource/sounds/crash.wav"
+        }
 
         ListModel { id: cellModel }
 
@@ -116,17 +131,32 @@ ActivityBase {
         ComboBox {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
+            anchors.margins: 5
             model: [ qsTr("Addition"), qsTr("Subtraction"), qsTr("Multiplication"), qsTr("Division")]
             currentIndex: items.mode
             onCurrentIndexChanged: {
                 items.mode = currentIndex
-                Activity.initLevel()    // Trigger en js error, but will be removed soon
+                // Activity.initLevel()    // Trigger en js error, but will be removed soon
             }
         }
 
         DialogHelp {
             id: dialogHelp
             onClose: home()
+        }
+
+        Score {
+            id: score
+            numberOfSubLevels: items.subLevelCount
+            currentSubLevel: items.currentSubLevel
+            anchors.top: undefined
+            anchors.bottom: activityBackground.bottom
+            anchors.bottomMargin: bar.height * 1.5
+            anchors.right: activityBackground.right
+            anchors.rightMargin: GCStyle.baseMargins
+            onStop: {
+                Activity.nextSubLevel()
+            }
         }
 
         Bar {

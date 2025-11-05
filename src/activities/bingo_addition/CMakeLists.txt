@@ -8,5 +8,5 @@ GCOMPRIS_ADD_RESOURCE(activities/bingo_addition
   *.js
   RESOURCES
   *.svg
-  resource/*
+  resource/*/*
 )

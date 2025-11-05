@@ -26,6 +26,9 @@ function stop() {
 function initLevel() {
     items.board.enabled = true
     impossible = false
+    items.cellModel.clear()
+    items.boardSize = items.levels[items.currentLevel].boardSize
+    items.subLevelCount = items.levels[items.currentLevel].nbSubLevel
     initGrid()
     askQuestion()
 }
@@ -137,9 +140,11 @@ function checkAnswer(idx, value) {
     if (checkCompleted()) {
         items.board.enabled = false
         if (impossible) {
-            items.bonus.bad("sun")
+            items.badAnswerSound.play()
             items.board.opacity = 0.5
+            items.bonus.bad("sun")
         } else {
+            items.goodAnswerSound.play()
             items.bonus.good("sun")
         }
     } else {
@@ -149,12 +154,12 @@ function checkAnswer(idx, value) {
 
 function buildAddition(num) {
     var remainder = randRange(1, num - 1)
-    items.theQuestion = `${remainder} + ${num - remainder} = ?` // ${num}`
+    items.theQuestion = `${remainder} + ${num - remainder} =`
 }
 
 function buildSubtraction(num) {
     var remainder = randRange(num + 1, num + 10)
-    items.theQuestion = `${remainder + num} - ${remainder} = ?` // ${num}`
+    items.theQuestion = `${remainder + num} - ${remainder} =`
 }
 
 function buildMultiplication(num) {
@@ -170,12 +175,12 @@ function buildMultiplication(num) {
         multiplier *= firsts.pop()
     while (factors.length)                          // Multiply all elements of factors
         multiplicand *= factors.pop()
-    items.theQuestion = `${multiplier} × ${multiplicand} = ?`   // ${num}`
+    items.theQuestion = `${multiplier} × ${multiplicand} =`
 }
 
 function buildDivision(num) {
     var multiplier = randRange(1, 9)
-    items.theQuestion = `${multiplier * num} ÷ ${multiplier} = ?` // ${num}`
+    items.theQuestion = `${multiplier * num} ÷ ${multiplier} =`
 }
 
 function initAddition() {

@@ -24,4 +24,5 @@ ActivityInfo {
   credit: ""
   section: "math arithmetic"
   createdInVersion: 250101
+  levels: ["1", "2", "3", "4"]
 }
