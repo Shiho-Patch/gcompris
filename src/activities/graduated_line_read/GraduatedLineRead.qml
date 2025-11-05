@@ -290,6 +290,7 @@ ActivityBase {
             ListElement { label: "<<";  key: Qt.Key_Backspace }
             ListElement { label: "0";  key: Qt.Key_0 }
             ListElement { label: "C";  key: Qt.Key_Delete }
+            ListElement { label: "./,";  key: Qt.Key_Period }
         }
 
         Row {
@@ -343,7 +344,23 @@ ActivityBase {
                     verticalAlignment: Text.AlignVCenter
                     fontSizeMode: Text.Fit
                     fontSize: mediumSize
-                    text: items.denominator == 1 ? items.answer : items.useFractions ? items.answer + " / " + items.denominator : Number(items.answer) / items.denominator
+                    text: {
+                        if(items.denominator == 1) {
+                            return items.answer
+                        }
+                        else if (items.useFractions) {
+                            print(items.answer, items.denominator, items.answer % items.denominator)
+                            if(items.answer % items.denominator == 0) {
+                                return items.answer / items.denominator
+                            }
+                            else {
+                                 return Number(items.answer) + " / " + items.denominator
+                           }
+                        }
+                        else {
+                            return Number(items.answer) / items.denominator
+                        }
+                    }
                 }
             }
 
