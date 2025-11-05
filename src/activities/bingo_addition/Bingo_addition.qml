@@ -44,6 +44,7 @@ ActivityBase {
             property alias board: board
             property alias goodAnswerSound: goodAnswerSound
             property alias badAnswerSound: badAnswerSound
+            property alias score: score
 
             property int mode: 0        // 0 addition, 1 subtraction, 2 multiplication, 3 division
             property int boardSize: 5
@@ -66,7 +67,7 @@ ActivityBase {
 
         ListModel { id: cellModel }
 
-        RowLayout {
+        ColumnLayout {
             anchors.fill: parent
             anchors.topMargin: 20
             anchors.bottomMargin:  bar.height + 20
@@ -102,27 +103,31 @@ ActivityBase {
                         }
                     }
                 }
+                SequentialAnimation {
+                    id: errorAnimation
+                    running: false
+                    NumberAnimation { target: board; property: "scale"; to: 0.9; duration: 600 }
+                    PauseAnimation { duration: 200 }
+                    NumberAnimation { target: board; property: "scale"; to: 1.0; duration: 600 }
+                    ScriptAction { script: Activity.initLevel() }
+                }
+                function startAnimation() {
+                    errorAnimation.restart();
+                }
             }
 
             Rectangle {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.preferredWidth: 3 * board.width / 4
-                Layout.preferredHeight: board.height
+                Layout.preferredHeight: items.cellSize
                 color: "beige"
                 radius: 5
-                Column {
+                GCText {
+                    id: theQuestion
                     anchors.fill: parent
                     anchors.centerIn: parent
-                    GCText {
-                        width: parent.width
-                        horizontalAlignment: Text.AlignHCenter
-                        text: "The question is"
-                    }
-                    GCText {
-                        id: theQuestion
-                        width: parent.width
-                        horizontalAlignment: Text.AlignHCenter
-                    }
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
                 }
             }
         }
@@ -145,6 +150,24 @@ ActivityBase {
             onClose: home()
         }
 
+        DialogChooseLevel {
+            id: dialogActivityConfig
+            currentActivity: activity.activityInfo
+
+            onSaveData: {
+                levelFolder = dialogActivityConfig.chosenLevels
+                currentActivity.currentLevels = dialogActivityConfig.chosenLevels
+                ApplicationSettings.setCurrentLevels(currentActivity.name, dialogActivityConfig.chosenLevels)
+            }
+            onClose: {
+                home()
+            }
+            onStartActivity: {
+                activityBackground.stop()
+                activityBackground.start()
+            }
+        }
+
         Score {
             id: score
             numberOfSubLevels: items.subLevelCount
@@ -154,26 +177,24 @@ ActivityBase {
             anchors.bottomMargin: bar.height * 1.5
             anchors.right: activityBackground.right
             anchors.rightMargin: GCStyle.baseMargins
-            onStop: {
-                Activity.nextSubLevel()
-            }
+            onStop: Activity.nextSubLevel()
         }
 
         Bar {
             id: bar
             level: items.currentLevel + 1
-            content: BarEnumContent { value: help | home | level }
+            content: BarEnumContent { value: help | home | level | activityConfig }
             onHelpClicked: {
                 displayDialog(dialogHelp)
             }
             onPreviousLevelClicked: Activity.previousLevel()
             onNextLevelClicked: Activity.nextLevel()
             onHomeClicked: activity.home()
+            onActivityConfigClicked: displayDialog(dialogActivityConfig)
         }
 
         Bonus {
             id: bonus
-            interval: 2000
             Component.onCompleted: {
                 win.connect(Activity.nextLevel)
                 loose.connect(Activity.initLevel)

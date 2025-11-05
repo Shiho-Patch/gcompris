@@ -11,16 +11,17 @@ ActivityInfo {
   icon: "bingo_addition/be.root.svg"
   author: "Bruno Anselme &lt;be.root@free.fr&gt;"
   //: Activity title
-  title: qsTr("Bingo addition activity")
+  title: qsTr("Bingo addition")
   //: Help title
-  description: qsTr("")
+  description: qsTr("Fill in a row, column or diagonal of the board by clicking on the result of the requested additions.")
   //intro: "put here in comment the text for the intro voice"
   //: Help goal
-  goal: qsTr("")
+  goal: qsTr("Review of additions.")
   //: Help prerequisite
   prerequisite: ""
   //: Help manual
-  manual: qsTr("")
+  manual: qsTr("Click on the result of the requested addition.") + ("<br>") +
+          qsTr("If there is an error, the box is disabled. It can no longer be used to fill in a row or column.")
   credit: ""
   section: "math arithmetic"
   createdInVersion: 250101

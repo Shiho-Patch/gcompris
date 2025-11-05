@@ -25,6 +25,7 @@ function stop() {
 
 function initLevel() {
     items.board.enabled = true
+    items.board.opacity = 1.0
     impossible = false
     items.cellModel.clear()
     items.boardSize = items.levels[items.currentLevel].boardSize
@@ -34,6 +35,7 @@ function initLevel() {
 }
 
 function nextLevel() {
+    items.currentSubLevel = 0
     items.currentLevel = Core.getNextLevel(items.currentLevel, numberOfLevel);
     initLevel();
 }
@@ -41,6 +43,15 @@ function nextLevel() {
 function previousLevel() {
     items.currentLevel = Core.getPreviousLevel(items.currentLevel, numberOfLevel);
     initLevel();
+}
+
+function nextSubLevel() {
+    items.currentSubLevel++
+    if (items.currentSubLevel >= items.levels[items.currentLevel].nbSubLevel) {
+        items.bonus.good("flower")
+    } else {
+        initLevel()
+    }
 }
 
 // returns a number between min and max inclusive
@@ -114,7 +125,7 @@ function checkCompleted() {
         for (row = 0; row < items.boardSize; row++)
             items.cellModel.setProperty((row + 1) * items.boardSize - row - 1, "flash_", true)
 
-    console.log(deadRowCount, deadColCount, diag1Dead, diag2Dead)
+    // console.log(deadRowCount, deadColCount, diag1Dead, diag2Dead)
     if ((deadRowCount === items.boardSize) && (deadColCount === items.boardSize) && diag1Dead && diag2Dead) {
         impossible = true
         return true
@@ -142,10 +153,11 @@ function checkAnswer(idx, value) {
         if (impossible) {
             items.badAnswerSound.play()
             items.board.opacity = 0.5
-            items.bonus.bad("sun")
+            // items.bonus.bad("flower")
+            items.board.startAnimation()
         } else {
+            items.score.playWinAnimation()
             items.goodAnswerSound.play()
-            items.bonus.good("sun")
         }
     } else {
         askQuestion()
@@ -186,7 +198,7 @@ function buildDivision(num) {
 function initAddition() {
     for (var i = 0; i < items.boardSize * items.boardSize; i++) {
         items.cellModel.append(
-                    {   value_: randRange(2, 18),
+                    {   value_: randRange(items.levels[items.currentLevel].rangeMin, items.levels[items.currentLevel].rangeMax),
                         found_: false,
                         failed_: false,
                         flash_: false

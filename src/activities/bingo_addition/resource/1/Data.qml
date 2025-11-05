@@ -9,12 +9,13 @@
 import core 1.0
 
 Data {
-    objective: qsTr("Fill a row or a column with good answers.")
+    objective: qsTr("Addition with numbers between 1 and 9. Small board.")
     difficulty: 1
     data: [
-        {   "title": objective,
-            "nbSubLevel": 5,
-            "boardSize": 3
+        {   "nbSubLevel": 5,
+            "boardSize": 4,
+            "rangeMin": 2,
+            "rangeMax": 18
         }
     ]
 }
