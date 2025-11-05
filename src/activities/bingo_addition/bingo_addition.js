@@ -30,6 +30,7 @@ function initLevel() {
     items.cellModel.clear()
     items.boardSize = items.levels[items.currentLevel].boardSize
     items.subLevelCount = items.levels[items.currentLevel].nbSubLevel
+    items.duration = items.levels[items.currentLevel].duration
     initGrid()
     askQuestion()
 }
@@ -76,6 +77,8 @@ function askQuestion() {
         buildDivision(number)
         break
     }
+    items.progressBar.value = 0
+    items.progressTimer.restart()
 }
 
 function checkCompleted() {
@@ -143,9 +146,8 @@ function checkAnswer(idx, value) {
         items.cellModel.setProperty(idx, "failed_", true)
 
     const index = cellsList.indexOf(idx)
-    if (index > -1) {
+    if (index > -1)
       cellsList.splice(index, 1)
-    }
 
     // console.log(idx, cellsList)
     if (checkCompleted()) {
@@ -153,12 +155,28 @@ function checkAnswer(idx, value) {
         if (impossible) {
             items.badAnswerSound.play()
             items.board.opacity = 0.5
-            // items.bonus.bad("flower")
             items.board.startAnimation()
         } else {
             items.score.playWinAnimation()
             items.goodAnswerSound.play()
+            items.progressTimer.stop()
         }
+    } else {
+        askQuestion()
+    }
+}
+
+function timedOut() {
+    items.cellModel.setProperty(cellsList[items.indexCellList], "failed_", true)
+    const index = cellsList.indexOf(cellsList[items.indexCellList])
+    if (index > -1)
+      cellsList.splice(index, 1)
+    if (checkCompleted()) {
+        items.board.enabled = false
+        items.badAnswerSound.play()
+        items.board.opacity = 0.5
+        items.board.startAnimation()
+        items.progressTimer.stop()
     } else {
         askQuestion()
     }

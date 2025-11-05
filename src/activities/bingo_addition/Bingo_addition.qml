@@ -45,11 +45,14 @@ ActivityBase {
             property alias goodAnswerSound: goodAnswerSound
             property alias badAnswerSound: badAnswerSound
             property alias score: score
+            property alias progressTimer: progressTimer
+            property alias progressBar: progressBar
 
             property int mode: 0        // 0 addition, 1 subtraction, 2 multiplication, 3 division
             property int boardSize: 5
             property real cellSize: (activityBackground.height - bar.height) / (boardSize + 2)
             property int indexCellList: 0
+            property int duration: 10
         }
 
         onStart: { Activity.start(items) }
@@ -114,6 +117,27 @@ ActivityBase {
                 function startAnimation() {
                     errorAnimation.restart();
                 }
+            }
+
+            Timer {
+                id: progressTimer
+                interval: 100
+                repeat: true
+                onTriggered: {
+                    progressBar.value++
+                    if (progressBar.value === progressBar.to)
+                        Activity.timedOut()
+                }
+            }
+
+            GCProgressBar {
+                id: progressBar
+                Layout.alignment: Qt.AlignHCenter
+                Layout.preferredWidth: 3 * board.width / 4
+                Layout.preferredHeight: items.cellSize / 4
+                from: 0
+                value: 0
+                to: items.duration * 1000 / progressTimer.interval
             }
 
             Rectangle {
