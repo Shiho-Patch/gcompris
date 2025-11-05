@@ -15,20 +15,16 @@ Data {
                 "fitLimits": true,
                 "range": [1, 7],
                 "steps": [1],
-                "segments": [],
-                "denominator": 7,
-                "useFractions": true
+                "segments": []
             }
         },
         {   "title": objective,
             "rules": {
                 "nbOfQuestions": 10,
                 "fitLimits": false,
-                "range": [0,8],
+                "range": [1,7],
                 "steps": [1],
-                "segments": [4, 6],
-                "denominator": 2,
-                "useFractions": false
+                "segments": [4, 6]
             }
         }
     ]

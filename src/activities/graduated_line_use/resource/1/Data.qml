@@ -25,11 +25,9 @@ Data {
             "rules": {
                 "nbOfQuestions": 6,
                 "fitLimits": true,
-                "range": [0,5],
+                "range": [1,5],
                 "steps": [1],
-                "segments": [],
-                "denominator": 4,
-                "useFractions": false
+                "segments": []
             }
         }
     ]
