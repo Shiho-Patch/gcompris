@@ -102,8 +102,20 @@ function buildRuler() {     // Read from exercises with currentSubLevel index
         denominator = items.levels[items.currentLevel].rules.denominator
     }
     if(items.levels[items.currentLevel].rules.useFractions) {
-        items.leftLimit.text = longInt(items.rulerModel.get(min).value_) + " / " + denominator
-        items.rightLimit.text = longInt(items.rulerModel.get(max).value_) + " / " + denominator
+        var leftLimit = longInt(items.rulerModel.get(min).value_)
+        var rightLimit = longInt(items.rulerModel.get(max).value_)
+        if(leftLimit % denominator == 0) {
+            items.leftLimit.text = leftLimit / denominator
+        }
+        else {
+            items.leftLimit.text = leftLimit + " / " + denominator
+        }
+        if(rightLimit % denominator == 0) {
+            items.rightLimit.text = rightLimit / denominator
+        }
+        else {
+            items.rightLimit.text = rightLimit + " / " + denominator
+        }
     }
     else {
         items.leftLimit.text = longInt(items.rulerModel.get(min).value_ / denominator)
