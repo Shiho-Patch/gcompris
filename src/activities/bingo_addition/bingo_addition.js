@@ -10,8 +10,7 @@
 
 var numberOfLevel = 4
 var items
-var cellsList = []  // Array of not found indexes in cellModel
-var impossible = false
+var cellsList = []  // Array of not found nor failed indexes in cellModel
 
 function start(items_) {
     items = items_;
@@ -24,15 +23,14 @@ function stop() {
 }
 
 function initLevel() {
+    items.progressTimer.stop()
     items.board.enabled = true
     items.board.opacity = 1.0
-    impossible = false
     items.cellModel.clear()
     items.boardSize = items.levels[items.currentLevel].boardSize
     items.subLevelCount = items.levels[items.currentLevel].nbSubLevel
     items.duration = items.levels[items.currentLevel].duration
     initGrid()
-    askQuestion()
 }
 
 function nextLevel() {
@@ -59,9 +57,7 @@ function nextSubLevel() {
 function randRange(min, max) { return min + Math.floor(Math.random() * (max - min + 1)) }
 
 function askQuestion() {
-    items.indexCellList = randRange(0, cellsList.length - 1)
-    // items.cellModel.setProperty(items.indexCellList, "found_", true)
-
+    items.indexCellList = randRange(0, cellsList.length - 1)    // choose an index in the remaining not found cells
     var number = items.cellModel.get(cellsList[items.indexCellList]).value_
     switch(items.mode) {
     case 0:
@@ -83,6 +79,7 @@ function askQuestion() {
 
 function checkCompleted() {
     var completed = false
+    var impossible = false
     var diag1OK = true
     var diag2OK = true
     var deadRowCount = 0
@@ -95,11 +92,6 @@ function checkCompleted() {
         var colDead = false     // a column is dead if one cell failed
         var rowOK = true
         var colOK = true
-        diag1OK = diag1OK && items.cellModel.get(row * items.boardSize + row).found_            // check diagonals on the fly
-        diag2OK = diag2OK && items.cellModel.get((row + 1) * items.boardSize - row - 1).found_
-
-        diag1Dead = diag1Dead || items.cellModel.get(row * items.boardSize + row).failed_
-        diag2Dead = diag2Dead || items.cellModel.get((row + 1) * items.boardSize - row - 1).failed_
 
         for (var col = 0; col < items.boardSize; col++) {   // check rows and columns together
             rowOK = rowOK && items.cellModel.get(row * items.boardSize + col).found_
@@ -107,10 +99,8 @@ function checkCompleted() {
             rowDead = rowDead || items.cellModel.get(row * items.boardSize + col).failed_
             colDead = colDead || items.cellModel.get(col * items.boardSize + row).failed_
         }
-        if (rowDead)
-            deadRowCount++
-        if (colDead)
-            deadColCount++
+        if (rowDead) deadRowCount++
+        if (colDead) deadColCount++
         // if a row or a column is completed, flash the numbers
         for (col = 0; col < items.boardSize; col++) {
             if (rowOK)
@@ -118,6 +108,12 @@ function checkCompleted() {
             if (colOK)
                 items.cellModel.setProperty(col * items.boardSize + row, "flash_", true)
         }
+
+        diag1OK = diag1OK && items.cellModel.get(row * items.boardSize + row).found_            // check diagonals on the fly
+        diag2OK = diag2OK && items.cellModel.get((row + 1) * items.boardSize - row - 1).found_
+        diag1Dead = diag1Dead || items.cellModel.get(row * items.boardSize + row).failed_
+        diag2Dead = diag2Dead || items.cellModel.get((row + 1) * items.boardSize - row - 1).failed_
+
         completed = completed || rowOK || colOK
     }
     // if a diagonal is completed, flash the numbers
@@ -128,30 +124,14 @@ function checkCompleted() {
         for (row = 0; row < items.boardSize; row++)
             items.cellModel.setProperty((row + 1) * items.boardSize - row - 1, "flash_", true)
 
-    // console.log(deadRowCount, deadColCount, diag1Dead, diag2Dead)
-    if ((deadRowCount === items.boardSize) && (deadColCount === items.boardSize) && diag1Dead && diag2Dead) {
+    // check if it's still possible to complete
+    if ((deadRowCount === items.boardSize) && (deadColCount === items.boardSize) && diag1Dead && diag2Dead)
         impossible = true
-        return true
-    }
 
-    completed = completed || diag1OK || diag2OK
-    return completed
-}
-
-function checkAnswer(idx, value) {
-    var number = items.cellModel.get(cellsList[items.indexCellList]).value_
-    if (number === value)
-        items.cellModel.setProperty(idx, "found_", true)
-    else
-        items.cellModel.setProperty(idx, "failed_", true)
-
-    const index = cellsList.indexOf(idx)
-    if (index > -1)
-      cellsList.splice(index, 1)
-
-    // console.log(idx, cellsList)
-    if (checkCompleted()) {
+    completed = completed || impossible || diag1OK || diag2OK
+    if (completed) {
         items.board.enabled = false
+        items.progressTimer.stop()
         if (impossible) {
             items.badAnswerSound.play()
             items.board.opacity = 0.5
@@ -166,20 +146,25 @@ function checkAnswer(idx, value) {
     }
 }
 
+function checkAnswer(idx, value) {
+    var number = items.cellModel.get(cellsList[items.indexCellList]).value_
+    if (number === value)
+        items.cellModel.setProperty(idx, "found_", true)
+    else
+        items.cellModel.setProperty(idx, "failed_", true)
+
+    const index = cellsList.indexOf(idx)
+    if (index > -1)
+      cellsList.splice(index, 1)
+    checkCompleted()
+}
+
 function timedOut() {
     items.cellModel.setProperty(cellsList[items.indexCellList], "failed_", true)
     const index = cellsList.indexOf(cellsList[items.indexCellList])
     if (index > -1)
       cellsList.splice(index, 1)
-    if (checkCompleted()) {
-        items.board.enabled = false
-        items.badAnswerSound.play()
-        items.board.opacity = 0.5
-        items.board.startAnimation()
-        items.progressTimer.stop()
-    } else {
-        askQuestion()
-    }
+    checkCompleted()
 }
 
 function buildAddition(num) {

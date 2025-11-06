@@ -13,10 +13,10 @@ Data {
     difficulty: 1
     data: [
         {   "nbSubLevel": 5,
-            "boardSize": 4,
+            "boardSize": 3,
             "rangeMin": 2,
             "rangeMax": 18,
-            "duration": 12
+            "duration": 20
         }
     ]
 }

@@ -135,6 +135,7 @@ ActivityBase {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.preferredWidth: 3 * board.width / 4
                 Layout.preferredHeight: items.cellSize / 4
+                opacity: progressTimer.running ? true : false
                 from: 0
                 value: 0
                 to: items.duration * 1000 / progressTimer.interval
@@ -152,6 +153,16 @@ ActivityBase {
                     anchors.centerIn: parent
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
+                }
+
+                GCButton {  // overlaying button
+                    id: readyButton
+                    anchors.fill: parent
+                    anchors.centerIn: parent
+                    text: qsTr("Ready")
+                    theme: "highContrast"
+                    visible: !progressTimer.running
+                    onClicked: Activity.askQuestion()
                 }
             }
         }
