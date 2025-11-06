@@ -6,7 +6,7 @@
 import core 1.0
 
 ActivityInfo {
-  name: "bingo_addition/Bingo_addition.qml"
+  name: "bingo_addition/BingoAddition.qml"
   difficulty: 1
   icon: "bingo_addition/be.root.svg"
   author: "Bruno Anselme &lt;be.root@free.fr&gt;"

@@ -214,7 +214,8 @@ function initAddition() {
 function initSubtraction() {
     for (var i = 0; i < items.boardSize * items.boardSize; i++) {
         items.cellModel.append(
-                    {   value_: randRange(1, 9),
+                    // {   value_: randRange(1, 9),
+                    {   value_: randRange(items.levels[items.currentLevel].rangeMin, items.levels[items.currentLevel].rangeMax),
                         found_: false,
                         failed_: false,
                         flash_: false
