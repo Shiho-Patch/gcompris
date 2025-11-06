@@ -294,6 +294,10 @@ ActivityBase {
             Component.onCompleted: {
                 // The decimal point needs to be added separately as we cannot call functions in a ListElement
                 var decimalPoint = Qt.locale(ApplicationInfo.localeShort).decimalPoint;
+                // Arabic has a special decimal point but as we are displaying arabic numbers as Hebrew numbers, we use the . as separator
+                if(ApplicationInfo.localeShort == "ar") {
+                    decimalPoint = ".";
+                }
                 padModel.append({ "label": decimalPoint, "key": Qt.Key_Period })
             }
         }
