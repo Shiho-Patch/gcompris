@@ -9,14 +9,14 @@
 import core 1.0
 
 Data {
-    objective: qsTr("Addition with numbers between 0 and 29. Large board. 5 seconds.")
+    objective: qsTr("Addition with numbers between 0 and 19. Standard board. 10 seconds.")
     difficulty: 3
     data: [
         {   "nbSubLevel": 5,
-            "boardSize": 6,
+            "boardSize": 5,
             "rangeMin": 0,
-            "rangeMax": 58,
-            "duration": 5
+            "rangeMax": 38,
+            "duration": 10
         }
     ]
 }

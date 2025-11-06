@@ -6,6 +6,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
+import core 1.0
 
 import "../../core"
 import "bingo_addition.js" as Activity

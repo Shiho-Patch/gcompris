@@ -15,6 +15,7 @@ var cellsList = []  // Array of not found nor failed indexes in cellModel
 function start(items_) {
     items = items_;
     // Make sure numberOfLevel is initialized before calling Core.getInitialLevel
+    numberOfLevel = items.levels.length
     items.currentLevel = Core.getInitialLevel(numberOfLevel)
     initLevel();
 }
