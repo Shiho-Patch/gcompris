@@ -173,7 +173,11 @@ function checkResult() {
     var success = false;
     switch (activityMode) {
     case "tick2number":
-        var value = Number.fromLocaleString(Qt.locale(GCompris.ApplicationInfo.localeShort), items.cursor.children[items.solutionGrad].textValue) * items.denominator
+        var locale = GCompris.ApplicationInfo.localeShort
+        if(locale == "ar") {
+            locale = "he";
+        }
+        var value = Number.fromLocaleString(Qt.locale(locale), items.cursor.children[items.solutionGrad].textValue) * items.denominator
         success = (String(value) === items.answer)
         break
     case "number2tick":
@@ -305,11 +309,16 @@ function handleKeys(key) {
 
         break
     case Qt.Key_Period:
-        if (activityMode === "number2tick")
+        if (activityMode === "number2tick" || items.denominator == 1)
             return
+        var decimalPoint = Qt.locale(GCompris.ApplicationInfo.localeShort).decimalPoint
+        if(GCompris.ApplicationInfo.localeShort == "ar") {
+            decimalPoint = ".";
+        }
+
         // Prevent to have multiple times the decimal point
-        if (items.cursor.children[items.solutionGrad].textValue.length < maxSolutionSize && items.cursor.children[items.solutionGrad].textValue.indexOf(Qt.locale(GCompris.ApplicationInfo.localeShort).decimalPoint) == -1) {
-            items.cursor.children[items.solutionGrad].textValue += Qt.locale(GCompris.ApplicationInfo.localeShort).decimalPoint
+        if (items.cursor.children[items.solutionGrad].textValue.length < maxSolutionSize && items.cursor.children[items.solutionGrad].textValue.indexOf(decimalPoint) == -1) {
+            items.cursor.children[items.solutionGrad].textValue += decimalPoint
             items.numPad.currentIndex = mapToPad[key]
             items.numPad.currentItem.state = "pressed"
         } else {
