@@ -290,7 +290,12 @@ ActivityBase {
             ListElement { label: "<<";  key: Qt.Key_Backspace }
             ListElement { label: "0";  key: Qt.Key_0 }
             ListElement { label: "C";  key: Qt.Key_Delete }
-            ListElement { label: "./,";  key: Qt.Key_Period }
+
+            Component.onCompleted: {
+                // The decimal point needs to be added separately as we cannot call functions in a ListElement
+                var decimalPoint = Qt.locale(ApplicationInfo.localeShort).decimalPoint;
+                padModel.append({ "label": decimalPoint, "key": Qt.Key_Period })
+            }
         }
 
         Row {
@@ -350,14 +355,14 @@ ActivityBase {
                         }
                         else if (items.useFractions) {
                             if(items.answer % items.denominator == 0) {
-                                return items.answer / items.denominator
+                                return Activity.longInt(Number(items.answer) / items.denominator)
                             }
                             else {
                                  return Number(items.answer) + " / " + items.denominator
                            }
                         }
                         else {
-                            return Number(items.answer) / items.denominator
+                            return Activity.longInt(Number(items.answer) / items.denominator)
                         }
                     }
                 }

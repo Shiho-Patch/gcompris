@@ -18,15 +18,15 @@ var exercises = []
 
 function randInt(max) { return Math.floor(Math.random() * max) }
 
-function longInt(val) {     // Format number to string (avoid exponential notation)
-    val = Number(val)
-    var str = ""
-    while (val !== 0) {
-        var remainder = val % 10
-        str = String(remainder) + str
-        val = Math.floor(val / 10)
+function longInt(val) {
+    // we allow to have up to 5 numbers after the separator
+    var str = Core.convertNumberToLocaleString(val, GCompris.ApplicationInfo.localeShort, 'f', 5)
+    // Remove extra 0
+    str = str.replace(/0+$/,'');
+    // handle if last character is a separator, remove it
+    if(isNaN(str[str.length-1])) {
+        str = str.substr(0, str.length-1)
     }
-    if (str === "") str = "0"
     return str
 }
 
@@ -94,11 +94,10 @@ function buildRuler() {     // Read from exercises with currentSubLevel index
                                 , "thickness_": thick })
         start += exo.step
     }
-    maxSolutionSize = start.toString().length
     var min = (items.orientation === Qt.LeftToRight) ? 0 : items.rulerModel.count -1
     var max = (items.orientation === Qt.LeftToRight) ? items.rulerModel.count -1 : 0
     var denominator = 1
-    if (items.levels[items.currentLevel].rules.denominator) {
+    if (items.levels[items.currentLevel].rules.denominator && items.levels[items.currentLevel].rules.denominator != 1) {
         denominator = items.levels[items.currentLevel].rules.denominator
     }
     if(items.levels[items.currentLevel].rules.useFractions) {
@@ -123,6 +122,7 @@ function buildRuler() {     // Read from exercises with currentSubLevel index
     }
     items.solutionGrad = exo.solution
     items.answer = items.rulerModel.get(items.solutionGrad).value_.toString()
+    maxSolutionSize = String(longInt(items.answer) / denominator).length
     if (activityMode === "number2tick")   // Choose an other starting tick
         items.solutionGrad = randInt(exo.nbSeg - 2) + 1
 }
@@ -173,7 +173,8 @@ function checkResult() {
     var success = false;
     switch (activityMode) {
     case "tick2number":
-        success = (items.cursor.children[items.solutionGrad].textValue === items.answer)
+        var value = Number.fromLocaleString(Qt.locale(GCompris.ApplicationInfo.localeShort), items.cursor.children[items.solutionGrad].textValue) * items.denominator
+        success = (String(value) === items.answer)
         break
     case "number2tick":
         success = (items.rulerModel.get(items.solutionGrad).value_.toString() === items.answer)
@@ -257,6 +258,11 @@ function handleKeys(key) {
             break
         }
     }
+    // Handle separators the same (maybe, we'll need to add more here...)
+    if(key == Qt.Key_Comma) {
+        key = Qt.Key_Period
+    }
+
     switch (key) {
     case Qt.Key_Space:
     case Qt.Key_Return:
@@ -291,6 +297,19 @@ function handleKeys(key) {
             return
         if (items.cursor.children[items.solutionGrad].textValue.length < maxSolutionSize) {
             items.cursor.children[items.solutionGrad].textValue += key - '0'.charCodeAt(0)
+            items.numPad.currentIndex = mapToPad[key]
+            items.numPad.currentItem.state = "pressed"
+        } else {
+            items.smudgeSound.play()
+        }
+
+        break
+    case Qt.Key_Period:
+        if (activityMode === "number2tick")
+            return
+        // Prevent to have multiple times the decimal point
+        if (items.cursor.children[items.solutionGrad].textValue.length < maxSolutionSize && items.cursor.children[items.solutionGrad].textValue.indexOf(Qt.locale(GCompris.ApplicationInfo.localeShort).decimalPoint) == -1) {
+            items.cursor.children[items.solutionGrad].textValue += Qt.locale(GCompris.ApplicationInfo.localeShort).decimalPoint
             items.numPad.currentIndex = mapToPad[key]
             items.numPad.currentItem.state = "pressed"
         } else {
