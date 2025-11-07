@@ -148,11 +148,15 @@ function checkCompleted() {
 }
 
 function checkAnswer(idx, value) {
-    var number = items.cellModel.get(cellsList[items.indexCellList]).value_
-    if (number === value)
+    items.lastIndex = cellsList[items.indexCellList]
+    var number = items.cellModel.get(items.lastIndex).value_
+    if (number === value) {
         items.cellModel.setProperty(idx, "found_", true)
-    else
+    } else {
         items.cellModel.setProperty(idx, "failed_", true)
+        items.cellModel.setProperty(items.lastIndex, "found_", true)    // failed and found together starts animation, values reset after
+        items.cellModel.setProperty(items.lastIndex, "failed_", true)
+    }
 
     const index = cellsList.indexOf(idx)
     if (index > -1)
@@ -179,18 +183,28 @@ function buildSubtraction(num) {
 }
 
 function buildMultiplication(num) {
-    var factors = Core.shuffle(primeFactorization(num))
-    var spliceIndex = randRange(1, factors.length - 1)
-    var firsts = factors.splice(1, spliceIndex)     // Split factors in two groups
-    // console.log(firsts, factors)
-    if (firsts.length < 1)                          // firsts can't be empty
-        firsts = [ 1 ]
     var multiplier = 1
     var multiplicand = 1
-    while (firsts.length)                           // Multiply all elements of firsts
-        multiplier *= firsts.pop()
-    while (factors.length)                          // Multiply all elements of factors
-        multiplicand *= factors.pop()
+    if (num !== 0) {
+        var factors = Core.shuffle(primeFactorization(num))
+        var spliceIndex = randRange(1, factors.length - 1)
+        var firsts = factors.splice(1, spliceIndex)     // Split factors in two groups
+        if (firsts.length < 1)                          // firsts can't be empty
+            firsts = [ 1 ]
+        console.log(num, firsts, factors)
+        // var multiplier = 1
+        // var multiplicand = 1
+        while (firsts.length)                           // Multiply all elements of firsts
+            multiplier *= firsts.pop()
+        while (factors.length)                          // Multiply all elements of factors
+            multiplicand *= factors.pop()
+    } else {    // Need a special case for zero
+        var pair = [ 0, randRange(items.levels[items.currentLevel].rangeMin, items.levels[items.currentLevel].rangeMax) ]
+        Core.shuffle(pair)
+        multiplier = pair[0]
+        multiplicand = pair[1]
+    }
+
     items.theQuestion = `${multiplier} × ${multiplicand} =`
 }
 
@@ -214,7 +228,6 @@ function initAddition() {
 function initSubtraction() {
     for (var i = 0; i < items.boardSize * items.boardSize; i++) {
         items.cellModel.append(
-                    // {   value_: randRange(1, 9),
                     {   value_: randRange(items.levels[items.currentLevel].rangeMin, items.levels[items.currentLevel].rangeMax),
                         found_: false,
                         failed_: false,
@@ -227,7 +240,9 @@ function initSubtraction() {
 function initMultiplication() {
     for (var i = 0; i < items.boardSize * items.boardSize; i++) {
         items.cellModel.append(
-                    {   value_: randRange(1, 9) * randRange(1, 9),
+                    // {   value_: randRange(1, 9) * randRange(1, 9),
+                    {   value_: randRange(items.levels[items.currentLevel].rangeMin, items.levels[items.currentLevel].rangeMax) *
+                                randRange(items.levels[items.currentLevel].rangeMin, items.levels[items.currentLevel].rangeMax),
                         found_: false,
                         failed_: false,
                         flash_: false

@@ -23,6 +23,7 @@ bargame
 bargame_2players
 binary_bulb
 bingo_addition
+bingo_multiplication
 bingo_subtraction
 braille_alphabets
 braille_fun

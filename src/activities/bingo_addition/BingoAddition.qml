@@ -54,6 +54,7 @@ ActivityBase {
             property int boardSize: 5
             property real cellSize: (activityBackground.height - bar.height) / (boardSize + 2)
             property int indexCellList: 0
+            property int lastIndex: 0
             property int duration: 10
         }
 
@@ -86,12 +87,13 @@ ActivityBase {
                 Repeater {
                     model: cellModel
                     Rectangle {
+                        id: oneCell
                         property bool found: found_
                         property bool failed: failed_
                         property bool flash: flash_
                         width: items.cellSize
                         height: items.cellSize
-                        color: flash ? "yellow" : failed ? "lightslategray" : found ? "burlywood" :  "beige"
+                        color: flash ? "yellow" : found ? "burlywood" : failed ? "lightslategray" : "beige"
                         radius: 5
                         GCText {
                             anchors.fill: parent
@@ -106,10 +108,26 @@ ActivityBase {
                             enabled: !found && !failed && !flash
                             onClicked: Activity.checkAnswer(index, value_)
                         }
+                        onFailedChanged: {
+                            if (found)
+                                errorCell.restart()
+                        }
+                        SequentialAnimation {
+                            id: errorCell
+                            running: false
+                            NumberAnimation { target: oneCell; property: "rotation"; to: 5; duration: 500 }
+                            NumberAnimation { target: oneCell; property: "rotation"; to: -5; duration: 500 }
+                            NumberAnimation { target: oneCell; property: "rotation"; to: 0; duration: 500 }
+                            ScriptAction { script: {
+                                    items.cellModel.setProperty(items.lastIndex, "found_", false)
+                                    items.cellModel.setProperty(items.lastIndex, "failed_", false)
+                                }
+                            }
+                        }
                     }
                 }
                 SequentialAnimation {
-                    id: errorAnimation
+                    id: errorGrid
                     running: false
                     NumberAnimation { target: board; property: "scale"; to: 0.9; duration: 600 }
                     PauseAnimation { duration: 200 }
@@ -117,7 +135,7 @@ ActivityBase {
                     ScriptAction { script: Activity.initLevel() }
                 }
                 function startAnimation() {
-                    errorAnimation.restart();
+                    errorGrid.restart();
                 }
             }
 
