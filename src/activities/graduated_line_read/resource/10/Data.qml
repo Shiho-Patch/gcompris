@@ -6,7 +6,7 @@
 import core 1.0
 
 Data {
-    objective: qsTr("Graduation to find is a decimal number between 0 and 4.")
+    objective: qsTr("Decimal number to find between 0 and 4.")
     difficulty: 2
     data: [
         {   "title": objective,
