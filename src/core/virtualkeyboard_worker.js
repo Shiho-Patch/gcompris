@@ -11,8 +11,10 @@
 WorkerScript.onMessage = function(msg) {
     var nRows;
     var maxButtons = 0;
+    /* Commented while using workaround for https://bugreports.qt.io/browse/QTBUG-140781
     msg.rowListModel.clear();
     msg.rowListModel.sync();
+    */
     // validate layout syntax:
     if (!Array.isArray(msg.a) || msg.a.length < 1) {
         msg.error = "VirtualKeyboard: Invalid layout, array of length > 0";
@@ -66,6 +68,13 @@ WorkerScript.onMessage = function(msg) {
     for (i = 0; i < msg.a.length; i++) {
         var row = msg.a[i];
         var offset = 0;
+        // Workaround for https://bugreports.qt.io/browse/QTBUG-140781
+        msg.rowListModel.push({
+            rowNum: i,
+            offset: offset,
+            keys: row
+        })
+        /* Commented while using workaround for https://bugreports.qt.io/browse/QTBUG-140781
         msg.rowListModel.append({
                                     rowNum: i,
                                     offset: offset,
@@ -75,6 +84,7 @@ WorkerScript.onMessage = function(msg) {
                                     // this seems to be executed on the GUI
                                     // thread this leads to an update of
                                     // the Loading overlay
+        */
     }
     msg.numRows = i;
     msg.initialized = (msg.numRows > 0);

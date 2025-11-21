@@ -232,6 +232,13 @@ Item {
 
         source: "virtualkeyboard_worker.js"
         onMessage: (messageObject) => {
+            // Workaround for https://bugreports.qt.io/browse/QTBUG-140781
+            rowListModel.clear();
+            messageObject.rowListModel.forEach((listObject) => {
+                rowListModel.append(listObject);
+            });
+            // End workaround part
+
             // worker finished
             activity.loading.stop();
             if (messageObject.error !== "") {
@@ -253,7 +260,10 @@ Item {
                                        shiftUpSymbol: keyboard.shiftUpSymbol,
                                        shiftDownSymbol: keyboard.shiftDownSymbol,
                                        a: a,
+/* Commented and replaced with line below while using workaround for https://bugreports.qt.io/browse/QTBUG-140781
                                        rowListModel: rowListModel
+*/
+                                       rowListModel: []
                                    });
     }
 
