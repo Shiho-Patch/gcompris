@@ -63,14 +63,48 @@ DatasetEditorBase {
                         }
                     }
                 }
-                FieldEdit { name: "instruction" }
+                FieldEdit {
+                    name: "instruction"
+                    maxWidth: mainLevelEditor.maxWidth
+                }
             }
         }
     }
 
+    function validateDataset() {
+        var errorMessage = ""
+        var currentDataset = editor.mainModel.get(0)
+        //check if dataset is not empty
+        if(!currentDataset) {
+            errorMessage = ("<ul><li>") + qsTr('Dataset is empty.') + ("</li></ul>")
+            instructionPanel.setInstructionText(false, errorMessage);
+            instructionPanel.open();
+            return false;
+        }
+        var missingInstructions = [];
+        for(var datasetId = 0; datasetId < editor.mainModel.count; ++datasetId) {
+            if(editor.mainModel.get(datasetId).instruction === "") {
+                missingInstructions.push(datasetId);
+            }
+        }
+
+        if(missingInstructions.length > 0) {
+            errorMessage = errorMessage + ("<ul>");
+            missingInstructions.forEach((instructionId) => {
+                errorMessage = errorMessage + (("<li>") + qsTr('"Instruction" of question %1 must not be empty.').arg(instructionId + 1) + ("</li>"));
+            });
+            errorMessage = errorMessage + ("</ul>")
+            instructionPanel.setInstructionText(false, errorMessage);
+            instructionPanel.open();
+            return false;
+        }
+
+        return true;
+    }
+
     readonly property var chartTypeChoices: [
         { "datasetValue": "rectangle", "displayedValue": qsTr("Rectangle") },
-        { "datasetValue": "pie", "displayedValue": qsTr("Pie") }
+        { "datasetValue": "pie", "displayedValue": qsTr("Circle") }
     ]
     Component.onCompleted: {
         mainPrototype.append({name: "chartType", label: qsTr("Chart Type"), type: "choice", values: chartTypeChoices})
