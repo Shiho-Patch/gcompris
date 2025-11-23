@@ -56,6 +56,7 @@ ActivityBase {
             property int indexCellList: 0
             property int lastIndex: 0
             property int duration: 10
+            property bool animationRunning: false
         }
 
         onStart: { Activity.start(items) }
@@ -90,10 +91,11 @@ ActivityBase {
                         id: oneCell
                         property bool found: found_
                         property bool failed: failed_
-                        property bool flash: flash_
+                        property bool flash: flash_     // When all cells are found
+                        property bool blink: blink_
                         width: items.cellSize
                         height: items.cellSize
-                        color: flash ? "yellow" : found ? "burlywood" : failed ? "lightslategray" : "beige"
+                        color: flash ? "yellow" : found ? "burlywood" : failed ? "lightslategray" : blink ? "burlywood" : "beige"
                         radius: 5
                         GCText {
                             anchors.fill: parent
@@ -105,22 +107,23 @@ ActivityBase {
                         MouseArea {
                             anchors.fill: parent
                             acceptedButtons: Qt.LeftButton | Qt.RightButton
-                            enabled: !found && !failed && !flash
+                            enabled: !items.animationRunning && progressTimer.running && !found && !failed && !flash
                             onClicked: Activity.checkAnswer(index, value_)
                         }
-                        onFailedChanged: {
-                            if (found)
+                        onBlinkChanged: {
+                            if (blink)
                                 errorCell.restart()
                         }
                         SequentialAnimation {
                             id: errorCell
                             running: false
-                            NumberAnimation { target: oneCell; property: "rotation"; to: 5; duration: 500 }
-                            NumberAnimation { target: oneCell; property: "rotation"; to: -5; duration: 500 }
+                            ScriptAction { script: items.animationRunning = true }
+                            NumberAnimation { target: oneCell; property: "rotation"; to: 10; duration: 500 }
+                            NumberAnimation { target: oneCell; property: "rotation"; to: -10; duration: 500 }
                             NumberAnimation { target: oneCell; property: "rotation"; to: 0; duration: 500 }
                             ScriptAction { script: {
-                                    items.cellModel.setProperty(items.lastIndex, "found_", false)
-                                    items.cellModel.setProperty(items.lastIndex, "failed_", false)
+                                    items.cellModel.setProperty(items.lastIndex, "blink_", false)
+                                    items.animationRunning = false
                                 }
                             }
                         }
@@ -129,8 +132,8 @@ ActivityBase {
                 SequentialAnimation {
                     id: errorGrid
                     running: false
-                    NumberAnimation { target: board; property: "scale"; to: 0.9; duration: 600 }
-                    PauseAnimation { duration: 200 }
+                    NumberAnimation { target: board; property: "scale"; to: 0.8; duration: 600 }
+                    PauseAnimation { duration: 600 }
                     NumberAnimation { target: board; property: "scale"; to: 1.0; duration: 600 }
                     ScriptAction { script: Activity.initLevel() }
                 }

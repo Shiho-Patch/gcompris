@@ -26,6 +26,7 @@ function stop() {
 function initLevel() {
     items.progressTimer.stop()
     items.board.enabled = true
+    items.animationRunning = false
     items.board.opacity = 1.0
     items.cellModel.clear()
     items.boardSize = items.levels[items.currentLevel].boardSize
@@ -81,12 +82,12 @@ function askQuestion() {
 function checkCompleted() {
     var completed = false
     var impossible = false
+    var diag1Dead = false
+    var diag2Dead = false
     var diag1OK = true
     var diag2OK = true
     var deadRowCount = 0
     var deadColCount = 0
-    var diag1Dead = false
-    var diag2Dead = false
     // check if a row or a column is completed
     for (var row = 0; row < items.boardSize; row++) {
         var rowDead = false     // a row is dead if one cell failed
@@ -95,8 +96,8 @@ function checkCompleted() {
         var colOK = true
 
         for (var col = 0; col < items.boardSize; col++) {   // check rows and columns together
-            rowOK = rowOK && items.cellModel.get(row * items.boardSize + col).found_
-            colOK = colOK && items.cellModel.get(col * items.boardSize + row).found_
+            rowOK = rowOK && items.cellModel.get(row * items.boardSize + col).found_        // check rows
+            colOK = colOK && items.cellModel.get(col * items.boardSize + row).found_        // check columns
             rowDead = rowDead || items.cellModel.get(row * items.boardSize + col).failed_
             colDead = colDead || items.cellModel.get(col * items.boardSize + row).failed_
         }
@@ -154,8 +155,7 @@ function checkAnswer(idx, value) {
         items.cellModel.setProperty(idx, "found_", true)
     } else {
         items.cellModel.setProperty(idx, "failed_", true)
-        items.cellModel.setProperty(items.lastIndex, "found_", true)    // failed and found together starts animation, values reset after
-        items.cellModel.setProperty(items.lastIndex, "failed_", true)
+        items.cellModel.setProperty(items.lastIndex, "blink_", true)
     }
 
     const index = cellsList.indexOf(idx)
@@ -219,7 +219,8 @@ function initAddition() {
                     {   value_: randRange(items.levels[items.currentLevel].rangeMin, items.levels[items.currentLevel].rangeMax),
                         found_: false,
                         failed_: false,
-                        flash_: false
+                        flash_: false,
+                        blink_: false
                     })
         cellsList.push(i)
     }
@@ -231,7 +232,8 @@ function initSubtraction() {
                     {   value_: randRange(items.levels[items.currentLevel].rangeMin, items.levels[items.currentLevel].rangeMax),
                         found_: false,
                         failed_: false,
-                        flash_: false
+                        flash_: false,
+                        blink_: false
                     })
         cellsList.push(i)
     }
@@ -245,7 +247,8 @@ function initMultiplication() {
                                 randRange(items.levels[items.currentLevel].rangeMin, items.levels[items.currentLevel].rangeMax),
                         found_: false,
                         failed_: false,
-                        flash_: false
+                        flash_: false,
+                        blink_: false
                     })
         cellsList.push(i)
     }
@@ -257,7 +260,8 @@ function initDivision() {
                     {   value_: randRange(1, 9),
                         found_: false,
                         failed_: false,
-                        flash_: false
+                        flash_: false,
+                        blink_: false
                     })
         cellsList.push(i)
     }
