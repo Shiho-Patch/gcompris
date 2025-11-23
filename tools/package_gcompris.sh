@@ -5,9 +5,9 @@
 #
 #   SPDX-License-Identifier: GPL-3.0-or-later
 
-# =======================================================================
-# This script builds an 'embedded' apk that includes a list of resources.
-# =======================================================================
+# ================================================================
+# This script builds both GCompris and GCompris-teachers packages.
+# ================================================================
 
 Qt6_BaseDIR=~/Qt6/6.6.3
 QtTarget=gcc_64
@@ -19,9 +19,6 @@ fi
 
 # The current version
 version=$(sed -n -e 's/set(GCOMPRIS_MINOR_VERSION \([0-9]\+\)).*/\1/p' CMakeLists.txt)
-
-# The prefix of the build dir
-buildprefix=gcompris-qt-$version
 
 #
 if [ ! -f org.kde.gcompris.appdata.xml ]
@@ -62,6 +59,8 @@ major=${a[0]}
 minor=${a[1]}
 patch=${a[2]}
 
+# The prefix of the build dir
+buildprefix=gcompris-qt-$version
 builddir=${buildprefix}-${QtTarget}
 mkdir -p ${builddir}
 cd ${builddir}
@@ -71,7 +70,7 @@ make -j 4 package
 cd ..
 
 # Package server
-buildprefix=gcompris-server-$version
+buildprefix=gcompris-teachers-$version
 builddir=${buildprefix}-${QtTarget}
 mkdir -p ${builddir}
 cd ${builddir}
