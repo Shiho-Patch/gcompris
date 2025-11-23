@@ -9,14 +9,14 @@
 import core 1.0
 
 Data {
-    objective: qsTr("Multiplication with numbers between 1 and 9. Large board. 8 seconds.")
+    objective: qsTr(`Multiplication with numbers between ${data[0]['rangeMin']} and ${data[0]['rangeMax']}. Large board. ${data[0]['duration']} seconds.`)
     difficulty: 5
     data: [
         {   "nbSubLevel": 10,
             "boardSize": 6,
             "rangeMin": 1,
-            "rangeMax": 9,
-            "duration": 8
+            "rangeMax": 12,
+            "duration": 10
         }
     ]
 }

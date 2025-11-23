@@ -9,7 +9,7 @@
 import core 1.0
 
 Data {
-    objective: qsTr("Subtraction with numbers between 0 and 19. Large board. 8 seconds.")
+    objective: qsTr(`Subtraction with numbers between ${data[0]['rangeMin']} and ${data[0]['rangeMax']}. Large board. ${data[0]['duration']} seconds.`)
     difficulty: 5
     data: [
         {   "nbSubLevel": 10,
