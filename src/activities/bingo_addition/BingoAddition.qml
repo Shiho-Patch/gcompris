@@ -190,18 +190,6 @@ ActivityBase {
             }
         }
 
-        // Debug tools
-        // ComboBox {
-        //     anchors.right: parent.right
-        //     anchors.bottom: parent.bottom
-        //     anchors.margins: 5
-        //     model: [ qsTr("Addition"), qsTr("Subtraction"), qsTr("Multiplication"), qsTr("Division")]
-        //     currentIndex: items.mode
-        //     onCurrentIndexChanged: {
-        //         activity.mode = currentIndex
-        //     }
-        // }
-
         DialogHelp {
             id: dialogHelp
             onClose: home()

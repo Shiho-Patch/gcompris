@@ -242,7 +242,6 @@ function initSubtraction() {
 function initMultiplication() {
     for (var i = 0; i < items.boardSize * items.boardSize; i++) {
         items.cellModel.append(
-                    // {   value_: randRange(1, 9) * randRange(1, 9),
                     {   value_: randRange(items.levels[items.currentLevel].rangeMin, items.levels[items.currentLevel].rangeMax) *
                                 randRange(items.levels[items.currentLevel].rangeMin, items.levels[items.currentLevel].rangeMax),
                         found_: false,
@@ -257,7 +256,8 @@ function initMultiplication() {
 function initDivision() {
     for (var i = 0; i < items.boardSize * items.boardSize; i++) {
         items.cellModel.append(
-                    {   value_: randRange(1, 9),
+                    {   value_: randRange(items.levels[items.currentLevel].rangeMin, items.levels[items.currentLevel].rangeMax) *
+                                randRange(items.levels[items.currentLevel].rangeMin, items.levels[items.currentLevel].rangeMax),
                         found_: false,
                         failed_: false,
                         flash_: false,
