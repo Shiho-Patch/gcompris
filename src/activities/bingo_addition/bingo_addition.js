@@ -216,7 +216,7 @@ function buildDivision(num) {
 function initAddition() {
     for (var i = 0; i < items.boardSize * items.boardSize; i++) {
         items.cellModel.append(
-                    {   value_: randRange(items.levels[items.currentLevel].rangeMin, items.levels[items.currentLevel].rangeMax),
+                    {   value_: randRange(2 * items.levels[items.currentLevel].rangeMin, 2 * items.levels[items.currentLevel].rangeMax),
                         found_: false,
                         failed_: false,
                         flash_: false,

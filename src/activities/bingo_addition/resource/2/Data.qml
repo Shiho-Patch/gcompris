@@ -9,13 +9,13 @@
 import core 1.0
 
 Data {
-    objective: qsTr(`Addition with numbers between ${data[0]['rangeMin'] / 2} and ${data[0]['rangeMax'] / 2}. Standard board. ${data[0]['duration']} seconds.`)
+    objective: qsTr(`Addition with numbers between ${data[0]['rangeMin']} and ${data[0]['rangeMax']}. Standard board. ${data[0]['duration']} seconds.`)
     difficulty: 1
     data: [
         {   "nbSubLevel": 5,
             "boardSize": 5,
-            "rangeMin": 2,
-            "rangeMax": 18,
+            "rangeMin": 1,
+            "rangeMax": 9,
             "duration": 16
         }
     ]

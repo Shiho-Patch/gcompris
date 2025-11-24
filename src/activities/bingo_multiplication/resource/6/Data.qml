@@ -16,7 +16,7 @@ Data {
             "boardSize": 5,
             "rangeMin": 1,
             "rangeMax": 12,
-            "duration": 10
+            "duration": 12
         }
     ]
 }

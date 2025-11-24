@@ -190,6 +190,8 @@ ActivityBase {
             }
         }
 
+        // Text { text: activityInfo.name + "\n" + JSON.stringify(items.levels[items.currentLevel], null, ' ') }   // Debug infos
+
         DialogHelp {
             id: dialogHelp
             onClose: home()

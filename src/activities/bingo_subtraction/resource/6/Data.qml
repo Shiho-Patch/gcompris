@@ -9,14 +9,14 @@
 import core 1.0
 
 Data {
-    objective: qsTr(`Subtraction with numbers between ${data[0]['rangeMin']} and ${data[0]['rangeMax']}. Standard board. ${data[0]['duration']} seconds.`)
+    objective: qsTr(`Subtraction with results between ${data[0]['rangeMin']} and ${data[0]['rangeMax']}. Standard board. ${data[0]['duration']} seconds.`)
     difficulty: 4
     data: [
         {   "nbSubLevel": 10,
             "boardSize": 5,
             "rangeMin": 0,
             "rangeMax": 29,
-            "duration": 6
+            "duration": 10
         }
     ]
 }

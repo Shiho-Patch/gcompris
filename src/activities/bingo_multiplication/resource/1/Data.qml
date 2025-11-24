@@ -14,8 +14,8 @@ Data {
     data: [
         {   "nbSubLevel": 5,
             "boardSize": 4,
-            "rangeMin": 0,
-            "rangeMax": 9,
+            "rangeMin": 1,
+            "rangeMax": 6,
             "duration": 20
         }
     ]
