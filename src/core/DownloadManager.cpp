@@ -508,7 +508,12 @@ bool DownloadManager::checksumMatches(DownloadJob *job, const QString &filename)
         return false;
 
     QFile file(filename);
-    file.open(QIODevice::ReadOnly);
+    bool isFileOpened = file.open(QIODevice::ReadOnly);
+    if (!isFileOpened) {
+        qWarning() << "Unable to open: " << filename;
+        return false;
+    }
+
     QCryptographicHash fileHasher(hashMethod);
     if (!fileHasher.addData(&file)) {
         qWarning() << "Could not read file for hashing: " << filename;
