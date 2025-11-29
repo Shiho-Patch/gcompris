@@ -143,6 +143,14 @@ int main(int argc, char *argv[])
                               QObject::tr("Specify the locale when starting GCompris."), "locale");
     parser.addOption(clLocale);
 
+    QCommandLineOption clDisableHomeButton("disable-home-button",
+                              QObject::tr("Hide the Home button in the bar."));
+    parser.addOption(clDisableHomeButton);
+
+    QCommandLineOption clEnableHomeButton("enable-home-button",
+                              QObject::tr("Show the Home button in the bar (default)."));
+    parser.addOption(clEnableHomeButton);
+
     parser.process(app);
 
 #ifdef WITH_RCC
@@ -204,6 +212,12 @@ int main(int argc, char *argv[])
     }
     if (parser.isSet(clWithKioskMode)) {
         ApplicationSettings::getInstance()->setKioskMode(true);
+    }
+    if (parser.isSet(clDisableHomeButton)) {
+        ApplicationSettings::getInstance()->setHomeButtonDisabled(true);
+    }
+    if (parser.isSet(clEnableHomeButton)) {
+        ApplicationSettings::getInstance()->setHomeButtonDisabled(false);
     }
     if (parser.isSet(clLocale)) {
         QString locale = parser.value(clLocale);
