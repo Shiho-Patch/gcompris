@@ -128,7 +128,7 @@ there is section “Board Games”, which includes board games, like Chess, Tic-
 
 <para>At the bottom of the screen there is a control bar for &gcompris;. The possible icons are (the icons are only displayed if they are available in the activity):</para>
 <itemizedlist>
-<listitem><para><inlinemediaobject><imageobject><imagedata fileref="bar_home.png" format="PNG"/></imageobject>
+<listitem><para><inlinemediaobject><imageobject><imagedata fileref="bar_home.pdf" format="PDF" width="5em" depth="5em" scalefit="1"/></imageobject>
 </inlinemediaobject> Home — Leaves the current activity, returns to the previous menu.</para></listitem> 
 <listitem><para><inlinemediaobject><imageobject><imagedata fileref="bar_ok.png" format="PNG"/></imageobject>
 </inlinemediaobject> “OK” — Validate, confirm your answer. Some activities do not detect automatically whether or not the child has completed the task. In this case, you have to click on this icon. You can also use the &Enter; key on your keyboard.</para></listitem> 

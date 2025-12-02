@@ -56,6 +56,12 @@ SPDX-FileCopyrightText = "2015 Timothée Giet"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 [[annotations]]
+path = "docs/docbook/**.pdf"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2025 Timothée Giet"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
 path = "fastlane/metadata/android/en-US/images/**.png"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2022 Timothée Giet"
