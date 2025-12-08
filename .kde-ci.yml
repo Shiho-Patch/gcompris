@@ -15,3 +15,4 @@ Options:
   cppcheck-ignore-files:
     - autotests
     - tests
+  cmake-options: '-DCOMPILE_DOC=ON'
