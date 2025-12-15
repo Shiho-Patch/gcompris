@@ -25,7 +25,7 @@ Item {
     property int unmatchedIndex: 0;
     property string text
     property var dominoValues
-    property bool wonState: false
+    property boo l wonState: false
     property string mode: "dot"
 
     signal won
