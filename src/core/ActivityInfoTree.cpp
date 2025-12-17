@@ -471,7 +471,7 @@ void ActivityInfoTree::createDataset(const QJsonObject &dataset)
 void ActivityInfoTree::removeDataset(const QJsonObject &dataset)
 {
     qDebug() << "ActivityInfoTree::removeDataset" << dataset;
-    const QString datasetName(dataset["dataset_name"].toString());
+    const QString datasetName("c-" + dataset["dataset_name"].toString());
     const QString activityName(dataset["activity_name"].toString());
     const QString datasetFolder(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/" + activityName + '/' + datasetName);
     QDir datasetDir(datasetFolder);
