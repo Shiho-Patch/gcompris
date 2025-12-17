@@ -91,7 +91,7 @@ Popup {
             font.bold: true
             wrapMode: Text.WordWrap
             text: sendDatasetDialog.messageType === SendDatasetDialog.MessageType.Send ? qsTr("Do you want to send the dataset to selected pupils?")
-            : sendDatasetDialog.messageType === SendDatasetDialog.MessageType.Send ? qsTr("Are you sure you want to remove the dataset from selected pupils?")
+            : sendDatasetDialog.messageType === SendDatasetDialog.MessageType.Remove ? qsTr("Are you sure you want to remove the dataset from selected pupils?")
             : qsTr("Are you sure you want to remove all the existing datasets from selected pupils?")
         }
 
