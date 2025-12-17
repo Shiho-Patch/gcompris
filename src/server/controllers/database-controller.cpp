@@ -233,7 +233,6 @@ namespace controllers {
         EVP_CIPHER_CTX_free(ctx);
         free(plainText);
 
-        qDebug() << "DECRYPT:" << value << "=>" << ret;
         return ret;
     }
 
@@ -291,7 +290,6 @@ namespace controllers {
         free(cipherText);
 
         out.replace(COMMA_SEPARATOR, COMMA_CRYPTED_SEPARATOR);
-        qDebug() << "ENCRYPT:" << value << "(" << plainData << ") =>" << QString::fromLatin1(out);
         return QString::fromLatin1(out);
     }
 
