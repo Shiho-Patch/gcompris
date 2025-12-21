@@ -897,7 +897,6 @@ ActivityBase {
         VirtualKeyboard {
             id: keyboard
             property bool isPopulated: false
-            readonly property var letter: ActivityInfoTree.characters
             width: parent.width
             visible: activity.currentTag === "search" && ApplicationSettings.isVirtualKeyboard
             anchors.bottom: parent.bottom
@@ -921,6 +920,17 @@ ActivityBase {
                 searchTextField.cursorPosition = cursorPosition;
             }
             function populate() {
+                var letter = [];
+                // Only use the translated version if it exists, else we default
+                // to retrieve all the characters from the activity descriptions
+                if(ApplicationInfo.isVirtualKeyboardTranslated ||
+                   ApplicationInfo.getVoicesLocale(ApplicationSettings.locale) == "en_US") {
+                    letter = keyboard.allCharacters.split("/");
+                }
+                else {
+                    letter = ActivityInfoTree.characters;
+                }
+
                 var tmplayout = [];
                 var row = 0;
                 var offset = 0;
