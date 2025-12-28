@@ -27,6 +27,8 @@ AbstractButton {
     property string textRole: ""
     property string valueRole: ""
 
+    signal selectIndex(int index)
+
     function textAt(index_) {
         return model[index_][textRole];
     }
@@ -192,6 +194,7 @@ AbstractButton {
                     onClicked: {
                         menuList.currentIndex = menuItem.index;
                         button.checked = false;
+                        button.selectIndex(menuList.currentIndex);
                     }
                 }
             }

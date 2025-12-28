@@ -112,12 +112,17 @@ Item {
                     focus: true
                     textRole: "text"
                     valueRole: "locale"
-                    onCurrentIndexChanged: serverSettings.locale = valueAt(currentIndex);
+                    onSelectIndex: (selectedIndex) => {
+                        serverSettings.locale = language.valueAt(language.currentIndex);
+                        // We need to restore the current index because after setting the locale
+                        // the retranslation of the engine resets the value to 0
+                        language.currentIndex = indexOfValue(serverSettings.locale)
+                    }
 
                     Component.onCompleted: {
                         currentIndex = indexOfValue(serverSettings.locale);
                     }
-               }
+                }
             }
 
             Rectangle {
