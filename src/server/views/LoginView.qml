@@ -171,7 +171,6 @@ Item {
     }
 
     Component.onCompleted: {
-        topBanner.text = qsTr("GCompris Teachers Tool");
         login.forceActiveFocus();
     }
 }
