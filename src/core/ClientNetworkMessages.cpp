@@ -225,6 +225,11 @@ int ClientNetworkMessages::connectionStatus()
     return static_cast<netconst::ConnectionStatus>(status);
 }
 
+
+
+
+
+
 void ClientNetworkMessages::readFromSocket()
 {
     QTcpSocket *clientConnection = qobject_cast<QTcpSocket *>(sender());
