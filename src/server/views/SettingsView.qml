@@ -185,9 +185,8 @@ Item {
             InformationLine {
                 labelWidth: labelArea.width
                 infoText.width: infoText.implicitWidth
-                //: next line will display if the server is running or already running
-                label: qsTr("Server is")
-                info: serverRunning ? qsTr("Running") : qsTr("Already running on port %1").arg(serverSettings.port)
+                label: qsTr("Server is", "Part of the sentences: 'Server is running' and 'Server is already running on port %1'")
+                info: serverRunning ? qsTr("Running", "Part of the sentence: 'Server is running'") : qsTr("Already running on port %1", "Part of the sentence: 'Server is already running on port %1'").arg(serverSettings.port)
                 showResult: true
                 resultSuccess: serverRunning
             }
