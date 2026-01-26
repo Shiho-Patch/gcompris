@@ -74,8 +74,8 @@ namespace controllers {
             qWarning() << "Processing:" << sqlFile;
             script.replace(QRegularExpression("^--.*$"), ""); // remove commented lines
             QStringList requests = script.split(";");
-            for (int i = 0; i < requests.size(); i++) {
-                QString req = requests.at(i).simplified();
+            for (const QString &request: requests) {
+                QString req = request.simplified();
                 if (!req.isEmpty()) {
                     if (query.prepare(req)) {
                         qWarning() << req;
@@ -195,7 +195,7 @@ namespace controllers {
         int len = 0, plaintext_len = 0;
 
         /* Create and initialise the context */
-        if(!(ctx = EVP_CIPHER_CTX_new())) {
+        if(ctx = EVP_CIPHER_CTX_new(); !ctx) {
             handleErrors("EVP_CIPHER_CTX_new");
         }
 
@@ -253,7 +253,7 @@ namespace controllers {
         int len = 0, ciphertext_len = 0;
 
         /* Create and initialise the context */
-        if(!(ctx = EVP_CIPHER_CTX_new())) {
+        if(ctx = EVP_CIPHER_CTX_new(); !ctx) {
             handleErrors("EVP_CIPHER_CTX_new");
         }
 
@@ -386,7 +386,7 @@ namespace controllers {
         }
     }
 
-    void DatabaseController::triggerDBError(QSqlError sqlError, const QString &message)
+    void DatabaseController::triggerDBError(const QSqlError &sqlError, const QString &message)
     {
         //    if (sqlError.nativeErrorCode().toInt() != SQLITE_CONSTRAINT)
         //        message = tr("Sql error type: %1").arg(sqlError.nativeErrorCode());
