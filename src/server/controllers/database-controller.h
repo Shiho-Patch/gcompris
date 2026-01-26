@@ -80,7 +80,7 @@ namespace controllers {
         void cryptedChanged();
 
     private:
-        void triggerDBError(QSqlError sqlError, const QString &);
+        void triggerDBError(const QSqlError &sqlError, const QString &);
         bool initialise(const QString &databaseFile);
         QString sqliteVersion() const;
         bool createTable(const QString &sqlStatement, const QString &table) const;
