@@ -33,6 +33,7 @@ ActivityBase {
 
         property bool keyboardMode: false
         property var areaWithKeyboardFocus: selector
+        property int baseMargins: Math.round(10 * ApplicationInfo.ratio)
 
         Component.onCompleted: {
             dialogActivityConfig.initialize()
@@ -58,6 +59,7 @@ ActivityBase {
             property int questionLayoutRows
             property string modelDisplayLayout
             property bool buttonsBlocked: false
+            property alias errorRectangle: errorRectangle
         }
 
         onStart: { Activity.start(items) }
@@ -478,6 +480,25 @@ ActivityBase {
             onPreviousLevelClicked: Activity.previousLevel()
             onNextLevelClicked: Activity.nextLevel()
             onHomeClicked: activity.home()
+        }
+
+        BarButton {
+            id: okButton
+            anchors.verticalCenter: mainArea.verticalCenter
+            anchors.right: activityBackground.right
+            anchors.margins: activityBackground.baseMargins
+            source: "qrc:/gcompris/src/core/resource/bar_ok.svg"
+            width: Math.min(70 * ApplicationInfo.ratio, activityBackground.width * 0.2)
+            onClicked: Activity.validateAnswer()
+            mouseArea.enabled: !items.buttonsBlocked
+        }
+
+
+        ErrorRectangle {
+            id: errorRectangle
+            anchors.fill: activityBackground
+            imageSize: okButton.width
+            radius: GCStyle.halfMargins
         }
 
         Bonus {

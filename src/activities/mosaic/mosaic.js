@@ -64,14 +64,24 @@ function answerSelected(index) {
     if(!items.selectedItem)
         return
 
-    items.brushSound.play()
-    items.answerModel.set(index, { "imgUrl": items.selectedItem })
+        items.brushSound.play()
+        items.answerModel.set(index, { "imgUrl": items.selectedItem })
 
-    for(var i=0; i < questionModel.length; i++) {
-        if(items.answerModel.get(i).imgUrl != questionModel[i]) {
-            return
+        for(var i=0; i < questionModel.length; i++) {
+            if(items.answerModel.get(i).imgUrl != questionModel[i]) {
+                return
+            }
+        }
+        return true
+}
+
+function validateAnswer() {
+    for (var i = 0; i < questionModel.length; i++) {
+        if (items.answerModel.get(i).imgUrl != questionModel[i]) {
+            items.errorRectangle.startAnimation();
+            return;
         }
     }
-    items.buttonsBlocked = true
-    items.bonus.good("flower")
+    items.buttonsBlocked = true;
+    items.bonus.good("flower");
 }

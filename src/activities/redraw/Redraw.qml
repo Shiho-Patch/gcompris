@@ -61,6 +61,7 @@ ActivityBase {
             readonly property var levels: activity.datasets.length !== 0 ? activity.datasets : null
             property bool buttonsBlocked: false
             property var selectedRect: null
+            property alias errorRectangle: errorRectangle
         }
 
         onStart: { Activity.start(items) }
@@ -533,6 +534,25 @@ ActivityBase {
                  activity.displayDialog(dialogActivityConfig)
              }
         }
+
+        BarButton {
+            id: okButton
+            anchors.verticalCenter: imageArea.verticalCenter
+            anchors.right: activityBackground.right
+            anchors.margins: activityBackground.baseMargins
+            source: "qrc:/gcompris/src/core/resource/bar_ok.svg"
+            width: Math.min(70 * ApplicationInfo.ratio, activityBackground.width * 0.2)
+            onClicked: Activity.validateAnswer()
+            mouseArea.enabled: !items.buttonsBlocked
+        }
+
+        ErrorRectangle {
+            id: errorRectangle
+            anchors.fill: activityBackground
+            imageSize: okButton.width
+            radius: GCStyle.halfMargins
+        }
+
 
         Bonus {
             id: bonus
