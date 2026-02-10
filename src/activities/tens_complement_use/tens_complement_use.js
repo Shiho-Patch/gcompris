@@ -14,6 +14,9 @@ var questionArrayValue = [null, "+", null, "=", null];
 var answerArrayValue = ["(", null, "+", null, ")", "+", null, "=", null];
 var indexOfNumberInAnswerArray = [1, 3, 6];
 
+// stored values for Client data
+var proposedNumbers = []
+
 function start(items_) {
     items = items_
     numberOfLevel = items.levels.length;
@@ -183,8 +186,15 @@ function initLevel() {
             items.holderListModel.append(questionsModel);
         }
     }
+    // store cards values in proposedNumbers for Client data
+    for(var i = 0; i < items.cardListModel.length; i++) {
+        proposedNumbers.append(items.cardListModel[i].value)
+    }
+    console.log("proposed numbers: " + proposedNumbers)
+
     items.score.numberOfSubLevels = numberOfSubLevel;
     items.buttonsBlocked = false;
+    items.client.startTiming(;
 }
 
 function nextLevel() {
@@ -232,6 +242,7 @@ function reappearNumberCard(value) {
 function clearAllListModels() {
     items.cardListModel.clear();
     items.holderListModel.clear();
+    proposedNumbers = [];
 }
 
 function showOkButton() {
@@ -269,6 +280,8 @@ function checkAnswer() {
         equation.tickVisibility = true;
         equation.isGood = check;
     }
+
+    items.client.sendToServer(allOk);
     if(allOk) {
         items.buttonsBlocked = true;
         items.score.currentSubLevel++

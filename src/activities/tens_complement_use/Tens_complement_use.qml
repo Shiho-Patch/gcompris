@@ -49,10 +49,30 @@ ActivityBase {
             property double cardSize: Core.fitItems(numberContainerArea.width, numberContainerArea.height, 6)
             property bool isHorizontal: activityBackground.width >= activityBackground.height
             property bool buttonsBlocked: false
+            property alias client: client
         }
 
         onStart: { Activity.start(items) }
         onStop: { Activity.stop() }
+
+
+        Client {    // Client for gcompris-teachers. Prepare data from activity to server
+            id: client
+            getDataCallback: function() {
+                var initialAddition = ""
+                var question = ""
+                var answer = ""
+
+                var data = {
+                    "proposedNumbers": Activity.proposedNumbers,
+                    "initialAddition": initialAddition,
+                    "question": question,
+                    "answer": answer
+                }
+
+                return data;
+            }
+        }
 
         GCSoundEffect {
             id: goodAnswerSound
