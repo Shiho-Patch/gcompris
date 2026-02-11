@@ -13,7 +13,7 @@ Data {
             randomValues: true,
             numberOfSublevels: 5,
             numberOfEquations: 2,
-            numberOfNumbersInLeftContainer: 6,
+            numberOfProposedNumbers: 6,
             minResult: 30,
             maxResult: 50
         },
@@ -21,7 +21,7 @@ Data {
             randomValues: true,
             numberOfSublevels: 5,
             numberOfEquations: 2,
-            numberOfNumbersInLeftContainer: 6,
+            numberOfProposedNumbers: 6,
             minResult: 30,
             maxResult: 50
         }

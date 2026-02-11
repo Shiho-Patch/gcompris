@@ -106,8 +106,11 @@ function initLevel() {
             items.holderListModel.append(questionsModel);
         }
 
+        // Safety check to limit to 6 cards as the layout can not fit more.
+        var numberOfCards = Math.max(6, currentDataset.numberOfProposedNumbers);
         // Fill left container
-        for(var i = 0; i < currentDataset.numberOfNumbersInLeftContainer-cards.length+1; i++) {
+        var numberOfCardsToFill = numberOfCards - cards.length;
+        for(var i = 0; i < numberOfCardsToFill; i++) {
             var randomNumber = Math.floor(Math.random() * 9) + 1;
             var card = {
                 "value": randomNumber.toString(),
@@ -123,15 +126,18 @@ function initLevel() {
             items.cardListModel.append(cards[i]);
         }
     }
+    // Fixed dataset with !currentDataset.randomValues
     else {
-        var sublevel = currentDataset.values[currentSubLevel];
+        var sublevel = currentDataset.values[items.score.currentSubLevel];
         numberOfSubLevel = currentDataset.values.length;
-        var numberValue = sublevel.numberValue;
+        var cardNumbers = sublevel.proposedNumbers;
 
+        // Shuffle cards
+        Core.shuffle(cardNumbers);
         // Fill left container
-        for(var i = 0; i < numberValue.length; i++) {
+        for(var i = 0; i < cardNumbers.length; i++) {
             var card = {
-                "value": numberValue[i].toString(),
+                "value": cardNumbers[i].toString(),
                 "visibility": true,
                 "isSignSymbol": false,
                 "clickable": true
@@ -148,36 +154,37 @@ function initLevel() {
             };
 
             var question = sublevel.questions[equationIndex];
-            var indexCounter = 0;
+            // Calculate result from given addition
+            var result = question[0] + question[1];
+
+            questionArrayValue[0] = question[0].toString();
+            questionArrayValue[2] = question[1].toString();
+            questionArrayValue[4] = result.toString();
             for(var i = 0; i < questionArrayValue.length; i++) {
                 var isNumber = true;
-                if(questionArrayValue[i] == "+" || questionArrayValue[i] == "(" || questionArrayValue[i] == ")" || questionArrayValue[i] == "=") {
+                if(questionArrayValue[i] == "+" || questionArrayValue[i] == "=") {
                     isNumber = false;
                 }
-                else {
-                    questionArrayValue[i] = question.questionValue[indexCounter].toString();
-                    indexCounter++;
-                }
                 var card = {
-                    "value": questionArrayValue[i].toString(),
+                    "value": questionArrayValue[i],
                     "visibility": true,
                     "isSignSymbol": !isNumber,
                     "clickable": false
                 }
                 questionsModel.addition.push(card);
             }
-            indexCounter = 0;
+
+            answerArrayValue[1] = question[0].toString();
+            answerArrayValue[3] = "?";
+            answerArrayValue[6] = "?";
+            answerArrayValue[8] = result.toString();
             for(var i = 0; i < answerArrayValue.length; i++) {
                 var isNumber = true;
                 if(answerArrayValue[i] == "+" || answerArrayValue[i] == "(" || answerArrayValue[i] == ")" || answerArrayValue[i] == "=") {
                     isNumber = false;
                 }
-                else {
-                    answerArrayValue[i] = question.splitValue[indexCounter].toString();
-                    indexCounter++;
-                }
                 var card = {
-                    "value": answerArrayValue[i].toString(),
+                    "value": answerArrayValue[i],
                     "visibility": true,
                     "clickable": (answerArrayValue[i] === "?"),
                     "isSignSymbol": !isNumber
@@ -191,7 +198,6 @@ function initLevel() {
     for(var numberIndex = 0; numberIndex < items.cardListModel.count; numberIndex++) {
         proposedNumbers.push(items.cardListModel.get(numberIndex).value)
     }
-    console.log("proposed numbers: " + proposedNumbers)
 
     for(var questionIndex = 0; questionIndex < items.holderListModel.count; questionIndex++) {
         var additionString = "";
@@ -305,7 +311,6 @@ function checkAnswer() {
         questionList[i].isCorrect = check;
     }
 
-    console.log(JSON.stringify(questionList));
     items.client.sendToServer(allOk);
     if(allOk) {
         items.buttonsBlocked = true;
