@@ -46,6 +46,8 @@ Item  {
 
     // value used to limit the number of items added in stringsPopup
     property int maxNumberOfItems: 10
+    // visual separator used to display the content of number_array and string_array
+    property string visualListSeparator: ", "
 
     ListModel { id: arrayModel }        // Internal model for choiceInput
     ListModel { id: stringModel }        // Internal model for stringsInput's popup and comboInput popup
@@ -214,7 +216,7 @@ Item  {
                 id: inputField
                 width: fieldEdit.componentMaxWidth - popupButton.width
                 activeFocusOnTab: true
-                defaultText: (typeof value === "undefined") ? "?" : jsonValue.toString()
+                defaultText: (typeof value === "undefined") ? "?" : jsonValue.join(fieldEdit.visualListSeparator)
                 clip: true
                 readOnlyText: true
                 onTextChanged: textInput.select(0,0)    // Scroll text left for long lines
