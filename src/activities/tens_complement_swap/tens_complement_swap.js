@@ -10,7 +10,6 @@
 
 var numberOfLevel;
 var items;
-var datasets = [];
 var currentDatasetLevel = 0;
 var numberOfDatasetLevel;
 
@@ -19,14 +18,7 @@ var questionList = [];
 
 function start(items_) {
     items = items_
-    datasets.length = 0;
-    for(var indexForDataset = 0; indexForDataset < items.levels.length; indexForDataset++) {
-        for(var indexForLevel = 0; indexForLevel < items.levels[indexForDataset].value.length; indexForLevel++) {
-            datasets.push(items.levels[indexForDataset].value[indexForLevel]);
-        }
-    }
-    numberOfDatasetLevel = items.levels.length;
-    numberOfLevel = datasets.length;
+    numberOfLevel = items.levels.length
     items.currentLevel = Core.getInitialLevel(numberOfLevel);
     initLevel();
 }
@@ -38,17 +30,17 @@ function stop() {
 function initLevel() {
     clearListModels();
     items.previousSelectedCard = undefined;
-
-    for(var indexOfListModel = 0; indexOfListModel < datasets[items.currentLevel].length; indexOfListModel++) {
+    var currentDataset = items.levels[items.currentLevel];
+    for(var indexOfQuestion = 0; indexOfQuestion < currentDataset.values.length; indexOfQuestion++) {
         var model = [];
-        var valueArray = getValueArray(datasets[items.currentLevel][indexOfListModel]);
+        var valueArray = getValueArray(currentDataset.values[indexOfQuestion]);
         for(var indexOfDisplayArray = 0; indexOfDisplayArray < valueArray.length - 1; indexOfDisplayArray++) {
             var card = {};
             if(!Number.isNaN(parseInt(valueArray[indexOfDisplayArray]))) {
                 card = {
                     "type": "numberCard",
                     "value": valueArray[indexOfDisplayArray].toString(),
-                    "rowNumber": indexOfListModel,
+                    "rowNumber": indexOfQuestion,
                     "selected": false,
                     "selectable": true
                 }
@@ -70,7 +62,7 @@ function initLevel() {
             resultCard = {
                 "type": "inputCard",
                 "value": "",
-                "rowNumber": indexOfListModel,
+                "rowNumber": indexOfQuestion,
                 "selected": false,
                 "selectable": true
             }
@@ -113,7 +105,7 @@ function getValueArray(numberArray) {
     var valueArray = [];
     var totalSum = 0;
     var indexOfNumberValue = 0;
-    var countOfNumbers = numberArray.randomValues ? numberArray.numberOfElements : numberArray.numberValue.length;
+    var countOfNumbers = numberArray.randomValues ? numberArray.numberOfElements : numberArray.numberValues.length;
     var numberOfPairs = Math.floor(countOfNumbers / 2);
     var values = [];
     if(numberArray.randomValues) {
@@ -138,9 +130,9 @@ function getValueArray(numberArray) {
         }
     }
     else {
-        values = numberArray.numberValue;
+        values = numberArray.numberValues;
     }
-    if(numberArray.randomizeOrder == undefined || numberArray.randomizeOrder == true) {
+    if(numberArray.randomValues || numberArray.randomizeOrder == undefined || numberArray.randomizeOrder == true) {
         var maxNumberOfShuffles = 10;
         do {
             // Shuffle the numbers before creating the model.
