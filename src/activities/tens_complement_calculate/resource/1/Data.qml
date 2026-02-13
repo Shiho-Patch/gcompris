@@ -7,69 +7,79 @@ import core 1.0
 
 /*
 data usage:
-"value": [
-  [
-    // First part of dataset is 2 levels with 3 random elements in the row (1 pair equals to 10).
+
+data: [
     {
-      "randomValues": true,
-      "numberOfElements": 3
+        "values": [
+            // Example of level with random numbers, with 2 questions.
+            // 3 random numbers in each question (1 pair for each equal to 10).
+            {
+            "randomValues": true,
+            "numberOfElements": 3
+            },
+            {
+            "randomValues": true,
+            "numberOfElements": 3
+            }
+        ],
     },
     {
-      "randomValues": true,
-      "numberOfElements": 3
+        "values": [
+            // Example of level with fixed numbers.
+            // "numberValues" must contain 1 or 2 numbers, their complement to 10 will be added automatically.
+            // If "numberValues" contain only one number, "extraValue" should contain 1 optional number added to the addition.
+            {
+            "numberValues": [1],
+            "extraValue": [4]
+
+            },
+            {
+            "numberValues": [7, 6]
+            "extraValue": [5]
+            }
+        ]
     }
-  ],
-  [
-    // Level 2 is with fixed numbers, we write them all. Make sure they pair well. If randomizeOrder is not specified, default is true.
-    {
-      "randomizeOrder": false,
-      "numberValue": [1, 3, 9]
-    },
-    {
-      "randomizeOrder": true,
-      "numberValue": [7, 6, 4]
-    }
-  ]
 ]
 */
+
 Data {
     objective: qsTr("1 pair to make from 3 numbers.")
     difficulty: 4
     data: [
         {
-            "value": [
-                [
-                    {
-                        "randomValues": true,
-                        "numberOfElements": 3
-                    },
-                    {
-                        "randomValues": true,
-                        "numberOfElements": 3
-                    },
-                    {
-                        "randomValues": true,
-                        "numberOfElements": 3
-                    }
-                ],
-                [
-                    {
-                        "randomValues": true,
-                        "numberOfElements": 3
-                    },
-                    {
-                        "randomValues": true,
-                        "numberOfElements": 3
-                    },
-                    {
-                        "randomValues": true,
-                        "numberOfElements": 3
-                    },
-                    {
-                        "randomValues": true,
-                        "numberOfElements": 3
-                    }
-                ]
+          "values": [
+                {
+                    "randomValues": true,
+                    "numberOfElements": 3
+                },
+                {
+                    "randomValues": true,
+                    "numberOfElements": 3
+                },
+                {
+                    "randomValues": true,
+                    "numberOfElements": 3
+                }
+            ]
+        },
+        {
+          "values": [
+                {
+                    "randomValues": true,
+                    "numberOfElements": 3
+                },
+                {
+                    "randomValues": true,
+                    "numberOfElements": 3
+                },
+                {
+                    "randomValues": true,
+                    "numberOfElements": 3
+                },
+                {
+                    "randomValues": true,
+                    "numberOfElements": 3
+                }
             ]
         }
     ]
