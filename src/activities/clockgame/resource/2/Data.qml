@@ -1,26 +1,23 @@
-/* GCompris - Data.qml
- *
- * SPDX-FileCopyrightText: 2020 Deepak Kumar <deepakdk2431@gmail.com>
- *
- * Authors:
- *   Deepak Kumar <deepakdk2431@gmail.com>
- *
- *   SPDX-License-Identifier: GPL-3.0-or-later
- */
 import core 1.0
-
 Data {
-    objective: qsTr("Half hours.")
-    difficulty: 4
-    data: [
-        {
-            "numberOfSubLevels": 5,
-            "useFixedMinutes": true,
-            "fixedMinutes": 30,
-            "displayMinutesHand": true,
-            "useFixedSeconds": true,
-            "fixedSeconds": 0,
-            "displaySecondsHand": false
-        }
-    ]
+    objective: "2"
+    difficulty: 1
+    data:  [
+    {
+        "numberOfSubLevels": 1,
+        "displayMinutesHand": false,
+        "displaySecondsHand": false,
+        "hoursVisible": true,
+        "hoursMarksVisible": true,
+        "zonesVisible": true,
+        "minutesVisible": true,
+        "noHint": true,
+        "useFixedHours": true,
+        "fixedHours": 6,
+        "useFixedMinutes": true,
+        "fixedMinutes": 0,
+        "useFixedSeconds": true,
+        "fixedSeconds": 0
+    }
+]
 }

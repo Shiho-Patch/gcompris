@@ -17,24 +17,10 @@ Data {
     data: [
         {
             random: true,
-            numberOfSublevels: 5,
+            numberOfSublevels: 1,
             minValue: 1,
-            maxValue: 19,
-            numberOfEquations: 5
-        },
-        {
-            random: true,
-            numberOfSublevels: 5,
-            minValue: 1,
-            maxValue: 19,
-            numberOfEquations: 5
-        },
-        {
-            random: true,
-            numberOfSublevels: 5,
-            minValue: 1,
-            maxValue: 19,
-            numberOfEquations: 5
+            maxValue: 1,
+            numberOfEquations: 1
         }
     ]
 }

@@ -56,24 +56,17 @@ Data {
     data: [
         {
             random: true,
-            numberOfSublevels: 5,
+            numberOfSublevels: 2,
             minValue: 1,
-            maxValue: 9,
-            numberOfEquations: 5
+            maxValue: 1,
+            numberOfEquations: 1
         },
         {
             random: true,
-            numberOfSublevels: 5,
+            numberOfSublevels: 2,
             minValue: 1,
-            maxValue: 9,
-            numberOfEquations: 5
-        },
-        {
-            random: true,
-            numberOfSublevels: 5,
-            minValue: 1,
-            maxValue: 9,
-            numberOfEquations: 5
+            maxValue: 1,
+            numberOfEquations: 1
         }
     ]
 }

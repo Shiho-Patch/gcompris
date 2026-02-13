@@ -436,6 +436,14 @@ QVariantList ActivityInfoTree::allCharacters()
 }
 
 void ActivityInfoTree::initializeSequence() {
+    // TODO Load this from a file or from a json from server
+    m_sessionSequence = {
+        {
+            {"clockgame/Clockgame.qml", {"1"}},
+            {"comparator/Comparator.qml", {"1", "2"}},
+            {"clockgame/Clockgame.qml", {"2"}}
+        }
+    };
 }
 
 QString ActivityInfoTree::nextActivityInSequence() {
