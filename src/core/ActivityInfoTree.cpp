@@ -435,22 +435,14 @@ QVariantList ActivityInfoTree::allCharacters()
     return keyboardCharacters;
 }
 
-void ActivityInfoTree::initializeSequence() {
-    m_currentActivityInSequence = 0;
-    // TODO Load this from a file or from a json from server
-    m_sessionSequence = {
-        {
-            {"clockgame/Clockgame.qml", {"1"}},
-            {"comparator/Comparator.qml", {"1", "2"}},
-            {"clockgame/Clockgame.qml", {"2"}}
-        }
-    };
+void ActivityInfoTree::initializeSequence(const QByteArray &jsonContent) {
+    m_sessionSequence.loadFromJson(jsonContent);
 }
 
 QString ActivityInfoTree::nextActivityInSequence() {
     QString nextActivity = "";
     if (m_currentActivityInSequence < m_sessionSequence.size()) {
-        const auto &[activityName, datasets] = m_sessionSequence[m_currentActivityInSequence];
+        const auto &[activityName, datasets] = m_sessionSequence.getNextActivity();
         // Initialize the datasets to only have the needed ones!
         for (auto *activity: m_menuTreeFull) {
             if (activity->name() == activityName) {
@@ -460,12 +452,10 @@ QString ActivityInfoTree::nextActivityInSequence() {
             }
         }
     }
-    m_currentActivityInSequence ++;
     return nextActivity;
 }
 
 void ActivityInfoTree::resetAfterSequence() {
-    m_currentActivityInSequence ++;
     for(const auto &[activityName, datasets] : m_sessionSequence) {
         for (auto *activity: m_menuTreeFull) {
             if (activity->name() == activityName) {
