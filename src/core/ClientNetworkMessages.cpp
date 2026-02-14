@@ -272,18 +272,20 @@ void ClientNetworkMessages::readFromSocket()
             if (obj.contains("aType")) {
                 switch (obj["aType"].toInt()) {
                 case netconst::LOGIN_LIST:
-                    if (obj["content"].isArray()) {
+                    if (const QJsonValue v = obj["content"]; v.isArray()) {
+                        const QJsonArray content = v.toArray();
                         QStringList logins;
-                        for (int i = 0; i < obj["content"].toArray().size(); i++) {
-                            logins << obj["content"].toArray()[i].toString();
+                        for (int i = 0; i < content.size(); i++) {
+                            logins << content[i].toString();
                         }
                         Q_EMIT loginListReceived(logins);
                     }
                     break;
                 case netconst::LOGIN_ACCEPT:
-                    if (obj["content"].isObject()) {
-                        bool accepted = obj["content"].toObject()["accepted"].toBool();
-                        userId = obj["content"].toObject()["user_id"].toInt();
+                    if (const QJsonValue v = obj["content"]; v.isObject()) {
+                        const QJsonObject content = v.toObject();
+                        bool accepted = content["accepted"].toBool();
+                        userId = content["user_id"].toInt();
                         qWarning() << "Login accepted:" << accepted << ", user ID:" << userId;
                         if (!accepted) {
                             login = "";
@@ -313,6 +315,11 @@ void ClientNetworkMessages::readFromSocket()
                 case netconst::PONG:
                     _missedPongs = 0;
                     break;
+                case netconst::SEQUENCE_START: {
+                    QJsonDocument doc(obj["content"].toObject());
+                    ActivityInfoTree::getInstance()->initializeSequence(doc.toJson());
+                    break;
+                }
                 default:
                     qDebug() << "Received unknown message" << obj["aType"].toInt();
                 }
