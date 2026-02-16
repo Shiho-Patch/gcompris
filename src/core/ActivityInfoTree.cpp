@@ -445,9 +445,11 @@ QString ActivityInfoTree::nextActivityInSequence() {
         const auto &[activityName, datasets] = m_sessionSequence.getNextActivity();
         // Initialize the datasets to only have the needed ones!
         for (auto *activity: m_menuTreeFull) {
-            if (activity->name() == activityName) {
+            if (activity->shortName() == activityName) {
+                // TODO check if c-dataset exists and replace them if needed
+                qDebug() << activity->name() << activity->levels();
                 activity->setCurrentLevels(datasets);
-                nextActivity = activityName;
+                nextActivity = activity->name();
                 break;
             }
         }
