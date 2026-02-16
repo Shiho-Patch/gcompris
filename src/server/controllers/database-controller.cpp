@@ -617,7 +617,6 @@ namespace controllers {
         }
     }
 
-#include <QJsonDocument>
     // QMap with key the date?
     QList<QVariant> DatabaseController::getActivityData(const int userId, const QString &activityName /*, range of date*/)
     {
