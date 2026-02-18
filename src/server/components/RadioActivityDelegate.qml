@@ -24,9 +24,19 @@ Control {
         color: radioActivityDelegate.hovered ? Style.selectedPalette.base : "transparent"
     }
 
+    Image {
+        id: aIcon
+        width: 24
+        height: parent.height
+        anchors.leftMargin: 10
+        visible: has_editor
+        source: "qrc:/gcompris/src/server/resource/orange.svg"
+    }
+
     StyledRadioButton {
         id: aButton
-        anchors.fill: parent
+        anchors.left: aIcon.right
+        height: parent.height
         anchors.leftMargin: 10
         text : (Master.allActivities[activity_name] !== undefined) ? Master.allActivities[activity_name].title : ""
         ButtonGroup.group: childGroup
