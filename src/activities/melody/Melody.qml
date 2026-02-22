@@ -23,6 +23,10 @@ ActivityBase {
     onStop: {}
     isMusicalActivity: true
 
+     onActivityNextLevel: {
+         Activity.nextLevel()
+    }
+
     pageComponent: Rectangle {
         id: activityBackground
         anchors.fill: parent
@@ -48,6 +52,9 @@ ActivityBase {
             property alias questionInterval: questionPlayer.interval
             readonly property int numberOfLevel: 10
             property int currentLevel: 0
+            onCurrentLevelChanged: activity.currentLevel = currentLevel
+            property int numberOfLevel: 0
+            onNumberOfLevelChanged: activity.numberOfLevel = numberOfLevel
             property bool running: false
             property bool buttonsBlocked: false
         }
