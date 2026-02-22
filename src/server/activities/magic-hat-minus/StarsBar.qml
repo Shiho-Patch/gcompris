@@ -14,12 +14,14 @@ import "../../singletons"
 Item {
     id: starsBar
     required property int index
-    required property int modelData
-    required property int nbStarsOn
+    // modelData should be either an int if !isResult, or a list<bool> if isResult
+    required property var modelData
     required property int coefficient
     required property bool coefficientVisible
     required property bool useDifferentStars
     property string starsColor: "1"
+
+    property bool isResult: false
 
     height: Style.controlSize
     width: rowlayout.width
@@ -60,7 +62,8 @@ Item {
             id: repeaterStars
             model: starsBar.visible ? 10 : 0
             delegate: Star {
-                selected: index < starsBar.nbStarsOn
+                selected: starsBar.isResult ?
+                    starsBar.modelData[index] : index < starsBar.modelData
                 starsColor: starsBar.starsColor
             }
         }

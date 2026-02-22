@@ -46,11 +46,10 @@ Item {
                 id: firstOperandsRows
                 model: lineItem.jsonData.questionContent.firstOperandRows
                 delegate: StarsBar {
-                    nbStarsOn: modelData
                     coefficient: lineItem.jsonData.questionContent.questionCoefficients[index]
                     coefficientVisible: lineItem.jsonData.useCoefficients
                     useDifferentStars: lineItem.jsonData.useDifferentStars
-                    visible: modelData > 0
+                    opacity: modelData > 0 ? 1 : 0
                 }
             }
         }
@@ -63,11 +62,10 @@ Item {
                 id: secondOperandsRows
                 model: lineItem.jsonData.questionContent.secondOperandRows
                 delegate: StarsBar {
-                    nbStarsOn: modelData
                     coefficient: lineItem.jsonData.questionContent.questionCoefficients[index]
                     coefficientVisible: lineItem.jsonData.useCoefficients
                     useDifferentStars: lineItem.jsonData.useDifferentStars
-                    visible: lineItem.jsonData.questionContent.firstOperandRows[index] > 0
+                    opacity: lineItem.jsonData.questionContent.firstOperandRows[index] > 0 ? 1 : 0
                 }
             }
         }
@@ -85,12 +83,13 @@ Item {
                 id: answerRows
                 model: lineItem.jsonData.questionContent.answerRows
                 delegate: StarsBar {
-                    nbStarsOn: modelData
+                    isResult: true
                     coefficient: lineItem.jsonData.questionContent.answerCoefficients[index]
                     coefficientVisible: lineItem.jsonData.useCoefficients
                     useDifferentStars: lineItem.jsonData.useDifferentStars
-                    visible:lineItem.jsonData.useCoefficients ? true :
-                        (lineItem.jsonData.questionContent.firstOperandRows[index] > 0 || modelData > 0)
+                    opacity: (lineItem.jsonData.useCoefficients ||
+                        lineItem.jsonData.questionContent.firstOperandRows[index] > 0 ||
+                        modelData.indexOf(true) != -1) ? 1 : 0
                 }
             }
         }
