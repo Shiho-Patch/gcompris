@@ -15,7 +15,6 @@
 
 var useMultipleDataset;
 var currentSubLevel = 0;
-var numberOfLevel;
 var numberOfSubLevel;
 var items;
 var imagesUrl;
@@ -33,11 +32,11 @@ function start(items_, imagesUrl_, soundsUrl_, boardsUrl_, levelCount_, answerGl
     soundsUrl = soundsUrl_;
     boardsUrl = boardsUrl_;
     useMultipleDataset = useMultipleDataset_;
-    numberOfLevel = useMultipleDataset ? items.levels.length : levelCount_;
+    items.numberOfLevel = useMultipleDataset ? items.levels.length : levelCount_;
     glowEnabledDefault = answerGlow_;
     displayDropCircle = displayDropCircle_;
 
-    items.currentLevel = Core.getInitialLevel(numberOfLevel);
+    items.currentLevel = Core.getInitialLevel(items.numberOfLevel);
 
     currentSubLevel = 0;
     numberOfSubLevel = 0;
@@ -198,14 +197,14 @@ function nextSubLevel() {
 function nextLevel() {
     currentSubLevel = 0;
     numberOfSubLevel = 0;
-    items.currentLevel = Core.getNextLevel(items.currentLevel, numberOfLevel);
+    items.currentLevel = Core.getNextLevel(items.currentLevel, items.numberOfLevel);
     initLevel();
 }
 
 function previousLevel() {
     currentSubLevel = 0;
     numberOfSubLevel = 0;
-    items.currentLevel = Core.getPreviousLevel(items.currentLevel, numberOfLevel);
+    items.currentLevel = Core.getPreviousLevel(items.currentLevel, items.numberOfLevel);
     initLevel();
 }
 
