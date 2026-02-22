@@ -24,6 +24,10 @@ ActivityBase {
     property string url: "qrc:/gcompris/src/activities/renewable_energy/resource/"
     property string url2: "qrc:/gcompris/src/activities/watercycle/resource/"
 
+     onActivityNextLevel: {
+         Activity.nextLevel()
+    }
+
     pageComponent: Image {
         id: activityBackground
         anchors.fill: parent
@@ -52,6 +56,9 @@ ActivityBase {
             property alias waterSound: waterSound
             // we initialize it to -1, so onStart it forces a layout refresh when it's set to 0
             property int currentLevel: -1
+            onCurrentLevelChanged: activity.currentLevel = currentLevel
+            property int numberOfLevel: 0
+            onNumberOfLevelChanged: activity.numberOfLevel = numberOfLevel
             property int numberOfLevel: 3
             property bool sunIsUp: true
             property color consumeColor: "#E09C4C"

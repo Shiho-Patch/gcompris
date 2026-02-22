@@ -30,6 +30,10 @@ ActivityBase {
 
     isMusicalActivity: needsVoices
 
+     onActivityNextLevel: {
+         Activity.nextLevel()
+    }
+
     pageComponent: Image {
         id: activityBackground
         source: "qrc:/gcompris/src/activities/chess/resource/background-wood.svg"
@@ -81,6 +85,9 @@ ActivityBase {
             property alias badAnswerSound: badAnswerSound
             property Item main: activity.main
             property int currentLevel: activity.currentLevel
+            onCurrentLevelChanged: activity.currentLevel = currentLevel
+            property int numberOfLevel: 0
+            onNumberOfLevelChanged: activity.numberOfLevel = numberOfLevel
             property alias bonus: bonus
             property alias score: score
             property alias progressbar: progressbar
@@ -110,7 +117,7 @@ ActivityBase {
 
         onStart: {
             activity.audioVoices.done.connect(voiceDone)
-            Activity.start(items, url, numberOfLevels)
+            Activity.start(items, url, items.numberOfLevels)
             if(activity.needsVoices === true) {
                 if(!ApplicationSettings.isAudioVoicesEnabled || !ApplicationSettings.isAudioEffectsEnabled)
                     activityBackground.audioDisabled = true
