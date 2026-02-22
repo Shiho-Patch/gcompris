@@ -155,22 +155,6 @@ Item {
                         sendSequenceDialog.openSequenceDialog(sequenceJson, SendSequenceDialog.MessageType.Send)
                     }
                 }
-
-                ViewButton { // Not sure if it makes sense, maybe "stop sequence" instead
-                    width: splitSequenceView.bigButtonWidth
-                    height: splitSequenceView.bigButtonHeight
-                    icon.source: "qrc:/gcompris/src/server/resource/icons/remove-from.svg"
-                    text: qsTr("Remove sequence from clients")
-                    enabled: sequencesView.selectedSequence != -1
-                    onClicked: {
-                        var dataset = Master.getDataset(sequencesView.selectedDataset)
-                        var datasetJson = {"dataset_id": dataset.dataset_id,
-                            "activity_name": dataset.activity_name,
-                            "dataset_name": dataset.dataset_name,
-                        };
-                        sendDatasetDialog.openDatasetDialog(datasetJson, SendDatasetDialog.MessageType.Remove)
-                    }
-                }
             }
 
             Column {
