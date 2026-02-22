@@ -35,7 +35,11 @@ var questionContent = {
     "firstOperandRows": [0, 0, 0],
     "secondOperandRows": [0, 0, 0],
     "answerCoefficients": [1, 1, 1],
-    "answerRows": [0, 0, 0]
+    "answerRows": [
+        [false, false, false, false, false, false, false, false, false, false],
+        [false, false, false, false, false, false, false, false, false, false],
+        [false, false, false, false, false, false, false, false, false, false]
+        ]
 }
 
 function start(items_, mode_) {
@@ -225,7 +229,11 @@ function initLevel() {
     questionContent.firstOperandRows = numberOfStars;
     questionContent.secondOperandRows = nbStarsToAddOrRemove;
     questionContent.answerCoefficients = answerCoefficients;
-    questionContent.answerRows = [0, 0, 0];
+    questionContent.answerRows = [
+        [false, false, false, false, false, false, false, false, false, false],
+        [false, false, false, false, false, false, false, false, false, false],
+        [false, false, false, false, false, false, false, false, false, false]
+    ];
 
     items.inputBlocked = false;
     items.client.startTiming();
@@ -244,7 +252,20 @@ function userClickedAStar(barIndex,state) {
 
 function verifyAnswer() {
     // store answer content for Client data
-    questionContent.answerRows = numberOfUserStars.slice(0);
+    var answerRepeater = items.repeatersList[2];
+    for(var i = 0; i < 3; i++) {
+        var answerRow = answerRepeater.itemAt(i);
+        for(var starId = 0; starId < 10; starId++) {
+            // store each star state for each row
+            if(answerRow.repeaterStars.itemAt(starId) &&
+                answerRow.repeaterStars.itemAt(starId).starFixed.selected) {
+                questionContent.answerRows[i][starId] = true;
+            } else {
+                questionContent.answerRows[i][starId] = false;
+            }
+        }
+    }
+
     var goodAnswer = true;
 
     if(items.useDifferentStars) {
