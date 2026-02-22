@@ -170,6 +170,10 @@ ActivityBase {
 
     signal startNextActivityInSequence
 
+     onActivityNextLevel: {
+         Activity.nextLevel()
+    }
+
     pageComponent: Image {
         id: activityBackground
         source: activity.url + "background.svg"
