@@ -16,8 +16,12 @@
 void Sequence::loadFromJson(const QByteArray &jsonContent) {
     m_currentActivityIndex = 0;
     m_sequences.clear();
-    QJsonDocument jsonDocument = QJsonDocument::fromJson(jsonContent);
+    QJsonParseError error;
+    QJsonDocument jsonDocument = QJsonDocument::fromJson(jsonContent, &error);
 
+    if(jsonDocument.isEmpty()) {
+        qWarning() << "Error parsing the sequence" << error.errorString();
+    }
     if (const QJsonValue v = jsonDocument["sequence"]; v.isArray()) {
         const QJsonArray sequences = v.toArray();
         for (int i = 0; i < sequences.size(); i++) {

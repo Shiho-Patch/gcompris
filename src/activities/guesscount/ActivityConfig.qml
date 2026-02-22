@@ -78,7 +78,7 @@ Item {
             visible: modeBox.currentIndex == 0
             spacing: GCStyle.baseMargins
             Repeater {
-                model: activityConfiguration.numberOfLevel
+                model: activityConfiguration.items.numberOfLevel
                 Admin {
                     id: levels
                     level: modelData

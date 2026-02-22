@@ -16,7 +16,7 @@ import "../explore_farm_animals"
 ExploreLevels {
     id: activity
 
-    numberOfLevels: 1
+    items.numberOfLevels: 1
     url: "qrc:/gcompris/src/activities/explore_world_music/resource/"
     hasAudioQuestions: true
     needsVoices: true
