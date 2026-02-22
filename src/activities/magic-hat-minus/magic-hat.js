@@ -221,13 +221,11 @@ function initLevel() {
     }
 
     // store fixed Client data
-    for(var i = 0; i < 3; i++) {
-        questionContent.questionCoefficients = questionCoefficients;
-        questionContent.firstOperandRows = numberOfStars;
-        questionContent.secondOperandRows = nbStarsToAddOrRemove;
-        questionContent.answerCoefficients = answerCoefficients;
-        questionContent.answerRows = [0, 0, 0];
-    }
+    questionContent.questionCoefficients = questionCoefficients;
+    questionContent.firstOperandRows = numberOfStars;
+    questionContent.secondOperandRows = nbStarsToAddOrRemove;
+    questionContent.answerCoefficients = answerCoefficients;
+    questionContent.answerRows = [0, 0, 0];
 
     items.inputBlocked = false;
     items.client.startTiming();
