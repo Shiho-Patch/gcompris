@@ -20,8 +20,8 @@ var targetHour;
 
 function start(items_) {
     items = items_;
-    items.numberOfLevel = items.levels.length;
-    items.currentLevel = Core.getInitialLevel(items.numberOfLevel);
+    items.items.numberOfLevel = items.levels.length;
+    items.currentLevel = Core.getInitialLevel(items.items.numberOfLevel);
     pastQuestionsH = [];
     pastQuestionsM = [];
     pastQuestionsS = [];
@@ -194,7 +194,7 @@ function checkAnswer() {
 
 function nextLevel() {
     items.score.stopWinAnimation();
-    items.currentLevel = Core.getNextLevel(items.currentLevel, items.numberOfLevel);
+    items.currentLevel = Core.getNextLevel(items.currentLevel, items.items.numberOfLevel);
     pastQuestionsH = [];
     pastQuestionsM = [];
     pastQuestionsS = [];
@@ -203,7 +203,7 @@ function nextLevel() {
 
 function previousLevel() {
     items.score.stopWinAnimation();
-    items.currentLevel = Core.getPreviousLevel(items.currentLevel, items.numberOfLevel);
+    items.currentLevel = Core.getPreviousLevel(items.currentLevel, items.items.numberOfLevel);
     pastQuestionsH = [];
     pastQuestionsM = [];
     pastQuestionsS = [];

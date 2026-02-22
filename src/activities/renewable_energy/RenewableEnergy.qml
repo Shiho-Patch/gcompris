@@ -24,6 +24,10 @@ ActivityBase {
     property string url: "qrc:/gcompris/src/activities/renewable_energy/resource/"
     property string url2: "qrc:/gcompris/src/activities/watercycle/resource/"
 
+     onActivityNextLevel: {
+         Activity.nextLevel()
+    }
+
     pageComponent: Image {
         id: activityBackground
         anchors.fill: parent
@@ -52,6 +56,9 @@ ActivityBase {
             property alias waterSound: waterSound
             // we initialize it to -1, so onStart it forces a layout refresh when it's set to 0
             property int currentLevel: -1
+            onCurrentLevelChanged: activity.currentLevel = currentLevel
+            property int numberOfLevel: 0
+            onNumberOfLevelChanged: activity.numberOfLevel = numberOfLevel
             property int numberOfLevel: 3
             property bool sunIsUp: true
             property color consumeColor: "#E09C4C"
@@ -68,7 +75,7 @@ ActivityBase {
             }
         }
 
-        onStart: items.currentLevel = Core.getInitialLevel(items.numberOfLevel);
+        onStart: items.currentLevel = Core.getInitialLevel(items.items.numberOfLevel);
         onStop: {
             harbor1Sound.stop()
             harbor2Sound.stop()
@@ -94,14 +101,14 @@ ActivityBase {
         }
 
         function nextLevel() {
-            if(items.numberOfLevel <= ++items.currentLevel) {
+            if(items.items.numberOfLevel <= ++items.currentLevel) {
                 // Stay on the last level
-                items.currentLevel = items.numberOfLevel - 1
+                items.currentLevel = items.items.numberOfLevel - 1
             }
         }
 
         function previousLevel() {
-            items.currentLevel = Core.getPreviousLevel(items.currentLevel, items.numberOfLevel);
+            items.currentLevel = Core.getPreviousLevel(items.currentLevel, items.items.numberOfLevel);
         }
 
         function checkForNextLevel() {

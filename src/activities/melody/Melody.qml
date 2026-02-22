@@ -23,6 +23,10 @@ ActivityBase {
     onStop: {}
     isMusicalActivity: true
 
+     onActivityNextLevel: {
+         Activity.nextLevel()
+    }
+
     pageComponent: Rectangle {
         id: activityBackground
         anchors.fill: parent
@@ -48,12 +52,15 @@ ActivityBase {
             property alias questionInterval: questionPlayer.interval
             readonly property int numberOfLevel: 10
             property int currentLevel: 0
+            onCurrentLevelChanged: activity.currentLevel = currentLevel
+            property int numberOfLevel: 0
+            onNumberOfLevelChanged: activity.numberOfLevel = numberOfLevel
             property bool running: false
             property bool buttonsBlocked: false
         }
 
         onStart: {
-            items.currentLevel = Core.getInitialLevel(items.numberOfLevel);
+            items.currentLevel = Core.getInitialLevel(items.items.numberOfLevel);
             score.numberOfSubLevels = 5;
             score.currentSubLevel = 0;
             if(!ApplicationSettings.isAudioVoicesEnabled || !ApplicationSettings.isAudioEffectsEnabled) {
@@ -231,7 +238,7 @@ ActivityBase {
             onPreviousLevelClicked: {
                 score.stopWinAnimation();
                 score.currentSubLevel = 0;
-                items.currentLevel = Core.getPreviousLevel(items.currentLevel, items.numberOfLevel);
+                items.currentLevel = Core.getPreviousLevel(items.currentLevel, items.items.numberOfLevel);
                 activityBackground.initLevel();
                 activityBackground.repeat();
             }
@@ -293,7 +300,7 @@ ActivityBase {
         function nextLevel() {
             score.stopWinAnimation();
             score.currentSubLevel = 0;
-            items.currentLevel = Core.getNextLevel(items.currentLevel, items.numberOfLevel);
+            items.currentLevel = Core.getNextLevel(items.currentLevel, items.items.numberOfLevel);
             initLevel();
         }
 

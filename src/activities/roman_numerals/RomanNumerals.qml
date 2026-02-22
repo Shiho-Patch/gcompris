@@ -29,6 +29,10 @@ ActivityBase {
             resetFocus();
     }
 
+     onActivityNextLevel: {
+         Activity.nextLevel()
+    }
+
     pageComponent: Image {
         id: activityBackground
         source: items.toArabic ?
@@ -71,6 +75,9 @@ ActivityBase {
             // we initialize it to -1, so on start() function,
             // it forces a layout refresh when it's set to 0
             property int currentLevel: -1
+            onCurrentLevelChanged: activity.currentLevel = currentLevel
+            property int numberOfLevel: 0
+            onNumberOfLevelChanged: activity.numberOfLevel = numberOfLevel
             property int numberOfLevel: dataset.length
             property bool buttonsBlocked: false
 
@@ -174,7 +181,7 @@ ActivityBase {
             function start() {
                 if (!ApplicationInfo.isMobile)
                     textInput.forceActiveFocus();
-                items.currentLevel = Core.getInitialLevel(items.numberOfLevel)
+                items.currentLevel = Core.getInitialLevel(items.items.numberOfLevel)
                 initLevel()
             }
 
@@ -197,13 +204,13 @@ ActivityBase {
 
             function nextLevel() {
                 score.stopWinAnimation()
-                currentLevel = Core.getNextLevel(currentLevel, numberOfLevel);
+                currentLevel = Core.getNextLevel(currentLevel, items.numberOfLevel);
                 initLevel();
             }
 
             function previousLevel() {
                 score.stopWinAnimation()
-                currentLevel = Core.getPreviousLevel(currentLevel, numberOfLevel);
+                currentLevel = Core.getPreviousLevel(currentLevel, items.numberOfLevel);
                 initLevel();
             }
 

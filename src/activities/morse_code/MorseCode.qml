@@ -30,6 +30,10 @@ ActivityBase {
             resetFocus();
     }
 
+     onActivityNextLevel: {
+         Activity.nextLevel()
+    }
+
     pageComponent: Image {
         id: activityBackground
         source: "qrc:/gcompris/src/activities/braille_alphabets/resource/background.svg"
@@ -61,6 +65,9 @@ ActivityBase {
             property Item main: activity.main
             property alias activityBackground: activityBackground
             property int currentLevel: activity.currentLevel
+            onCurrentLevelChanged: activity.currentLevel = currentLevel
+            property int numberOfLevel: 0
+            onNumberOfLevelChanged: activity.numberOfLevel = numberOfLevel
             property alias bonus: bonus
             property alias score: score
             property alias textInput: textInput
@@ -86,7 +93,7 @@ ActivityBase {
             function start() {
                 if (!ApplicationInfo.isMobile)
                     textInput.forceActiveFocus();
-                items.currentLevel = Core.getInitialLevel(items.numberOfLevel);
+                items.currentLevel = Core.getInitialLevel(items.items.numberOfLevel);
                 initLevel()
             }
 
@@ -121,13 +128,13 @@ ActivityBase {
 
             function nextLevel() {
                 score.stopWinAnimation();
-                currentLevel = Core.getNextLevel(currentLevel, numberOfLevel);
+                currentLevel = Core.getNextLevel(currentLevel, items.numberOfLevel);
                 initLevel();
             }
 
             function previousLevel() {
                 score.stopWinAnimation();
-                currentLevel = Core.getPreviousLevel(currentLevel, numberOfLevel);
+                currentLevel = Core.getPreviousLevel(currentLevel, items.numberOfLevel);
                 initLevel();
             }
 

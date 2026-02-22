@@ -16,7 +16,7 @@ var items
 
 function start(items_) {
     items = items_
-    items.currentLevel = Core.getInitialLevel(items.numberOfLevel);
+    items.currentLevel = Core.getInitialLevel(items.items.numberOfLevel);
     initLevel()
 }
 
@@ -29,12 +29,12 @@ function initLevel() {
 }
 
 function nextLevel() {
-    items.currentLevel = Core.getNextLevel(items.currentLevel, items.numberOfLevel);
+    items.currentLevel = Core.getNextLevel(items.currentLevel, items.items.numberOfLevel);
     initLevel();
 }
 
 function previousLevel() {
-    items.currentLevel = Core.getPreviousLevel(items.currentLevel, items.numberOfLevel);
+    items.currentLevel = Core.getPreviousLevel(items.currentLevel, items.items.numberOfLevel);
     initLevel();
 }
 
