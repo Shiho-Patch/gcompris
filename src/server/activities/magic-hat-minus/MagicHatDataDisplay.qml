@@ -50,6 +50,9 @@ Item {
                     coefficientVisible: lineItem.jsonData.useCoefficients
                     useDifferentStars: lineItem.jsonData.useDifferentStars
                     opacity: modelData > 0 ? 1 : 0
+                    visible:  modelData > 0 ||
+                        (index === 1 &&
+                         lineItem.jsonData.questionContent.firstOperandRows[2] > 0)
                 }
             }
         }
@@ -66,6 +69,9 @@ Item {
                     coefficientVisible: lineItem.jsonData.useCoefficients
                     useDifferentStars: lineItem.jsonData.useDifferentStars
                     opacity: lineItem.jsonData.questionContent.firstOperandRows[index] > 0 ? 1 : 0
+                    visible: lineItem.jsonData.questionContent.firstOperandRows[index] > 0 ||
+                        (index === 1 &&
+                            lineItem.jsonData.questionContent.firstOperandRows[2] > 0)
                 }
             }
         }
@@ -90,6 +96,11 @@ Item {
                     opacity: (lineItem.jsonData.useCoefficients ||
                         lineItem.jsonData.questionContent.firstOperandRows[index] > 0 ||
                         modelData.indexOf(true) != -1) ? 1 : 0
+                    visible: (lineItem.jsonData.useCoefficients ||
+                        lineItem.jsonData.questionContent.firstOperandRows[index] > 0 ||
+                        (index === 1 &&
+                            lineItem.jsonData.questionContent.firstOperandRows[2] > 0) ||
+                        (modelData.indexOf(true) != -1))
                 }
             }
         }
