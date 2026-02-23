@@ -30,7 +30,15 @@ DatasetEditorBase {
 
     qsTr('If "Use coefficients" is not checked:') + ("<ul><li>") +
 
-    qsTr('"Maximum number of stars" and "Minimum number of stars" limit the number of stars for each row of the first operand. They must contain exactly 3 integer numbers, one for each row. The first entry must be between %1 and %2, the others between 0 and %2. Also the minimum numbers must not be larger than the corresponding maximum numbers.').arg(minFirstStarValue).arg(maxStarValue) + ("</li>") +
+    qsTr('"Maximum number of stars" and "Minimum number of stars" limit the number of stars for each of the 3 rows of the first operand (the top one). They must contain exactly 3 integer numbers, one for each row. The first entry must be between %1 and %2, the others between 0 and %2. Also the minimum numbers must not be larger than the corresponding maximum numbers.').arg(minFirstStarValue).arg(maxStarValue) + ("</li><li>") +
+
+    (mode === "minus" ?
+    qsTr('Each row of the second operand (the bottom one) will contain a number of stars generated in such a way that when subtracted from the number of stars of the corresponding row of the first operand, the result will not be more than the "Maximum result per row" value.') :
+    qsTr('Eath row of the second operand (the bottom one) will contain a number of stars generated in such a way that when added to the number of stars of the corresponding row of the first operand, the result will not be more than the "Maximum result per row" value.'))
+
+    + ("</li><li>") +
+
+    qsTr('If "Maximum number of stars" for a row is 0, this row will be empty and hidden for both operands.') + ("</li>") +
 
     (mode === "plus" ?
         ("<li>") + qsTr('"Maximum result per row" must be larger than any value in "Maximum number of stars".') + ("</li>") : "") + ("</ul></li></ul><ul><li>") +
