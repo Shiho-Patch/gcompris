@@ -384,7 +384,7 @@ ActivityBase {
             looseSound: "qrc:/gcompris/src/activities/ballcatch/resource/youcannot.wav"
             Component.onCompleted: {
                 loose.connect(Activity.setBallToRetun)
-                win.connect(Activity.nextLevel)
+                win.connect(activity.nextLevel)
             }
         }
     }

@@ -128,7 +128,7 @@ ActivityBase {
         Bonus {
             id: bonus
             Component.onCompleted: {
-                win.connect(Activity.nextLevel)
+                win.connect(activity.nextLevel)
             }
         }
 

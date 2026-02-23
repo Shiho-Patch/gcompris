@@ -107,7 +107,7 @@ ActivityBase {
             winSound: "qrc:/gcompris/src/activities/ballcatch/resource/tuxok.wav"
             looseSound: "qrc:/gcompris/src/activities/ballcatch/resource/youcannot.wav"
             Component.onCompleted: {
-                win.connect(Activity.nextLevel);
+                win.connect(activity.nextLevel);
                 loose.connect(Activity.restartLevel);
             }
             onStart: tux.opacity = 0;

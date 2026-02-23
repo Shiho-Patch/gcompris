@@ -498,7 +498,7 @@ ActivityBase {
 
             looseSound: "qrc:/gcompris/src/core/resource/sounds/crash.wav"
             Component.onCompleted: {
-                win.connect(Activity.nextLevel);
+                win.connect(activity.nextLevel);
                 loose.connect(Activity.initLevel);
             }
         }

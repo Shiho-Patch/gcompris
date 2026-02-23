@@ -186,7 +186,7 @@ ActivityBase {
             id: bonus
             interval: 100
             Component.onCompleted: {
-                win.connect(Activity.nextLevel);
+                win.connect(activity.nextLevel);
             }
         }
 

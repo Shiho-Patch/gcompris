@@ -305,7 +305,7 @@ ActivityBase {
             id: bonus
             interval: 2000
             Component.onCompleted: {
-                win.connect(Activity.nextLevel)
+                win.connect(activity.nextLevel)
                 loose.connect(Activity.repeatCurrentLevel)
             }
         }

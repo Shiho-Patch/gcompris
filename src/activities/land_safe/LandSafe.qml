@@ -764,7 +764,7 @@ ActivityBase {
             id: bonus
             Component.onCompleted: {
                 loose.connect(Activity.initLevel);
-                win.connect(Activity.nextLevel);
+                win.connect(activity.nextLevel);
             }
         }
 
