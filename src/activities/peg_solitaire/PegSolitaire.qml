@@ -44,6 +44,8 @@ ActivityBase {
             // each undo item is an array with [initialSlot, destinationSlot, eatenSlot]
             property list<var> undoList: []
             property list<var> redoList: []
+            property int pegsToEat: 0
+            property int pegsWhichCanMove: 0
         }
 
         onStart: { Activity.start(items) }
@@ -60,6 +62,26 @@ ActivityBase {
             anchors.margins: GCStyle.baseMargins
             anchors.bottomMargin: bar.height * 1.5
             anchors.topMargin: GCStyle.baseMargins * 2
+
+            // TODO: remove debug text below
+            GCText {
+                id: debugToEat
+                anchors.top: parent.top
+                anchors.right: parent.right
+                fontSize: tinySize
+                color: "white"
+                text: "toEat: " + items.pegsToEat
+                opacity: 0.5
+            }
+            GCText {
+                id: debugCanMove
+                anchors.top: debugToEat.bottom
+                anchors.right: parent.right
+                fontSize: tinySize
+                color: "white"
+                text: "canMove: " + items.pegsWhichCanMove
+                opacity: 0.5
+            }
 
             Row {
                 spacing: boardArea.slotSize

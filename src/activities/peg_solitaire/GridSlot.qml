@@ -25,6 +25,9 @@ Rectangle {
 
     property real initialPegPosition: (width - tilePeg.width) * 0.5
 
+    // TODO: debug to spot canMove errors, to remove
+    opacity: canMove ? 0.5 : 1
+
     function resetSlot() {
         canMove = false;
         hasPeg = true;
