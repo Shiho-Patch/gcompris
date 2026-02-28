@@ -33,7 +33,6 @@ const sets = [
           , { "wheel": wheelKeys[6], "gears": [ 30, 40, 45] }
         ]
 
-var numberOfLevel = 2
 var items
 
 const toRadianMultiplier = Math.PI / 180
@@ -43,8 +42,8 @@ var radiusDistance = 0
 
 function start(items_) {
     items = items_
-    // Make sure numberOfLevel is initialized before calling Core.getInitialLevel
-    items.currentLevel = Core.getInitialLevel(numberOfLevel)
+    // Make sure items.numberOfLevel is initialized before calling Core.getInitialLevel
+    items.currentLevel = Core.getInitialLevel(items.numberOfLevel)
     items.gearsModel.clear()
     for (var i = 0; i < sets[0].gears.length; i++)
         items.gearsModel.append({ "nbTeeth": sets[0].gears[i]})
@@ -137,7 +136,7 @@ function nextLevel() {
         items.newImageDialog.active = true
         return
     }
-    items.currentLevel = Core.getNextLevel(items.currentLevel, numberOfLevel)
+    items.currentLevel = Core.getNextLevel(items.currentLevel, items.numberOfLevel)
     resetWheel()
     initLevel()
 }
@@ -148,7 +147,7 @@ function previousLevel() {
         items.newImageDialog.active = true
         return
     }
-    items.currentLevel = Core.getPreviousLevel(items.currentLevel, numberOfLevel)
+    items.currentLevel = Core.getPreviousLevel(items.currentLevel, items.numberOfLevel)
     resetWheel()
     initLevel()
 }
