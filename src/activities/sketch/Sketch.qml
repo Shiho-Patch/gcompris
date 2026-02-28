@@ -29,6 +29,10 @@ ActivityBase {
     // so limit more by default on mobile which typically has less RAM than computers
     property int undoSetting: ApplicationInfo.isMobile ? 5 : 10
 
+     onActivityNextLevel: {
+         Activity.nextLevel()
+    }
+
     pageComponent: Rectangle {
         id: activityBackground
         anchors.fill: parent
