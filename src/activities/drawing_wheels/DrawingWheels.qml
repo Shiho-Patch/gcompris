@@ -29,6 +29,10 @@ ActivityBase {
     // so limit more by default on mobile which typically has less RAM than computers
     property int undoSetting: ApplicationInfo.isMobile ? 5 : 10
 
+     onActivityNextLevel: {
+         Activity.nextLevel()
+    }
+
     pageComponent: Rectangle {
         id: activityBackground
 
@@ -47,6 +51,9 @@ ActivityBase {
             property Item main: activity.main
             property alias activityBackground: activityBackground
             property int currentLevel: activity.currentLevel
+            onCurrentLevelChanged: activity.currentLevel = currentLevel
+            property int numberOfLevel: 0
+            onNumberOfLevelChanged: activity.numberOfLevel = numberOfLevel
             property alias bonus: bonus
             readonly property bool isHorizontalLayout: activityBackground.width >= activityBackground.height
 
@@ -1458,7 +1465,7 @@ ActivityBase {
 
         Bonus {
             id: bonus
-            Component.onCompleted: win.connect(Activity.nextLevel)
+            Component.onCompleted: win.connect(activity.nextLevel)
         }
     }
 }
