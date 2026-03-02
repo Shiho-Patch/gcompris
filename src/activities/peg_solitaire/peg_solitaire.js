@@ -184,9 +184,9 @@ function doUndo() {
         deselectPeg();
         resetDropTarget();
         var undoItem = items.undoList.pop();
-        var _initialSlot = undoItem[0];
-        var _destinationSlot = undoItem[1];
-        var _eatenSlot = undoItem[2];
+        var _initialSlot = undoItem.initialSlot;
+        var _destinationSlot = undoItem.destinationSlot;
+        var _eatenSlot = undoItem.eatenSlot;
         _initialSlot.hasPeg = true;
         _destinationSlot.hasPeg = false;
         _eatenSlot.hasPeg = true;
@@ -213,8 +213,8 @@ function doRedo() {
         deselectPeg();
         resetDropTarget();
         var undoItem = items.redoList.pop();
-        selectedPeg = undoItem[0];
-        movePeg(undoItem[1], true);
+        selectedPeg = undoItem.initialSlot;
+        movePeg(undoItem.destinationSlot, true);
         selectedPeg = null;
 
         items.undoList.push(undoItem);
@@ -248,7 +248,7 @@ function movePeg(_clickedSlot, _isUndo) {
     checkSurroundingSlots(_clickedSlot.modelData);
 
     if(!_isUndo) {
-        items.undoList.push([selectedPeg, _clickedSlot, eatenPeg]);
+        items.undoList.push({ "initialSlot": selectedPeg, "destinationSlot": _clickedSlot, "eatenSlot": eatenPeg });
         items.redoList = [];
     }
 

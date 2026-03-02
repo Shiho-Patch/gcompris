@@ -42,7 +42,7 @@ ActivityBase {
             property bool initPieceRemoved: false
             property bool inputBlocked: true
             property bool alreadyWon: false
-            // each undo item is an array with [initialSlot, destinationSlot, eatenSlot]
+            // each undo item is an object with {"initialSlot": initialSlot, "destinationSlot": destinationSlot, "eatenSlot": eatenSlot}
             property list<var> undoList: []
             property list<var> redoList: []
             property int pegsToEat: 0
