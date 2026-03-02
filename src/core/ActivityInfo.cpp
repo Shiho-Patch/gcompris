@@ -409,6 +409,9 @@ bool ActivityInfo::acceptDataset() const
 
 void ActivityInfo::resetLevels()
 {
+    m_ignoredLevels.clear();
+    // Before merge, replace m_name.split('/')[0] with shortName(); of the other MR!
+    ApplicationSettings::getInstance()->setIgnoredLevels(m_name.split('/')[0], m_ignoredLevels);
     enableDatasetsBetweenDifficulties(1, 6);
 }
 
