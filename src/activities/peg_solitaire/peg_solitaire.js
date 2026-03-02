@@ -24,7 +24,8 @@ var englishBoard = {
             [2,5],[3,5],[4,5],
             [2,6],[3,6],[4,6]
             ],
-    "defaultHoleIndex": 16
+    "defaultHoleIndex": 16,
+    "description": qsTr("English board")
 };
 
 var frenchBoard = {
@@ -38,7 +39,8 @@ var frenchBoard = {
       [1,5],[2,5],[3,5],[4,5],[5,5],
             [2,6],[3,6],[4,6]
             ],
-    "defaultHoleIndex": 11
+    "defaultHoleIndex": 11,
+    "description": qsTr("French board")
 };
 
 var diamond32Board = {
@@ -53,7 +55,8 @@ var diamond32Board = {
             [2,6],[3,6],[4,6],
                   [3,7]
             ],
-    "defaultHoleIndex": 12
+    "defaultHoleIndex": 12,
+    "description": qsTr("32 holes diamond board")
 };
 
 var asymmetricalBoard = {
@@ -69,17 +72,14 @@ var asymmetricalBoard = {
             [2,7],[3,7],[4,7]
 
     ],
-    "defaultHoleIndex": 20
+    "defaultHoleIndex": 20,
+    "description": qsTr("Asymmetrical board")
 };
-
-
-
 
 var levelList = [englishBoard, frenchBoard, diamond32Board, asymmetricalBoard];
 
 var slotsWhichCanReceive = []; // list of slots which can receive selected peg
 var selectedPeg = null;
-
 var dropTarget = null;
 
 function start(items_) {
@@ -102,6 +102,8 @@ function initLevel() {
     resetDropTarget();
     items.initPieceRemoved = false;
     items.gameGrid = levelList[items.currentLevel];
+    items.boardDescription = items.gameGrid.description;
+    items.descriptionVisible = true;
     items.boardRepeater.model = items.gameGrid.gridCoordinates;
     items.boardRepeater.resetBoard();
     items.pegsWhichCanMove = 0;
@@ -118,6 +120,7 @@ function initLevel() {
 }
 
 function slotPressed(_clickedSlot) {
+    items.descriptionVisible = false;
     if(!items.initPieceRemoved) {
         removeFirstPeg(_clickedSlot);
     } else if(_clickedSlot.canMove) {
@@ -386,7 +389,6 @@ function selectPeg(_clickedSlot) {
     }
     items.inputBlocked = false;
 }
-
 
 function nextLevel() {
     items.currentLevel = Core.getNextLevel(items.currentLevel, numberOfLevel);
