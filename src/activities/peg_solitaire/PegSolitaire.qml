@@ -33,6 +33,7 @@ ActivityBase {
             property Item main: activity.main
             property alias activityBackground: activityBackground
             property int currentLevel: activity.currentLevel
+            property int numberOfLevel: 1
             property alias bonus: bonus
             property var gameGrid: Activity.englishBoard
             property bool useDefaultHole: true
