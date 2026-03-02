@@ -122,7 +122,7 @@ ActivityBase {
             Rectangle {
                 id: boardBorder
                 width: boardArea.width + GCStyle.baseMargins
-                height: width
+                height: boardArea.height + GCStyle.baseMargins
                 radius: GCStyle.baseMargins
                 color: "#452501"
                 anchors.centerIn: boardArea
@@ -130,8 +130,8 @@ ActivityBase {
 
             Item {
                 id: boardArea
-                width: slotSize * items.gameGrid.gridDivider
-                height: width
+                width: childrenRect.width
+                height: childrenRect.height
                 x: Math.round((layoutArea.width - width)* 0.5)
                 y: Math.round((layoutArea.height - height + slotSize + GCStyle.baseMargins)* 0.5)
 
