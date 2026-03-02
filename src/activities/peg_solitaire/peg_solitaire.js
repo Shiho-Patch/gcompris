@@ -8,7 +8,6 @@
 .import QtQuick as Quick
 .import "qrc:/gcompris/src/core/core.js" as Core
 
-var numberOfLevel = 1; // equal levelList length on start
 var items;
 
 var englishBoard = {
@@ -84,9 +83,9 @@ var dropTarget = null;
 
 function start(items_) {
     items = items_;
-    numberOfLevel = levelList.length
+    items.numberOfLevel = levelList.length
     // Make sure numberOfLevel is initialized before calling Core.getInitialLevel
-    items.currentLevel = Core.getInitialLevel(numberOfLevel)
+    items.currentLevel = Core.getInitialLevel(items.numberOfLevel)
     initLevel();
 }
 
@@ -391,11 +390,11 @@ function selectPeg(_clickedSlot) {
 }
 
 function nextLevel() {
-    items.currentLevel = Core.getNextLevel(items.currentLevel, numberOfLevel);
+    items.currentLevel = Core.getNextLevel(items.currentLevel, items.numberOfLevel);
     initLevel();
 }
 
 function previousLevel() {
-    items.currentLevel = Core.getPreviousLevel(items.currentLevel, numberOfLevel);
+    items.currentLevel = Core.getPreviousLevel(items.currentLevel, items.numberOfLevel);
     initLevel();
 }
