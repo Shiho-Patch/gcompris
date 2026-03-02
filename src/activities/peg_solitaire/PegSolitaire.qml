@@ -46,6 +46,8 @@ ActivityBase {
             property list<var> redoList: []
             property int pegsToEat: 0
             property int pegsWhichCanMove: 0
+            property alias boardDescription: descriptionPanel.textItem.text
+            property alias descriptionVisible: descriptionPanel.visible
         }
 
         onStart: { Activity.start(items) }
@@ -68,6 +70,7 @@ ActivityBase {
                 width: childrenRect.width
                 height: childrenRect.height
                 anchors.top: parent.top
+                anchors.topMargin: -GCStyle.baseMargins
                 anchors.horizontalCenter: parent.horizontalCenter
 
                 GCButton {
@@ -117,6 +120,17 @@ ActivityBase {
                         }
                     }
                 }
+            }
+
+            GCTextPanel {
+                id: descriptionPanel
+                anchors.top: parent.top
+                anchors.topMargin: -GCStyle.baseMargins
+                anchors.horizontalCenter: parent.horizontalCenter
+                fixedHeight: true
+                panelHeight: boardArea.slotSize
+                panelWidth: parent.width
+                textItem.text: items.boardDescription
             }
 
             Rectangle {
