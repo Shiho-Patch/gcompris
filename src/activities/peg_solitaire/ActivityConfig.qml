@@ -24,7 +24,7 @@ Item {
         width: activityConfiguration.width
         GCDialogCheckBox {
             id: defaultHoleBox
-            text: qsTr("Use default start hole")
+            text: qsTr("Use the default starting hole")
             checked: activityConfiguration.useDefaultHole
             onCheckedChanged: {
                 activityConfiguration.useDefaultHole = checked;
