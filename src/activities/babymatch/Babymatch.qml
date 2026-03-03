@@ -30,6 +30,10 @@ ActivityBase {
     onStart: focus = true;
     onStop: {}
 
+     onActivityNextLevel: {
+         Activity.nextLevel()
+    }
+
     pageComponent: Image {
         id: activityBackground
         anchors.fill: parent
@@ -51,6 +55,9 @@ ActivityBase {
             id: items
             property alias activityBackground: activityBackground
             property int currentLevel: activity.currentLevel
+            onCurrentLevelChanged: activity.currentLevel = currentLevel
+            property int numberOfLevel: 0
+            onNumberOfLevelChanged: activity.numberOfLevel = numberOfLevel
             property alias bonus: bonus
             property alias availablePieces: availablePieces
             property alias backgroundPiecesModel: backgroundPiecesModel
@@ -61,6 +68,8 @@ ActivityBase {
             property alias instructionPanel: instructionPanel
             property alias toolTip: toolTip
             property alias score: score
+            property alias goodAnswerSound: goodAnswerSound
+            property alias badAnswerSound: badAnswerSound
             readonly property var levels: activity.datasets.length !== 0 ? activity.datasets : null
             property alias dataset: dataset
             property bool inputLocked: false
@@ -72,6 +81,16 @@ ActivityBase {
         Loader {
             id: dataset
             asynchronous: false
+        }
+
+        GCSoundEffect {
+            id: goodAnswerSound
+            source: "qrc:/gcompris/src/core/resource/sounds/completetask.wav"
+        }
+
+        GCSoundEffect {
+            id: badAnswerSound
+            source: "qrc:/gcompris/src/core/resource/sounds/crash.wav"
         }
 
         onStart: { Activity.start(items, imagesUrl, soundsUrl, boardsUrl, levelCount, answerGlow, displayDropCircle, useMultipleDataset); }
@@ -126,11 +145,12 @@ ActivityBase {
             anchors.right: parent.right
             anchors.rightMargin: GCStyle.baseMargins
             anchors.bottom: bar.top
+            onStop: Activity.nextSubLevel()
         }
 
         Bonus {
             id: bonus
-            Component.onCompleted: win.connect(Activity.nextSubLevel);
+            Component.onCompleted: win.connect(activity.nextLevel);
         }
 
         Image {
