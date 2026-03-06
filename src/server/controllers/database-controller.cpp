@@ -460,8 +460,6 @@ namespace controllers {
     {
         int userId = -1;
         QString password = userPass;
-        if (password == "")
-            password = "apple"; // default password if empty (when importing)
         QString encryptedName(userName);
         QString encryptedPass(password);
         if (dbEncrypted) {
