@@ -435,10 +435,42 @@ QVariantList ActivityInfoTree::allCharacters()
     return keyboardCharacters;
 }
 
+void ActivityInfoTree::initializeSequence(const QByteArray &jsonContent) {
+    m_sessionSequence.loadFromJson(jsonContent);
+}
+
+QString ActivityInfoTree::nextActivityInSequence() {
+    QString nextActivity = "";
+    if (m_currentActivityInSequence < m_sessionSequence.size()) {
+        const auto &[activityName, datasets] = m_sessionSequence.getNextActivity();
+        // Initialize the datasets to only have the needed ones!
+        for (auto *activity: m_menuTreeFull) {
+            if (activity->shortName() == activityName) {
+                activity->setCurrentLevels(datasets);
+                nextActivity = activity->name();
+                break;
+            }
+        }
+    }
+    return nextActivity;
+}
+
+void ActivityInfoTree::resetAfterSequence() {
+    for(const auto &[activityName, datasets] : m_sessionSequence) {
+        for (auto *activity: m_menuTreeFull) {
+            if (activity->shortName() == activityName) {
+                activity->restoreInitialLevels();
+                break;
+            }
+        }
+    }
+    m_sessionSequence.clear();
+    Q_EMIT isInSequenceChanged();
+}
+
 void ActivityInfoTree::createDataset(const QJsonObject &dataset)
 {
-    // Prefix dataset filename with "c-" to ensure it's not a restricted name on some platform
-    const QString datasetName("c-" + dataset["dataset_name"].toString());
+    const QString datasetName(dataset["internal_name"].toString());
     const QString activityName(dataset["activity_name"].toString());
     const QString datasetFolder(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/" + activityName + '/' + datasetName);
 
@@ -474,7 +506,7 @@ void ActivityInfoTree::createDataset(const QJsonObject &dataset)
 void ActivityInfoTree::removeDataset(const QJsonObject &dataset, bool clearCache)
 {
     qDebug() << "ActivityInfoTree::removeDataset" << dataset;
-    const QString datasetName("c-" + dataset["dataset_name"].toString());
+    const QString datasetName(dataset["internal_name"].toString());
     const QString activityName(dataset["activity_name"].toString());
     const QString datasetFolder(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/" + activityName + '/' + datasetName);
     QDir datasetDir(datasetFolder);
