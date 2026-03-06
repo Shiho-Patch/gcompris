@@ -125,6 +125,10 @@ namespace controllers {
                     qWarning() << "Error processing patch" << dbVersion;
                 }
             }
+            if (succeed) {
+                database.close();
+                database.open();
+            }
         }
     }
 
